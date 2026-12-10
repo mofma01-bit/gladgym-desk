@@ -3966,7 +3966,7 @@ body .as-more.btn-l{color:#6f4a2f}
 /* 묶음 표 (GPT — 흰 표 · 처리 칸 청록) */
 body .as-sum{font-size:15px;color:#5d5249;margin:0 0 10px}
 body .as-sum b{color:#1f1813;font-size:18px}
-body .as-tbl{background:#fff;border:1px solid #e4dbcf;border-radius:16px;overflow:hidden}
+body .as-tbl{background:#fff;border:1px solid #e4dbcf;border-radius:16px;overflow:auto}
 body .as-tbl .ck-tb th{background:#f6f1ea;color:#5d5249;font-size:13.5px;padding:11px 12px;border-bottom:1px solid #e4dbcf}
 body .as-tbl .ck-tb td{padding:12px;border-bottom:1px solid #efe8de;color:#1f1813;font-size:14px}
 body .as-tbl .ck-tb tr.go:hover td{background:#faf6f0}
@@ -4002,7 +4002,7 @@ body #popbox .asp-two .asp-kv dt,body #popbox .asp-two .asp-kv dd{border-top-col
 body #popbox .asp-two .asp-say{background:#faf7f2}
 body #popbox .sv-blk{background:#fff !important;border-color:#e4dbcf !important}
 body #popbox .gi2{background:#f3ece2 !important}
-body #popbox .gi.icx{background:#447382 !important}
+body #popbox .gi.icx:not(.icph){background-color:#6f4a2f !important}      /* 시안 12/10 — background 통째로 덮으면 아이콘이 지워짐 */
 /* ── 입구 카드 + 아래 서랍 (2026-12-03 18:50 대표 「카드로 첫 입구 · 누르면 아래에 펼쳐지게」) ── */
 .as-entry{background:linear-gradient(160deg,#fff 0%,#faf5ee 100%);border:1px solid #e4dbcf;border-radius:24px;padding:22px 22px 20px;box-shadow:0 10px 30px -18px rgba(90,64,40,.35)}
 .ae-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -4046,7 +4046,7 @@ body .as-qc.as-cd.zero:hover{transform:none}
 .cd-top .nic{display:block;flex:none;width:36px;height:36px;border-radius:11px;background:#6f4a2f var(--ic) center/18px no-repeat}
 .zero .cd-top .nic{background-color:#d9cfc2}
 .as-home .asr .nic{display:block;width:34px;height:34px;border-radius:10px;background:#efe6da var(--ic) center/17px no-repeat}
-.as-drawer .as-tbl{overflow-x:auto}
+/* 12/10 대표 「첫 수업 잡기 21 인데 몇 개밖에 안 떠」 — body .as-tbl 의 overflow:hidden 이 62vh 높이 아래를 잘라 스크롤도 안 됨 → 위아래 스크롤 */ .as-drawer .as-tbl{overflow:auto}
 .as-drawer .as-tbl .ck-tb td,.as-drawer .as-tbl .ck-tb th{padding:10px 8px}
 .as-drawer .as-tbl td.as-act{white-space:normal}
 /* ── 3판 (19:15 대표 「A3 · 정보 너무 많아 · 깔끔 고급 · B2」) — 카드 = 아이콘 · 이름 · 숫자만 ── */
@@ -6156,6 +6156,68 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 /* ══ 시안 12/08 — 로그인 기억 ══ */
 .lg-keep{margin:10px 0 0;font-size:13px;line-height:1.5;color:#5d5249;text-align:center}
 .lg-keep b{color:#6f4a2f;font-weight:800}
+
+/* ══ 시안 12/10 옆 판 톤 — 구분 묶음 = 흰 카드 · 머리 네모 = 브라운 + 흰 아이콘 · 숫자 먹색 ══ */
+.pop.tx-side .tgrp,#popbox .tgrp{background:#fff !important;border:1.5px solid #eee6da !important;border-radius:16px !important;box-shadow:none !important}
+.pop.tx-side .tgrp > .tx-side-sec,#popbox .tgrp > .tx-side-sec{color:#1f1813 !important}
+.pop.tx-side .tgrp > .tx-side-sec .gn,#popbox .tgrp > .tx-side-sec .gn{color:#1f1813 !important}
+#popbox .gi.icx:not(.icph){position:relative;background-color:#6f4a2f !important;background-image:none !important}
+#popbox .gi.icx:not(.icph)::after{content:'';position:absolute;inset:22%;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+/* 수업 기록 피드백 쓰기 (톡입력 · 빠른 피드백) — 왼쪽 줄무늬 · 파란 선택 칸 · 청록 점선 · 금색 보내기 → 같은 톤 */
+.kt-quote{border-left:0 !important;background:#faf6f0 !important;border-radius:12px !important}.kt-quote b{color:#6f4a2f !important}.kt-quote span{color:#5d5249 !important}
+.dp-sel{border:1.5px solid #447382 !important;background:#fff !important;box-shadow:0 0 0 3px #e5eef0}
+.dp-sel button{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important;font-weight:800}
+.attbig button{border:1.5px solid #e2d8ca !important;border-style:solid !important;background:#fff !important;color:#1f1813 !important}
+.kt-cmp textarea.inp,#qctx,#cmtx{background:#fff !important;border:1.5px solid #e2d8ca !important;color:#1f1813 !important}
+.kt-cmp textarea.inp:focus,#qctx:focus,#cmtx:focus{border-color:#447382 !important;box-shadow:0 0 0 3px #e5eef0 !important;outline:none}
+.jfopen.fbq{background:#faf6f0 !important;border:0 !important;color:#1f1813 !important}.jfopen.fbq i{display:none}
+.kt-cmp .cmacts .btn.gold{background:#447382 !important;border-color:#447382 !important;color:#fff !important}
+#popbox .tgrp .bp-row2,#popbox .tgrp .bp-log{background:#faf6f0 !important;border:0 !important;border-radius:12px !important}
+/* 12/10 2차 — 홈에서 여는 옆 판 13개(안 정한 것만 · 판 이름표 kx-sd) : 안내 상자 갈색 테 · 왼쪽 줄무늬 → 옅은 판 · 길 › 브라운 · 빨간 「담당 없음」 → 먹색 딱지 */
+#popbox.kx-sd .ck-act,#popbox.kx-sd .note{background:#faf6f0 !important;border:0 !important;border-left:0 !important;color:#1f1813 !important;box-shadow:none !important}
+#popbox.kx-sd .ck-act small,#popbox.kx-sd .note small{color:#5d5249 !important}
+#popbox.kx-sd .sr{border-left:0 !important;border:1.5px solid #eee6da !important;background:#fff !important}
+#popbox.kx-sd .as-tag.ug{background:#1f1813 !important;color:#fff !important;border:0 !important}
+#popbox.kx-sd .nmx-go{color:#6f4a2f !important}
+/* 12/10 3차 — 고른 칩(브라운) 글자 = 흰색 (먹색이라 안 보였음 · 옆 판 칩 전부) · 선생님 이름 = TG · 회원 탭처럼 색 없는 글자 */
+#popbox [data-act="tx:pchip"].on{color:#fff !important}
+#popbox.kx-sd button.on{color:#fff !important}#popbox.kx-sd button.on *{color:#fff !important}
+#popbox.kx-sd .l1w-no input{color-scheme:light !important;-webkit-appearance:checkbox !important;appearance:auto !important;accent-color:#447382;background:none !important;border:0 !important;width:18px;height:18px}
+#popbox.kx-sd .btn.sub{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important}
+#popbox.kx-sd .tx-nm{background:none !important;color:#1f1813 !important;padding:0 !important;font-weight:800 !important;border:0 !important}
+/* 들어온 설문 — 줄 끝 단추 = 흰 바탕 + 브라운 테(삭제는 물러서기 회갈 테) · 고른 칩 = 브라운 꽉 참 (칩 점 색 = 설문 종류 뜻 색 · 그대로) */
+#popbox.kx-sd .sr .as-btn[data-act="tx:svone"]{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important}
+#popbox.kx-sd .sr .as-btn[data-act="tx:svdel"]{background:#fff !important;border:1.5px solid #e2d8ca !important;color:#5d5249 !important}
+#popbox.kx-sd .chip.svk.on{background:#6f4a2f !important;border-color:#6f4a2f !important;color:#fff !important}
+
+/* ══ 12/10 매출 확인 팝업 속 = 팝업 틀 2 (대표 「매출팝업 다 틀 2로」) — 흰 바탕 · 카드 #faf6f0 · 딱지 브라운/녹색 · 기능 그대로 ══ */
+#popbox .sc-pop .sc-grp{background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important;display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
+#popbox .sc-pop .sc-gh{display:flex;align-items:baseline;gap:8px;margin:2px 2px 0;padding:0 !important;background:none !important}
+#popbox .sc-pop .sc-gi{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:7px;background:var(--c) !important;color:#fff !important;font-size:13px;font-weight:800;align-self:center}
+#popbox .sc-pop .sc-gt{font-size:15px;font-weight:800;color:#1f1813 !important}
+#popbox .sc-pop .sc-gn{margin-left:auto;font-size:13px;font-weight:800;color:#837666 !important}
+#popbox .sc-pop .sc-sec{display:flex;align-items:baseline;gap:8px;margin:8px 2px 2px}#popbox .sc-pop .sc-sec b{font-size:16px;font-weight:900;color:#1f1813}#popbox .sc-pop .sc-sec span{font-size:13px;color:#837666;font-weight:700}
+#popbox .sc-pop .sc-div{border:0;height:2px;background:#eee6da;margin:10px 0}
+#popbox .sc-pop .sc-card,#popbox .sc-pop .ps-row{background:#faf6f0 !important;border:1.5px solid transparent !important;border-radius:14px !important;box-shadow:none !important}
+#popbox .sc-pop .sc-card.done,#popbox .sc-pop .ps-row.done{background:#fff !important;border-color:#eee6da !important}
+#popbox .sc-pop .sc-card.strong{border-color:#6f4a2f !important}
+#popbox .sc-pop .sc-chg{background:#faf6f0 !important;border:0 !important;border-radius:14px !important;padding:10px 12px !important}
+#popbox .sc-pop .sc-chg b{font-size:14px;color:#1f1813 !important}#popbox .sc-pop .sc-chg .ps-note{background:none !important;border:0 !important;padding:2px 0 !important;color:#5d5249 !important;font-size:13px}
+#popbox .sc-pop .sc-nm{color:#1f1813 !important;font-weight:800}
+#popbox .sc-pop .sc-amt2,#popbox .sc-pop .ps-amt{color:#1f1813 !important;font-weight:800}
+#popbox .sc-pop .sc-r2,#popbox .sc-pop .ps-sub,#popbox .sc-pop .sub3{color:#837666 !important}
+#popbox .sc-pop .sc-lkq{color:#6f4a2f !important;font-weight:800}#popbox .sc-pop .sc-lkq.soft{color:#5d5249 !important;font-weight:600}
+#popbox .sc-pop .sc-gtag,#popbox .sc-pop .tag{background:var(--c,#6f4a2f) !important;color:#fff !important;border:0 !important;border-radius:7px !important;font-weight:800}
+#popbox .sc-pop .sc-reg.new,#popbox .sc-pop .sc-tag.new{background:#fff !important;color:#2e4f59 !important;box-shadow:inset 0 0 0 1.5px #447382;border:0 !important;border-radius:7px}
+#popbox .sc-pop .sc-reg.re,#popbox .sc-pop .sc-tag.re{background:#fff !important;color:#6f4a2f !important;box-shadow:inset 0 0 0 1.5px #6f4a2f;border:0 !important;border-radius:7px}
+#popbox .sc-pop .sc-chips .chip{background:#fff !important;border:1.5px solid #e2d8ca !important;color:#5d5249 !important}
+#popbox .sc-pop .sc-chips .chip.on{background:#6f4a2f !important;border-color:#6f4a2f !important;color:#fff !important}#popbox .sc-pop .sc-chips .chip.on b{color:#fff !important}
+#popbox .sc-pop .inp,#popbox .sc-pop select,#popbox .sc-pop textarea{background:#fff !important;border:1.5px solid #e2d8ca !important;border-radius:10px !important;color:#1f1813 !important}
+#popbox .sc-pop .inp:focus,#popbox .sc-pop select:focus,#popbox .sc-pop textarea:focus{outline:none;border-color:#447382 !important;box-shadow:0 0 0 3px #e5eef0}
+#popbox .sc-pop .pq-int,#popbox .sc-pop .sc-hint,#popbox .sc-pop .pq-auto{background:#fff !important;border:0 !important;border-radius:10px !important;color:#5d5249 !important}
+#popbox .sc-pop .btn.ghost,#popbox .sc-pop .btn.sub,#popbox .sc-pop .pq-more{background:#fff !important;border:1.5px solid #c9bba8 !important;color:#5d5249 !important}
+#popbox .sc-pop .btn.main,#popbox .sc-pop .pq-ok,#popbox .sc-pop .sc-lkb{background:#447382 !important;border-color:#447382 !important;color:#fff !important}
+#popbox .sc-pop .sc-sub2{font-size:15px;font-weight:800;color:#1f1813;margin:8px 2px 0}#popbox .sc-pop .sc-sub2 small{color:#837666;font-weight:600}
 </style></head><body>
 
 <div class="tx-login" id="txlogin">
@@ -6298,7 +6360,7 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 
 <script>
 "use strict";
-const BUILD = '739';
+const BUILD = '740';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -6553,7 +6615,9 @@ const 관리자칩꼴 = () => 관리모드대상(ME) && (진짜ME ? 진짜ME.sup
 function 관리모드켜기(on){ 관리모드 = !!on; try{ sessionStorage.setItem('gg_desk_admode', 관리모드 ? '1' : '0'); }catch(e){}
   if(!관리모드 && 진짜ME){ try{ 보기끼움뺌(); ME = 진짜ME; 진짜ME = null; }catch(e){} }
   보기새로(); toast(관리모드 ? '관리자로 보는 중이에요' : '내 화면으로 돌아왔어요'); }
-let 현황본인눈 = false;      /* 현황판을 셀 때만 켬 — 대표자가 아니면 트레이너 눈으로 본인 것만 (2026-11-03 대표) */
+let 현황본인눈 = false;
+const FC락커 = x => !!x && x.c && x.c.k === '락커만료' && 진짜등급() === 'FC';      /* FC 화면 — 락커 회수 = 광택 + 1순위 (2026-12-10 17:40 대표) */
+const 진짜등급 = () => { const 옛 = 현황본인눈; 현황본인눈 = false; try{ return 등급of(ME); } finally{ 현황본인눈 = 옛; } };      /* 현황판을 셀 때는 등급of 가 모두 「트레이너」를 돌려준다 — FC 를 가르는 칸은 이것으로 (2026-12-10 대표 「김다솜 예상매출 카드 · 락커 회수 FC 공유」) */      /* 현황판을 셀 때만 켬 — 대표자가 아니면 트레이너 눈으로 본인 것만 (2026-11-03 대표) */
 const 등급of = p => { p = p || ME; if(!p) return ''; if(p === ME && (현황본인눈 || 내화면중() || (진짜ME && 관리모드대상(ME)))) return '트레이너';      /* 선생님 계정으로 볼 때도 그 선생님 본인 화면(트레이너 꼴 · 중앙 15:4x 서버도 같게) */ if(p.super === true) return '대표자'; if(등급들.includes(p.grade)) return p.grade;
   return ({ admin:'최고관리자', fc:'FC' })[p.role] || '트레이너'; };
 const 보임직함 = p => { const g = 등급of(p); return g === '대표자' ? '대표자' : g === '인턴' ? '인턴' : g === 'FC' ? 'FC' : '트레이너'; };      /* 20:33 대표 「000 트레이너라고만 · 나는 대표자」 */
@@ -12955,7 +13019,7 @@ const 다음분기 = q => { const n = 분기번(q) + 1; return Math.floor(n / 4)
 const 휴무일 = d => { const t = new Date(d + 'T12:00:00'); return t.getDay() === 0 && [2, 4].indexOf(Math.ceil(t.getDate() / 7)) >= 0; };      /* 매주 2 · 4번째 일요일 정기휴무 */
 const 당직자 = d => (W.leave || []).filter(r => r.kind === '당직' && r.status !== 'no' && r.day <= d && (r.day_end || r.day) >= d).map(r => r.staff_id);
 const 당직날 = d => { const g = new Date(d + 'T12:00:00').getDay(); return g === 0 || g === 6 || 당직자(d).length > 0; };      /* 주말 · 그날 당직이 잡힌 공휴일 · 명절 */
-const 청소쉼 = (p, d) => !p || (W.leave || []).some(r => r.staff_id === p.id && r.status === 'ok' && r.kind !== '반차' && r.kind !== '당직' && r.day <= d && (r.day_end || r.day) >= d);
+const 청소쉼 = (p, d) => !p || (W.leave || []).some(r => r.staff_id === p.id && r.status === 'ok' && r.kind !== '반차' && r.kind !== '당직' && r.day <= d && (r.day_end || r.day) >= d) || 휴FC출근(p, d) === false;      /* FC 근무일에서 「쉼」인 날도 쉬는 날 (2026-12-10 대표 「출근을 이번 주 월 화 목으로 해놨는데 왜 청소 누락」 — 근무일은 알림에만 쓰였다) */
 const 청소생긴날 = x => { if(!x.created_at) return ''; const t = new Date(x.created_at); return isNaN(t) ? '' : 날글(t); };
 const 청소날 = (x, d) => x.active !== false && (!(x.days || []).length || x.days.indexOf(요일of(d)) >= 0) && (!청소생긴날(x) || 청소생긴날(x) <= d);
 const 구역들 = () => (청소.구역 || []).filter(z => z.active !== false).slice().sort((a, b) => ((+a.sort || 0) - (+b.sort || 0)) || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
@@ -13840,7 +13904,7 @@ async function 매확확정(id, act){
    팝업 = 락커 배정 확인 1/2 → 「다음 · 매출 확인」 → 매출 확인 2/2 (대표 「매출알림이랑 락커배정이 같이 있으면 지나칠 것 같아 · 헷갈려」)
    매출 = FC · PT · TG 를 옅은 색 판으로 묶음(속성팔레트 청록 · 살구 · 연두 · 락커 남보라) · 카드 1줄 = 이름 · 금액 / 2줄 = 상품 · 신규/재등록 · 때 · 판매자
    TG메모 = 양식(희망시간 요일 칩 + 시간 막대 · 교대근무 · 직접 입력 · 운동목적 · 주의 · 메모) · 접고 펼침 · 서버엔 양식 객체(sales_check_save / sales_check_memo) */
-const 매확색 = k => { const 팔 = new Map(속성팔레트()); return 팔.get({ FC:'청록', PT:'살구', TG:'연두', 락커:'남보라' }[k]) || { FC:'#40C1BD', PT:'#CC8552', TG:'#B0E299', 락커:'#A8A2E1' }[k]; };
+const 매확색 = k => ({ FC:'#447382', PT:'#6f4a2f', TG:'#2e4f59', 락커:'#6f4a2f' })[k] || '#6f4a2f'; const 매확색옛 = k => { const 팔 = new Map(속성팔레트()); return 팔.get({ FC:'청록', PT:'살구', TG:'연두', 락커:'남보라' }[k]) || { FC:'#40C1BD', PT:'#CC8552', TG:'#B0E299', 락커:'#A8A2E1' }[k]; };
 const 매확칸들 = [['6~9', 6, 9], ['9~12', 9, 12], ['12~15', 12, 15], ['15~18', 15, 18], ['18~22', 18, 22]];
 const 매확목적 = ['다이어트', '근력', '체형교정', '건강·체력', '통증·재활'];
 /* 결제 한 줄 */
@@ -14659,7 +14723,7 @@ document.addEventListener('change', ev => { if(ev.target && ev.target.id === 'ck
    이번 주(월요일) 본인 줄이 sales_forecast 에 없으면 그 주 내내 뜬다(월요일 연차 → 화요일에 뜸) · 「입력」 또는 「예상 매출 없음」만 멈춘다 · 오늘 하루 닫기 없음 · ✕ = 30분 뒤 다시
    대상 = 점검 표(중앙 weekly)에 이름이 있는 PT 선생님 본인 — 대표 · 관리만 하는 분은 안 뜸 · 금요일 돌아보기에는 이제 예상 매출이 없다 */
 const 이번주월 = () => { const d2 = 점검.답['이번']; if(d2 && d2['주']) return d2['주']; const t = new Date(TODAY + 'T00:00:00'), w = (t.getDay() + 6) % 7; t.setDate(t.getDate() - w); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
-const 예상대상 = () => { const 나 = (ME && ME.name) || '', d2 = 점검.답['이번']; if(!나 || 대표인가() || 등급of(ME) === 'FC') return false;      /* FC 는 예상 매출 없음 (2026-11-17 22:19 대표 「FC 한테는 필요없는 현황판」) */ if(d2 && Object.keys(d2['표'] || {}).includes(나)) return true; const g = 등급of(ME); return g === '트레이너' || g === '중간관리자'; };      /* 점검 표에 이름이 없거나 아직 안 왔어도 트레이너 · 중간관리자는 대상 (2026-11-04 20:08 대표 캡처 — 송영림 화면에 카드가 안 뜸) */
+const 예상대상 = () => { const 나 = (ME && ME.name) || '', d2 = 점검.답['이번']; if(!나 || 대표인가() || 진짜등급() === 'FC') return false;      /* FC 는 예상 매출 없음 (2026-11-17 22:19 대표 「FC 한테는 필요없는 현황판」) */ if(d2 && Object.keys(d2['표'] || {}).includes(나)) return true; const g = 등급of(ME); return g === '트레이너' || g === '중간관리자'; };      /* 점검 표에 이름이 없거나 아직 안 왔어도 트레이너 · 중간관리자는 대상 (2026-11-04 20:08 대표 캡처 — 송영림 화면에 카드가 안 뜸) */
 const 예상팝업키 = () => 'gg_fcp_' + ((ME && ME.name) || '') + '_' + 이번주월();
 const 예상팝업본 = () => { try{ return localStorage.getItem(예상팝업키()) === '1'; }catch(e){ return false; } };      /* 팝업은 그 주 한 번만 — 그다음은 현황판 빛남 (2026-11-04 20:08 대표 「팝업은 한번만 그다음엔 현황판에 빛나게」) */
 const 예상미입력 = () => { const d2 = 점검.답['이번'], 주 = 이번주월(); if(!d2 || !점검메모.줄) return []; const 퇴 = new Set([...퇴사명(), ...(W.staff || []).filter(p => p.active === false).map(p => String(p.name || '').trim())]), 대 = new Set((W.staff || []).filter(p => 등급of(p) === '대표자').map(p => String(p.name || '').trim()));
@@ -18787,7 +18851,7 @@ const 현황칸 = [
   { k:'상담', 이름:'오늘 상담',        색:'gold' },
   { k:'상담내일', 이름:'내일 상담',    색:'gold', 보임: () => 내일상담().length > 0 },      /* 내일 상담 예약이 있을 때만 (2026-11-12 대표) */
   { k:'예상미입력', 이름:'예상 매출 미입력', 색:'gold', 셈: () => 예상미입력().length, 직접: () => 예상판열기(예상미입력()[0] || ''), 보임: () => 대표인가() && 할수('check') && !점검메모.없음 },      /* 대표 화면 — 이번 주 안 적은 선생님 수 (2026-11-04 18:34 대표 「나한테는 예상매출 미입력으로」) */
-  { k:'예상', get 이름(){ const n = 예상남은날(); return n <= 3 ? '예상 매출 · ' + (n ? n + '일 남음' : '오늘까지') : '이번 주 예상 매출'; }      /* 남은 날이 붙으면 짧게 — 좁은 칸에서 「n일 남음」이 잘리지 않게 (2026-11-06) */, 색:'gold', 셈: () => (점검메모.줄 && 예상대상() && !예상이번주()) ? 1 : 0, 직접: () => 예상판열기((ME && ME.name) || ''), 보임: () => 할수('check') && !점검메모.없음 && 등급of(ME) !== 'FC' },      /* FC 는 예상 매출 칸 자체를 안 보임 (2026-11-19 17:32 대표 「김다솜은 FC 라 예상매출 현황판 제거」 — 셈만 0 이고 칸은 떠 있었다) */      /* 상담 다음 · 빛남 · 입력 또는 「예상 매출 없음」 해야 빠짐 (2026-11-04 대표) */
+  { k:'예상', get 이름(){ const n = 예상남은날(); return n <= 3 ? '예상 매출 · ' + (n ? n + '일 남음' : '오늘까지') : '이번 주 예상 매출'; }      /* 남은 날이 붙으면 짧게 — 좁은 칸에서 「n일 남음」이 잘리지 않게 (2026-11-06) */, 색:'gold', 셈: () => (점검메모.줄 && 예상대상() && !예상이번주()) ? 1 : 0, 직접: () => 예상판열기((ME && ME.name) || ''), 보임: () => 할수('check') && !점검메모.없음 && 진짜등급() !== 'FC' },      /* FC 는 예상 매출 칸 자체를 안 보임 (2026-11-19 17:32 대표 「김다솜은 FC 라 예상매출 현황판 제거」 — 셈만 0 이고 칸은 떠 있었다) */      /* 상담 다음 · 빛남 · 입력 또는 「예상 매출 없음」 해야 빠짐 (2026-11-04 대표) */
   /* 청소 누락 — 어제 체크가 빠진 것 · 기록 권한자 = 전부 · 그 밖 = 내 것만 (2026-10-21 대표 「어떤 체크박스가 체크 안 됐는지 볼 수 있게만」) */
   { k:'청소', 이름:'청소 누락', 색:'warn', 셈: () => 청소누락().length, 직접: () => 청소누락판(), 보임: () => !!청소.목 && !청소.없음 && 청소.목.length > 0 },
   /* 담당이 전산(마지막 수업 선생님)과 다른 회원 — 누구나 명단을 보고, 맞추기는 관리자 등급만 (2026-10-14) */
@@ -18814,7 +18878,7 @@ const 현황칸 = [
     셈: () => 이차보낸줄().filter(r => 이번달보냄(r.extra.k2)).length + 삼차보낸줄().filter(r => 이번달보냄(r.extra.s2)).length, 직접: () => 가기('k23'), 보임: () => false },      /* 현황판 칸 없앰 — 상담 탭 「2차·3차 발송내역」 단추(숫자)에서만 봄 (2026-11-19 11:15 대표 「위치를 정해 놓고 보는 게 좋겠어」 · 이번 달 보낸 누적이라 직원 할 일 아님 · 중앙 전달) */      /* 대상자 수 → 이번 달 보낸 사람 수 (2026-11-17 대표 13:46 · 13:51) · 누르면 2차·3차 발송내역 */      /* 2차 받은 분 중 아직 연락 체크 안 한 분 (2026-10-30 대표 「명단이 있을 때마다 현황판에」) */
   { k:'설문중지', 이름:'자동 설문 중지 요청', 색:'warn', 셈: () => 중지요청줄().length, 직접: () => 중지요청판(), 보임: () => 할수('assignset') },      /* 트레이너 요청 → 관리자 승인 (2026-10-30 노션) */
   { k:'TG정리', 이름:'TG 회수 · 추가', 색:'warn', 셈: () => TG정리할().length, 직접: () => TG정리판(), 보임: () => !!TG정리.r && TG정리권() },      /* 관리자만 (2026-10-29 18:58 대표) */
-  { k:'락커만료', 이름:'락커 회수',      /* 숫자 = 만료 후 15일 지난 회수 대상(TM)만 · 0명이면 칸 숨김 · 누르면 판은 그대로(만료자 전체 + 15일 미만도) (2026-11-19 11:15 대표 「숫자만 회수자로」 · 중앙 전달) */      /* 한 칸 — TM 은 만료자의 일부라 두 칸이면 같은 사람이 겹쳤다 (2026-11-16 대표 「명단이 두 곳에서 쪼개져 헷갈려」) */ 색:'warn', 셈: () => 락커줄('TM').filter(o => !o['연락']).length, 직접: () => 락커판('만료'), 보임: () => !!락커.r && 등급of(ME) !== '트레이너' && 락커줄('TM').some(o => !o['연락']) },      /* 회수 대상 중 연락 안 한 사람 (11/16 연락 체크하면 빠짐) */
+  { k:'락커만료', 이름:'락커 회수',      /* 숫자 = 만료 후 15일 지난 회수 대상(TM)만 · 0명이면 칸 숨김 · 누르면 판은 그대로(만료자 전체 + 15일 미만도) (2026-11-19 11:15 대표 「숫자만 회수자로」 · 중앙 전달) */      /* 한 칸 — TM 은 만료자의 일부라 두 칸이면 같은 사람이 겹쳤다 (2026-11-16 대표 「명단이 두 곳에서 쪼개져 헷갈려」) */ 색:'warn', 셈: () => 락커줄('TM').filter(o => !o['연락']).length, 직접: () => 락커판('만료'), 보임: () => !!락커.r && (대표인가() || 진짜등급() === 'FC') && 락커줄('TM').some(o => !o['연락']) },      /* 대표 + FC (2026-12-10 대표 「락커 회수 현황카드 fc도 공유」) */      /* 회수 대상 중 연락 안 한 사람 (11/16 연락 체크하면 빠짐) */
   { k:'연월차', 이름:'연월차 승인 대기', 색:'', 보임: () => 할수('leaveok') },
   { k:'식단요청', 이름:'칼로리 계산 요청', 색:'gold', 셈: () => (식단요청.줄 || []).length, 직접: () => 가기('kcal'), 보임: () => 할수('kcal') && !식단요청.없음 },      /* 회원이 앱에서 「칼로리 · 식단표 요청」 (2026-11-24 · 142단계 diet_reqs) */
   { k:'팝업답장', 이름:'팝업 답장', 색:'teal', 셈: () => 팝답장().length, 직접: () => 가기('pops'), 보임: () => !팝.없음 && 할수('popup') },      /* 선생님이 답한 팝업 — 팝업으로 안 띄우고 여기 (2026-11-16 대표) */
@@ -18854,7 +18918,7 @@ const 현황묶음 = k => k === '상담' || k === '상담내일' ? 0 : 현황수
    ① 빨간불(급한칸) 맨 왼쪽 — 전화 · 연락 먼저, 그다음 기록 입력 ② 오늘 상담(빛남) ③ 누르면 바로 처리하는 것 — 전화 · 연락 → 기록 입력 → 예약 · 회수 → 확인 · 정리 → 목록
    ④ 보기만 하는 「수업 기록 완료」 맨 끝 · 묶음 구분선 없음(차례가 곧 묶음) · 새 칸은 여기 적지 않으면 맨 뒤로 간다 */
 const 현황차례 = ['배정없음', '재연락', '첫연락', '오늘없음', '수강', '요청', '실패', '못감', '상담', '예상', '설문2차', '락커만료', '데스크알림', 'TG정리', '배정없음', '빈담당', '담당', '부름', '첫TG', '누락', '밀림', '공백', '청소', '업무', '설문중지', '종목요청', '가입', '연월차', '다음주연차', '운동'];
-const 현황자리 = x => x.c.k === '상담' ? -2 : (x.c.k === '식단요청' && x.v) ? -1.95 : x.c.k === '수강' ? -1.8 :      /* 칼로리 계산 요청 = 오늘 상담 바로 다음 (2026-11-25 · 회원이 앱에서 기다리는 중) */ x.c.k === '상담내일' ? -1.5 : ({ 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] != null && x.v) ? { 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] :      /* 일 순서대로 붙여서 (2026-11-19) */      /* 수강할 강좌 = 상담 바로 다음 (2026-11-18 22:11 대표) */ (x.c.k === '예상' || x.c.k === '예상미입력') ? -1 : (x.v && 급한칸.includes(x.c.k) ? 0 : 1000) + (현황차례.includes(x.c.k) ? 현황차례.indexOf(x.c.k) : 900);      /* 상담 = 무조건 1번 · 그다음 예상 매출 · 그다음 빨간불 (2026-11-04 18:34 대표) */
+const 현황자리 = x => FC락커(x) ? -3 : x.c.k === '상담' ? -2 : (x.c.k === '식단요청' && x.v) ? -1.95 : x.c.k === '수강' ? -1.8 :      /* 칼로리 계산 요청 = 오늘 상담 바로 다음 (2026-11-25 · 회원이 앱에서 기다리는 중) */ x.c.k === '상담내일' ? -1.5 : ({ 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] != null && x.v) ? { 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] :      /* 일 순서대로 붙여서 (2026-11-19) */      /* 수강할 강좌 = 상담 바로 다음 (2026-11-18 22:11 대표) */ (x.c.k === '예상' || x.c.k === '예상미입력') ? -1 : (x.v && 급한칸.includes(x.c.k) ? 0 : 1000) + (현황차례.includes(x.c.k) ? 현황차례.indexOf(x.c.k) : 900);      /* 상담 = 무조건 1번 · 그다음 예상 매출 · 그다음 빨간불 (2026-11-04 18:34 대표) */
 const 선생님칸 = new Set(['수강', '밀림', '공백', '요청', '누락', '운동', '오늘없음', '청소', '첫연락', '첫TG', '재연락']);      /* 「다음 주 연차」는 대표도 확인할 일 → 「내가 할 일」 (2026-11-09 대표 「연차는 나도 확인을 해야 하니까 내가 할 일에」) */      /* 「2차 설문톡 연락」은 대표 · 관리자 일 → 「내가 할 일」 (2026-11-03 23:11 대표) */
 /* 지금 할 일 — 단추 말(글 규칙) · 큰 카드 제목 · 한 줄 설명. 없는 칸은 이름 그대로 · 「처리하기」 · 「누르면 명단이 옆 판으로」 */
 const 지금할말 = { 첫연락:'연락하기', 재연락:'연락하기', 배정없음:'담당 정하기', 첫TG:'첫 수업 잡기', 상담:'상담 보기', 상담내일:'상담 보기', 업무:'업무 보기', 요청:'답하기', 부름:'확인하기', 실패:'다시 보내기', 밀림:'피드백 남기기', 공백:'피드백 남기기', 누락:'기록하기', 오늘없음:'기록하기', 예상미입력:'입력하기', 예상:'입력하기', 청소:'확인하기', 일차대기:'1차 안내 보내기', 못감:'연락하기', 연월차:'승인하기', 가입:'승인하기', 식단요청:'계산하기', 팝업답장:'답장 보기', 락커만료:'회수 보기', TG정리:'정리하기', 설문중지:'확인하기', 종목요청:'확인하기', 수강:'강좌 보기', 데스크알림:'확인하기', 담당:'담당 확인', 빈담당:'담당 정하기', 운동:'기록 보기', 다음주연차:'일정 보기', 설문2차:'내역 보기' };
@@ -18893,7 +18957,7 @@ function 숫자줄(){
   /* 2026-10-14 대표 「없는 것이라는 게 생뚱맞고 정렬도 안 맞고」 → 한 줄로 접고, 펼치면 윗줄처럼 칸을 맞춘다 */
   const 접힘 = 죽.length ? '<div class="nrow zline"><button class="zbtn" data-act="tx:zopen">나머지 <b>' + 죽.length + '가지</b>는 지금 0건입니다<i>' + (S.zOpen ? '접기 ⌃' : '펼치기 ⌄') + '</i></button></div>'
         + (S.zOpen ? '<div class="nrow zgrid">' + 죽.map(없는칸).join('') + '</div>' : '') : '';
-  const 급 = x => 급한칸.includes(x.c.k) || (x.c.k === '예상' && 예상남은날() <= 3);
+  const 급 = x => FC락커(x) || 급한칸.includes(x.c.k) || (x.c.k === '예상' && 예상남은날() <= 3);
   const 말 = x => (지금할말[x.c.k] || '처리하기') + ' ›';
   const 큰카드 = x => '<div class="nowcard"><div class="nw-l"><div class="nw-t"><b>' + (지금제목[x.c.k] || x.c.이름) + '</b><span class="nw-n">' + x.v + '건</span>' + (급(x) ? '<span class="nw-ur">급함</span>' : '') + '</div>'
     + '<div class="nw-s">' + (지금설명[x.c.k] || '누르면 명단이 옆 판으로 열려요') + '</div></div>'
@@ -19378,7 +19442,9 @@ const 배정멈춤끝 = x => !배정미배(x) && !배정PT중(x) && x.progress !
   && Math.round((new Date(TODAY) - new Date(String(배정끝수업(x)).slice(0, 10))) / 86400000) > 14;      /* 정본 A3 — 회차 1+ · 마지막 수업 뒤 14일 넘게 다음 수업 없음 (2026-10-29 TG_고객분류_정본) */
 const 배정멈춤 = x => 배정분(x) ? (배정분(x) === 'A3' && !배정PT중(x)) : 배정멈춤식(x);
 const 배정멈춤식 = x => 배정멈춤끝(x) && (!x.mem_end || x.mem_end >= TODAY);      /* 회원권 남은 분만 — 끝나면 소멸 (2026-10-29 대표 「회원권이 유효한 사람들만」) · 끝난 분은 카드에 숫자 한 줄 */      /* 수업 멈춤 카드 · 금요일 돌아보기가 같이 씀 */
-const 재배정 = x => !!(x && x.tg_class && typeof x.tg_class === 'object' && x.tg_class['재배정'] === true && x.tg_class.cls === 'A1');      /* 중앙 TG분류칸 「재배정」(2026-11-07) — 데스크는 읽기만 */
+const 재배정 = x => !!(x && x.tg_class && typeof x.tg_class === 'object' && x.tg_class['재배정'] === true && x.tg_class.cls === 'A1');
+const 첫갈래 = x => { const t = x && x.tg_class && typeof x.tg_class === 'object' ? x.tg_class : null; return t && t.cls === 'A1' && !재배정(x) && ['재등록', '컴백'].includes(t['갈래']) ? t['갈래'] : ''; };      /* 첫 수업 잡기 딱지 — 중앙 tg_class.갈래(재등록 · 컴백) · 재배정과 같은 자리 · 같은 꼴 (2026-12-10 대표 시안_첫수업딱지) */
+const 재배정딱 = x => 재배정(x) ? ' <span class="as-tag wait">재배정</span>' : 첫갈래(x) ? ' <span class="as-tag wait">' + 첫갈래(x) + '</span>' : '';      /* 중앙 TG분류칸 「재배정」(2026-11-07) — 데스크는 읽기만 */
 const 재배정전 = x => { const m = String(((x && x.tg_class) || {}).why || '').match(/전 수업 (\d{4})-(\d{2})-(\d{2})/); return m ? '전 수업 ' + (+m[2]) + '/' + (+m[3]) : ''; };
 const 배정첫 = x => 배정분(x) ? (배정분(x) === 'A1' && !배정PT중(x)) : 배정첫식(x);      /* PT 중이면 재촉 안 함(중앙 18:07 「A·PT중」) */
 /* 첫 수업 단계 — 중앙 tg_class 「단계」(연락 전 · 예약 기다림 · 예약 있음) 그대로 · 연락 완료를 누른 뒤 · 되돌린 뒤 다음 매시 전까지만 contact_at 으로 보정 (2026-10-30 대표 13:57) */
@@ -19505,7 +19571,7 @@ function v배정(){
     + '</div>';
   const 고름줄 = 목 => { const n = [...배정.고름].filter(id => (배정.줄 || []).some(x => String(x.id) === id)).length; return 배정.보냄중 ? '<div class="as-selbar"><b>보내는 중이에요</b><span class="sub3">한 명씩 띄워 보내 30명이면 20초쯤 걸려요</span></div>' : n ? '<div class="as-selbar"><b>' + n + '명 선택</b><button class="as-btn" data-act="tx:asbulk">신청 링크 보내기</button><button class="as-btn g" data-act="tx:aspickall" data-k="0">선택 풀기</button></div>' : ''; };
   const 묶표 = g => { const 목 = 거름(g.L); return 묶줄(g) + 고름줄(목) + (목.length ? '<div class="as-tbl"><table class="ck-tb"><thead><tr><th style="width:30px"><span class="as-chk' + (목.length && 목.slice(0, 300).every(x => 배정.고름.has(String(x.id))) ? ' on' : '') + '" data-act="tx:aspickall" data-k="1" title="보이는 줄 모두">' + (목.length && 목.slice(0, 300).every(x => 배정.고름.has(String(x.id))) ? '✓' : '') + '</span></th><th>이름</th><th>구분</th><th>담당</th><th>배정</th><th>회차</th><th>진행상황</th><th></th></tr></thead><tbody>'
-      + 목.slice(0, 300).map(x => '<tr class="go' + (배정.고름.has(String(x.id)) ? ' sel' : '') + '" data-act="tx:asopen" data-k="' + esc(x.id) + '"><td><span class="as-chk' + (배정.고름.has(String(x.id)) ? ' on' : '') + '" data-act="tx:aspick" data-k="' + esc(x.id) + '">' + (배정.고름.has(String(x.id)) ? '✓' : '') + '</span></td><td><b>' + esc(x.name) + '</b>' + (재배정(x) ? ' <span class="as-tag wait">재배정</span>' : '') + ((배정.보낸 || {})[String(x.id)] ? ((배정.보낸 || {})[String(x.id)].ok ? ' <span class="as-tag g">✓ 보냄</span>' : ' <span class="as-tag fail" title="' + esc(배정.보낸[String(x.id)].why) + '">안 보냄 · ' + esc(String(배정.보낸[String(x.id)].why).slice(0, 24)) + '</span>') : '') + '</td><td>' + 배정구분칩(x) + 체험설문표(x) + '</td><td>' + esc(배정담당(x) || '—') + '</td><td class="' + (배정일(x) >= 60 ? 'as-old' : 'sub3') + '">' + 배정일(x) + '일</td><td>' + 배정점(x) + '</td><td>' + 배정진행칩(x) + '</td><td class="as-act">' + g.오른(x) + '</td></tr>').join('')
+      + 목.slice(0, 300).map(x => '<tr class="go' + (배정.고름.has(String(x.id)) ? ' sel' : '') + '" data-act="tx:asopen" data-k="' + esc(x.id) + '"><td><span class="as-chk' + (배정.고름.has(String(x.id)) ? ' on' : '') + '" data-act="tx:aspick" data-k="' + esc(x.id) + '">' + (배정.고름.has(String(x.id)) ? '✓' : '') + '</span></td><td><b>' + esc(x.name) + '</b>' + 재배정딱(x) + ((배정.보낸 || {})[String(x.id)] ? ((배정.보낸 || {})[String(x.id)].ok ? ' <span class="as-tag g">✓ 보냄</span>' : ' <span class="as-tag fail" title="' + esc(배정.보낸[String(x.id)].why) + '">안 보냄 · ' + esc(String(배정.보낸[String(x.id)].why).slice(0, 24)) + '</span>') : '') + '</td><td>' + 배정구분칩(x) + 체험설문표(x) + '</td><td>' + esc(배정담당(x) || '—') + '</td><td class="' + (배정일(x) >= 60 ? 'as-old' : 'sub3') + '">' + 배정일(x) + '일</td><td>' + 배정점(x) + '</td><td>' + 배정진행칩(x) + '</td><td class="as-act">' + g.오른(x) + '</td></tr>').join('')
       + '</tbody></table></div>' + (목.length > 300 ? '<div class="as-more">300건까지 보입니다 · 「전체」 탭에서 검색해 주세요</div>' : '')
     : '<div class="empty why"><b>' + esc(g.L.length ? '조건에 맞는 줄이 없습니다' : (g.빈 || (g.이름 + '이 없습니다'))) + '</b>' + (g.L.length ? '검색 · 선생님 칸을 풀어 보세요' : '새로 생기면 여기에 뜹니다') + '</div>'); };
   if(배정.탭 === '할일'){
@@ -19550,7 +19616,7 @@ function v배정(){
       + '<span class="as-sum" style="margin:0 0 0 auto"><b>' + L.length.toLocaleString() + '</b>건 · 끝난 ' + 끝.length + '건 중 PT 등록 <b style="color:#8fd19e">' + 등 + '</b>' + (끝.length ? ' (' + Math.round(등 / 끝.length * 100) + '%)' : '') + '</span></div>'
       + (G.e === '다시' && !G.q ? '<div class="as-dasi">' + [['', '전체 ' + 다시L.length], ['다받', 'TG 다 받음 ' + 다받], ['멈춤', 'TG 남은 채 멈춤 ' + (다시L.length - 다받)]].map(([v, l]) => '<button class="chip' + ((G.d || '') === v ? ' on' : '') + '" data-act="tx:asdasi" data-k="' + v + '">' + l.toLocaleString() + '</button>').join('') + '<span class="sub3">PT미등록만 · 회원권 칸과 같이 걸 수 있어요</span></div>' : '')
       + (L.length ? '<div class="as-tbl"><table class="ck-tb"><thead><tr><th>이름</th><th>구분</th><th>담당</th><th><button class="th-s" data-act="tx:asord" title="누를 때마다 최근 순 ↔ 오래된 순">배정<span class="ar"><span' + (G.o === 'old' ? ' class="on"' : '') + '>▲</span><span' + (G.o === 'old' ? '' : ' class="on"') + '>▼</span></span></button></th><th>회차</th><th>진행상황</th><th>등록</th></tr></thead><tbody>'
-        + L.slice(배정.페 * 20, 배정.페 * 20 + 20).map(x => '<tr class="go" data-act="tx:asopen" data-k="' + esc(x.id) + '"><td><b>' + esc(x.name) + '</b>' + (재배정(x) ? ' <span class="as-tag wait">재배정</span>' : '') + '</td><td>' + 배정구분칩(x) + 체험설문표(x) + '</td><td>' + esc(배정담당(x) || '—') + '</td><td class="sub3">' + esc((x.assigned_on || 서울날(x.created_at)).slice(2).replace(/-/g, '.')) + '</td><td>' + 배정점(x) + '</td><td>' + 배정다시칩(x) + '</td><td>' + (x.reg ? '<span class="as-reg ' + (x.reg === 'PT등록' ? 'g' : x.reg === 'PT미등록' ? 'r' : 'n') + '">' + esc(x.reg) + '</span>' : '—') + (G.m && x.mem_end ? ' <span class="as-mem' + (x.mem_end < TODAY ? ' x' : '') + '" title="회원권 끝나는 날">~' + esc(String(x.mem_end).slice(2, 10).replace(/-/g, '.')) + '</span>' : '') + '</td></tr>').join('')
+        + L.slice(배정.페 * 20, 배정.페 * 20 + 20).map(x => '<tr class="go" data-act="tx:asopen" data-k="' + esc(x.id) + '"><td><b>' + esc(x.name) + '</b>' + 재배정딱(x) + '</td><td>' + 배정구분칩(x) + 체험설문표(x) + '</td><td>' + esc(배정담당(x) || '—') + '</td><td class="sub3">' + esc((x.assigned_on || 서울날(x.created_at)).slice(2).replace(/-/g, '.')) + '</td><td>' + 배정점(x) + '</td><td>' + 배정다시칩(x) + '</td><td>' + (x.reg ? '<span class="as-reg ' + (x.reg === 'PT등록' ? 'g' : x.reg === 'PT미등록' ? 'r' : 'n') + '">' + esc(x.reg) + '</span>' : '—') + (G.m && x.mem_end ? ' <span class="as-mem' + (x.mem_end < TODAY ? ' x' : '') + '" title="회원권 끝나는 날">~' + esc(String(x.mem_end).slice(2, 10).replace(/-/g, '.')) + '</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div><div class="as-pg"><button class="as-btn g" data-act="tx:aspg" data-k="-1">‹</button>' + (배정.페 + 1) + ' / ' + 쪽 + '쪽<button class="as-btn g" data-act="tx:aspg" data-k="1">›</button></div>'
         : '<div class="empty why"><b>조건에 맞는 배정이 없습니다</b>거르기를 풀거나 다른 이름으로 검색해 주세요</div>');
   }
@@ -20225,7 +20291,7 @@ function 배정기록말(s){ let m;
   if((m = s.match(/관리자 판정 취소 · (.+)$/))) return esc(m[1]) + ' 님이 <b>종료를 취소</b>했어요';
   if((m = s.match(/정리 · 전 담당 (.+?)\(퇴사\) · TG (\d+)회 남음/))) return '담당 ' + esc(m[1]) + ' 선생님이 퇴사해 <b>다시 배정</b>을 기다려요 (TG ' + m[2] + '회 남음)';
   return ''; }
-const 배정분이름 = (x, 분) => 분 && 재배정(x) ? ['재배정 첫 수업 전', '담당이 바뀌었어요 · 새 담당이 연락하고 첫 수업을 잡아요' + (재배정전(x) ? ' · ' + 재배정전(x) : '')] : 분;
+const 배정분이름 = (x, 분) => 분 && 재배정(x) ? ['재배정 첫 수업 전', '담당이 바뀌었어요 · 새 담당이 연락하고 첫 수업을 잡아요' + (재배정전(x) ? ' · ' + 재배정전(x) : '')] : 분 && 첫갈래(x) === '재등록' ? ['재등록 첫 수업 전', 'PT 끝나고 다시 등록했어요 · 담당이 연락하고 첫 수업을 잡아요'] : 분 && 첫갈래(x) === '컴백' ? ['컴백 첫 수업 전', '쉬다가 다시 왔어요 · 담당이 연락하고 첫 수업을 잡아요'] : 분;
 function 배정지금(x, 짧게){ const t = x.tg_class && typeof x.tg_class === 'object' ? x.tg_class : null, 분 = 배정분이름(x, t && 배정분(x) && 배정분말[t.cls]);
   const 남 = 분 && t.cls !== 'C' && t.left != null && t.left !== '' ? 'TG ' + esc(String(t.left)) + '회 남음' : '';
   if(짧게) return 남 ? '<span class="as-stnow1">' + 남 + '</span>' : '';      /* 단계 이름은 위 칩 · 진행상황 단추에 — 여기선 남은 횟수만 (2026-11-07 시안 고객판2) */      /* 진행상황 옆 한 줄 — 설명 없이 (2026-11-06 21:00) */
@@ -22959,7 +23025,7 @@ const 네모길 = {
   시계:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', 달력:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 점검:'M8 4h8v3H8zM6 5H5v16h14V5h-1M9 13l2 2 4-4',
   몸:'M3 12h4l3-7 4 14 3-7h4', 식단:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9', 자물쇠:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
   진행:'M7 4l13 8-13 8z', 더하기:'M12 5v14M5 12h14', 완료:'M4 12l5 5L20 6', 점:'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' };
-const 네모표 = [[/보내는 때|몇 시|시간대/, '시계'], [/당직|공휴일|휴무/, '달력'], [/구역/, '청소'], [/고객|성별/, '사람'], [/^최근/, '시계'], [/직접 추가|새로 추가/, '더하기'], [/입력한|후보/, '할일'], [/청소/, '청소'], [/비품|구매/, '상자'], [/VOC|소리|건의/, '말'], [/휴지통|삭제|사라짐/, '휴지통'], [/못 ?보냄|실패|못 받|오류/, '경고'],
+const 네모표 = [[/^\d{1,2}\/\d{1,2}/, '달력'], [/보내는 때|몇 시|시간대/, '시계'], [/당직|공휴일|휴무/, '달력'], [/구역/, '청소'], [/고객|성별/, '사람'], [/^최근/, '시계'], [/직접 추가|새로 추가/, '더하기'], [/입력한|후보/, '할일'], [/청소/, '청소'], [/비품|구매/, '상자'], [/VOC|소리|건의/, '말'], [/휴지통|삭제|사라짐/, '휴지통'], [/못 ?보냄|실패|못 받|오류/, '경고'],
   [/재등록|만료|컴백/, '돌기'], [/상담|연락|부름/, '전화'], [/피드백|대화|요청|댓글/, '말'], [/즐겨찾기|★/, '별'], [/발송|보냄|보내/, '보냄'],
   [/자료|초상권|사진|홍보|준비 완료/, '그림'], [/매출|결제|PT 매출|돈/, '돈'], [/리포트|보고/, '문서'], [/공지|필독|숙지|매뉴얼|강의/, '공지'], [/업무|할 일|일정/, '할일'],
   [/점검|확인|돌아보기/, '점검'], [/인바디|체형|몸|체중/, '몸'], [/식단|칼로리/, '식단'], [/락커/, '자물쇠'], [/이번 주|주간|달력|연차|휴가/, '달력'],
@@ -26411,10 +26477,10 @@ async function 팝보내기(){ const o = 팝.보낼; if(!o) return; o.글 = Stri
   if(!await 묻기((승 ? '보낼까요? — ' : '승인 요청할까요? — ') + '「' + o.글.split(/\n/)[0] + '」' + 팝새줄 + '받는 사람 · ' + (모두 ? '모두에게 (' + 받.length + '명)' : 받.map(보임이름).join(' · ')) + 팝새줄 + (승 ? '바로 떠요' : '관리자가 승인하면 보내져요'), 승 ? '보내기' : '요청')) return;
   const b = document.querySelector('#popbox [data-act="tx:tppsend"]'); if(b){ b.disabled = true; b.textContent = '보내는 중…'; }
   try{ const 첨 = o.첨부.length ? await 팝올리기(o.첨부) : [], 때 = new Date().toISOString();
-    const 줄 = 받.map(n => Object.assign({ to_name:n, body:o.글, need_answer:!!o.답, files:첨, by_name:팝나() }, 승 ? {} : { wait:true }));
+    const 줄 = 받.map(n => Object.assign({ to_name:n, body:o.글, need_answer:!!o.답, files:첨, by_name:팝나() }, typeof 연현리드 === 'function' ? 연현리드(n) : {}, 승 ? {} : { wait:true }));      /* 연락 현황 = 선생님마다 맡은 고객 (149단계 leads) */
     await usend('tr_pops', 'POST', 줄, 'return=minimal');
     if(/시안_/.test(decodeURIComponent(location.pathname))) 팝.줄 = 줄.map((z, i) => Object.assign({ id:'s' + Date.now() + i, created_at:때, _시연:1 }, z)).concat(팝.줄 || []);      /* 시연 — 가짜 서버는 줄을 안 돌려줌 */
-    팝.보낼 = { 받는:[], 글:'', 답:true, 첨부:[], 목록:false }; (팝.판 = 팝.판 || {}).탭 = 승 ? '보낸 팝업' : '내 팝업';
+    팝.보낼 = { 받는:[], 글:'', 답:true, 첨부:[], 목록:false }; if(typeof 연현 !== 'undefined') 연현.갈래 = ''; (팝.판 = 팝.판 || {}).탭 = 승 ? '보낸 팝업' : '내 팝업';
     toast(승 ? 받.length + '명에게 보냈어요' : '승인 요청했어요 · 승인되면 보내져요'); if(!/시안_/.test(decodeURIComponent(location.pathname))) await 팝받기(); 팝보내기그리기(); }
   catch(e){ toast(팝칸없음말(e)); if(b){ b.disabled = false; b.textContent = 승 ? '보내기' : '승인 요청'; } } }
 async function 팝승인(id, 고침){ const g = 팝묶음찾기(id).filter(r => r.wait && !r.reject && !r.off); if(!g.length) return toast('요청을 찾지 못했어요'); const r = g[0], P = 팝.판 || {};
@@ -26851,7 +26917,7 @@ function 시안명단꾸밈(){ const box = document.getElementById('popbox'); if
     row.replaceWith(새.firstElementChild); });
   /* 줄들을 묶어 간격 · 무리 이름 */
   box.querySelectorAll('.nmx-r').forEach(r => { const 앞 = r.previousElementSibling; if(앞 && 앞.classList.contains('nmx-ls')){ 앞.appendChild(r); } else { const w = document.createElement('div'); w.className = 'nmx-ls'; r.replaceWith(w); w.appendChild(r); } });
-  box.querySelectorAll('.lbl').forEach(l => { const t = l.textContent.trim(), mm = t.match(/^(.*?)\s*(\d+명)$/); if(!mm || !l.nextElementSibling) return; l.className = 'nmx-hd'; l.removeAttribute('style'); l.innerHTML = '<span>' + esc(mm[1]) + '</span><b>' + mm[2] + '</b>'; }); }
+  box.querySelectorAll('.lbl').forEach(l => { const t = [...l.childNodes].filter(n => !(n.classList && (n.classList.contains('gi') || n.classList.contains('gi2')))).map(n => n.textContent).join('').trim(), mm = t.match(/^(.*?)\s*(\d+명)$/); if(!mm || !l.nextElementSibling) return; l.className = 'nmx-hd'; l.removeAttribute('style'); l.innerHTML = '<span>' + esc(mm[1]) + '</span><b>' + mm[2] + '</b>'; }); }
 { const 옛판 = 판열기; 판열기 = function(){ try{ const b = document.getElementById('popbox'); if(b) b.classList.remove('nmx-on'); }catch(e){} return 옛판.apply(this, arguments); }; }
 { const 옛 = 명단판열기; 명단판열기 = function(){ const r = 옛.apply(this, arguments); try{ 시안명단꾸밈(); }catch(e){ console.warn('명단 꾸밈', e); } return r; }; }
 function 시안여는단추(m, cls, 글){ const g = 시안분류(m), id = esc(m.id);
@@ -26986,8 +27052,8 @@ const 시연사람 = [      /* [id, 이름, 뒷4, 담당, 갈래, 상태, 정규
 function 시연회원(){ if(!시안주소() || window.시안막힘) return; if(!Array.isArray(D.m)) return;
   if(!D.m.some(m => m._시연)) 시연사람.forEach(([id, n, p4, tr]) => D.m.push({ id, name: n, phone4: p4, trainer: tr || null, role: 'member', created_at: new Date(Date.now() - 40 * 864e5).toISOString(), _시연: 1 }));
   if(!PTST._시연 || PTST_막힘){ const P = {}; Object.defineProperty(P, '_시연', { value: 1, enumerable: false });
-    (D.m || []).filter(m => (m.role || 'member') === 'member' && !m._시연 && m.phone4).forEach((m, i) => { P[m.name + '|' + m.phone4] = { 상태:'진행중', 갈래:'PT회원', 정규: 8 + i * 3, 정규총: 20, 서비스: 0, 가이드: 0, 안온날: i + 1, 담당: m.trainer || '', 담당재직: true, 이번달수업: 3 }; });
-    시연사람.forEach(([, n, p4, tr, 갈, 상, 정, 정총, 서, 가, 안, 달]) => { P[n + '|' + p4] = { 상태: 상, 갈래: 갈, 정규: 정, 정규총: 정총, 서비스: 서, 서비스총: 서, 가이드: 가, 안온날: 안, 담당: tr, 담당재직: true, 이번달수업: 달 }; });
+    (D.m || []).filter(m => (m.role || 'member') === 'member' && !m._시연 && m.phone4).forEach((m, i) => { P[m.name + '|' + m.phone4] = { 상태:'진행중', 갈래:'PT회원', 정규: 8 + i * 3, 정규총: 20, 서비스: 0, 가이드: 0, 안온날: i + 1, 담당: m.trainer || '', 담당재직: true, 이번달수업: 3, 이번달서명: 2 }; });
+    시연사람.forEach(([, n, p4, tr, 갈, 상, 정, 정총, 서, 가, 안, 달]) => { P[n + '|' + p4] = { 상태: 상, 갈래: 갈, 정규: 정, 정규총: 정총, 서비스: 서, 서비스총: 서, 가이드: 가, 안온날: 안, 담당: tr, 담당재직: true, 이번달수업: 달, 이번달서명: Math.max(0, 달 - 1) }; });
     PTST = P; PTST_막힘 = false; } }
 function 시연점검(){ if(!시안주소() || window.시안숫자없음) return;
   시연회원();
@@ -27124,7 +27190,8 @@ function 예약관리판(d, 기){ const 최 = (d['센터최고'] || {})[예약�
     + '<div class="bkx-ft"><span class="lg"><i style="background:#6f4a2f"></i>목표 아래</span><span class="lg"><i style="background:#447382"></i>목표 이상</span><span>낮은 순 · 줄을 누르면 예약 있음 · 없음' + (d['기준일'] ? ' · ' + esc(String(d['기준일']).slice(11, 16)) + ' 기준' : '') + '</span></div></div>'; }
 /* 12/07 22:14 대표 「이번 주 예약(수업 수) · 총 진행(서명된 수업) · 센터 최고는 막대 눈금 + 왕관만 · (?) 누르면 설명 풍선 · 날짜 캡슐 크기 맞게 · 아래 상자 셋 = 예약자 / 예약 수 / 총 진행 · 길게 쓰지 말고 물음표로」 */
 const 예약물음 = 글 => '<button type="button" class="bkq" data-tip="' + esc(글) + '" aria-label="' + esc(글) + '">?</button>';
-function 예약이달진행(t){ try{ const 정 = typeof 정본명단 === 'function' ? 정본명단(t) : null; if(정 && 정.length) return 정.reduce((a, x) => a + (+x['이번달수업'] || 0), 0); }catch(e){} const 견 = (예약률.답 || {})['이달진행']; return 견 && 견[t] != null ? 견[t] : null; }
+/* 12/10 대표 「총 진행 64회가 서명까지 끝난 거 맞아?」 → 아니었음(이번달수업 = 취소 안 된 예약 전부 · 앞날 포함) · 중앙이 새 칸 이번달서명(서명 끝난 수업) 내림 · 옛 서버(칸 없음)면 숫자 대신 — */
+function 예약이달진행(t){ try{ const 정 = typeof 정본명단 === 'function' ? 정본명단(t) : null; if(정 && 정.length && 정.some(x => x && x['이번달서명'] != null)) return 정.reduce((a, x) => a + (+x['이번달서명'] || 0), 0); }catch(e){} return null; }
 function 예약내카드(d, 기){ const 나 = (d['선생님'] || {})[d['나']] || {}, o = 나[예약주] || {}, v = 예약퍼(o), 최 = (d['센터최고'] || {})[예약주];
   const 있 = ((d['예약있음'] || {})[d['나']]) || [], 수 = 예약주 === '이번' && 있.some(x => Array.isArray(x['이번주'])) ? 있.reduce((a, x) => a + (x['이번주'] || []).length, 0) : null, 진 = 예약이달진행(d['나']);
   /* 12/07 22:40 대표 「여기 라인도 맞추고」 — 옆 「내 PT 회원」 카드와 같은 틀 : 머리줄(제목 · 주 캡슐 · 명단 보기 ›) · 큰 숫자 · 12px 막대 · 범례 한 줄 · 아래 칸 셋 */
@@ -27320,5 +27387,217 @@ if(typeof 시안UL팝판 === 'function'){ const 옛 = 시안UL팝판; 시안UL�
 
 /* ══ 시안 12/08 — 홈 왼쪽 최소 600 (12/08 680 이면 1440 창에서 조절바가 안 움직여 600 · 카드 4칸 약 130px 아래로 안 줄게) ══ */
 try{ 레일폭맞춤 = function(w, n){ const 전체 = n ? n.clientWidth : 9999; return Math.round(Math.max(300, Math.min(560, w, 전체 - 18 - 600))); }; }catch(e){}
+</script>
+<script>
+/* 시안 12/10 — 홈에서 여는 옆 판 13개에만 이름표(kx-sd) · 다른 판(업무 · 상담 · VOC · 당직/휴무 · 매출 · 점검 = 정한 시안)은 손대지 않음 */
+(() => { const 옛판 = 판열기; 판열기 = function(){ const b = document.getElementById('popbox'); if(b) b.classList.remove('kx-sd'); return 옛판.apply(this, arguments); };
+  const 붙 = () => { const b = document.getElementById('popbox'); if(b) b.classList.add('kx-sd'); };
+  ['내누락판','오늘없음판','누락판','못감판','데스크알림판','TG정리판','다음주쉼판','일차대기판','체험추가판','배정정지판','중지요청판','들어온설문판','배정추가판','명단판열기'].forEach(n => {
+    const f = window[n]; if(typeof f !== 'function') return;
+    window[n] = function(){ const r = f.apply(this, arguments); 붙(); if(r && r.then) r.then(붙); return r; }; }); })();
+</script>
+
+<style>
+/* ══ 시안 12/10 — 알림 팝업 「수업 안 잡음 · 잠수 · 재등록 예정」 · 팝업 틀 2 ══ */
+.ku-ov{position:fixed;inset:0;z-index:9000;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.ku-pop{width:min(600px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;animation:kuin .18s ease-out;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+@keyframes kuin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ku-h{display:flex;align-items:center;gap:8px;padding:18px 20px 12px;border-bottom:1px solid #eee6da}.ku-h b{font-size:18px;color:#1f1813}
+.ku-n{background:#1f1813;color:#fff;border-radius:7px;padding:1px 8px;font-size:13px;font-weight:800}
+.ku-x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid #e2d8ca;background:#fff;color:#5d5249;font-size:14px;cursor:pointer}
+.ku-sub{margin:12px 20px 0;font-size:13px;color:#5d5249;background:#faf6f0;border-radius:12px;padding:10px 12px}.ku-sub b{color:#1f1813;display:block;margin-bottom:2px}
+.ku-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px 0}
+.ku-chips button{height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #e2d8ca;background:#f3efe9;color:#5d5249;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.ku-chips button.on{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
+.ku-bd{padding:12px 20px;overflow:auto;display:flex;flex-direction:column;gap:12px;background:#fff}
+.ku-g{background:#fff;border:1.5px solid #eee6da;border-radius:16px;padding:12px}
+.ku-gh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ku-gh i{width:30px;height:30px;border-radius:9px;background:#6f4a2f;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:15px}
+.ku-gh b{font-size:15px;color:#1f1813}.ku-gh small{font-size:13px;color:#837666}.ku-gh em{margin-left:auto;font-style:normal;font-size:15px;font-weight:800;color:#1f1813}
+.ku-r{background:#faf6f0;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:8px;margin-top:6px}
+.ku-r .nm{flex:1;min-width:0}.ku-r .nm b{font-size:14px;color:#1f1813}.ku-r .nm span{font-size:13px;color:#837666;margin-left:4px}
+.ku-r .nm p{margin:2px 0 0;font-size:13px;color:#5d5249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ku-r .tr{font-size:13px;font-weight:800;color:#1f1813;white-space:nowrap}
+.ku-tg{display:inline-block;background:#1f1813;color:#fff;border-radius:7px;padding:1px 7px;font-size:13px;font-weight:800;margin-left:6px;vertical-align:1px}
+.ku-ft{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #eee6da}
+.ku-ck{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#5d5249;cursor:pointer;margin-right:auto}.ku-ck input{width:18px;height:18px;accent-color:#447382;color-scheme:light}
+.ku-ok{height:40px;padding:0 22px;border-radius:12px;border:0;background:#6f4a2f;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ku-more{font-size:13px;color:#837666;margin-top:6px;padding-left:4px}
+</style>
+<script>
+/* ══ 시안 12/10 — 알림 팝업 「수업 안 잡음 · 잠수 · 재등록 예정」 (금요일 문자와 같은 판정 · booking 자료 그대로) ══ */
+const 수알 = { 선:'전체', 보임:false, 줄:[], 지금:null };
+/* 12/10 17:42 대표 「총합으로 띄우지 말고 세그먼트 나눠서 · PT 고객 · 재등록 예정 결제 관련 · 신규 체험 체크 관련」 → 팝업 셋 · 차례로(하나 닫으면 다음) · 「오늘 하루 안 보기」도 팝업마다 */
+/* 12/10 17:54 대표 「대표자 · 관리자는 수업 알림 · 연락 현황 팝업을 매주 금요일만 — 너무 자주 띄우면 피곤하니까」 → 관리자(대표자 · 최고 · 중간관리자)는 금요일에만 · 연락 현황(첫 연락 · 다시 연락 남은 고객) 팝업이 더 붙음 · 트레이너는 그대로(새로고침마다) */
+const 수알관리자 = () => !!ME && ['대표자', '최고관리자', '중간관리자'].includes(등급of(ME));
+const 수알금 = () => new Date(TODAY + 'T00:00:00').getDay() === 5;
+const 수알세그 = [ { id:'pt', 제:'PT 회원 — 수업 관리', 설:'예약이 없는 PT 회원이에요 · 예약이 잡히면 저절로 빠져요', 갈:['관리', '잠수'] }, { id:'re', 제:'재등록 예정 — 결제 안내', 설:'PT 가 4회 이하 남았어요 · 재등록 결제하면 저절로 빠져요', 갈:['재등록'] }, { id:'new', 제:'신규 · 체험 — 첫 수업 확인', 설:'시작일이 지난 PT · 체험 손님 중 첫 수업이 없는 분이에요 · 첫 수업이 잡히면 저절로 빠져요', 갈:['첫', '체험'] }, { id:'ct', 관:true, 제:'연락 현황 — 첫 연락 · 다시 연락', 설:'선생님이 아직 연락하지 않은 고객이에요 · 「연락했어요」를 누르면 저절로 빠져요', 갈:['첫연락', '다시연락'] } ];
+const 수알날수 = d => { if(!d) return null; const a = new Date(String(d).slice(0, 10) + 'T00:00:00'), b = new Date(TODAY + 'T00:00:00'); return isNaN(a) ? null : Math.round((b - a) / 864e5); };
+const 수알날 = d => { const x = String(d || '').slice(5, 10).split('-'); return x.length === 2 ? (+x[0]) + '/' + (+x[1]) : ''; };
+function 수알판정(){ const d = 예약률.답; if(!d || !d['예약없음']) return null;
+  const 이름 = 전체봄() ? Object.keys(d['예약없음']).concat(Object.keys(d['예약있음'] || {})) : [ME && ME.name];
+  const 갈 = { 관리:[], 잠수:[], 첫:[], 재등록:[], 체험:[], 첫연락:[], 다시연락:[] }, 본 = new Set();
+  [...new Set(이름)].filter(Boolean).forEach(t => {
+    ((d['예약없음'] || {})[t] || []).forEach(m => { const 지 = 수알날수(m['마지막수업']), 산 = 수알날수(m['산날']), x = Object.assign({ 선:t, 없:true, 지, 산 }, m);
+      if(!m['마지막수업'] && 산 != null && 산 <= 30) 갈.첫.push(x); else if(!m['마지막수업'] && !('산날' in m)) 갈.관리.push(x); else if(!m['마지막수업'] || 지 > 30) 갈.잠수.push(x); else 갈.관리.push(x); });      /* 산날 칸이 아직 없으면(중앙 배포 전) 수업 기록 없는 분을 잠수로 몰지 않음 */
+    ['예약없음', '예약있음'].forEach(k => ((d[k] || {})[t] || []).forEach(m => { const 유 = +((m['남은'] || {})['유료']) || 0, 키 = t + '|' + (m.key || m.name + m.phone4);
+      if(유 >= 1 && 유 <= 4 && !본.has(키)){ 본.add(키); 갈.재등록.push(Object.assign({ 선:t, 유, 없:k === '예약없음' }, m)); } })); });
+  try{ (typeof 배정범위 === 'function' ? 배정범위() : []).filter(x => x.kind === '체험' && 배정열림(x) && 첫단계(x) !== '예약 있음').forEach(x => 갈.체험.push({ key:'ex' + x.id, name:x.name, phone4:String(x.phone || '').replace(/\D/g, '').slice(-4), 선:(x.trainers || [])[0] || '담당 없음', 단:첫단계(x), 날:x.created_at, 미:배정미배(x) })); }catch(e){}      /* 12/10 17:45 대표 「체험도 넣기」 */
+  if(수알관리자() && typeof 연현명단 === 'function') try{ [['첫', '첫연락'], ['다시', '다시연락']].forEach(([a, k]) => 연현명단(a).forEach(r => 갈[k].push({ key:'ct' + r.x.id, name:r.x.name, phone4:String(r.x.phone || '').replace(/\D/g, '').slice(-4), 선:(r.x.trainers || []).join(' · ') || '담당 없음', 말:r.말 }))); }catch(e){}      /* 연락 현황 = 팝업 보내기 「빠른 팝업」과 같은 명단 */
+  갈.관리.sort((a, b) => (b.지 || 0) - (a.지 || 0)); 갈.잠수.sort((a, b) => (b.지 == null ? 1e4 : b.지) - (a.지 == null ? 1e4 : a.지)); 갈.재등록.sort((a, b) => a.유 - b.유);
+  return 갈; }
+const 수알키 = x => String(x.key || (x.name + x.phone4));
+const 수알갈 = [['관리', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>', '수업 안 잡음', '이번 주 예약이 없어요 · 관리해 주세요'], ['잠수', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', '잠수 의심', '30일 넘게 수업이 없어요'], ['첫', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/></svg>', '첫 수업 대기', '수업 시작일이 지났는데 첫 수업이 없어요'], ['체험', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>', '체험 손님', '체험 수업 예약 전이에요'], ['첫연락', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>', '첫 연락', '배정됐는데 아직 첫 연락 전이에요'], ['다시연락', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5"/></svg>', '다시 연락', '다시 연락할 날이 지났어요'], ['재등록', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>', '재등록 예정', 'PT 4회 이하 남았어요']];
+function 수알글(k, x){
+  if(k === '관리' && !x['마지막수업']) return '아직 수업 기록이 없어요. 관리해 주세요';
+  if(k === '관리') return '마지막 수업 ' + 수알날(x['마지막수업']) + ' 이후로 예약이 없어요. 관리해 주세요';
+  if(k === '잠수') return x['마지막수업'] ? '마지막 수업 ' + 수알날(x['마지막수업']) + ' · ' + x.지 + '일째 수업이 없어요' : '수업권을 산 뒤로 수업이 한 번도 없어요' + (x.산 != null ? ' · ' + x.산 + '일째' : '');
+  if(k === '첫연락' || k === '다시연락') return x.말 + ' · 아직 연락 전이에요';
+  if(k === '체험') return (x.미 ? '담당 없음 · ' : '') + '체험 신청 ' + 수알날(서울날 ? 서울날(x.날) : x.날) + ' · ' + (x.단 === '연락 전' ? '아직 연락 전이에요' : '연락했고 예약을 기다려요');
+  if(k === '첫') return '수업 시작일 ' + 수알날(x['산날']) + ' 지났는데 아직 첫 수업이 없어요. 잡아 주세요';      /* 12/10 18:01 대표(중앙 전달) — 산날 = 수업권 시작일 · 시작일 전은 서버가 뺌 */
+  return 'PT ' + x.유 + '회 남음 · 아직 재등록 전이에요' + (!x.없 && x['다음'] && String(x['다음']).slice(0, 10) >= TODAY ? ' · 다음 수업 ' + 수알날(x['다음']) : ''); }
+function 수알그리기(){ const ov = document.querySelector('.ku-ov'); if(!ov) return; const 갈 = 수알판정(); if(!갈) return;
+  const 세 = 수알.지금, 전 = 전체봄(), 거름 = x => !전 || 수알.선 === '전체' || x.선 === 수알.선;
+  const 모두 = [].concat(...세.갈.map(k => 갈[k])), 선목 = [...new Set(모두.map(x => x.선))];
+  const 칩 = 전 && 선목.length > 1 ? '<div class="ku-chips"><button type="button" data-kusel="전체" class="' + (수알.선 === '전체' ? 'on' : '') + '">전체 ' + 모두.length + '</button>' + 선목.map(t => '<button type="button" data-kusel="' + esc(t) + '" class="' + (수알.선 === t ? 'on' : '') + '">' + esc(t) + ' ' + 모두.filter(x => x.선 === t).length + '</button>').join('') + '</div>' : '';
+  const 하나 = 세.갈.length === 1, 몸 = 수알갈.filter(([k]) => 세.갈.includes(k)).map(([k, ic, 제, 설]) => { const L = 갈[k].filter(거름); if(!L.length) return '';
+    return '<div class="ku-g">' + (하나 ? '' : '<div class="ku-gh"><i>' + ic + '</i><span><b>' + 제 + '</b><br><small>' + 설 + '</small></span><em>' + L.length + '명</em></div>')
+      + L.slice(0, 12).map(x => '<div class="ku-r"><div class="nm"><b>' + esc(x.name) + '</b><span>···' + esc(x.phone4 || '') + '</span>' + (x['홀딩'] ? '<span class="ku-tg">홀딩</span>' : '') + '<p>' + esc(수알글(k, x)) + '</p></div>' + (전 ? '<span class="tr">' + esc(x.선) + '</span>' : '') + '</div>').join('')
+      + (L.length > 12 ? '<div class="ku-more">외 ' + (L.length - 12) + '명 · 홈 「PT 예약률」에서 다 볼 수 있어요</div>' : '') + '</div>'; }).join('');
+  const n = 모두.filter(거름).length;
+  ov.querySelector('.ku-pop').innerHTML = '<div class="ku-h"><b>' + 세.제 + '</b><span class="ku-n">' + n + '명</span><button type="button" class="ku-x" data-kuclose="1">✕</button></div>'
+    + '<div class="ku-sub"><b>' + 세.설.split(' · ').slice(0, -1).join(' · ') + '</b>' + 세.설.split(' · ').slice(-1)[0] + (수알.줄.length ? ' · 다음 알림 ' + 수알.줄.length + '개' : '') + '</div>' + 칩
+    + '<div class="ku-bd">' + 몸 + '</div>'
+    + '<div class="ku-ft"><label class="ku-ck"><input type="checkbox" data-kuoff="1">오늘 하루 안 보기</label><button type="button" class="ku-ok" data-kuclose="1">' + (수알.줄.length ? '확인 · 다음 ›' : '확인') + '</button></div>'; }
+function 수업알림띄우기(강제){ if(typeof 진짜ME !== 'undefined' && 진짜ME) return; if(!ME) return; const 갈 = 수알판정(); if(!갈) return;
+  if(!강제 && 수알.보임) return; 수알.보임 = true;      /* 새로고침마다 한 번 */
+  const 관 = 수알관리자(); if(관 && !수알금() && !강제) return;      /* 관리자 = 금요일에만 */
+  수알.줄 = 수알세그.filter(세 => (!세.관 || 관) && (() => { const 키 = [].concat(...세.갈.map(k => 갈[k])).map(수알키); return 키.length && (강제 || 키.some(k => 알림볼것('수업알림_' + 세.id, k))); })());      /* 0명 · 오늘 안 보기 한 팝업은 빠짐 */
+  수알다음(); }
+function 수알다음(){ document.querySelectorAll('.ku-ov').forEach(e => e.remove()); const 세 = 수알.줄.shift(); if(!세) return; const 갈 = 수알판정();
+  수알.지금 = 세; 수알.선 = '전체'; 수알.키 = [].concat(...세.갈.map(k => 갈[k])).map(수알키);
+  const ov = document.createElement('div'); ov.className = 'ku-ov'; ov.innerHTML = '<div class="ku-pop"></div>'; document.body.appendChild(ov); 수알그리기(); }
+document.addEventListener('click', e => { const b = e.target.closest('.ku-ov [data-kuclose],.ku-ov [data-kusel]'); if(!b){ if(e.target.classList && e.target.classList.contains('ku-ov')) 수알다음(); return; } e.preventDefault(); e.stopPropagation();
+  if(b.dataset.kusel){ 수알.선 = b.dataset.kusel; return 수알그리기(); }
+  const ov = b.closest('.ku-ov'), ck = ov.querySelector('[data-kuoff]'); if(ck && ck.checked) 알림쉼쓰기('수업알림_' + 수알.지금.id, 수알.키 || [], true); 수알다음(); }, true);
+{ const 옛받기 = 예약률받기; 예약률받기 = async function(){ const r = await 옛받기.apply(this, arguments); try{ 기다려띄우기(); }catch(e){} return r; }; }
+function 기다려띄우기(n){ n = n || 0; if(n > 40) return; if(document.querySelector('#pop.on') || !(예약률.답 && 예약률.답['예약없음']) || (typeof 배정 !== 'undefined' && !배정.줄 && n < 12)) return setTimeout(() => 기다려띄우기(n + 1), 1500); 수업알림띄우기(); }
+</script>
+
+<style>
+/* ══ 시안 12/10 연락 현황 팝업 ══ */
+.kq-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kq{border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;border-radius:10px;padding:8px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.kq b{margin-left:6px;color:#1f1813}.kq.on{background:#6f4a2f;color:#fff}.kq.on b{color:#fff}
+.kq:disabled{border-color:#e2d8ca;color:#837666;cursor:default}.kq:disabled b{color:#837666}
+.kq-sel{border:1.5px solid #e2d8ca;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;color:#1f1813;background:#fff}
+.kq-list{display:flex;flex-direction:column;gap:8px}
+.kq-t{background:#fff;border:1.5px solid #eee6da;border-radius:14px;padding:10px 12px}
+.kq-t .hd{display:flex;align-items:center;gap:8px}.kq-t .hd b{font-size:15px;color:#1f1813}.kq-t .hd small{font-size:13px;color:#837666}
+.kq-t .hd .sp{flex:1}.kq-t ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.kq-t li{font-size:13px;color:#5d5249}.kq-t li b{color:#1f1813;font-weight:800;margin-right:6px}
+.kq-pv{display:flex;flex-direction:column;gap:8px}
+.kq-row2{background:#fff;border:1.5px solid #eee6da;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kq-row2 .nm{flex:1;min-width:140px}.kq-row2 .nm b{font-size:15px;color:#1f1813}.kq-row2 .nm small{display:block;font-size:13px;color:#837666}
+.kq-tg{display:inline-block;background:#1f1813;color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:800;margin-left:6px}
+@keyframes kqin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.kq-ov{position:fixed;inset:0;z-index:9000;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.kq-pop{width:min(560px,100%);max-height:86vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;animation:kqin .18s ease-out;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.kq-h{display:flex;align-items:center;gap:8px;padding:18px 20px 12px;border-bottom:1px solid #eee6da}.kq-h b{font-size:18px;color:#1f1813}
+.kq-n{background:#1f1813;color:#fff;border-radius:7px;padding:1px 8px;font-size:13px;font-weight:800}
+.kq-x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid #e2d8ca;background:#fff;color:#5d5249;font-size:14px;cursor:pointer}
+.kq-sub{padding:10px 20px 0;font-size:13px;color:#5d5249}.kq-bd{padding:12px 20px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.kq-ft{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #eee6da}.kq-who{flex:1;font-size:13px;color:#837666}
+.kq-ac{display:flex;gap:6px;align-items:center}.kq-done{background:#447382;color:#fff;border-radius:7px;padding:3px 9px;font-size:13px;font-weight:800}
+.kq-why{font-size:13px;color:#5d5249;background:#faf6f0;border-radius:12px;padding:10px 12px}
+</style>
+<script>
+/* ══ 12/10 — 팝업 보내기 「연락 현황 묻기」 (첫 연락 · 다시 연락) ══ */
+const 연현 = { 갈래:'', 기준:1, 받는중:false };
+const 연현명단 = 갈 => { const L = 배정범위().filter(x => 배정열림(x) && !배정미배(x));
+  if(갈 === '다시') return 다시연락도래().map(x => ({ x, 날: Math.max(0, Math.round((new Date(TODAY) - new Date(x.recall_on)) / 86400000)), 말:'연락할 날 ' + String(x.recall_on || '').slice(5, 10).replace('-', '/') }));
+  return L.filter(x => 배정첫연락(x) && !재연지남(x) && 첫단계(x) === '연락 전').map(x => ({ x, 날: 배정일(x), 말:'배정 ' + 배정일(x) + '일째' })); };
+const 연현거름 = 갈 => 연현명단(갈).filter(r => r.날 >= 연현.기준);
+const 연현묶 = 갈 => { const m = new Map(); 연현거름(갈).forEach(r => (r.x.trainers || []).forEach(t => { if(!m.has(t)) m.set(t, []); m.get(t).push(r); })); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
+const 연현이름 = 갈 => 갈 === '다시' ? '다시 연락' : '첫 연락';
+function 연현글(갈){ const n = 연현거름(갈).length;
+  return '[' + 연현이름(갈) + ' 확인] 연락을 기다리는 고객이 있어요' + 팝새줄 + (갈 === '다시' ? '다시 연락하기로 한 날이 지났어요' : '배정된 뒤 아직 「연락했어요」가 없어요') + ' · 고객마다 연락했어요 · 다시 연락 · 담당 종료 중 하나를 눌러 주세요' + 팝새줄 + '(선생님마다 맡은 고객만 보여요 · 모두 ' + n + '명)'; }
+function 연현고름(갈){ const o = 팝.보낼; if(!o) return;
+  if(연현.갈래 === 갈){ 연현.갈래 = ''; o.받는 = []; o.글 = ''; 연현글칸(''); return 팝보내기그리기(); }
+  연현.갈래 = 갈; o.받는 = 연현묶(갈).map(([t]) => t); o.글 = 연현글(갈); o.답 = true; 연현글칸(o.글); 팝보내기그리기(); }
+const 연현글칸 = v => { const t = document.getElementById('tppbody'); if(t) t.value = v; };      /* 그리기가 글 칸 값을 먼저 읽어 덮으므로 칸에도 넣는다 */
+const 연현옛그리기 = 팝보내기그리기;
+팝보내기그리기 = function(){ 연현옛그리기.apply(this, arguments);
+  const P = 팝.판 || {}, box = document.getElementById('tppsend'); if(!box || P.탭 !== '보내기' || !할수('assignall')) return;
+  if(!배정.줄){ if(!연현.받는중){ 연현.받는중 = true; 배정받기().then(() => { 연현.받는중 = false; if(document.getElementById('tppsend')) 팝보내기그리기(); }); } }
+  const 수 = 갈 => 배정.줄 ? 연현거름(갈).length : 0, 갈 = 연현.갈래;
+  let h = '<div class="kpp-fd" id="kqbox"><span>빠른 팝업<small>연락이 멈춘 고객을 맡은 선생님에게 · 누르면 받는 사람 · 내용이 채워져요</small></span><div class="kq-row">'
+    + [['첫', '첫 연락 확인'], ['다시', '다시 연락 확인']].map(([k, l]) => '<button type="button" class="kq' + (갈 === k ? ' on' : '') + '" data-kq="' + k + '"' + (!배정.줄 || (!수(k) && 갈 !== k) ? ' disabled' : '') + '>' + l + '<b>' + (배정.줄 ? 수(k) + '명' : '…') + '</b></button>').join('')
+    + '<select class="kq-sel" id="kqday" title="며칠 넘은 분만">' + [[0, '오늘 것도'], [1, '1일 넘게'], [3, '3일 넘게'], [7, '7일 넘게']].map(([v, l]) => '<option value="' + v + '"' + (연현.기준 === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>';
+  if(갈 && 배정.줄){ const 묶 = 연현묶(갈);
+    h += '<div class="kq-list">' + 묶.map(([t, L]) => '<div class="kq-t"><div class="hd"><b>' + esc(보임이름(t)) + '</b><small>' + L.length + '명</small><span class="sp"></span><button type="button" class="kpp-b g" data-kqpv="' + esc(t) + '">선생님 화면 미리 보기</button></div><ul>'
+      + L.slice(0, 6).map(r => '<li><b>' + esc(r.x.name || '') + '</b>' + esc((r.x.kind || '') + ' · ' + r.말) + '</li>').join('') + (L.length > 6 ? '<li>외 ' + (L.length - 6) + '명</li>' : '') + '</ul></div>').join('') + '</div>'; }
+  h += '</div>';
+  const flow = box.querySelector('.kpp-flow'); (flow || box.querySelector('.kpp-tabs')).insertAdjacentHTML('afterend', h); };
+function 연현미리(t){ const 갈 = 연현.갈래, L = (연현묶(갈).find(([n]) => n === t) || [, []])[1];
+  document.querySelectorAll('.kq-ov').forEach(e => e.remove());
+  const 줄 = r => '<div class="kq-row2" data-nm="' + esc(r.x.name || '') + '"><span class="nm"><b>' + esc(r.x.name || '') + '</b>' + (r.날 >= 3 ? '<span class="kq-tg">' + r.날 + '일째</span>' : '') + '<small>' + esc((r.x.kind || '') + ' · ' + r.말 + (r.x.phone ? ' · ' + String(r.x.phone).slice(-4) : '')) + '</small></span>'
+    + '<span class="kq-ac"><button type="button" class="kpp-b y" data-kqdo="연락했어요">연락했어요</button><button type="button" class="kpp-b g" data-kqdo="다시 연락">다시 연락</button><button type="button" class="kpp-b g" data-kqdo="담당 종료">담당 종료</button></span></div>';
+  const ov = document.createElement('div'); ov.className = 'kq-ov';
+  ov.innerHTML = '<div class="kq-pop"><div class="kq-h"><b>' + esc(연현이름(갈)) + ' 확인</b><span class="kq-n">' + L.length + '</span><button type="button" class="kq-x" data-kqclose="1">✕</button></div>'
+    + '<div class="kq-sub">연락했으면 「연락했어요」 · 못 닿았으면 「다시 연락」 · 안 하기로 했으면 「담당 종료」 — 다 누르면 닫혀요</div>'
+    + '<div class="kq-bd">' + L.map(줄).join('') + '</div>'
+    + '<div class="kq-ft"><span class="kq-who">미리 보기 · ' + esc(보임이름(t)) + ' 선생님 화면</span><button type="button" class="kpp-b g" data-kqclose="1">나중에</button></div></div>';
+  document.body.appendChild(ov); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-kq],[data-kqpv]'); if(!b || !b.closest('#popbox')) return; e.preventDefault(); e.stopPropagation();
+  if(b.dataset.kq) return 연현고름(b.dataset.kq);
+  if(b.dataset.kqpv) return 연현미리(b.dataset.kqpv);
+  }, true);
+document.addEventListener('click', e => { const b = e.target.closest('.kq-ov [data-kqdo],.kq-ov [data-kqclose],.kq-ov [data-kqre]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+  if(b.dataset.kqclose) return b.closest('.kq-ov').remove();
+  const 줄 = b.closest('.kq-row2'), 이름 = 줄.dataset.nm, ac = 줄.querySelector('.kq-ac');
+  if(b.dataset.kqre){ ac.innerHTML = 줄.dataset.btn; return; }
+  묻기(이름 + ' 님 — 「' + b.dataset.kqdo + '」로 적을까요?').then(ok => { if(!ok) return; toast('미리 보기라 저장하지 않아요');
+    줄.dataset.btn = ac.innerHTML; ac.innerHTML = '<span class="kq-done">' + b.dataset.kqdo + '</span><button type="button" class="kpp-b g" data-kqre="1">수정</button>'; }); }, true);
+document.addEventListener('change', e => { if(!e.target || e.target.id !== 'kqday') return; 연현.기준 = +e.target.value; if(연현.갈래 && 팝.보낼){ 팝.보낼.받는 = 연현묶(연현.갈래).map(([t]) => t); 팝.보낼.글 = 연현글(연현.갈래); 연현글칸(팝.보낼.글); } 팝보내기그리기(); });
+</script>
+
+<style>
+#tppwrap.kq-hide{display:none}
+#tppwrap .kq-rl{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+#tppwrap .kq-row2 .as-btn{margin-left:0}
+#tppwrap .kq-row2.ok{background:#faf6f0;border-color:transparent}
+</style>
+<script>
+/* ══ 연락 현황 팝업 — 받는 쪽 (2026-12-10) : leads = { 갈래:'첫'|'다시', ids:[assign_leads id] } ══ */
+const 연현리드 = n => { if(!연현.갈래) return {}; const L = (연현묶(연현.갈래).find(([t]) => t === n) || [, []])[1]; return L.length ? { leads:{ 갈래:연현.갈래, ids:L.map(r => String(r.x.id)) } } : {}; };
+const 연현받음 = r => r && r.leads && Array.isArray(r.leads.ids) && r.leads.ids.length ? r.leads : null;
+const 연현끝 = (x, r) => !x || ['종료', '수업거부', '기타사유'].includes(x.progress) || (x.progress === '재연락 필요' && String(x.recall_on || '') > TODAY) || (!!x.contact_at && (r.leads.갈래 === '첫' || String(x.contact_at) > String(r.created_at || '')));      /* 받은 뒤 선생님이 한 가지를 했으면 끝 */
+function 연현줄들(r){ const ld = 연현받음(r); if(!ld) return null; if(!배정.줄) return { 줄:[], 받는중:true };
+  return { 줄: ld.ids.map(id => { const x = 배정.줄.find(z => String(z.id) === id); return { id, x, 끝: 연현끝(x, r) }; }) }; }
+const 연현상태말 = x => !x ? '목록에서 빠짐' : x.progress === '종료' || x.progress === '수업거부' || x.progress === '기타사유' ? '담당 종료' : x.progress === '재연락 필요' && String(x.recall_on || '') > TODAY ? '다시 연락 ' + String(x.recall_on || '').slice(5, 10).replace('-', '/') : '연락했어요';
+const 연현옛받기 = 팝받기그리기;
+팝받기그리기 = function(){ 연현옛받기.apply(this, arguments); const r = 팝.받는, w = document.getElementById('tppwrap'); if(!r || !w || !연현받음(r)) return;
+  const d = 연현줄들(r); if(d.받는중){ if(!연현.받는중){ 연현.받는중 = true; 배정받기().then(() => { 연현.받는중 = false; if(팝.받는 === r) 팝받기그리기(); }); } }
+  const 줄 = d.줄 || [], 남 = 줄.filter(z => !z.끝).length;
+  const h = '<div class="kq-rl" id="kqrl">' + (d.받는중 ? '<div class="kq-why">고객 목록을 불러오는 중…</div>' : 줄.map(z => { const x = z.x || {}, 이 = x.name || '고객';
+      return '<div class="kq-row2' + (z.끝 ? ' ok' : '') + '"><span class="nm"><b>' + esc(이) + '</b><small>' + esc([x.kind, x.phone ? String(x.phone).slice(-4) : ''].filter(Boolean).join(' · ')) + '</small></span>'
+        + (z.끝 ? '<span class="kq-done">' + esc(연현상태말(z.x)) + '</span>'
+          : '<span class="kq-ac"><button type="button" class="as-btn" data-act="tx:ascontact" data-k="' + esc(z.id) + '">연락했어요</button><button type="button" class="as-btn g" data-act="tx:asrecall" data-k="' + esc(z.id) + '" data-kqhide="1">다시 연락</button><button type="button" class="as-btn g" data-act="tx:asend" data-k="' + esc(z.id) + '" data-kqhide="1">담당 종료</button></span>') + '</div>'; }).join(''))
+    + '</div>';
+  const 앞 = w.querySelector('.pq hr'); if(앞) 앞.insertAdjacentHTML('beforebegin', h); else w.querySelector('.pq').insertAdjacentHTML('beforeend', h);
+  const g = w.querySelector('.go'); if(g && (d.받는중 || 남)){ g.disabled = true; const ft = w.querySelector('.ft'); if(ft) ft.textContent = '고객마다 하나씩 누르면 「확인했어요」를 누를 수 있어요 · 남은 ' + 남 + '명'; }
+  const t = document.getElementById('tppans'); if(t && !d.받는중 && !남){ t.classList.remove('req'); if(g) g.disabled = false; }
+  if(t) t.oninput = () => { 팝.글 = t.value; if(g) g.disabled = !!(d.받는중 || 남); }; };
+const 연현옛확인 = 팝확인;
+팝확인 = async function(){ const r = 팝.받는, t = document.getElementById('tppans');
+  if(r && 연현받음(r) && t && !t.value.trim()){ const d = 연현줄들(r); t.value = (d.줄 || []).map(z => ((z.x && z.x.name) || '고객') + ' · ' + 연현상태말(z.x)).join('\n'); }
+  return 연현옛확인.apply(this, arguments); };
+const 연현옛연락 = 연락했어요;
+연락했어요 = async function(){ const v = await 연현옛연락.apply(this, arguments); if(팝.받는 && 연현받음(팝.받는)) 팝받기그리기(); return v; };
+document.addEventListener('click', e => { const b = e.target.closest('#tppwrap [data-kqhide]'); if(!b) return; const w = document.getElementById('tppwrap'); if(w){ w.classList.add('kq-hide'); 연현.숨김 = true; } }, true);
+const 연현옛닫기 = popClose;
+popClose = function(){ const v = 연현옛닫기.apply(this, arguments);
+  if(연현.숨김) setTimeout(() => { if(document.querySelector('#pop.on')) return; const w = document.getElementById('tppwrap'); 연현.숨김 = false; if(w){ w.classList.remove('kq-hide'); 팝받기그리기(); } }, 60);
+  return v; };
 </script>
 </body></html>
