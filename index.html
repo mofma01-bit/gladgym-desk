@@ -6570,7 +6570,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '741';
+const BUILD = '742';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -6961,6 +6961,10 @@ async function 되살리기(t){
     const x = (배정.줄 || []).find(r => String(r.id) === String(d.lead_id)); if(x) Object.assign(x, 칸); await usend('tr_trash?id=eq.' + t.id, 'DELETE'); return; }
   const 줄 = Object.assign({}, t.data || {});
   const 보내기 = String(t.tbl).indexOf('tr_') === 0 ? usend : ssend;
+  if(t.tbl === 'routines' && Array.isArray(줄._items)){ const its = 줄._items; delete 줄._items;      /* 12/12 서버가 자동 보관한 루틴 = 종목째 되살림 */
+    await ssend('routines', 'POST', [줄], 'resolution=merge-duplicates'); if(its.length) await ssend('routine_items', 'POST', its, 'resolution=merge-duplicates');
+    if(Array.isArray(D.r) && !D.r.some(x => x.id === 줄.id)) D.r.push(줄); if(Array.isArray(D.ri)) its.forEach(i => { if(!D.ri.some(x => String(x.id) === String(i.id))) D.ri.push(i); });
+    await usend('tr_trash?id=eq.' + t.id, 'DELETE'); return; }
   if(t.tbl === 'workouts'){ const its = 줄._items || [], sets = 줄._sets || []; delete 줄._items; delete 줄._sets;      /* 수업 기록 복원 (2026-11-16 대표 「복구 눌러도 복구가 안 된다」) */
     await ssend('workouts', 'POST', [줄], 'resolution=merge-duplicates');
     if(its.length) await ssend('workout_items', 'POST', its, 'resolution=merge-duplicates');
@@ -7134,7 +7138,9 @@ async function sget(path){
   if(AUTH && Date.now() > (AUTH.exp || 0)) await refreshAuth().catch(() => {});      /* 끝난 토큰이면 먼저 새로 받는다 */
   const r = await 수파fetch(SB_URL+'/rest/v1/'+path, { headers:HD, cache:'no-store' });
   if(!r.ok) throw new Error(path.split('?')[0]+' → '+r.status);
-  return r.json();
+  const j = await r.json();
+  if(Array.isArray(j) && j.length === 1000 && !/[?&](limit|offset)=/.test(path)){ console.warn('1000줄 — 마저 받음', path.split('?')[0]); return 전부받기(path.includes('?') ? path : path + '?select=*'); } /* 12/12 1000줄 잘림 막기(루틴 겹침 · A100) — 한도 없이 읽었는데 딱 1000줄이면 잘린 것 → 나머지를 저절로 마저 받는다. 어떤 표 · 앞으로 생길 표도 */
+  return j;
 }
 async function ssend(path, method, body, pref){ return method === 'GET' ? ssend속(path, method, body, pref) : 쓰기표시(() => ssend속(path, method, body, pref)); }
 async function ssend속(path, method, body, pref){
@@ -13468,6 +13474,10 @@ async function 청소모두(){      /* 오늘 내 청소 남은 것 한 번에 (
   catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); 청소받기(); return; }
   render();
 }
+/* 다시 그려도 보던 자리 그대로 — 그리기 전 스크롤된 칸(창 · 판 · 목록)의 자리를 적고, 그린 뒤 같은 칸에 되돌린다 (12/12 청소 체크) */
+function 스크롤지켜(그림){ const 키 = e => e.id ? '#' + e.id : e.tagName.toLowerCase() + [...e.classList].map(c => '.' + CSS.escape(c)).join('');
+  const 앞 = [...document.querySelectorAll('body *')].filter(e => e.scrollTop > 0).map(e => { const k = 키(e); return [k, [...document.querySelectorAll(k)].indexOf(e), e.scrollTop]; }), 창 = window.scrollY;
+  그림(); 앞.forEach(([k, n, y]) => { const e = document.querySelectorAll(k)[n]; if(e) e.scrollTop = y; }); if(창) window.scrollTo(0, 창); }
 async function 청소체크(id){
   if(진짜ME) return toast('보기 중에는 체크할 수 없어요');
   const 있 = 청소체크of(id, TODAY), x = 할일of(id); if(!x) return;
@@ -13481,7 +13491,7 @@ async function 청소체크(id){
       청소.기록.unshift((o && o[0]) || { id: 'n' + Date.now(), clean_id: id, day: TODAY, staff_id: ME.id, done_at: new Date().toISOString() });
     }
   }catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); 청소받기(); return; }
-  render();
+  스크롤지켜(render);      /* 12/11 대표 「체크하면 맨 위로 올라가 하나씩 다시 내려야 해」 — 보던 자리 그대로 */
 }
 /* 현황판 「청소 누락」 — 어제 하루 · 어떤 체크가 빠졌는지만 */
 const 청소묶음키 = 배 => (배 && 배.당직 ? 'duty:' : '') + ((배 && 배.구역 && 배.구역.id) || 'none');
@@ -23861,6 +23871,7 @@ document.addEventListener('click', async function(ev){
   if(add){
     const vid = add.dataset.add;
     const items = D.ri.filter(x=>x.routine_id===S.rid);
+    if(items.some(x => String(x.variant_id) === String(vid)) && !await 묻기('이미 들어 있는 종목이에요' + String.fromCharCode(10) + '한 번 더 넣을까요?')) return;      /* 12/12 루틴 겹침 */
     try{
       const made = await ssend('routine_items', 'POST',
         [{ routine_id:S.rid, sort:items.length, variant_id:vid, kg:20, reps:10, sets:3, rest:60 }],
