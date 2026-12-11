@@ -6218,7 +6218,217 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 #popbox .sc-pop .btn.ghost,#popbox .sc-pop .btn.sub,#popbox .sc-pop .pq-more{background:#fff !important;border:1.5px solid #c9bba8 !important;color:#5d5249 !important}
 #popbox .sc-pop .btn.main,#popbox .sc-pop .pq-ok,#popbox .sc-pop .sc-lkb{background:#447382 !important;border-color:#447382 !important;color:#fff !important}
 #popbox .sc-pop .sc-sub2{font-size:15px;font-weight:800;color:#1f1813;margin:8px 2px 0}#popbox .sc-pop .sc-sub2 small{color:#837666;font-weight:600}
-</style></head><body>
+</style>
+<style>/* 12/11 대표 「락커 회수에서 만료되고 몇일 지난건지가 가장 중요하게」 — 줄 왼쪽 날 수 딱지 */
+.lk2-d{flex:none;width:62px;height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#447382;color:#fff;line-height:1}
+.lk2-d b{font-size:23px;font-weight:800;letter-spacing:-.5px}.lk2-d small{font-size:13px;font-weight:700;margin-top:4px}
+.lk2-d.over{background:#6f4a2f}.lk2-d.today b{font-size:16px}.lk2-d.none{background:#837666}
+.lk2-ms,.lk2 .lk-memo{margin-left:74px}
+</style>
+
+<style>/* 12/11 당직 바뀐 기록 · 사유 · 두 달 */
+.dt-mo{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dt-mo b{font-size:15px}
+.dt-mobar{flex-basis:100%;order:-1;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #eee4d8}
+.dt-ordh{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.dt-ordh b{font-size:14px}
+.dt-edit{border:0;border-radius:10px;padding:7px 14px;background:#447382;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.dt-ar{width:30px;height:30px;border-radius:10px;border:1.5px solid #d8cbb9;background:#fff;color:#6f4a2f;font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+.dt-ar[disabled]{opacity:.35;cursor:default}
+.dt-dl{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #eee4d8}
+.dt-dl:last-child{border-bottom:0}
+.dt-dl>b{flex:none;width:78px;font-size:13px}
+.dt-dl .was{font-size:13px;color:#837666;text-decoration:line-through}
+.dt-dl .why{display:block;font-size:13px;color:#5d5249;margin-top:2px}
+.dt-dl .sp{flex:1}
+.dt-dl.off>b,.dt-dl.off .nm{color:#837666}
+.dt-lg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#faf6f0;font-size:13px;line-height:1.6}
+.dt-lg+.dt-lg{margin-top:8px}
+.dt-lg .tg{flex:none;margin-top:1px;font-size:13px;font-weight:800;padding:2px 9px;border-radius:8px;background:#6f4a2f;color:#fff}
+.dt-lg .tg.off{background:#fff;color:#6f4a2f;box-shadow:inset 0 0 0 1.5px #6f4a2f}
+.dt-lg .sub3{display:block}
+#dtwhy{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#dtwhy .bx{width:min(400px,92vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 40px -20px rgba(60,40,20,.5);animation:dtw .18s ease-out}
+@keyframes dtw{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#dtwhy b.t{display:block;font-size:15px}
+#dtwhy p{margin:6px 0 10px;font-size:13px;color:#5d5249}
+#dtwhy .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#dtwhy textarea{width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #d8cbb9;border-radius:10px;padding:8px;font:inherit;font-size:13px;background:#fff;color:#1f1813}
+#dtwhy .r{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+#dtwhy .r .btn[disabled]{opacity:.45;pointer-events:none}
+</style>
+
+<style>/* g12d연장 12/11 PT 기간 연장 요청 — 옆 판 줄 · 달력 창 (데스크 팝업 효과 : 브라운 50% + 흐림 3px · 스케일 페이드 .18s) */
+.px-r{padding:12px 14px;border-radius:14px;background:#fff;margin-bottom:8px}
+.px-r .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.px-r .t b{font-size:15px}.px-r .t small{font-size:13px;color:#5d5249;font-weight:600}.px-r .t .sp{flex:1}
+.px-g{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:13px}
+.px-g span{color:#837666;font-weight:700}.px-g em{font-style:normal;color:#1f1813;font-weight:700}.px-g em.pl{color:#447382;font-weight:900}
+.px-a{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.px-tg{flex:none;font-size:13px;font-weight:800;padding:2px 9px;border-radius:8px;background:#fff;color:#5d5249;box-shadow:inset 0 0 0 1.5px #c9bba8}
+.px-tg.ok{background:#447382;color:#fff;box-shadow:none}.px-tg.no{background:#6f4a2f;color:#fff;box-shadow:none}
+.px-nt{margin-top:8px;font-size:13px;color:#5d5249}
+#pxcal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#pxcal .bx{width:min(380px,92vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 40px -20px rgba(60,40,20,.5);animation:pxw .18s ease-out}
+@keyframes pxw{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#pxcal b.t{display:block;font-size:15px}#pxcal p{margin:4px 0 12px;font-size:13px;color:#5d5249}
+#pxcal .q{display:flex;gap:6px;margin-bottom:10px}
+#pxcal .q button{flex:1;border:1.5px solid #c9bba8;background:#fff;color:#5d5249;border-radius:10px;padding:7px 0;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#pxcal .q button.on{border-color:#6f4a2f;background:#6f4a2f;color:#fff}
+#pxcal .h{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}
+#pxcal .h b{font-size:14px}#pxcal .h button{border:0;background:#faf6f0;border-radius:8px;width:32px;height:32px;font-size:15px;font-weight:900;color:#6f4a2f;cursor:pointer}
+#pxcal .c{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+#pxcal .c span{font-size:13px;color:#837666;font-weight:700;padding:4px 0}
+#pxcal .c button{border:0;background:#faf6f0;border-radius:9px;height:36px;font:inherit;font-size:13px;font-weight:700;color:#1f1813;cursor:pointer}
+#pxcal .c button:disabled{background:none;color:#837666;opacity:.45;cursor:default}
+#pxcal .c button.on{background:#447382;color:#fff}
+#pxcal .rs{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:#faf6f0}
+#pxcal .rs b{font-size:14px}#pxcal .rs small{display:block;font-size:13px;color:#5d5249}#pxcal .rs .n{font-size:15px;font-weight:900;color:#447382}
+#pxcal .r{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#pxcal .r .btn[disabled]{opacity:.45;pointer-events:none}
+</style>
+
+<style>/* 12/11 대표 그림 */
+.cvd{margin-top:12px}
+.cvgo{border-color:#447382!important;color:#447382!important}
+.cvd .cvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.cvd .cvl > *{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #e6dccf;background:#fff;border-radius:12px;padding:8px 6px 10px;font:inherit;cursor:pointer;position:relative;min-width:0}
+.cvd .cvl > .on{border-color:#447382;background:#f1f6f7}
+.cvd .im{width:100%;aspect-ratio:1;border-radius:10px;background:#f6f1ea;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cvd .im img{width:100%;height:100%;object-fit:contain}
+.cvd .im span{font-size:13px;font-weight:800;color:#447382;text-align:center}
+.cvd b{font-size:13px;font-weight:800;color:#1f1813}
+.cvd i{position:absolute;top:6px;left:6px;font-style:normal;font-size:13px;font-weight:800;background:#447382;color:#fff;border-radius:999px;padding:2px 8px}
+.cvd .cvb{margin-top:8px;border:1px solid #e6dccf;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;color:#6f4a2f;cursor:pointer}
+.cvd .cvb:disabled{opacity:.5;cursor:default}
+</style>
+<style>/* g12f루틴정리 (12/11) */
+.sx-rt2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.sx-rtv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid #6f4a2f}
+.sx-rtv:hover{background:#faf6f0}
+.sx-rtv .sx-rti{flex:none;width:36px;height:36px;border-radius:10px;background:#f3ece4;display:flex;align-items:center;justify-content:center}
+.sx-rtv .sx-rti svg{width:20px;height:20px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round}
+.sx-rtv .sx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sx-rtv .sx-t b{font-size:15px;font-weight:800;color:#1f1813;white-space:nowrap}
+.sx-rtv .sx-t small{font-size:13px;font-weight:600;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-mk.sx-mk2{height:auto;min-height:64px;flex-direction:column;gap:0;font-size:14px;border-radius:14px}
+.sx-mk.sx-mk2 b{font-size:18px;line-height:1.1}
+.pqrow{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.pqrow>.inp{flex:1;min-width:0;margin:0!important}
+.pqrow.my{margin:2px 0 8px}
+.pselw{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 4px 0 12px;border:1px solid #e2d8ca;border-radius:12px;background:#fff}
+.pselw span{font-size:13px;font-weight:700;color:#837666}
+.psel{border:0;background:transparent;font:inherit;font-size:14px;font-weight:800;color:#1f1813;height:38px;padding:0 6px;cursor:pointer;outline:0}
+/* ③ 루틴 화면 단추 = 새 톤 : 할 일 하나(회원에게 주기 · ＋ 루틴표) 브라운 채움 · 나머지 흰 바탕 + 브라운 테 · 삭제 = 흰 바탕 + 회갈 테 */
+html body :is(.rsv,.rs-top) .btn.gold{background:#6f4a2f!important;color:#fff!important;border:1.5px solid #6f4a2f!important;box-shadow:none!important}
+html body :is(.rsv,.rs-top) .btn.gold:hover{background:#5d3d26!important}
+html body :is(.rsv,.rs-top) :is(.btn.rs-photo,.btn.rs-stauto,.btn.ed){background:#fff!important;color:#6f4a2f!important;border:1.5px solid #6f4a2f!important;box-shadow:none!important;font-weight:700}
+html body :is(.rsv,.rs-top) .btn.rs-photo svg{stroke:#6f4a2f}
+html body .rsv .btn.ghost.wn{background:#fff!important;color:#5d5249!important;border:1.5px solid #cdbfae!important}
+html body .rsv-stadd{border-style:solid!important;border-color:#cdbfae!important;color:#6f4a2f!important}
+/* 표지 마우스 올림 덮개 — 브라운 50% + 흐림 3px · 흰 단추(브라운 글) + 흰 테 단추 */
+html body .rs-cw .rs-hov{background:rgba(111,74,47,.5)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html body .rs-cw .rs-hov button{background:transparent!important;color:#fff!important;border:1.5px solid #fff!important;box-shadow:none!important;font-weight:800}
+html body .rs-cw .rs-hov button:first-child{background:#fff!important;color:#6f4a2f!important;border-color:#fff!important}
+html body .rs-cw .rs-hov button:hover{filter:none;background:rgba(255,255,255,.16)!important}
+html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
+</style>
+<style>/* g12f종목창 */
+#popbox .exw,.pzbox.exw{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;max-height:min(86vh,820px);padding:0}
+.exw .exhd{display:flex;align-items:center;gap:8px;padding:18px 20px 14px;border-bottom:1px solid #efe7dd}
+.exw .exhd b{font-size:17px;font-weight:800;color:#1f1813}
+.exw .exhd small{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exw .exhd b:only-of-type{flex:none}
+.exw .exhd .exx{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #e2d8ca;background:#fff;color:#5d5249;font-size:14px;cursor:pointer}
+.exw .exbd{flex:1;overflow:auto;padding:4px 20px 16px}
+.exw .exl{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:14px;font-weight:800;color:#1f1813}
+.exw .exl span{font-size:13px;font-weight:500;color:#837666}
+.exw .exi{display:block;width:100%;box-sizing:border-box;border:1px solid #e2d8ca;background:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;color:#1f1813;outline:0}
+.exw .exi:focus{border-color:#6f4a2f}
+.exw textarea.exi{resize:vertical;min-height:84px}
+.exw .exps{display:flex;flex-wrap:wrap;gap:6px}
+.exw .exps button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #e2d8ca;background:#fff;color:#5d5249;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.exw .exps button.on{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
+.exw .exms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exw .exm{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#f6f1ea;border:1px solid #e2d8ca}
+.exw .exm img{width:100%;height:100%;object-fit:cover;display:block}
+.exw .exm .exv{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#5d5249}
+.exw .exm em{position:absolute;left:0;right:0;bottom:0;background:rgba(111,74,47,.85);color:#fff;font-size:13px;font-style:normal;font-weight:800;text-align:center;padding:2px 0}
+.exw .exm button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(31,24,19,.7);color:#fff;font-size:12px;cursor:pointer}
+.exw .exup{aspect-ratio:1;border-radius:12px;border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13.5px;font-weight:800;cursor:pointer;text-align:center;padding:4px}
+.exw .exup b{font-size:20px;line-height:1}
+.exw .exup small{font-size:13px;font-weight:600;color:#837666}
+.exw .exft{display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #efe7dd;background:#fff}
+.exw .exdl{height:40px;padding:0 16px;border-radius:10px;border:1.5px solid #cdbfae;background:#fff;color:#5d5249;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.exw .exsv{height:42px;padding:0 26px;border-radius:10px;border:1.5px solid #6f4a2f;background:#6f4a2f;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.exw .exsv:hover{background:#5d3d26}
+/* 종목 카드 덮개 = 루틴표 표지와 같은 꼴 */
+.my-card .my-hov{position:absolute;top:8px;left:8px;right:8px;aspect-ratio:1;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 12%;border-radius:10px;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .15s;pointer-events:none}
+.my-card:hover .my-hov,.my-card:focus-within .my-hov{opacity:1;pointer-events:auto}
+.my-card .my-hov button{min-height:36px;border-radius:10px;border:1.5px solid #fff;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:4px 8px}
+.my-card .my-hov button:first-child{background:#fff;color:#6f4a2f}
+.my-card .my-hov button:hover{background:rgba(255,255,255,.16)}
+.my-card .my-hov button:first-child:hover{background:#faf6f0}
+.my-grid.c8 .my-card .my-hov{top:5px;left:5px;right:5px;padding:0 6%;gap:4px}
+.my-grid.c8 .my-card .my-hov button{min-height:28px;font-size:13px;padding:2px 4px}
+.my-card .my-star{z-index:3}
+@media (hover:none){.my-card .my-hov{opacity:1;pointer-events:auto;background:none;backdrop-filter:none;justify-content:flex-end;padding:0 6% 6%}}
+/* 대표 그림 칸도 같은 톤 */
+.exw .cvd{margin-top:0}
+.exw .cvd>.lbl{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:14px;font-weight:800;color:#1f1813}
+.exw .cvd>.lbl .sub3{font-size:13px;font-weight:500;color:#837666}
+.exw .cvd .cvl>*{border:1.5px solid #e2d8ca!important;border-radius:12px}
+.exw .cvd .cvl>.on{border-color:#6f4a2f!important;background:#fbf6f0!important}
+.exw .cvd .cvl>* i{background:#6f4a2f!important;color:#fff!important}
+.exw .cvd .im span{color:#6f4a2f!important}
+.exw .cvhint,.cvhint{margin-top:8px;padding:10px 12px;border-radius:10px;background:#f6f1ea;font-size:13px;font-weight:600;color:#5d5249}
+.exw .cvb{height:34px;padding:0 12px;border-radius:10px;border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.exw .cvb[disabled]{border-color:#e2d8ca;color:#b3a699;cursor:default}
+</style>
+<style>/* g12f종목창 2단 (12/11 21:50) */
+.exw{position:relative}
+.exw .ex2{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:640px){.exw .ex2{grid-template-columns:1fr}.exw .excv{max-width:200px}}
+.exw .excv{padding-top:14px}
+.exw .excvb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;cursor:pointer}
+.exw div.excvb{cursor:default}
+.exw .excvi{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#f6f1ea;border:1px solid #e2d8ca}
+.exw .excvi img{width:100%;height:100%;object-fit:contain}
+.exw .excvi>span:not(.excvh){font-size:13px;font-weight:700;color:#837666}
+.exw .excvb small{font-size:13px;font-weight:700;color:#5d5249}
+.exw .excvh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .15s}
+.exw .excvh em{font-style:normal;background:#fff;color:#6f4a2f;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800}
+.exw button.excvb:hover .excvh,.exw button.excvb:focus-visible .excvh{opacity:1}
+@media (hover:none){.exw .excvh{opacity:1;background:none;backdrop-filter:none;align-items:flex-end;padding-bottom:8px}}
+.exw .expt{display:flex;align-items:center;justify-content:center;width:70%;aspect-ratio:1;border-radius:50%;color:#fff!important;font-size:15px;font-weight:800}
+.exw .exf .exl:first-child{margin-top:14px}
+.exw textarea.exi{min-height:64px}
+.exw .exms{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.exw .excvl{position:absolute;inset:0;z-index:5;background:rgba(111,74,47,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:exin .18s ease}
+.cvcard{background:#fff;border-radius:20px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px -20px rgba(60,40,20,.5)}
+.pzbox.exw>.cvcard{width:100%;box-shadow:none}
+.cvcard .exbd{flex:none!important;overflow:auto;padding:0 20px 16px}
+@keyframes exin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.cvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:14px}
+.cvt{position:relative}
+.cvt>button:first-child{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:8px 8px 10px;border:1.5px solid #e2d8ca;border-radius:14px;background:#fff;cursor:pointer;position:relative}
+.cvt.on>button:first-child{border-color:#6f4a2f;background:#fbf6f0}
+.cvt .im{width:100%;aspect-ratio:1;border-radius:10px;background:#f6f1ea;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cvt .im img{width:100%;height:100%;object-fit:contain}
+.cvt .im>span:not(.expt){font-size:13px;font-weight:700;color:#837666}
+.cvt b{font-size:13.5px;font-weight:800;color:#1f1813}
+.cvt i{position:absolute;top:8px;left:8px;z-index:1;font-style:normal;background:#6f4a2f;color:#fff;border-radius:999px;padding:2px 8px;font-size:13px;font-weight:800}
+.cvt .cvdx{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(31,24,19,.75);color:#fff;font-size:13px;cursor:pointer;opacity:0;transition:opacity .12s}
+.cvt:hover .cvdx,.cvt .cvdx:focus-visible{opacity:1}
+@media (hover:none){.cvt .cvdx{opacity:1}}
+.cvsm{font-size:13px;font-weight:600;color:#837666}
+.exw .exft .exsv{white-space:nowrap;flex:none}
+.exw .cvsm{min-width:0}
+.exw .cvaddb{display:inline-flex;align-items:center;cursor:pointer}
+.exw .exsv[disabled]{background:#e2d8ca;border-color:#e2d8ca;color:#fff;cursor:default}
+.cvt .expt{width:70%}
+</style>
+</head><body>
 
 <div class="tx-login" id="txlogin">
   <div class="tx-lbox" id="txlnew"></div>
@@ -6360,7 +6570,7 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 
 <script>
 "use strict";
-const BUILD = '740';
+const BUILD = '741';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7242,9 +7452,9 @@ const 부위번 = e => /힙|엉덩이|글루트|둔근|브릿지|킥백/.test(e.
 const 그림칸 = id => '<span class="pkim"><img src="' + 앱터 + 'img/ex/' + encodeURIComponent(id) + '.png" alt="" loading="lazy"></span>';
 let 근그림있음 = new Set();      /* 칠한 근육 그림(상반신 · 하반신) — 받은 그림 · 트레이너 사진이 없을 때 (2026-10-26 대표 결정 img) */
 try{ fetch(앱터 + 'img/ex_mus/목록.json?v=' + BUILD).then(r => r.ok ? r.json() : []).then(a => { 근그림있음 = new Set(Array.isArray(a) ? a : []); }).catch(() => {}); }catch(e){}
-const 카드그림 = e => { if(그림있음.has(e.id)) return 그림칸(e.id);
+const 카드그림 = e => { const 대 = 대표주소D(e); if(대 && 대.img) return '<span class="pkim"><img src="' + esc(대.img) + '" alt="" loading="lazy"></span>'; if(!(대 && 대.part) && 그림있음.has(e.id)) return 그림칸(e.id);
   const 사 = (e.media || []).find(z => z && z.kind !== 'video' && z.path), u = 사 ? media(사.path) : '';
-  if(u) return '<span class="pkim"><img src="' + esc(u) + '" alt="" loading="lazy"></span>';
+  if(u && !((대표주소D(e) || {}).part)) return '<span class="pkim"><img src="' + esc(u) + '" alt="" loading="lazy"></span>';
   if(근그림있음.has(e.id)) return '<span class="pkim"><img src="' + 앱터 + 'img/ex_mus/' + encodeURIComponent(e.id) + '.webp" alt="" loading="lazy"></span>';
   return 부위번(e) != null ? '<span class="pkim ph"><span class="pti p' + 부위번(e) + '"><i></i></span></span>' : '<span class="pkim ph">' + 사람그림 + '</span>'; };
 const 스트그림 = x => { const id = String(x.v || '').split(':')[0], e = id && (D.ex || []).find(z => z.id === id), m = e && (e.media || []).slice(-1)[0];      /* 올린 사진 · 영상이 먼저 (2026-11-05 22:18 대표 「스트레칭 썸네일 사진이나 영상으로 · 누르면 바로 업로드」) */
@@ -8741,7 +8951,7 @@ function 체중곡선(logs, gw, ds){
 let 입력자료 = null, 입력받는중 = false;
 const 상담항 = [['birth'], ['height'], ['sex'], ['job'], ['jobenv'], ['shift'], ['route'], ['exprs', 'expr'], ['stress'], ['stressLv'], ['relief'], ['act'], ['sleepH'], ['cond', 'hist', 'histEtc', 'histNo'], ['time', 'timeTxt'], ['meals'], ['goals', 'needs']];
 async function 입력자료받기(){ if(입력자료 || 입력받는중) return; 입력받는중 = true;
-  try{ const g = await Promise.all([sget('plans?select=member_id,data&limit=5000'), sget('intake?select=member_id,data&limit=5000').catch(() => []), sget('body_logs?select=member_id&limit=20000'), sget('body_rounds?select=member_id&limit=20000').catch(() => []), sget('body_checks?select=member_id&limit=5000').catch(() => [])]);
+  try{ const g = await Promise.all([sget('plans?select=member_id,data&limit=5000'), sget('intake?select=member_id,data&limit=5000').catch(() => []), 전부받기('body_logs?select=member_id&order=id'), sget('body_rounds?select=member_id&limit=20000').catch(() => []), sget('body_checks?select=member_id&limit=5000').catch(() => [])]);
     const 판 = {}, 줄 = id => 판[id] || (판[id] = { pl: {}, ik: {}, bl: 0, br: 0 });
     g[0].forEach(x => { const a = x.data || {}; 줄(x.member_id).pl = { to: a.to, wgoal: a.wgoal, mp: a.mp ? 1 : 0 }; }); g[1].forEach(x => { 줄(x.member_id).ik = x.data || {}; });
     g[2].forEach(x => { 줄(x.member_id).bl++; }); g[3].concat(g[4]).forEach(x => { 줄(x.member_id).br++; }); 입력자료 = 판;
@@ -9114,9 +9324,11 @@ function 루틴표표지(s, 큰){ const c = s.cover || {}, u = 표지주소(c);
 let 종목그림있음 = new Set();
 try{ fetch(앱터 + 'img/ex/목록.json?v=' + BUILD).then(r => r.ok ? r.json() : []).then(a => { 종목그림있음 = new Set(Array.isArray(a) ? a : []); if(종목그림있음.size && S.view === 'rtmake') render(); }).catch(() => {}); }catch(e){}
 function 종목그림(vid){ const v = vaOf(vid), e = v ? exOf(v.ex_id) : null, m = ((v && v.media) || []).concat((e && e.media) || []).find(z => z && z.path && z.kind !== 'video');
-  if(e && 종목그림있음.has(e.id)) return '<span class="rsi"><img src="' + 앱터 + 'img/ex/' + encodeURIComponent(e.id) + '.png?v=' + BUILD + '" alt="" loading="lazy"></span>';
-  if(m) return '<span class="rsi"><img src="' + esc(media(m.path)) + '" alt="" loading="lazy"></span>';
-  const 묶 = 해부묶음(e); if(!묶.length) return '<span class="rsi none" style="--pc:' + (부위색D[(e && e.part) || ''] || '#9a938a') + '"><em>' + esc((e && e.part) || '') + '</em></span>';
+  const 대 = 대표주소D(e); if(대 && 대.img) return '<span class="rsi"><img src="' + esc(대.img) + '" alt="" loading="lazy"></span>';
+  if(e && !(대 && 대.part) && 종목그림있음.has(e.id)) return '<span class="rsi"><img src="' + 앱터 + 'img/ex/' + encodeURIComponent(e.id) + '.png?v=' + BUILD + '" alt="" loading="lazy"></span>';
+  if(m && !(대 && 대.part)) return '<span class="rsi"><img src="' + esc(media(m.path)) + '" alt="" loading="lazy"></span>';
+  return 해부그림칸(e); }
+function 해부그림칸(e){ const 묶 = 해부묶음(e); if(!묶.length) return '<span class="rsi none" style="--pc:' + (부위색D[(e && e.part) || ''] || '#9a938a') + '"><em>' + esc((e && e.part) || '') + '</em></span>';
   setTimeout(해부칠하기, 0);
   return '<span class="rsi anat" title="' + esc(묶.join(' · ')) + '"><canvas data-anat="' + esc(묶.join(',')) + '"></canvas><span class="rsi-dot">' + 묶.map(g => '<i style="background:' + 해부색[g] + '"></i>').join('') + '</span></span>'; }
 /* ══ 해부 그림 ══ 회원 앱 2.5D 몸(img/body3 · 앞 000 · 뒤 180)과 같은 그림 · 같은 칸(근칸) — 칸을 9묶음으로 묶어 묶음마다 고유 색 (2026-10-27 대표)
@@ -9270,8 +9482,7 @@ function 종목픽판(){ const p = 종목픽; if(!p) return; const r = (D.r || [
   const 발 = '<div class="pk-foot"><span class="lb">이번에 추가 <b>' + 새.length + '</b></span><div class="pk-chips">' + (새.length ? 새.map(x => '<span class="pk-chip">' + esc(vaName(x.variant_id) || '종목') + '<button data-act="tx:rspkun" data-k="' + esc(x.id) + '" title="이 종목 삭제">✕</button></span>').join('') : '<span class="sub3">그림을 누르면 루틴 ' + 번 + ' 끝에 바로 들어가요</span>') + '</div><button class="btn gold sm" data-act="tx:rspkdone">완료</button></div>';
   판열기('루틴 ' + 번 + (이름 ? ' · ' + esc(이름) : '') + ' — 종목 추가',
     '<div class="pk-where"><i></i><b>루틴 ' + 번 + (이름 ? ' · ' + esc(이름) : '') + '</b><span>끝에 넣는 중 · 지금 ' + 지금 + '개</span></div>'
-    + '<input class="inp" id="rspkq" type="search" value="' + esc(p.q || '') + '" placeholder="전체 종목 검색 — 스쿼트 · 레그컬 · 덤벨" autocomplete="off" style="margin-bottom:8px">'
-    + '<div class="chips rsv-chips">' + 칩.map(c => '<button class="chip' + (!p.q && c === 부 ? ' on' : '') + '" data-act="tx:rspkp" data-k="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>'
+    + '<div class="pqrow"><input class="inp" id="rspkq" type="search" value="' + esc(p.q || '') + '" placeholder="전체 종목 검색 — 스쿼트 · 레그컬 · 덤벨" autocomplete="off">' + '<label class="pselw"><span>부위</span><select class="psel" data-pact="tx:rspkp">' + 칩.map(c => '<option' + (c === (p.q ? '' : 부) ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' + '</div>'
     + 내보기단추()
     + '<div class="pkg2 rsv-pk c' + esc(내보기.칸) + '" id="rspkg">' + 다.map(e => { const 보 = p.q ? 찾음(exKey(e), 검색키(p.q)) : 칩맞음(부, 종목표(e)), n = (D.va || []).filter(v => v.ex_id === e.id).length;
         return '<button class="pkc2' + (든.has(e.id) ? ' on' : '') + '" data-act="tx:rspk" data-k="' + esc(e.id) + '" data-pk="' + esc(exKey(e)) + '" data-pp="' + esc(종목표(e).join('|')) + '" style="' + (보 ? '' : 'display:none') + '">' + 종목그림(첫벌(e).id) + '<span class="my-star' + (별.has(e.id) ? ' on' : '') + '" data-act="tx:myfav" data-k="' + esc(e.id) + '" title="즐겨찾기">★</span>'
@@ -9787,17 +9998,20 @@ const 칸그림 = k => { const n = Math.min(+k || 4, 4), w = 14 / n; return '<sv
 const 내보기단추 = () => '<div class="my-opts"><div class="my-g sort"><span>순서</span><div class="mn-chips">' + 내보기순.map(([k, 말]) => '<button class="' + (내보기.순 === k ? 'on' : '') + '" data-act="tx:mysort" data-k="' + k + '">' + 말 + '</button>').join('') + '</div></div><div class="my-g view"><span>보기</span><div class="mn-chips">' + 내보기칸.map(([k, 말]) => '<button class="' + (내보기.칸 === k ? 'on' : '') + '" data-act="tx:mycols" data-k="' + k + '">' + 칸그림(k) + 말 + '</button>').join('') + '</div></div></div>';
 function v내종목(){ const 나 = 나이름(), 칩들 = 내종목칩(), 부 = 내종목부(), 글 = S.myQ || '', q = 검색키(글), 별 = 내별들();
   const W = 고를종목().filter(e => 첫벌(e)).sort(내종목순()), T = 추가동작();
-  const 단추 = e => 종목고침(e) ? '<button class="btn ed sm" data-act="exedit" data-v2="' + esc(e.id) + '">수정</button>' : !e.owner ? '<button class="btn ed sm" data-act="tx:exreqf" data-k="' + esc(e.id) + '">수정 요청</button>' : '<span class="sub3">보기만</span>';
+  const 단추0 = e => 종목고침(e) ? '<button class="btn ed sm" data-act="exedit" data-v2="' + esc(e.id) + '">수정</button>' : !e.owner ? '<button class="btn ed sm" data-act="tx:exreqf" data-k="' + esc(e.id) + '">수정 요청</button>' : '<span class="sub3">보기만</span>';
+  const 그림고침 = e => 종목고침(e) || (!e.owner && 종목급());      /* g12f종목창 카드 = 그림에 마우스 → 두 단추 */
+  const 단추 = e => 종목고침(e) ? '' : 단추0(e);
+  const 덮개 = e => (그림고침(e) || 종목고침(e)) ? '<span class="my-hov">' + (그림고침(e) ? '<button data-act="tx:cvopen" data-k="' + esc(e.id) + '">대표 그림 바꾸기</button>' : '') + (종목고침(e) ? '<button data-act="exedit" data-v2="' + esc(e.id) + '">종목 정보 수정</button>' : '') + '</span>' : '';      /* 12/11 관리자 = 카드에서 바로 대표 그림 */
   const 칸 = (그림칸, 이름, 작은, 누가, 수정, 덧, 보, 키) => '<div class="my-card" data-myk="' + esc(키) + '"' + 덧 + (보 ? '' : ' style="display:none"') + '>' + 그림칸 + '<b>' + esc(이름) + '</b><small>' + esc([작은, 누가 === 나 ? '' : 누가 + 'T'].filter(Boolean).join(' · ')) + '</small>' + 수정 + '</div>';
   const 키of = e => exKey(e) + '|' + 검색키(e.owner || '센터');      /* 별칭 · 소리까지 (2026-11-02) */
   const 보임 = e => q ? 찾음(키of(e), q) : 내종목보임(부, 종목표(e), !!e.owner, e.owner === 나);
-  const 카드 = e => 칸(종목그림(첫벌(e).id) + '<button class="my-star' + (별.has(e.id) ? ' on' : '') + '" data-act="tx:myfav" data-k="' + esc(e.id) + '" title="즐겨찾기">★</button>', e.name || '', [e.part, e.equip].filter(Boolean).join(' · '), e.owner || '센터', 단추(e), ' data-myp="' + esc(종목표(e).join('|')) + '" data-myo="' + (e.owner ? 1 : 0) + '" data-mym="' + (e.owner === 나 ? 1 : 0) + '"', 보임(e), 키of(e));
+  const 카드 = e => 칸(종목그림(첫벌(e).id) + '<button class="my-star' + (별.has(e.id) ? ' on' : '') + '" data-act="tx:myfav" data-k="' + esc(e.id) + '" title="즐겨찾기">★</button>' + 덮개(e), e.name || '', [e.part, e.equip].filter(Boolean).join(' · '), e.owner || '센터', 단추(e), ' data-myp="' + esc(종목표(e).join('|')) + '" data-myo="' + (e.owner ? 1 : 0) + '" data-mym="' + (e.owner === 나 ? 1 : 0) + '"', 보임(e), 키of(e));
   const 판 = xs => '<div class="my-grid c' + esc(내보기.칸) + '">' + xs.map(카드).join('') + '</div>', 수 = W.filter(보임).length;
   const 묶음 = 내보기.순 === '기구' ? [...new Set(W.map(e => e.equip || '기타'))].map(k => { const xs = W.filter(e => (e.equip || '기타') === k), n = xs.filter(보임).length; return '<div class="my-grp"' + (n ? '' : ' style="display:none"') + '><div class="lbl">' + esc(k) + ' <span class="my-n">' + n + '개</span></div>' + 판(xs) + '</div>'; }).join('') : '<div class="my-grp">' + 판(W) + '</div>';
   const T보임 = x => !q || 검색키((x.name || '') + (x.time || '') + (x.trainer || '')).includes(q), T수 = T.filter(T보임).length;
   return '<div class="rs-top"><label class="rl-srch my-srch"><span>⌕</span><input id="myq" type="search" placeholder="전체 종목 검색" autocomplete="off" value="' + esc(글) + '"></label><span class="sp" style="flex:1"></span>'
     + '<span class="dadd"><button class="btn gold sm" data-act="tx:myadd">＋ 직접 추가 ▾</button><span class="dadd-m"><button data-act="exnew">웨이트 종목<small>기구 · 바벨 · 덤벨 운동</small></button><button data-act="pinew">스트레칭 동작<small>몇 초 · 몇 번 하는 동작</small></button></span></span></div>'
-    + '<div class="mn-chips" style="margin:2px 0 8px">' + 칩들.map(k => '<button class="' + (부 === k ? 'on' : '') + '" data-act="tx:mypart" data-k="' + esc(k) + '">' + esc(k) + '</button>').join('') + '</div>'
+    + '<div class="pqrow my">' + '<label class="pselw"><span>부위</span><select class="psel" data-pact="tx:mypart">' + 칩들.map(c => '<option' + (c === 부 ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' + '</div>'
     + 내보기단추()
     + '<div class="lbl"><span id="mylbl">' + esc(내종목머리(부, q, 수)) + '</span>' + (부 === '직접 추가' ? '<span class="my-seg"><button class="' + (S.myMine ? '' : 'on') + '" data-act="tx:mymine" data-k="">모두</button><button class="' + (S.myMine ? 'on' : '') + '" data-act="tx:mymine" data-k="1">내 것만</button></span>' : '') + '</div>' + 묶음
     + (부 === '직접 추가' && !q ? (xs => xs.length ? '<div class="lbl" style="margin-top:18px">합친 종목 <span class="my-n">' + xs.length + '개</span></div><div class="jbdone">' + xs.map(e => '<span><b>' + esc(e.name || '') + '</b> → ' + esc(붙은곳(e).name || '') + 와과(붙은곳(e).name) + ' 합침</span>').join('') + '</div>' : '')((D.ex || []).filter(e => 붙은곳(e) && (!S.myMine || e.owner === 나))) : '')
@@ -9905,20 +10119,36 @@ function 종목창(){
 }
 /* ══ 내 운동 종목 ══ 사전에 없는 운동을 트레이너가 만들어 루틴에 넣는다 (2026-10-07 대표 · 회원앱과 같은 칸 exercises.owner · media) */
 let EXN = null;
-function 운동종목창(){
-  return '<div class="pzbox" style="width:min(560px,100%)">'
-    + '<div class="pzhd"><b>' + (EXN.새 ? '새 종목 만들기' : '종목 수정') + '</b><button class="btn ghost sm" data-act="exclose">닫기</button></div>'
-    + '<div class="pzbody" style="grid-template-columns:1fr"><div class="pzcol">'
-      + '<div class="lbl">종목 이름</div><input class="inp" id="exnn" maxlength="24" value="' + esc(EXN.name) + '" placeholder="예) 밴드 팔로프 워킹">'
-      + '<div class="lbl" style="margin-top:10px">부위</div><div class="pzmem">' + PARTS.filter(p => p !== '전체').map(p => '<button class="chip' + (EXN.part===p?' on':'') + '" data-act="exnp" data-v2="' + p + '">' + p + '</button>').join('') + '</div>'
-      + '<div class="lbl" style="margin-top:10px">기구 (없으면 비워 두세요)</div><input class="inp" id="exne" maxlength="12" value="' + esc(EXN.equip) + '" placeholder="예) 케이블 · 덤벨 · 맨몸">'
-      + '<div class="lbl" style="margin-top:10px">설명</div><textarea class="inp" id="exnd" rows="3" maxlength="300" placeholder="예) 골반은 정면에 두고 몸통만 돌립니다">' + esc(EXN.descr) + '</textarea>'
-      + (EXN.media.length ? '<div class="pzmem" style="margin-top:8px">' + EXN.media.map((m, i) => '<button class="chip" data-act="exmrm" data-i="' + i + '">' + (m.kind==='video' ? '영상' : '사진') + ' ' + (i+1) + ' ✕</button>').join('') + '</div>' : '')
-      + '<div class="lbl" style="margin-top:12px">시범 사진 · 영상 추가</div>'
-      + '<input type="file" id="exnfile" accept="image/*,video/*" multiple style="font-size:13px;color:var(--sub)">'
-    + '</div></div>'
-    + '<div class="pzft">' + (EXN.새 ? '' : '<button class="btn ghost sm" data-act="exdel" style="color:var(--warn)">이 종목 삭제</button>')
-      + '<span style="flex:1"></span><button class="btn gold" data-act="exsave">저장</button></div></div>';
+/* 12/11 22:16 대표 「확정」 — 대표 그림 = exercises.cover('' 기본 · part 부위 · up:<id>) · 올린 그림 = exercises.cover_ups [{id, path}] (154단계 SQL) */
+const 대표행 = id => (D.ex || []).find(z => z.id === id) || {};
+function 대표주소D(e){ if(!e) return null; const k = e.cover || ''; if(k === 'part') return { part:true };
+  if(k.indexOf('up:') === 0){ const u = (e.cover_ups || []).find(z => z && 'up:' + z.id === k); if(u && u.path) return { img: media(u.path) }; } return null; }
+async function 대표저장D(id, 값){ await ssend('exercises?id=eq.' + encodeURIComponent(id), 'PATCH', 값, 'return=minimal'); Object.assign(대표행(id), 값); }
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-act="tx:cvpick"],[data-act="tx:cvopen"]'); if(!b) return; ev.preventDefault(); ev.stopImmediatePropagation();
+  if(b.dataset.act === 'tx:cvopen'){ const e = D.ex.find(z => z.id === b.dataset.k); if(!e) return; EXN = { id:e.id, name:e.name || '', part:e.part || '기타', media:(e.media || []).slice(), 그림만:true }; 세트창(); return; }
+  대표그림고름(b.dataset.k || ''); }, true);
+function 운동종목창(){      /* g12f종목창 (12/11 21:50 대표) 2단 · 왼쪽 = 지금 대표 그림 하나(올리면 「대표 그림 변경」) · 오른쪽 = 칸 · 아래 = 운동 설명 사진 · 영상 */
+  if(EXN && EXN.그림만) return '<div class="pzbox exw" style="width:min(520px,100%)">' + 대표고르기(EXN, true) + '</div>';
+  const 칸이름 = (t, 덧) => '<div class="exl">' + t + (덧 ? '<span>' + 덧 + '</span>' : '') + '</div>';
+  const 작은 = (m, i) => '<span class="exm">' + (m.kind === 'video' ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(media(m.path)) + '" alt="">') + '<button data-act="exmrm" data-i="' + i + '" aria-label="빼기">✕</button></span>';
+  return '<div class="pzbox exw" style="width:min(760px,100%)">'
+    + '<div class="exhd"><b>' + (EXN.새 ? '새 종목' : '종목 정보 수정') + '</b><button class="exx" data-act="exclose" aria-label="닫기">✕</button></div>'
+    + '<div class="exbd"><div class="ex2">'
+      + '<div class="excv">' + (EXN.새 ? '<div class="excvb"><span class="excvi">' + 지금그림(EXN) + '</span><small>저장한 뒤 바꿀 수 있어요</small></div>'
+          : '<button class="excvb" data-act="tx:cvlayer"><span class="excvi">' + 지금그림(EXN) + '<span class="excvh"><em>대표 그림 바꾸기</em></span></span><small>대표 그림</small></button>') + '</div>'
+      + '<div class="exf">'
+        + 칸이름('이름') + '<input class="exi" id="exnn" maxlength="24" value="' + esc(EXN.name) + '" placeholder="예) 밴드 팔로프 워킹">'
+        + 칸이름('부위') + '<div class="exps">' + PARTS.filter(p => p !== '전체').map(p => '<button class="' + (EXN.part === p ? 'on' : '') + '" data-act="exnp" data-v2="' + p + '">' + p + '</button>').join('') + '</div>'
+        + 칸이름('기구', '없으면 비워 두세요') + '<input class="exi" id="exne" maxlength="12" value="' + esc(EXN.equip) + '" placeholder="예) 케이블 · 덤벨 · 맨몸">'
+        + 칸이름('설명') + '<textarea class="exi" id="exnd" rows="2" maxlength="300" placeholder="예) 골반은 정면에 두고 몸통만 돌립니다">' + esc(EXN.descr) + '</textarea>'
+      + '</div></div>'
+      + 칸이름('운동 설명 사진 · 영상', '회원 앱 운동 설명 탭에 나와요')
+      + '<div class="exms">' + EXN.media.map(작은).join('') + (EXN.올릴 || []).map((o, i) => '<span class="exm nw">' + (o.v ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(o.url) + '" alt="">') + '<button data-act="tx:exupx" data-i="' + i + '" aria-label="빼기">✕</button><em>저장 전</em></span>').join('')
+        + '<label class="exup"><b>＋</b>올리기<small id="exnfn"></small><input type="file" id="exnfile" accept="image/*,video/*" multiple hidden></label></div>'
+    + '</div>'
+    + (EXN.cv열림 ? '<div class="excvl">' + 대표고르기(EXN, false) + '</div>' : '')
+    + '<div class="exft">' + (EXN.새 ? '' : '<button class="exdl" data-act="exdel">삭제</button>')
+      + '<span style="flex:1"></span><button class="exsv" data-act="exsave">저장</button></div></div>';
 }
 function 팝업다시(){ const b = document.getElementById('popbox'); if(b && b.querySelector('#exq')) popOpen(popPick()); }
 async function 운동종목손잡이(a, act){
@@ -9935,7 +10165,7 @@ async function 운동종목손잡이(a, act){
   if(a==='exsave'){ if(!EXN.name){ toast('종목 이름을 입력해 주세요'); return true; }
     const 같은 = n => String(n||'').replace(/\s/g,'');
     if(D.ex.some(e => e.id !== EXN.id && 같은(e.name) === 같은(EXN.name))){ toast('같은 이름의 종목이 이미 있어요 — 검색하면 나와요'); return true; }
-    const fs = Array.from((document.getElementById('exnfile').files)||[]), media = EXN.media.slice();
+    const fs = (EXN.올릴 || []).map(o => o.f), media = EXN.media.slice();      /* g12f종목창 저장 전 목록 */
     try{ for(let i=0;i<fs.length;i++){ const f = fs[i], 영상 = /^video\//.test(f.type);
         if(!영상 && !/^image\//.test(f.type)) continue;
         if(영상 && f.size > 60*1024*1024){ toast('영상은 60MB 까지 올릴 수 있어요'); return true; }
@@ -12222,7 +12452,7 @@ async function 누락받기(){
   if(!ME || 누락.없음 || !누락켬 || !회원보임()) return;      /* FC 등 회원을 못 보는 등급은 안 부름 (2026-11-18 22:36 중앙 · 보안 점검 B7 — FC 김다솜 lessons 거절 160번+) */
   try{ const d = await crm('lessons', 누락시작 ? { 부터:누락시작 } : { 전체:true }); 누락.줄 = d['수업'] || []; 누락.왜 = ''; 누락.범위 = d['범위'] || null;
     /* 앱 기록 날짜는 전부(가벼운 두 칸) — D.w 는 최근 600개뿐이라 오래된 수업이 「기록 없음」으로 잘못 뜬다 */
-    try{ 누락.날 = await sget('workouts?select=member_id,on_date&on_date=gte.' + (누락시작 || '2026-06-01') + '&order=on_date.desc&limit=100000'); }catch(e){ 누락.날 = null; }
+    try{ 누락.날 = await 전부받기('workouts?select=member_id,on_date&on_date=gte.' + (누락시작 || '2026-06-01') + '&order=on_date.desc,id'); }catch(e){ 누락.날 = null; }
     await 닫음받기(); 누락.때 = Date.now(); }
   catch(e){ if(/\(404\)|권한이 없어요/.test((e && e.message) || '')) 누락.없음 = true; 누락.왜 = (e && e.message) || ''; 누락.때 = Date.now(); console.warn('수업 명단 못 받음 —', 누락.왜); return; }      /* 실패해도 10분 쉼 — 1분마다 다시 부르던 것 (11/18) */
   if(S.view === 'home' || S.view === 'check') render();
@@ -13132,11 +13362,11 @@ function 당직순서판(){ const 관 = 할수('leaveok'), ord = 순서편 || �
   const 다가올 = Object.keys(공휴일기본).filter(k => k >= TODAY && k.slice(0, 4) <= String(+올해 + 1)).map(k => ({ d:k, n:공휴일기본[k], 갈:'공휴일' }))
     .concat((c.hol || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'더한 공휴일' }, x)), (c.off || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'센터 휴무' }, x))).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 10);
   const t = new Date(TODAY); t.setDate(1); t.setMonth(t.getMonth() + 달력달); const y = t.getFullYear(), m = t.getMonth(), 빈 = 당직채울것(y, m).length;
-  판열기('당직 순서표', '<div class="sub3" style="margin-bottom:8px">토 · 일 · 공휴일 하루 한 명 · 둘째 · 넷째 일요일 · 센터 휴무일은 쉼<br>다음 달은 20일부터 순서대로 들어가요</div>'
-    + '<ol class="dt-ord">' + ord.map((id, i) => '<li><b>' + (i + 1) + '</b>' + 이름딱지(id) + (관 ? '<span class="sp"></span>' + (i ? '<button class="x" data-act="tx:dtup" data-k="' + i + '" title="위로">▲</button>' : '') + '<button class="x" data-act="tx:dtrm" data-k="' + i + '" title="순서에서 삭제">✕</button>' : '') + '</li>').join('') + '</ol>'
-    + (관 ? (남.length ? '<div class="dt-add"><span class="sub3">순서에 추가</span>' + 남.map(p => '<button class="tx-pchip" data-act="tx:dtadd" data-k="' + esc(p.id) + '">' + 이름딱지(p.id) + '</button>').join('') + '</div>' : '')
+  판열기('당직 순서표', '<div class="sub3" style="margin-bottom:8px">토 · 일 · 공휴일 하루 한 명 · 둘째 · 넷째 일요일 · 센터 휴무일은 쉼<br>두 달 치가 미리 들어가 있어요 · 바꾸거나 빼면 사유가 남아요</div>' + '<div class="dt-ordh"><b>당직 순서</b>' + (관 && !순서편 ? '<button class="dt-edit" data-act="tx:dtedit">순서 수정</button>' : '') + '</div>'
+    + '<ol class="dt-ord">' + ord.map((id, i) => '<li><b>' + (i + 1) + '</b>' + 이름딱지(id) + (관 && 순서편 ? '<span class="sp"></span>' + (i ? '<button class="x" data-act="tx:dtup" data-k="' + i + '" title="위로">▲</button>' : '') + '<button class="x" data-act="tx:dtrm" data-k="' + i + '" title="순서에서 삭제">✕</button>' : '') + '</li>').join('') + '</ol>'
+    + (관 ? (순서편 && 남.length ? '<div class="dt-add"><span class="sub3">순서에 추가</span>' + 남.map(p => '<button class="tx-pchip" data-act="tx:dtadd" data-k="' + esc(p.id) + '">' + 이름딱지(p.id) + '</button>').join('') + '</div>' : '')
         + (순서편 ? '<div class="cmacts"><button class="btn ghost sm" data-act="tx:dtcancel">취소</button><button class="btn gold sm" data-act="tx:dtsave">순서 저장</button></div>' : '')
-        + '<div class="lbl" style="margin-top:14px">' + (m + 1) + '월 당직</div><div class="dt-fill">' + (빈 ? '<button class="btn gold sm" data-act="tx:dtfill">빈 날 ' + 빈 + '일 순서대로 채우기</button>' : '<span class="sub3">빈 당직 날이 없어요</span>') + '</div>' : '')
+        + '' : '') + 당직달줄(관)
     + '<div class="lbl" style="margin-top:14px">다가오는 공휴일 · 휴무일</div><div class="dt-hol">' + 다가올.map(x => '<div><b>' + esc(날짜한글(x.d)) + '</b> ' + esc(x.n || '') + ' <span class="sub3">' + x.갈 + '</span>'
         + (관 && x.갈 !== '공휴일' ? '<button class="x" data-act="tx:dthrm" data-k="' + esc(x.d) + '" data-v2="' + (x.갈 === '센터 휴무' ? 'off' : 'hol') + '" title="삭제">✕</button>' : '') + '</div>').join('') + '</div>'
     + (관 ? '<div class="dt-new"><input type="date" id="dtd" class="inp"><input id="dtn" class="inp" maxlength="20" placeholder="이름 — 예) 추석 휴무 · 임시 공휴일"><button class="btn ghost sm" data-act="tx:dthadd" data-v2="off">센터 휴무일 추가</button><button class="btn ghost sm" data-act="tx:dthadd" data-v2="hol">공휴일 추가</button></div>' : '')); }
@@ -13165,9 +13395,9 @@ function 당직교체칸(r){ const 나 = ME && ME.id, 관 = 당직승인가능()
 async function 당직교체승인(x, 승인){ const 교 = (x.extra || {}).교체 || {}, 당 = (W.leave || []).find(r => r.id === 교.duty), 둘 = 교.duty2 ? (W.leave || []).find(r => r.id === 교.duty2) : null;
   if(승인 && (!당 || (교.duty2 && !둘))){ toast('교체할 당직을 찾지 못했어요'); return; }
   const 말 = 교.duty2 ? 날짜한글(당 ? 당.day : x.day) + ' ' + 당직이름(교.a) + ' ↔ ' + 날짜한글(둘 ? 둘.day : '') + ' ' + 당직이름(교.b) : 날짜한글(x.day) + ' 당직을 ' + 당직이름(교.to) + ' 선생님으로';
-  if(!await 묻기(승인 ? 말 + ' 교체할까요?' : '이 교체 신청을 반려할까요?' + String.fromCharCode(10) + 말)) return;
+  let 답 = null; if(승인){ 답 = await 사유묻기(말 + ' 교체할까요?', '사유를 남겨야 바뀌어요', '교체'); if(!답) return; } else if(!await 묻기('이 교체 신청을 반려할까요?' + String.fromCharCode(10) + 말)) return;      /* 12/11 바꾸면 사유 꼭 */
   const 바꿈 = async (줄, 새, 맞) => { const ex = Object.assign({}, 줄.extra || {}); if(!ex.순번) ex.순번 = 줄.staff_id;
-    ex.이력 = (ex.이력 || []).concat([{ from:당직이름(줄.staff_id), to:당직이름(새), 맞, 신청:당직이름(x.staff_id), 승인:나이름(), at:new Date().toISOString() }]);
+    ex.이력 = (ex.이력 || []).concat([{ from:당직이름(줄.staff_id), to:당직이름(새), 맞, 사유:(답 || {}).사유 || '', 글:(답 || {}).글 || '', 신청:당직이름(x.staff_id), 승인:나이름(), at:new Date().toISOString() }]);
     await usend('tr_leave?id=eq.' + encodeURIComponent(줄.id), 'PATCH', { staff_id:새, extra:ex }); Object.assign(줄, { staff_id:새, extra:ex }); };
   try{ if(승인){ if(둘){ const a = 당.staff_id, b = 둘.staff_id; await 바꿈(당, b, 날짜한글(둘.day) + '과 맞바꿈'); await 바꿈(둘, a, 날짜한글(당.day) + '과 맞바꿈'); } else await 바꿈(당, 교.to, ''); }
     await usend('tr_leave?id=eq.' + encodeURIComponent(x.id), 'PATCH', { status: 승인 ? 'ok' : 'no' }); x.status = 승인 ? 'ok' : 'no';
@@ -13175,10 +13405,11 @@ async function 당직교체승인(x, 승인){ const 교 = (x.extra || {}).교체
     toast(승인 ? '당직을 교체했어요' : '반려했어요'); if(당) txView('leave', 당.id); render(); }
   catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
 async function 당직자동(){      /* 매달 20일부터 다음 달 당직을 순서표대로 (결정 next auto) — 다음 달에 당직이 하나도 없을 때만 · 관리자 화면에서 */
-  if(!할수('leaveok') || W.duty없음 || new Date().getDate() < 20) return; const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + 1);
-  const y = t.getFullYear(), m = t.getMonth(), 머리 = y + '-' + String(m + 1).padStart(2, '0');
-  if((W.leave || []).some(r => r.kind === '당직' && String(r.day || '').slice(0, 7) === 머리)) return;
-  try{ const n = await 당직넣기(당직채울것(y, m)); if(n) toast((m + 1) + '월 당직을 순서대로 ' + n + '일 채웠어요'); }catch(e){ console.warn('당직 자동 —', e.message); } }
+  if(!할수('leaveok') || W.duty없음) return;      /* 12/11 대표 「2달치 당직을 자동으로」 — 다음 달 · 다다음 달 */
+  for(const n of [1, 2]){ const t = new Date(); t.setDate(1); t.setMonth(t.getMonth() + n);
+    const y = t.getFullYear(), m = t.getMonth(), 머리 = y + '-' + String(m + 1).padStart(2, '0');
+    if((W.leave || []).some(r => r.kind === '당직' && String(r.day || '').slice(0, 7) === 머리)) continue;
+    try{ const k = await 당직넣기(당직채울것(y, m)); if(k) toast((m + 1) + '월 당직을 순서대로 ' + k + '일 채웠어요'); }catch(e){ console.warn('당직 자동 —', e.message); } } }
 /* 다음 달 당직표 팝업 — 2026-11-20 대표 「12월 당직표 나온 거 · 표 말고 표처럼 정리된 걸로 팝업 · 연월차 탭에서 확인 및 변경해 주세요 · 간결하게」 → 12:16 B안 작은 달력(선생님 색 · 「연월차로 이동 ›」)
    20일부터 그 달 끝까지 다음 달 표 · 단순 알림 = 새로고침마다 · 「오늘 하루 안 보기」(11/20 12:33) · 그 달에 당직이 없으면 안 뜸 */
 function 당직표알림(강제){
@@ -14196,6 +14427,90 @@ const 팝답장 = () => (팝.줄 || []).filter(r => r.done_at && !r.seen_at && r
 const 팝제목 = r => String(r.body || '').split(/\n/)[0].slice(0, 80) || '(내용 없음)';
 const 팝본문 = r => String(r.body || '').split(/\n/).slice(1).join('\n').trim();
 const 팝때 = t => { const d = new Date(t); if(isNaN(d)) return ''; const 오늘 = d.toDateString() === new Date().toDateString(); return (오늘 ? '오늘 ' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+/* ══ g12d연장 PT 기간 연장 요청 (2026-12-11 대표 「기간연장 요청할때 달력이 열려서 날짜를 지정 · 현황판 옆 판에서 누가 언제 종료 · 몇 회 남았는데 얼마나 늘려 달라는지 · 승인만 누르면 알아서」)
+   대상 = 기간 끝 + 남은 1+ · PT · 세미PT · 파트너PT · 서비스(12/11 18:36 대표) — 거르는 건 중앙(tr_pt_expired) · 반영은 CRM 쓰는 창(절대규칙 ⑦) */
+const 연장 = { 끝:null, 요:null, 없음:false, 지문:'' };
+async function 연장받기(){ if(연장.없음 || !ME) return;
+  try{ const [a, b] = await Promise.all([uget('tr_pt_expired?select=*&order=cur_end.desc&limit=1000'), uget('tr_pt_extend?select=*&order=created_at.desc&limit=500')]); 연장.끝 = a || []; 연장.요 = b || []; }
+  catch(e){ if(/→ 404|42P01|PGRST205|does not exist/.test(String(e.message || ''))) 연장.없음 = true; return; }
+  const 지 = 연장.끝.length + '|' + 연장.요.map(r => r.id + r.status).join(); if(지 !== 연장.지문){ 연장.지문 = 지; if(S.view === 'home') render(); } }
+setInterval(() => { if(!document.hidden && ME && !연장.없음) 연장받기(); }, 300000);
+const 연장나 = () => (ME && ME.name) || '';
+const 연장열림 = k => (연장.요 || []).find(r => r.ticket_key === k && (r.status === '요청' || r.status === '승인'));
+const 연장내것 = t => String(t.trainer || '') === 연장나();      /* 12/11 대표 — 대표도 내 담당 회원만 · 승인은 「PT 기간 연장 요청」 칸 */
+const 연장대상 = () => (연장.끝 || []).filter(t => +t.left_cnt > 0 && 연장내것(t) && !연장열림(t.ticket_key));
+const 연장기다림 = () => (연장.요 || []).filter(r => r.status === '요청');
+const 연장날 = d => String(d || '').slice(0, 10);
+const 연장짧 = d => { const x = 연장날(d); return x ? (+x.slice(5, 7)) + '/' + (+x.slice(8, 10)) : ''; };
+const 연장일수 = (a, b) => Math.round((new Date(연장날(b) + 'T00:00') - new Date(연장날(a) + 'T00:00')) / 864e5);
+function 연장대상판(){
+  const 나 = 연장나(), L = (연장.끝 || []).filter(t => +t.left_cnt > 0 && 연장내것(t)).sort((a, b) => 연장날(b.cur_end).localeCompare(연장날(a.cur_end)));
+  const 지난 = (연장.요 || []).filter(r => r.trainer === 나 && !(r.status === '요청' || r.status === '승인')).slice(0, 10);
+  const 줄 = t => { const o = 연장열림(t.ticket_key);
+    return '<div class="px-r"><div class="t"><b>' + esc(t.member_name || '') + '</b><small>' + esc(t.ticket_name || t.kind || '') + '</small><span class="sp"></span>' + (o ? '<span class="px-tg">' + (o.status === '승인' ? '승인 · 반영 기다림' : '요청함 · 승인 기다림') + '</span>' : '') + '</div>'
+      + '<div class="px-g"><span>끝난 날</span><em>' + esc(연장날(t.cur_end)) + '</em><span>남은 횟수</span><em>' + (+t.left_cnt) + '회</em>' 
+      + (o ? '<span>늘려 달라는 날</span><em>' + esc(연장날(o.want_end)) + '</em>' : '') + '</div>'
+      + '<div class="px-a">' + (o ? (o.status === '요청' && (o.trainer === 나 || 대표인가()) ? '<button class="btn ghost sm" data-act="tx:pxcancel" data-id="' + esc(o.id) + '">요청 취소</button>' : '')
+          : '<button class="btn gold sm" data-act="tx:pxreq" data-k="' + esc(t.ticket_key) + '">연장 요청</button>') + '</div></div>'; };
+  판열기('PT 기간 끝 · 연장', '<div class="ck-act">기간이 끝났는데 횟수가 남은 수업권이에요<small>「연장 요청」 → 끝날을 고르면 대표 승인 뒤 전산(CRM)에 그대로 반영돼요</small></div>'
+    + '<div class="lbl">기간 끝 · 횟수 남음 ' + L.length + '</div>' + (L.length ? L.map(줄).join('') : '<div class="sub3">지금은 없어요</div>')
+    + (지난.length ? '<div class="lbl">지난 요청</div>' + 지난.map(연장지난줄).join('') : ''));
+}
+const 연장지난줄 = r => '<div class="px-r"><div class="t"><b>' + esc(r.member_name || '') + '</b><small>' + esc(r.ticket_name || '') + '</small><span class="sp"></span><span class="px-tg' + (r.status === '반영됨' ? ' ok' : r.status === '실패' ? ' no' : '') + '">' + esc(r.status) + '</span></div>'
+  + '<div class="px-nt">' + esc(연장날(r.cur_end)) + ' → ' + esc(연장날(r.want_end)) + ' · ' + esc(r.trainer || '') + ' 요청' + (r.decided_by ? ' · ' + esc(r.decided_by) + ' 처리' : '') + (r.result_note ? ' · ' + esc(r.result_note) : '') + '</div></div>';
+let 연장거름 = '요청';
+function 연장요청판(){
+  const L = (연장.요 || []).filter(r => 연장거름 === '요청' ? r.status === '요청' : r.status !== '요청').slice(0, 60);
+  판열기('PT 기간 연장 요청', '<div class="ck-act">승인하면 그 수업권 끝날만 늘어나요<small>다른 회원권 · 기간은 안 건드려요 · 반영되면 「반영됨」, 안 되면 「실패 · 까닭」</small></div>'
+    + '<div class="pchips" style="position:static"><button class="tx-pchip' + (연장거름 === '요청' ? ' on' : '') + '" data-act="tx:pxf" data-k="요청">기다림 ' + 연장기다림().length + '</button><button class="tx-pchip' + (연장거름 !== '요청' ? ' on' : '') + '" data-act="tx:pxf" data-k="끝">처리함</button></div>'
+    + (L.length ? L.map(r => r.status !== '요청' ? 연장지난줄(r)
+        : '<div class="px-r"><div class="t"><b>' + esc(r.member_name || '') + '</b><small>' + esc(r.ticket_name || '') + '</small></div>'
+          + '<div class="px-g"><span>끝난 날</span><em>' + esc(연장날(r.cur_end)) + '</em><span>남은 횟수</span><em>' + (r.left_cnt == null ? '-' : (+r.left_cnt) + '회') + '</em>'
+          + '<span>늘려 달라는 날</span><em>' + esc(연장날(r.want_end)) + '</em><span>늘어나는 기간</span><em class="pl">+' + 연장일수(r.cur_end, r.want_end) + '일</em>'
+          + '<span>요청</span><em>' + esc(r.trainer || '') + ' · ' + esc(연장짧(r.created_at)) + '</em></div>'
+          + (대표인가() ? '<div class="px-a"><button class="btn ghost sm" data-act="tx:pxno" data-id="' + esc(r.id) + '">반려</button><button class="btn gold sm" data-act="tx:pxok" data-id="' + esc(r.id) + '">승인</button></div>' : '') + '</div>').join('')
+      : '<div class="sub3" style="margin-top:10px">' + (연장거름 === '요청' ? '기다리는 요청이 없어요' : '처리한 요청이 없어요') + '</div>'));
+}
+function 연장달력(t){ return new Promise(끝 => {
+  const 끝날 = new Date(연장날(t.cur_end) + 'T00:00'), f = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const 기준 = new Date(Math.max(끝날, new Date(TODAY + 'T00:00')));
+  let 달 = new Date(기준.getFullYear(), 기준.getMonth(), 1), 고른 = null;
+  const d = document.createElement('div'); d.id = 'pxcal';
+  const 그림 = () => {
+    const 첫 = 달.getDay(), 끝일 = new Date(달.getFullYear(), 달.getMonth() + 1, 0).getDate(); let c = '일월화수목금토'.split('').map(x => '<span>' + x + '</span>').join('');
+    for(let i = 0; i < 첫; i++) c += '<i></i>';
+    for(let n = 1; n <= 끝일; n++){ const x = new Date(달.getFullYear(), 달.getMonth(), n); c += '<button data-d="' + f(x) + '"' + (x <= 끝날 ? ' disabled' : '') + (고른 && f(x) === f(고른) ? ' class="on"' : '') + '>' + n + '</button>'; }
+    d.innerHTML = '<div class="bx"><b class="t">PT 기간 연장 요청</b><p>' + esc(t.member_name || '') + ' · ' + esc(t.ticket_name || '') + ' · ' + (+t.left_cnt) + '회 남음 · ' + esc(연장짧(t.cur_end)) + ' 끝</p>'
+      + '<div class="q">' + [1, 2, 3].map(m => { const x = new Date(끝날); x.setMonth(x.getMonth() + m); return '<button data-m="' + m + '"' + (고른 && f(x) === f(고른) ? ' class="on"' : '') + '>' + m + '달</button>'; }).join('') + '</div>'
+      + '<div class="h"><button data-mv="-1">‹</button><b>' + 달.getFullYear() + '년 ' + (달.getMonth() + 1) + '월</b><button data-mv="1">›</button></div><div class="c">' + c + '</div>'
+      + '<div class="rs"><span><b>' + (고른 ? f(고른) + ' 까지' : '날짜를 골라 주세요') + '</b><small>지금 끝날 ' + esc(연장날(t.cur_end)) + '</small></span><span class="n">' + (고른 ? '+' + 연장일수(t.cur_end, f(고른)) + '일' : '') + '</span></div>'
+      + '<div class="r"><button class="btn ghost sm" data-n>취소</button><button class="btn gold sm" data-y' + (고른 ? '' : ' disabled') + '>대표에게 요청</button></div></div>'; };
+  d.addEventListener('click', e => { const b = e.target.closest('button');
+    if(e.target === d || (b && b.hasAttribute('data-n'))){ d.remove(); 끝(null); return; }
+    if(!b) return;
+    if(b.dataset.mv){ 달.setMonth(달.getMonth() + +b.dataset.mv); 그림(); return; }
+    if(b.dataset.m){ const x = new Date(끝날); x.setMonth(x.getMonth() + +b.dataset.m); 고른 = x; 달 = new Date(x.getFullYear(), x.getMonth(), 1); 그림(); return; }
+    if(b.dataset.d && !b.disabled){ 고른 = new Date(b.dataset.d + 'T00:00'); 그림(); return; }
+    if(b.hasAttribute('data-y') && 고른){ d.remove(); 끝(f(고른)); } });
+  그림(); document.body.appendChild(d); }); }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-act="tx:pxreq"],[data-act="tx:pxcancel"],[data-act="tx:pxok"],[data-act="tx:pxno"],[data-act="tx:pxf"]'); if(!b) return; e.stopPropagation(); e.preventDefault();
+  const a = b.dataset.act;
+  if(a === 'tx:pxf'){ 연장거름 = b.dataset.k; 연장요청판(); return; }
+  try{
+    if(a === 'tx:pxreq'){ const t = (연장.끝 || []).find(x => x.ticket_key === b.dataset.k); if(!t) return; if(연장열림(t.ticket_key)){ toast('이미 요청이 걸려 있어요'); return; }
+      const 날 = await 연장달력(t); if(!날) return;
+      await usend('tr_pt_extend', 'POST', { member_id:String(t.member_id || ''), member_name:t.member_name || '', ticket_key:t.ticket_key, ticket_name:t.ticket_name || '', left_cnt:+t.left_cnt, cur_end:연장날(t.cur_end), want_end:날, trainer:연장나(), status:'요청' });
+      기록남기기({ area:'PT연장', action:'요청', tbl:'tr_pt_extend', row_id:t.ticket_key, customer:t.member_name || '', detail:'PT 기간 연장 요청 — ' + (t.ticket_name || '') + ' ' + 연장날(t.cur_end) + ' → ' + 날 });
+      toast('대표에게 요청했어요'); }
+    else { const r = (연장.요 || []).find(x => x.id === b.dataset.id); if(!r) return;
+      if(a === 'tx:pxcancel'){ if(!await 묻기((r.member_name || '') + ' 연장 요청을 취소할까요?')) return; await usend('tr_pt_extend?id=eq.' + encodeURIComponent(r.id) + '&status=eq.요청', 'PATCH', { status:'반려', decided_by:연장나() + '(요청 취소)', decided_at:new Date().toISOString() }); toast('요청을 취소했어요'); }
+      if(a === 'tx:pxok' || a === 'tx:pxno'){ if(!대표인가()) return; const 예 = a === 'tx:pxok';
+        if(!await 묻기((r.member_name || '') + ' · ' + (r.ticket_name || '') + String.fromCharCode(10) + 연장날(r.cur_end) + ' → ' + 연장날(r.want_end) + ' (+' + 연장일수(r.cur_end, r.want_end) + '일)' + String.fromCharCode(10) + (예 ? '승인할까요? 전산(CRM) 끝날이 이 날로 바뀌어요' : '반려할까요?'), 예 ? '승인' : '반려')) return;
+        await usend('tr_pt_extend?id=eq.' + encodeURIComponent(r.id) + '&status=eq.요청', 'PATCH', { status:예 ? '승인' : '반려', decided_by:연장나(), decided_at:new Date().toISOString() });
+        기록남기기({ area:'PT연장', action:예 ? '승인' : '반려', tbl:'tr_pt_extend', row_id:r.id, customer:r.member_name || '', detail:'PT 기간 연장 ' + (예 ? '승인' : '반려') + ' — ' + 연장날(r.cur_end) + ' → ' + 연장날(r.want_end) });
+        toast(예 ? '승인했어요 — 20분 안에 전산에 반영돼요' : '반려했어요'); } }
+  }catch(x){ toast((/23505|duplicate/.test(String(x.message || '')) ? '이미 요청이 걸려 있어요' : '저장하지 못했어요 — ' + String(x.message || '').slice(0, 60))); }
+  await 연장받기(); if(a === 'tx:pxreq' || a === 'tx:pxcancel') 연장대상판(); else 연장요청판(); render(); }, true);
 async function 팝받기(){ if(팝.없음 || !ME) return;
   try{ 팝.줄 = await uget('tr_pops?select=*&order=created_at.desc&limit=500') || []; 팝.때 = Date.now(); }
   catch(e){ if(/→ 404|42P01/.test(String(e.message || ''))) 팝.없음 = true; return; }
@@ -15082,9 +15397,9 @@ const 락커누구 = (이름, 전화) => (이름 || '') + (전화 ? ' (뒤 ' + S
 const 락커때 = s => { const d = new Date(s); return isNaN(d) ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function 락커한줄(o, tm){ const k = 락커키(o), n = 락커경과(o), c = tm ? o['연락'] : null, 펼 = 락커펼.k === k, 짧 = d => d ? String(d).slice(5, 10).replace('-', '/') : '-';
   const 설명 = c ? '연락 ' + 락커때(c.at) + (c.by ? ' · ' + esc(c.by) : '') + (c['메모'] ? ' · <q>' + esc(c['메모']) + '</q>' : '')
-    : [o['전화'] ? '<a href="tel:' + esc(o['전화']) + '">' + esc(o['전화']) + '</a>' : '', '만료 ' + 짧(o['끝']), n == null ? '' : n >= 15 ? '<em>' + n + '일 지남</em>' : n + '일째 · ' + (15 - n) + '일 뒤 회수',
+    : [o['전화'] ? '<a href="tel:' + esc(o['전화']) + '">' + esc(o['전화']) + '</a>' : '', '만료 ' + 짧(o['끝']), n == null || n >= 15 ? '' : (15 - n) + '일 뒤 회수',
        tm && o['지난날'] != null && o['지난날'] !== '' ? '폐기 안내 뒤 ' + esc(String(o['지난날'])) + '일' : ''].filter(Boolean).join(' · ');
-  return '<div class="lk2-i"><div class="lk2-h"><div class="lk2-t"><div class="lk2-n"><i>' + (o['번호'] != null && o['번호'] !== '' ? esc(String(o['번호'])) + '번' : '번호 없음') + '</i>' + esc(o['이름'] || '') + '</div><div class="lk2-s">' + 설명 + '</div></div>'
+  return '<div class="lk2-i"><div class="lk2-h">' + 락커날표(n) + '<div class="lk2-t"><div class="lk2-n"><i>' + (o['번호'] != null && o['번호'] !== '' ? esc(String(o['번호'])) + '번' : '번호 없음') + '</i>' + esc(o['이름'] || '') + '</div><div class="lk2-s">' + 설명 + '</div></div>'
     + '<button class="lk2-b" data-act="tx:lkmfold" data-k="' + esc(k) + '">' + (펼 ? '메모 접기' : '메모' + (락커사람메모(o['이름'], o['전화']).length ? ' ' + 락커사람메모(o['이름'], o['전화']).length : '')) + '</button>'
     + (tm ? '<button class="lk2-b chk' + (c ? ' on' : '') + '" data-act="tx:lktm" data-k="' + esc(k) + '">연락함</button>' : '') + '</div>'
     + (() => { const ms = 락커사람메모(o['이름'], o['전화']); return ms.length ? '<div class="lk2-ms">' + (펼 ? ms : ms.slice(0, 1)).map(락커메모한줄).join('') + (!펼 && ms.length > 1 ? '<div class="lk2-mm more">메모 ' + (ms.length - 1) + '개 더 — 「메모」를 누르면 다 보여요</div>' : '') + '</div>' : ''; })()
@@ -18328,6 +18643,11 @@ async function txSave(){
   if(key==='leave'){ if(!body.day_end) body.day_end = null; }
   if(key==='leave' && body.day && (W.leave || []).some(x => x.id !== id && x.staff_id && x.staff_id === body.staff_id && x.day === body.day && x.status !== 'no')){
     상태('같은 날 이미 들어가 있어요', true); toast('같은 선생님 · 같은 날 연월차가 이미 있어요 — 날짜를 수정해 주세요'); return; }      /* 겹친 줄 막음 (2026-10-26 대표 결정 off) */
+  if(key==='leave' && id){ const 옛 = (W.leave || []).find(x => x.id === id);      /* 12/11 당직을 바꾸면 사유 꼭 · 기록 */
+    if(옛 && 옛.kind === '당직' && (옛.staff_id !== body.staff_id || 옛.day !== body.day)){
+      const 답 = await 사유묻기(날짜한글(옛.day) + ' 당직을 바꿀까요?', 당직이름(옛.staff_id) + ' → ' + 당직이름(body.staff_id) + (옛.day !== body.day ? ' · ' + 날짜한글(body.day) : '') + ' · 사유를 남겨야 바뀌어요', '바꾸기'); if(!답) return;
+      const e2 = Object.assign({}, 옛.extra || {}, body.extra || {}); if(!e2.순번) e2.순번 = 옛.staff_id;
+      e2.이력 = ((옛.extra || {}).이력 || []).concat([{ from:당직이름(옛.staff_id), to:당직이름(body.staff_id), 맞:옛.day !== body.day ? 날짜한글(옛.day) + ' → ' + 날짜한글(body.day) : '', 사유:답.사유, 글:답.글, 승인:나이름(), at:new Date().toISOString() }]); body.extra = e2; } }
   if(key==='leave' && 대청소연차막힘(body)){ const 대 = 대청소연차막힘(body); 상태('대청소 날이라 안 돼요', true); toast(청소짧은날(대) + '은 대청소 날이라 연차 · 월차 신청이 안 돼요 — 다른 날짜로 해 주세요'); return; }      /* 2026-11-20 대표 */
   if(key==='tasks' && !body.due) body.due = null;
   try{
@@ -18368,6 +18688,7 @@ async function txDel(){
     try{ const ex = Object.assign({}, r.extra || {}, { archived: true, archived_why: '데스크에서 숨김', archived_by: (ME && ME.name) || '', archived_at: new Date().toISOString() });
       await usend(T.table + '?id=eq.' + id, 'PATCH', { extra: ex }); W.leads = W.leads.filter(x => x.id !== id); 기록남기기({ area:'상담', action:'숨김', tbl:T.table, row_id:id, customer:r.name || '', phone:r.phone, detail:'상담 숨김(노션 백업은 휴지통)' }); popClose(); toast('숨겼어요'); render(); }
     catch(e){ toast(e.message || '숨기지 못했어요'); } return; }
+  if(key === 'leave'){ const r = (W.leave || []).find(x => x.id === id); if(r && r.kind === '당직'){ await 당직빼기(r); popClose(); return; } }      /* 12/11 당직은 지우지 않고 「빠짐」 + 사유 */
   if(!id || !await 묻기('이 페이지를 휴지통으로 보낼까요?\n60일 동안 휴지통에 있다가 사라집니다')) return;
   const r = W[key].find(x=>x.id===id);
   try{ await 휴지통으로(T.table, r, (r && r[T.제목열]) || T.제목);
@@ -18870,6 +19191,8 @@ const 현황칸 = [
   /* 「오늘 다시 연락」 칸은 없앰 — 날이 된 분은 「연락해 주세요」에 들어간다 (2026-11-02 대표) */
   { k:'일차대기', 이름:'1차 안내 안 나간 새 손님', 색:'warn', 셈: () => 일차대기줄().length, 직접: () => 일차대기판(), 보임: () => 할수('leads') && 일차대기줄().length > 0 },      /* 중앙 판정 extra.need1 (2026-11-24 22:1x 대표) */
   { k:'못감', 이름:'알림톡 못 감', 색:'warn', 셈: () => 못감줄().length, 직접: () => 못감판(), 보임: () => !!못감.r || !!배정.줄 },
+  { k:'PT연장', 이름:'PT 기간 끝 · 연장', 색:'gold', 셈: () => 연장대상().length, 직접: () => 연장대상판(), 보임: () => !연장.없음 && 연장대상().length > 0 },      /* 12/11 대표 「pt연장요청」 — 기간 끝 · 횟수 남은 내 회원 수업권 */
+  { k:'PT연장요청', 이름:'PT 기간 연장 요청', 색:'warn', 셈: () => 연장기다림().length, 직접: () => 연장요청판(), 보임: () => 대표인가() && !연장.없음 && 연장기다림().length > 0 },      /* 12/11 대표 「승인만 누르면 알아서」 */
   { k:'다음주연차', 이름:'다음 주 연차', 색:'teal', 셈: () => 다음주쉼().length, 직접: () => 다음주쉼판() },
   /* 락커 — 중앙 locker_status 그대로 (2026-10-25 대표 「현황판에는 락커만료자 · 락커TM」) · 셈 = 명단 길이 */
   { k:'데스크알림', 이름:'고장 · 오류', 색:'warn', 셈: () => 데스크알림줄().length, 직접: () => 데스크알림판(), 보임: () => !!데스크알림.r && 등급of(ME) !== '트레이너' && 데스크알림줄().length > 0 },      /* 2026-11-25 11:33 대표 「고장 · 오류로 바꾸고 급한 알림만 해결 전까지 띄워」(중앙 전달) — 내용은 중앙 desk_alerts(관리자 · 급한 것만) · 0건이면 숨김 */      /* 2026-11-02 대표 「트레이너는 볼 필요 없다」 */      /* 직원 모두 (2026-10-29 19:2x 대표 · 중앙 알림 자리 나눔) */
@@ -18911,7 +19234,7 @@ const 현황셈하기 = k => {
 /* 관리자는 두 칸 — 내가 할 일 / 선생님 현황 (2026-11-02 대표 「다른 트레이너들의 업무와 관리자인 나의 업무를 나눠서」 · 시안 승인). 트레이너 화면은 그대로.
    선생님이 처리하는 것만 여기 적는다 — 새 칸을 안 적으면 「내가 할 일」로 가서 묻히지 않는다 */
 /* 현황판 줄 세우기 (2026-11-02 대표) — ① 상담이 맨 앞 · 빛남 「상담이 가장 중요 · 가장 1번 · 가장 눈에 띄게」 ② 업무끼리 ③ 수업끼리 (뒤죽박죽 말고) — 관리자는 상담이 「내가 할 일」 첫 칸 */
-const 현황수업칸 = new Set(['재연락', '운동', '오늘없음', '누락', '밀림', '요청', '실패', '첫연락', '첫TG', '담당', '빈담당', '배정없음', 'TG정리']);
+const 현황수업칸 = new Set(['PT연장', '재연락', '운동', '오늘없음', '누락', '밀림', '요청', '실패', '첫연락', '첫TG', '담당', '빈담당', '배정없음', 'TG정리']);
 const 선생접힘 = () => { try{ return localStorage.getItem('gg_trfold') === '1'; }catch(e){ return false; } };      /* 이 기기에 기억 */
 const 현황묶음 = k => k === '상담' || k === '상담내일' ? 0 : 현황수업칸.has(k) ? 2 : 1;
 /* ⭐ 현황판 차례 (2026-11-04 대표 「빨간불을 가장 좌측 · 행동요건에 따라」 — 11/03 23:11 말씀 · 시안 현황판배치_시안_1103)
@@ -20697,11 +21020,11 @@ function 획그리기(c, o, 비){ c.save(); c.lineCap = c.lineJoin = 'round'; c.
     if(o.t === 'arrow'){ const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), h = Math.max(o.s * 4.5, 26); c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(b[0] - h * Math.cos(ang - .45), b[1] - h * Math.sin(ang - .45)); c.lineTo(b[0] - h * Math.cos(ang + .45), b[1] - h * Math.sin(ang + .45)); c.closePath(); c.fill(); } }
   else if(o.t === 'text'){ c.font = 꾸밈글꼴(o, 비); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = Math.max(4, (22 + o.s * 3) * .16 * (비 || 1)); c.strokeStyle = o.c === '#111111' ? '#fff' : '#000'; c.strokeText(o.txt, o.x, o.y); c.fillText(o.txt, o.x, o.y); }
   c.restore(); }
-function 올리기단추(vid, mid){ const 붙 = 피드백붙임[vid] || [];
+function 올리기단추(vid, mid){ const 키 = 붙임키(mid, vid), 붙 = 피드백붙임[키] || [];      /* 12/11 봉투 — 붙인 것은 회원#종목 칸에만 */
   return '<div class="attbig"><button type="button" data-act="tx:fbatt" data-k="' + esc(vid) + '" data-id="' + esc(mid) + '" data-v2="pic">사진 올리기</button><button type="button" data-act="tx:fbatt" data-k="' + esc(vid) + '" data-id="' + esc(mid) + '" data-v2="vid">영상 올리기</button></div>'
-    + (붙.length ? '<div class="cm-att">' + 붙.map((x, i) => '<span class="cm-chip' + (x.marks ? ' mk' : '') + '">' + (x.kind === 'video' ? '' : '<img src="' + (x.url || (x.url = URL.createObjectURL(x.file))) + '" alt=""> ') + esc(x.name.slice(0, 18)) + (x.kind === 'video' ? '' : '<button class="dz" data-act="tx:fbdz" data-k="' + esc(vid) + '" data-v2="' + i + '">' + (x.marks ? '✏ 수정' : '✏ 꾸미기') + '</button>') + '<button data-act="tx:fbattx" data-k="' + esc(vid) + '" data-v2="' + i + '" title="첨부 취소">✕</button></span>').join('') + '</div>' : ''); }      /* 사진 = 작은 그림 + 꾸미기(선택 · 2026-11-11) */
-function 파일고르기(v, kind, 찍기){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = kind === 'vid' ? 'video/*' : 'image/*'; if(찍기) inp.setAttribute('capture', 'environment'); else inp.multiple = true; inp.style.display = 'none'; document.body.appendChild(inp);
-  inp.addEventListener('change', () => { const 새 = [...(inp.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo' })); inp.remove();
+    + (붙.length ? '<div class="cm-att">' + 붙.map((x, i) => '<span class="cm-chip' + (x.marks ? ' mk' : '') + '">' + (x.kind === 'video' ? '' : '<img src="' + (x.url || (x.url = URL.createObjectURL(x.file))) + '" alt=""> ') + esc(x.name.slice(0, 18)) + (x.kind === 'video' ? '' : '<button class="dz" data-act="tx:fbdz" data-k="' + esc(키) + '" data-v2="' + i + '">' + (x.marks ? '✏ 수정' : '✏ 꾸미기') + '</button>') + '<button data-act="tx:fbattx" data-k="' + esc(키) + '" data-v2="' + i + '" title="첨부 취소">✕</button></span>').join('') + '</div>' : ''); }      /* 사진 = 작은 그림 + 꾸미기(선택 · 2026-11-11) */
+function 파일고르기(v, kind, 찍기){ const 받는 = String(v).includes('#') ? String(v).split('#')[0] : ''; if(!받는){ toast('받는 회원이 정해지지 않아 붙일 수 없어요'); return; } const inp = document.createElement('input'); inp.type = 'file'; inp.accept = kind === 'vid' ? 'video/*' : 'image/*'; if(찍기) inp.setAttribute('capture', 'environment'); else inp.multiple = true; inp.style.display = 'none'; document.body.appendChild(inp);
+  inp.addEventListener('change', () => { const 새 = [...(inp.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo', mid: 받는 })); inp.remove();
     const 큰 = 새.find(f => f.kind === 'video' && f.file.size > 300 * 1024 * 1024); if(큰) toast('영상이 너무 커요(300MB 넘음) — ' + 큰.name.slice(0, 20));
     피드백붙임[v] = (피드백붙임[v] || []).concat(새.filter(f => f !== 큰)).slice(0, 6); 피드백창다시(); });
   inp.click(); }
@@ -20758,7 +21081,13 @@ async function 지난손(a, k){ const o = 지난.보[+k], 나 = 나이름();
    ⛔ 앞서는 식이 두 벌이었고 **빠른 피드백 쪽만 「봐 달라는 요청」을 안 닫았다.**
       그래서 ＋남기기로 답해도 「피드백 요청」 숫자가 안 줄었다. */
 /* 피드백에 붙일 사진 · 영상 — 종목(vid)마다 · 보내면 비움 (2026-10-27 대표 「데스크 피드백에 사진, 영상 업로드 버튼이 없음」) */
-const 피드백붙임 = {};
+const 피드백붙임 = {};      /* 키 = 회원#종목 (12/11 봉투 — 종목으로만 두면 다른 회원 같은 종목 창에 섞인다) */
+function 붙임키(mid, vid){ return (mid && vid) ? mid + '#' + vid : ''; }
+function 받는회원확인(mid, wid, 파일){ const 흠 = [];      /* 보내기 직전 마지막 대조 — 어긋나면 보내지 않는다 */
+  if(!mid || !(D.m || []).some(x => x.id === mid)) 흠.push('받는 회원 없음');
+  if((파일 || []).some(f => f.mid !== mid)) 흠.push('붙인 파일 주인과 다름');
+  const w = wid ? (D.w || D.workouts || []).find(x => x.id === wid) : null; if(w && w.member_id && w.member_id !== mid) 흠.push('수업 주인과 다름');
+  if(흠.length){ console.error('받는 회원 확인 — 보내지 않음', mid, wid, 흠); throw new Error('받는 회원이 맞지 않아 보내지 않았어요 (' + 흠.join(' · ') + ')'); } }
 async function 피드백파일올리기(mid, cid, 파일){      /* 앱 sendcm 과 같은 길 — 사진 = 수파베이스 media · 영상 = S3(중앙 /app/media/upload) · 붙인 차례 그대로 */
   const 올린것 = [];
   for(let i = 0; i < 파일.length; i++){ const f = 파일[i]; toast('올리는 중 ' + (i + 1) + '/' + 파일.length);
@@ -20771,6 +21100,7 @@ async function 피드백파일올리기(mid, cid, 파일){      /* 앱 sendcm �
       if(!r.ok) throw new Error('사진을 못 올렸어요 (' + r.status + ')'); 올린것.push({ kind:'photo', path }); } }
   return 올린것; }
 async function 피드백쓰기(mid, vid, wid, 글, who, 파일){
+  받는회원확인(mid, wid, 파일);
   const cid = 'c' + Date.now();
   const 이제 = new Date().toISOString();
   const 올린것 = (파일 && 파일.length) ? await 피드백파일올리기(mid, cid, 파일) : [];      /* ⛔ 파일부터 — 피드백을 먼저 넣으면 회원이 첨부 없는 피드백을 먼저 받아 간다(앱과 같은 차례) */
@@ -22161,10 +22491,10 @@ async function txAct(a, el){
   if(a==='ktre'){ const q = (D.asks || []).find(x => x.id === v2); if(!q) return; S.ktOpen = k; S.ktTxt = ''; S.ktV = q.variant_id; S.ktW = q.workout_id || null; S.ktRe = q.id; render(); setTimeout(() => { const t = document.getElementById('ktx'); if(t){ t.focus(); t.scrollIntoView({ block:'center' }); } }, 40); return; }      /* 요청 말풍선 「↩ 답장」 (2026-11-04) */
   if(a==='ktsend'){ const t = document.getElementById('ktx'); let tx = t ? t.value.trim() : '';
     const o = S.ktV ? { vid:S.ktV, wid:S.ktW || (톡종목(k).find(x => x.vid === S.ktV) || {}).wid || null } : null; if(!o) return toast('종목을 선택해 주세요');      /* 검색으로 고른 종목도 (2026-11-07) */
-    const 파일 = 피드백붙임[o.vid] || []; if(!tx && !파일.length) return toast('내용을 입력하거나 사진 · 영상을 붙여 주세요'); if(!tx) tx = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
-    try{ await 피드백쓰기(k, o.vid, o.wid, tx, (ME && ME.name) || '트레이너', 파일); delete 피드백붙임[o.vid]; S.ktOpen = null; S.ktTxt = ''; S.ktV = null; S.ktW = null; S.ktRe = null; toast('피드백을 남겼어요'); if(현황판) 현황판그리기(); render(); }
+    const 파일 = 피드백붙임[붙임키(k, o.vid)] || []; if(!tx && !파일.length) return toast('내용을 입력하거나 사진 · 영상을 붙여 주세요'); if(!tx) tx = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
+    try{ await 피드백쓰기(k, o.vid, o.wid, tx, (ME && ME.name) || '트레이너', 파일); delete 피드백붙임[붙임키(k, o.vid)]; S.ktOpen = null; S.ktTxt = ''; S.ktV = null; S.ktW = null; S.ktRe = null; toast('피드백을 남겼어요'); if(현황판) 현황판그리기(); render(); }
     catch(e){ toast('못 남겼어요 — ' + e.message); } return; }
-  if(a==='fbatt'){ if(!건강동의함(id || S.mid)){ 동의관문('video'); return; } if(matchMedia('(any-pointer: coarse)').matches) 올리기고르기창(k, v2); else 파일고르기(k, v2, false); return; }      /* 폰 = 촬영하기 / 갤러리 · PC = 파일 (2026-11-03) */
+  if(a==='fbatt'){ if(!id){ toast('받는 회원이 정해지지 않아 붙일 수 없어요'); return; } if(!건강동의함(id)){ 동의관문('video'); return; } const 키 = 붙임키(id, k); if(matchMedia('(any-pointer: coarse)').matches) 올리기고르기창(키, v2); else 파일고르기(키, v2, false); return; }      /* 폰 = 촬영하기 / 갤러리 · PC = 파일 (2026-11-03) */
   if(a==='fbdz'){ const x = (피드백붙임[k] || [])[+v2]; if(x && x.kind === 'photo') 꾸미기열기(x, () => 피드백창다시()); return; }      /* 사진 꾸미기 (2026-11-11) */
   if(a==='fbattx'){ (피드백붙임[k] || []).splice(+v2, 1); 피드백창다시(); return; }
   if(a==='osgo'){ const o = document.getElementById('ospick'); if(o) o.remove(); const [kind, how] = String(v2 || '').split(':'); 파일고르기(k, kind, how === 'cam'); return; }
@@ -22173,11 +22503,11 @@ async function txAct(a, el){
     const mid = el.dataset.id, t = document.getElementById('qctx');
     let tx = t ? t.value.trim() : '';
     if(!빠른피드백 || !빠른피드백.vid) return toast('종목을 선택해 주세요');
-    const 파일 = 피드백붙임[빠른피드백.vid] || []; if(!tx && !파일.length) return toast('내용을 입력하거나 사진 · 영상을 붙여 주세요');
+    const 파일 = 피드백붙임[붙임키(mid, 빠른피드백.vid)] || []; if(!tx && !파일.length) return toast('내용을 입력하거나 사진 · 영상을 붙여 주세요');
     if(!tx) tx = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
     const who = (ME && ME.name) || '트레이너';
     try{
-      await 피드백쓰기(mid, 빠른피드백.vid, 빠른피드백.wid, tx, who, 파일); delete 피드백붙임[빠른피드백.vid];
+      await 피드백쓰기(mid, 빠른피드백.vid, 빠른피드백.wid, tx, who, 파일); delete 피드백붙임[붙임키(mid, 빠른피드백.vid)];
       빠른피드백 = null; popClose(); toast('피드백을 남겼어요');
       if(현황판) 현황판그리기();
       render();
@@ -22650,7 +22980,7 @@ async function 자료읽기(다시){
   catch(e){ KITS = []; KIT없음 = true; console.warn('media_kits 표가 아직 없어요 —', e.message); }
   try{
     const g = await Promise.all([
-      sget('body_logs?select=member_id,on_date,w,m,f,fp,note&order=on_date').catch(()=>[]),
+      전부받기('body_logs?select=member_id,on_date,w,m,f,fp,note&order=on_date,id').catch(()=>[]),
       sget('body_rounds?select=member_id,on_date').catch(()=>[]),
       sget('comment_media?select=comment_id,kind,path&order=id.desc&limit=1000').catch(()=>[]),
       sget('meals?select=member_id,on_date&limit=2000').catch(()=>[]),
@@ -23103,15 +23433,15 @@ let 운동만드는중 = false;
 let 회원미리 = null;
 function 회원자료받기(){ const 뒤 = (p, 기본) => p.then(v => ({ ok:true, v }), () => ({ ok:false, v:기본 }));
   return Promise.all([Promise.all([
-      sget('members?select=*&order=name'),
+      전부받기('members?select=*&order=name,id'),      /* ⛔ 12/11 A100 1000줄 넘는 표는 쪽 나눠 받기 */
       sget('workouts?select=id,member_id,on_date,done,title,kind,routine_id&order=on_date.desc&limit=600'),
-      sget('workout_items?select=id,workout_id,variant_id,sort&order=id.desc&limit=3000'),
+      쪽나눠받기(n => sget('workout_items?select=id,workout_id,variant_id,sort&order=id.desc&limit=1000&offset=' + (n * 1000)), 3),
       sget('routines?select=*'),
-      sget('routine_items?select=*&order=sort'),
+      전부받기('routine_items?select=*&order=sort,id'),
       sget('comments?select=*&order=created_at.desc&limit=600'),
       sget('assignments?select=member_id,on_date,routine_id,kind&on_date=gte.'+TODAY+'&order=on_date'),
-      sget('exercises?select=*&order=part,sort'),
-      sget('variants?select=*&order=sort'),
+      전부받기('exercises?select=*&order=part,sort,id'),
+      전부받기('variants?select=*&order=sort,id'),
       sget('asks?select=*&limit=300').catch(()=>[]),
       전부받기('comments?select=member_id,variant_id&order=id').catch(()=>null),
     ]), Promise.all([뒤(sget('prep_sets?select=*&order=created_at'), []), 뒤(sget('routine_sheets?select=*&order=sort,created_at'), []), 뒤(sget('ex_favs?select=trainer,ex_id'), []),
@@ -23124,7 +23454,8 @@ async function load(){
     const [g, x] = await (미리 ? 미리.catch(() => 회원자료받기()) : 회원자료받기());
     D.m=g[0]; D.w=g[1]; D.wi=g[2]; D.r=g[3]; D.ri=g[4]; D.c=g[5];
     setTimeout(() => { try{ 팝받기(); }catch(e){} }, 1500);
-    setTimeout(() => { try{ 식단요청받기(); }catch(e){} }, 2200);      /* 칼로리 · 식단표 요청 (2026-11-24) */      /* 선생님 팝업 — 켜자마자 */
+    setTimeout(() => { try{ 식단요청받기(); }catch(e){} }, 2200);
+    setTimeout(() => { try{ 연장받기(); }catch(e){} }, 2600);      /* 12/11 PT 기간 연장 요청 */      /* 칼로리 · 식단표 요청 (2026-11-24) */      /* 선생님 팝업 — 켜자마자 */
     if(!document.getElementById('apprecp') && !navigator.webdriver) setTimeout(() => { try{ 앱창준비(); }catch(e){} }, 3000);      /* 데스크가 켜지면 앱 창을 뒤에서 미리 (2026-11-16) */
     D.aAll=g[6]; D.a=g[6].filter(x=>x.on_date===TODAY);
     D.ex=g[7]; D.va=g[8]; D.asks=g[9]||[]; D.cv=g[10];
@@ -24095,7 +24426,7 @@ document.addEventListener('click', async function(ev){
     if(S.cm보냄중) return;
     const ta = $('#cmtx');
     const vid = act.dataset.v || S.cmopen;
-    const 파일 = 피드백붙임[vid] || [];
+    const 파일 = 피드백붙임[붙임키(S.mid, vid)] || [];
     let tx = ta ? ta.value.trim() : '';
     if(!vid || (!tx && !파일.length)){ toast('내용을 입력하거나 사진 · 영상을 붙여 주세요'); return; }
     if(파일.length && !건강동의함(S.mid)){ 동의관문('video'); return; }
@@ -24104,7 +24435,7 @@ document.addEventListener('click', async function(ev){
     S.cm보냄중 = true; render();
     try{
       await 피드백쓰기(S.mid, vid, S.cmw, tx, who, 파일);
-      delete 피드백붙임[vid]; S.cmopen=null;
+      delete 피드백붙임[붙임키(S.mid, vid)]; S.cmopen=null;
       toast('보냈어요 · 회원 화면에 바로 떠요');
     }catch(e){ toast('못 보냈어요 — ' + String(e.message || '').slice(0, 60)); }
     S.cm보냄중 = false; render();
@@ -24486,8 +24817,8 @@ document.addEventListener('mousedown', function(ev){
   if($('#txslash') && !ev.target.closest('#txslash') && !ev.target.closest('[data-act="tx:bmenu"]')) 블록메뉴닫기();
 });
 document.addEventListener('change', function(ev){
-  if(ev.target && ev.target.id === 'cmfile'){ const v = ev.target.dataset.v || S.cmopen; if(!v) return;
-    const 새 = [...(ev.target.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo' }));
+  if(ev.target && ev.target.id === 'cmfile'){ const v0 = ev.target.dataset.v || S.cmopen, v = 붙임키(S.mid, v0); if(!v) return;
+    const 새 = [...(ev.target.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo', mid: S.mid }));
     const 큰 = 새.find(f => f.kind === 'video' && f.file.size > 300 * 1024 * 1024); if(큰){ toast('영상이 너무 커요(300MB 넘음) — ' + 큰.name.slice(0, 20)); }
     피드백붙임[v] = (피드백붙임[v] || []).concat(새.filter(f => f !== 큰)).slice(0, 6); ev.target.value = ''; render(); return; }
   if(ev.target.closest && ev.target.closest('#txform') && ev.target.dataset.f && ev.target.tagName!=='TEXTAREA' && ev.target.type!=='text'){ 자동저장(true); return; }
@@ -25332,7 +25663,9 @@ function 시안오늘수업(){
 function 시안오른쪽(){
   const 나 = (ME && ME.name) || '', 내 = m => (memOf(m).trainer || '') === 나;
   let h = '';
-  if(할수('rtmake')) h += '<button type="button" class="sx-mk" data-sx="newrt">＋ 루틴표 만들기</button>';
+  if(할수('rtmake')){ const 다 = 루틴표들(), 내수 = 다.filter(s => s.owner === 나).length;      /* g12f루틴정리 ① 입구 둘을 나란히 · 보기가 먼저 */
+    h += '<div class="sx-rt2"><button type="button" class="sx-rtv" data-sx="go" data-v="rtmake"><span class="sx-rti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="sx-t"><b>루틴표 보기</b><small>내 것 ' + 내수 + ' · 센터 ' + 다.length + '</small></span><em class="sx-cv">›</em></button>'
+      + '<button type="button" class="sx-mk sx-mk2" data-sx="newrt"><b>＋</b>새 루틴표</button></div>'; }
   if(할수('today')){
     const 지정 = (D.m || []).filter(m => (m.role || 'member') === 'member' && 내(m.id)).map(m => [m, 오늘루틴(m.id)]).filter(o => o[1]);
     h += '<div class="sx-g3"><button type="button" data-act="tx:gvpick" data-k="루틴표">루틴표 주기</button><button type="button" data-act="tx:gvpick" data-k="지정">개인운동 지정</button><button type="button" data-act="tx:gvpick" data-k="수업지정">다음 수업 루틴</button></div>'
@@ -25341,7 +25674,7 @@ function 시안오른쪽(){
           return '<div class="sx-jd" data-sx="app" data-id="' + esc(m.id) + '"><span class="sx-tag sm ' + (수 ? 'br' : 'ok') + '">' + (수 ? '다음 수업' : '개인운동') + '</span><span class="sx-t"><b>' + esc(m.name || '') + '</b><small>' + esc(글 || '') + '</small></span><em class="sx-cv">›</em></div>'; }),
         '<div class="sx-emp"><b>오늘 지정한 회원이 없어요</b><small>위 단추로 루틴표를 주거나 날짜를 정해 주세요</small></div>');
   }
-  if(할수('rtmake')){ const 다 = 루틴표들(); h += '<button type="button" class="sx-rtin" data-sx="go" data-v="rtmake"><span class="sx-t"><b>루틴표 · 스트레칭</b><small>내 것 ' + 다.filter(s => s.owner === 나).length + ' · 센터 전체 ' + 다.length + '</small></span><em class="sx-cv">›</em></button>'; }
+  if(false){ const 다 = 루틴표들(); h += '<button type="button" class="sx-rtin" data-sx="go" data-v="rtmake"><span class="sx-t"><b>루틴표 · 스트레칭</b><small>내 것 ' + 다.filter(s => s.owner === 나).length + ' · 센터 전체 ' + 다.length + '</small></span><em class="sx-cv">›</em></button>'; }
   return '<div class="sx-side">' + (h ? '<div class="sx-card">' + h + '</div>' : '')
     + '<button type="button" class="sx-apb" data-sx="appch"><span class="sx-t"><b>앱 열기</b><small>' + (할수('today') ? '트레이너 앱 · ' : '') + '회원 앱 샘플</small></span><span class="sx-ph b"></span><span class="sx-ph a"></span></button></div>'; }
 function 시안앱고르기(){ const 판 = document.createElement('div'); 판.className = 'sx-ov'; 판.id = 'sxov';
@@ -27599,5 +27932,125 @@ const 연현옛닫기 = popClose;
 popClose = function(){ const v = 연현옛닫기.apply(this, arguments);
   if(연현.숨김) setTimeout(() => { if(document.querySelector('#pop.on')) return; const w = document.getElementById('tppwrap'); 연현.숨김 = false; if(w){ w.classList.remove('kq-hide'); 팝받기그리기(); } }, 60);
   return v; };
+</script>
+
+<script>/* 12/11 락커 날 수 딱지 — 만료일부터 오늘까지(락커경과) */
+function 락커날표(n){
+  if(n == null) return '<div class="lk2-d none"><b>-</b><small>날짜 없음</small></div>';
+  if(n <= 0) return '<div class="lk2-d today"><b>오늘</b><small>만료</small></div>';
+  return '<div class="lk2-d' + (n >= 15 ? ' over' : '') + '"><b>' + n + '</b><small>' + (n >= 15 ? '일 지남' : '일째') + '</small></div>'; }
+</script>
+
+<script>/* 12/11 당직 바뀐 기록 · 사유 · 두 달 — 당직달줄(이번 달 · 다음 · 다다음) · 사유묻기(꼭) */
+let 당직판달 = 0;
+const 당직사유들 = ['자진 신청', '맞교환', '개인 사정', '휴무 · 행사', '기타'];
+function 당직달머리(n){ const t = new Date(TODAY + 'T12:00:00'); t.setDate(1); t.setMonth(t.getMonth() + n); return { y:t.getFullYear(), m:t.getMonth(), 머리:t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') }; }
+function 당직달바(){ const { y, m } = 당직달머리(당직판달);
+  return '<button class="dt-ar" data-act="tx:dtmo" data-k="' + (당직판달 - 1) + '"' + (당직판달 ? '' : ' disabled') + ' title="앞 달">‹</button><b>' + y + '년 ' + (m + 1) + '월</b><button class="dt-ar" data-act="tx:dtmo" data-k="' + (당직판달 + 1) + '"' + (당직판달 < 2 ? '' : ' disabled') + ' title="다음 달">›</button>'
+    + '<span class="sub3">' + ['이번 달', '다음 달', '다다음 달'][당직판달] + '</span>'; }
+/* 달 고르기는 위 칩 줄(붙어 있는 줄)에 하나 — 달을 넘겨도 그 자리 · 아래 당직 · 바뀐 기록만 바뀐다 (12/11 대표 「달력은 고정하고 아래 내용만」) */
+function 당직달바붙임(){ if(typeof 판머리 === 'undefined' || 판머리 !== '당직 순서표') return; const bar = document.querySelector('#popbox .pchips'); if(!bar) return;
+  let d = bar.querySelector('.dt-mobar'); if(!d){ d = document.createElement('div'); d.className = 'dt-mo dt-mobar'; d.dataset.k = ''; bar.appendChild(d); }
+  if(d.dataset.k !== String(당직판달)){ d.dataset.k = String(당직판달); d.innerHTML = 당직달바(); } }
+(function 지켜봄(){ const pb = document.getElementById('popbox'); if(!pb) return setTimeout(지켜봄, 300); new MutationObserver(당직달바붙임).observe(pb, { childList:true, subtree:true }); })();
+function 당직달줄(관){
+  const { y, m, 머리 } = 당직달머리(당직판달), 빈 = 당직채울것(y, m).length;
+  const L = (W.leave || []).filter(r => r.kind === '당직' && String(r.day || '').slice(0, 7) === 머리).sort((a, b) => a.day < b.day ? -1 : 1);
+  const 칩 = '<button class="dt-ar" data-act="tx:dtmo" data-k="' + (당직판달 - 1) + '"' + (당직판달 ? '' : ' disabled') + ' title="앞 달">‹</button><b>' + y + '년 ' + (m + 1) + '월</b><button class="dt-ar" data-act="tx:dtmo" data-k="' + (당직판달 + 1) + '"' + (당직판달 < 2 ? '' : ' disabled') + ' title="다음 달">›</button>'
+    + '<span class="sub3">' + ['이번 달', '다음 달', '다다음 달'][당직판달] + '</span>';
+  const 줄 = r => { const ex = r.extra || {}, 이 = ex.이력 || [], 끝 = 이[이.length - 1], 원 = ex.순번 && ex.순번 !== r.staff_id ? 당직이름(ex.순번) : '', 뺌 = r.status === 'no';
+    return '<div class="dt-dl' + (뺌 ? ' off' : '') + '"><b>' + esc(날짜한글(r.day)) + '</b><div>' + (뺌 ? '<span class="nm">빠짐</span> <span class="was">' + esc(당직이름(r.staff_id)) + '</span>' : 이름딱지(r.staff_id) + (원 ? ' <span class="was">' + esc(원) + '</span>' : ''))
+      + (끝 && 끝.사유 ? '<span class="why">' + esc(끝.사유) + (끝.글 ? ' · 「' + esc(끝.글) + '」' : '') + '</span>' : '') + '</div><span class="sp"></span>'
+      + (끝 ? '<span class="tag">' + (뺌 ? '빠짐' : '바뀜') + '</span>' : '')
+      + (관 && !뺌 && r.day >= TODAY ? '<button class="x" data-act="tx:dtoff" data-id="' + esc(r.id) + '" title="이 날 당직 빼기">✕</button>' : '') + '</div>'; };
+  const 기록 = [];
+  L.forEach(r => ((r.extra || {}).이력 || []).forEach(h => 기록.push(Object.assign({ day:r.day }, h))));
+  기록.sort((a, b) => a.at < b.at ? 1 : -1);
+  return '<div class="lbl" style="margin-top:14px">당직</div>'
+    + (L.length ? L.map(줄).join('') : '<div class="sub3">아직 당직이 없어요</div>')
+    + (관 && 빈 ? '<div class="dt-fill" style="margin-top:8px"><button class="btn gold sm" data-act="tx:dtfill" data-k="' + 당직판달 + '">빈 날 ' + 빈 + '일 순서대로 채우기</button></div>' : '')
+    + '<div class="sub3" style="margin-top:6px">바뀐 날도 원래 차례로 세요 — 다음 차례는 순서표대로 이어져요</div>'
+    + '<div class="lbl" style="margin-top:14px">바뀐 기록</div>'
+    + (기록.length ? 기록.map(h => '<div class="dt-lg"><span class="tg' + (h.to ? '' : ' off') + '">' + (h.to ? '교체' : '빠짐') + '</span><div><b>' + esc(날짜한글(h.day)) + '</b> ' + (h.to ? esc(h.from || '') + ' → <b>' + esc(h.to) + '</b>' : '당직 빼기 · ' + esc(h.from || '')) + ' · ' + esc(h.사유 || '사유 없음 (예전 기록)')
+        + '<span class="sub3">' + (h.글 ? '「' + esc(h.글) + '」 · ' : '') + (h.신청 ? esc(h.신청) + ' 신청 · ' : '') + esc(h.승인 || '') + (h.신청 ? ' 승인' : '') + ' · ' + esc(시각한글(h.at)) + '</span></div></div>').join('')
+      : '<div class="sub3">이 달은 순서대로예요</div>'); }
+/* 사유 창 — 빼기 · 바꾸기 · 교체 승인 때 꼭 · 사유를 고르고 글을 적어야 누를 수 있다. 돌려주는 값 { 사유, 글 } 또는 null */
+function 사유묻기(제목, 아래, 단추){ return new Promise(끝 => {
+  const d = document.createElement('div'); d.id = 'dtwhy'; let 고름 = '';
+  d.innerHTML = '<div class="bx"><b class="t">' + esc(제목) + '</b><p>' + esc(아래) + '</p><div class="ch">' + 당직사유들.map(x => '<button class="tx-pchip" data-w="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>'
+    + '<textarea maxlength="80" placeholder="사유 — 예) 크리스마스 근무 원함"></textarea><div class="r"><button class="btn ghost sm" data-n>취소</button><button class="btn gold sm" data-y disabled>' + esc(단추) + '</button></div></div>';
+  const 글칸 = d.querySelector('textarea'), 예 = d.querySelector('[data-y]'), 맞 = () => { 예.disabled = !(고름 && 글칸.value.trim()); };
+  d.addEventListener('click', e => { const w = e.target.closest('[data-w]'); if(w){ 고름 = w.dataset.w; d.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b === w)); 맞(); return; }
+    if(e.target.closest('[data-n]') || e.target === d){ d.remove(); 끝(null); return; }
+    if(e.target.closest('[data-y]') && !예.disabled){ d.remove(); 끝({ 사유:고름, 글:글칸.value.trim() }); } });
+  글칸.addEventListener('input', 맞); document.body.appendChild(d); }); }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-act="tx:dtmo"],[data-act="tx:dtoff"],[data-act="tx:dtedit"]'); if(!b) return; e.stopPropagation(); e.preventDefault();
+  if(b.dataset.act === 'tx:dtedit'){ 순서편 = 당직순서().slice(); 당직순서판(); return; }      /* 평소 잠김 · 「순서 수정」 눌러야 ▲ · ✕ · 추가 (12/11 대표 「실수로 누르면 바뀌잖아」) */
+  if(b.dataset.act === 'tx:dtmo'){ 당직판달 = +b.dataset.k; 당직순서판(); return; }
+  const r = (W.leave || []).find(x => x.id === b.dataset.id); if(r && await 당직빼기(r)) 당직순서판(); }, true);
+async function 당직빼기(r){      /* 지우지 않고 status no + 이력 — 원래 차례는 그대로 세어 다음 차례가 흔들리지 않음 */
+  const 답 = await 사유묻기(날짜한글(r.day) + ' 당직을 뺄까요?', 당직이름(r.staff_id) + ' 선생님 · 사유를 남겨야 빠져요', '빼기'); if(!답) return false;
+  const ex = Object.assign({}, r.extra || {}); if(!ex.순번) ex.순번 = r.staff_id;
+  ex.이력 = (ex.이력 || []).concat([{ from:당직이름(r.staff_id), to:'', 사유:답.사유, 글:답.글, 승인:나이름(), at:new Date().toISOString() }]);
+  try{ await usend('tr_leave?id=eq.' + encodeURIComponent(r.id), 'PATCH', { status:'no', extra:ex }); Object.assign(r, { status:'no', extra:ex });
+    기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:r.id, detail:'당직 빼기 — ' + 날짜한글(r.day) + ' ' + 당직이름(r.staff_id) + ' · ' + 답.사유 + ' · ' + 답.글 }); toast('뺐어요 — 바뀐 기록에 남았어요'); render(); return true; }
+  catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); return false; } }
+</script>
+<script>/* g12f루틴정리 ② 부위 선택창 → 칩 누름과 같은 길 */
+document.addEventListener('change', ev => { const t = ev.target; if(!t || !t.matches || !t.matches('select.psel')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.hidden = true; b.dataset.act = t.dataset.pact; b.dataset.k = t.value; (t.closest('.pselw') || document.body).appendChild(b); b.click(); b.remove(); });
+</script>
+<script>/* g12f종목창 — 고른 파일 수 보여 줌 */
+document.addEventListener('change', ev => { if(!ev.target || ev.target.id !== 'exnfile' || !EXN) return;      /* 12/11 고른 파일 = 저장 전 목록(창이 다시 그려져도 남음) · 저장 때 올림 */
+  const fs = Array.from(ev.target.files || []).filter(f => /^(image|video)[/]/.test(f.type)); EXN.올릴 = (EXN.올릴 || []).concat(fs.map(f => ({ f, v:/^video[/]/.test(f.type), url:URL.createObjectURL(f) }))); 세트창(); });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-act="tx:exupx"]'); if(!b || !EXN) return; ev.preventDefault(); ev.stopImmediatePropagation();
+  (EXN.올릴 || []).splice(+b.dataset.i, 1); 세트창(); }, true);
+</script>
+<script>/* g12f종목창 12/11 22:07 대표 「✕ 말고 빈 곳 찍어도 닫히게」 — 누른 곳과 뗀 곳이 둘 다 바깥일 때만 · 고친 글이 있으면 한 번 묻기 */
+let 바깥눌림 = null;
+document.addEventListener('mousedown', ev => { 바깥눌림 = ev.target; }, true);
+document.addEventListener('click', async ev => { const t = ev.target, 처음 = 바깥눌림; 바깥눌림 = null; if(!EXN || t !== 처음) return;
+  if(t.classList && t.classList.contains('excvl')){ ev.stopImmediatePropagation(); EXN.cv열림 = false; 세트창(); return; }      /* 고르는 창 바깥 = 고르는 창만 닫힘 */
+  if(t.id !== 'pzmodal' || !t.querySelector('.exw')) return; ev.stopImmediatePropagation();
+  const v = id => (document.getElementById(id) || {}).value, f = document.getElementById('exnfile');
+  const 고침 = !EXN.그림만 && (v('exnn') !== EXN.name || v('exne') !== (EXN.equip || '') || v('exnd') !== (EXN.descr || '') || (EXN.올릴 || []).length);
+  if(고침 && !await 묻기('저장하지 않고 닫을까요?\n고친 내용은 사라져요', '닫기')) return;
+  EXN = null; 세트창(); }, true);
+</script>
+<script>/* g12f종목창 대표 그림 (12/11 21:50) — 지금 그림 하나 · 누르면 고르는 창 · 「＋ 대표 그림 추가」 · 올린 그림 3개까지(넘으면 하나 지우라고) */
+const 대표후보 = x => { const 행 = 대표행(x.id), 기 = 종목그림있음.has(x.id) ? 앱터 + 'img/ex/' + encodeURIComponent(x.id) + '.png?v=' + BUILD : '';
+  return [{ k:'', 이름:'기본 그림', 속: 기 ? '<img src="' + esc(기) + '" alt="">' : '<span>그림 없음</span>' }, { k:'part', 이름:'부위 그림', 속: 해부그림칸(Object.assign({}, 행, { id:x.id, part:x.part || 행.part })) }]
+    .concat((행.cover_ups || []).filter(u => u && u.id && u.path).map((u, i) => ({ k:'up:' + u.id, 이름:'올린 그림 ' + (i + 1), 속:'<img src="' + esc(media(u.path)) + '" alt="">', 지움:u.id }))); };
+function 지금그림(x){ const k = 대표행(x.id).cover || '', h = 대표후보(x).find(o => o.k === k) || 대표후보(x)[0]; return h.속; }
+function 대표고르기(x, 혼자){ const 지금 = 대표행(x.id).cover || '', 올 = (대표행(x.id).cover_ups || []).length, 꽉 = 올 >= 3;
+  return '<div class="cvcard"><div class="exhd"><b>대표 그림 고르기</b><small>' + esc(x.name) + '</small><button class="exx" data-act="' + (혼자 ? 'exclose' : 'tx:cvclose') + '" aria-label="닫기">✕</button></div>'
+    + '<div class="exbd"><div class="cvg">' + 대표후보(x).map(o => '<div class="cvt' + (o.k === 지금 ? ' on' : '') + '"><button data-act="tx:cvpick" data-k="' + esc(o.k) + '">' + (o.k === 지금 ? '<i>지금</i>' : '') + '<span class="im">' + o.속 + '</span><b>' + o.이름 + '</b></button>'
+        + (o.지움 ? '<button class="cvdx" data-act="tx:cvdel" data-k="' + esc(o.지움) + '" aria-label="지우기">✕</button>' : '') + '</div>').join('') + '</div>'
+      + (꽉 ? '<div class="cvhint">올린 그림은 3개까지예요 · 하나를 지우고 추가해 주세요</div>' : '') + '</div>'
+    + '<div class="exft"><span class="cvsm">고르면 앱 · 데스크 모든 화면에서 바뀌어요</span><span style="flex:1"></span>'
+      + (꽉 ? '<button class="exsv" disabled>＋ 대표 그림 추가</button>' : '<label class="exsv cvaddb">＋ 대표 그림 추가<input type="file" accept="image/*" data-cvadd="1" hidden></label>') + '</div></div>'; }
+const 대표다시 = () => { 세트창(); try{ if(['rtmake', 'rtedit', 'exreq'].includes(S.view) || document.querySelector('#body .my-card')) render(); }catch(e){} };
+async function 대표그림고름(k){ const x = EXN; if(!x) return; const o = 대표후보(x).find(z => z.k === k); if(!o) return;
+  if((대표행(x.id).cover || '') === k){ EXN.cv열림 = false; 세트창(); return; }
+  if(!await 묻기('「' + x.name + '」 대표 그림을 ' + o.이름 + '으로 바꿀까요?\n앱 · 데스크 모든 화면에서 바뀌어요', '바꾸기')) return;
+  try{ await 대표저장D(x.id, { cover:k }); }catch(e){ toast('못 바꿨어요 — ' + (e.message || '').slice(0, 60)); return; }
+  if(EXN){ EXN.cv열림 = false; if(EXN.그림만) EXN = null; } toast('대표 그림을 바꿨어요'); 대표다시(); }
+document.addEventListener('click', async ev => { const b = ev.target.closest && ev.target.closest('[data-act="tx:cvlayer"],[data-act="tx:cvclose"],[data-act="tx:cvdel"]'); if(!b || !EXN) return; ev.preventDefault(); ev.stopImmediatePropagation();
+  const a = b.dataset.act;
+  if(a === 'tx:cvlayer'){ EXN.cv열림 = true; 세트창(); return; }
+  if(a === 'tx:cvclose'){ EXN.cv열림 = false; 세트창(); return; }
+  if(a === 'tx:cvdel'){ const id = EXN.id, 행 = 대표행(id), u = (행.cover_ups || []).find(z => z.id === b.dataset.k); if(!u) return;
+    if(!await 묻기('이 그림을 지울까요?\n대표 그림이면 기본 그림으로 돌아가요', '지우기')) return;
+    const 값 = { cover_ups:(행.cover_ups || []).filter(z => z.id !== u.id) }; if(행.cover === 'up:' + u.id) 값.cover = '';
+    try{ await 대표저장D(id, 값); }catch(e){ toast('못 지웠어요 — ' + (e.message || '').slice(0, 60)); return; }
+    파일지우기([u.path], 'exmedia/' + id + '/'); toast('지웠어요'); 대표다시(); } }, true);
+document.addEventListener('change', async ev => { const f = ev.target; if(!f || !f.dataset || !f.dataset.cvadd || !EXN || !f.files[0]) return;
+  const id = EXN.id, 파 = f.files[0], 행 = 대표행(id); f.value = '';
+  if((행.cover_ups || []).length >= 3){ toast('올린 그림은 3개까지예요'); return; }
+  try{ toast('올리는 중이에요'); const blob = await 줄이기(파), uid = 'u' + Date.now(), path = 'exmedia/' + id + '/cover_' + uid + '.jpg';
+    const r = await fetch(SB_URL + '/storage/v1/object/media/' + path, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + 열쇠(), 'Content-Type':'image/jpeg' }, body: blob });
+    if(!r.ok) throw new Error(await r.text());
+    await 대표저장D(id, { cover_ups:(행.cover_ups || []).concat([{ id:uid, path }]) }); toast('추가했어요 · 눌러서 대표로 고르세요'); 세트창(); }
+  catch(e){ toast('그림을 못 올렸어요 — ' + (e.message || '').slice(0, 60)); } }, true);
 </script>
 </body></html>
