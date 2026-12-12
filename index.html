@@ -6570,7 +6570,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '743';
+const BUILD = '744';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -10590,7 +10590,7 @@ function 피드백톡방(mid, 칸id, 입력){
           + (S.cmEdit === c.id ? '<textarea class="inp cmta" id="cmedit_' + esc(c.id) + '">' + esc(c.body || '') + '</textarea><div class="cmacts"><button class="btn gold sm" data-act="cmfix" data-c="' + esc(c.id) + '">수정</button><button class="btn ghost sm wn" data-act="cmdel" data-c="' + esc(c.id) + '">삭제</button><button class="btn ghost sm" data-act="cmeditx">취소</button></div>'
             : 톡칠(c.body || '')) + 피드백첨부(c.id) + '<small>' + 말때(o.t) + ' · ' + esc(c.trainer || '') + (수정때(c) ? ' · ' + 수정때(c) : '') + (S.cmEdit === c.id ? '' : ' · <button class="kt-ed" data-act="cmedit" data-c="' + esc(c.id) + '">수정</button>') + '</small></div></div>'; }).join('')
       : '<div class="empty why"><b>아직 나눈 피드백이 없습니다</b>왼쪽 종목에서 「피드백 달기」를 눌러 주세요</div>')
-    + '</div>' + (!입력 ? '' : S.ktOpen === mid ? 톡입력(mid) : (n => '<button class="kt-inp' + (n ? ' ask' : '') + '" data-act="tx:ktopen" data-k="' + esc(mid) + '"><span>' + (n ? '↩ 답 안 한 요청 ' + n + '개 · 바로 답장하기…' : '실시간 피드백 남기기…') + '</span><b>↑</b></button>')((D.asks || []).filter(a => a.member_id === mid && !a.done_at).length));      /* 누르면 그 자리에서 바로 남김 (2026-11-03 대표 「채팅창의 피드백 남기기 버튼 누르면 바로 거기에」) */
+    + '</div>' + (!입력 ? '' : S.ktOpen === mid ? 톡입력(mid) : '');      /* g157 12/12 한 길 — 톡 아래 쓰는 줄 없앰 · 수업에 붙은 요청 「답하기」만 그 수업으로 */      /* 누르면 그 자리에서 바로 남김 (2026-11-03 대표 「채팅창의 피드백 남기기 버튼 누르면 바로 거기에」) */
 }
 /* ══ 피드백톡 위 띠 · 거름 · 종목별 (2026-11-07 · 앱 570 과 같은 틀) ══
    위 띠 = ‹ 대화 목록 · 회원 · 담당 · 「📝 지난 수업 기록 남기기」 / [종목별 | 톡] · 검색(종목 · 내용) / 부위 탭(있는 부위만) — 대화 칸 밖이라 대화를 내려도 그대로
@@ -10683,9 +10683,7 @@ function 피드백톡(mid){ const cs = (D.c || []).filter(c => c.member_id === m
   return '<div class="fbt">' + (cs.length ? cs.map(c => { const 날 = 서울날(c.created_at) || '', h = 날 !== 앞 ? '<div class="fbt-d"><span>' + (+날.slice(5, 7)) + '월 ' + (+날.slice(8, 10)) + '일</span></div>' : ''; 앞 = 날;
       const 회 = c.trainer === '회원' || c.by === 'member';
       return h + '<div class="fbt-m' + (회 ? ' me' : '') + '"><b>' + esc(vaName(c.variant_id) || '') + '</b>' + esc(c.body || '').replace(/\n/g, '<br>') + '<small>' + esc(c.trainer || '') + '</small></div>'; }).join('') : '<div class="empty why"><b>아직 나눈 피드백이 없습니다</b>아래에서 종목을 고르고 남겨 주세요</div>') + '</div>'
-    + (종목.length ? '<div class="fbt-in"><select id="fbtex" class="srch">' + 종목.map(v => '<option value="' + esc(v) + '"' + (v === 고 ? ' selected' : '') + '>' + esc(vaName(v) || v) + '</option>').join('') + '</select>' + 수업고르기칸(mid, 'fbtw') + '<textarea id="fbttx" class="inp" rows="2" placeholder="피드백 남기기…"></textarea><button class="btn gold" data-act="tx:fbtalk" data-k="' + esc(mid) + '">남기기</button></div>' : ''); }
-function 수업고르기칸(mid, id){ const L = (D.w || []).filter(w => w.member_id === mid).sort((a, b) => a.on_date < b.on_date ? 1 : -1).slice(0, 8);      /* g157 — 기록 없이 쓰는 칸은 선생님이 수업을 고른다(앱이 대신 고르지 않음) */
-  return '<select id="' + id + '" class="srch"><option value="">' + (L.length ? '어느 수업 피드백?' : '수업 기록 없음') + '</option>' + L.map(w => '<option value="' + esc(w.id) + '">' + (+w.on_date.slice(5, 7)) + '월 ' + (+w.on_date.slice(8, 10)) + '일 ' + esc(w.kind === '개인운동' ? '개인운동' : '수업') + '</option>').join('') + '</select>'; }
+    + '<div class="empty why"><b>여기서는 피드백을 쓰지 않습니다</b>회원 → 수업 기록 → 종목에서 남깁니다</div>'; }      /* g157 12/12 「한 길로」 — 쓰기는 수업 기록 창에서만 */
 async function 피드백바로남김(mid, vid, 글, wid){ if(!vid || !글) return toast('종목과 내용을 입력해 주세요'); if(!wid) return toast('어느 수업 피드백인지 골라 주세요');
   const who = S.who === '전체' ? ((memOf(mid) || {}).trainer || 나이름() || '트레이너') : S.who;
   try{ await 피드백쓰기(mid, vid, wid, 글, who, []); toast('남겼어요'); render(); }catch(e){ toast('남기지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
@@ -10700,7 +10698,7 @@ function 피드백보관함(mid){
     const 고 = 묶.has(S.fbEx) ? S.fbEx : 종목들[0][0], 이 = 묶.get(고);
     return 위 + '<div class="fbx-sum">피드백 ' + L.length + '개 · 종목 ' + 종목들.length + '개 · 많은 순</div><div class="fbx-two"><div class="fbx-ex">'
       + 종목들.map(([v, xs]) => '<button class="' + (v === 고 ? 'on' : '') + '" data-act="tx:fbex" data-k="' + esc(v) + '"><span class="th">' + 종목그림(v) + '</span><span class="nm"><b>' + esc(vaName(v) || '종목 없음') + '</b><small>최근 ' + 보관짧(xs[0].created_at) + ' · 영상 ' + xs.filter(c => 영.has(String(c.id))).length + '</small></span><em>' + xs.length + '</em></button>').join('') + '</div>'
-      + '<div class="fbx-list"><div class="fbt-in ex">' + 수업고르기칸(mid, 'fbxw') + '<textarea id="fbxtx" class="inp" rows="2" placeholder="이 종목에 피드백 남기기…"></textarea><button class="btn gold" data-act="tx:fbexsend" data-k="' + esc(mid + '|' + 고) + '">남기기</button></div><div class="fbx-head"><span class="th">' + 종목그림(고) + '</span><span><b>' + esc(vaName(고) || '종목 없음') + '</b><small>피드백 ' + 이.length + '개 · ' + 보관짧(이[이.length - 1].created_at) + ' ~ ' + 보관짧(이[0].created_at) + ' · 최신순</small></span></div>'
+      + '<div class="fbx-list"><div class="fbx-head"><span class="th">' + 종목그림(고) + '</span><span><b>' + esc(vaName(고) || '종목 없음') + '</b><small>피드백 ' + 이.length + '개 · ' + 보관짧(이[이.length - 1].created_at) + ' ~ ' + 보관짧(이[0].created_at) + ' · 최신순</small></span></div>'
       + 이.map(c => '<div class="fbx-card"><span class="d">' + 보관짧(c.created_at) + '<small>' + esc(c.trainer || '') + '</small>' + (수정때(c) ? '<small class="fbx-edt">' + 수정때(c) + '</small>' : '') + '</span><span class="b">' + (S.cmEdit === c.id ? 보관고침칸(c) : 보관표시(c.body) + 피드백첨부(c.id)) + '</span>' + (S.cmEdit === c.id ? '' : 보관수정단추(c)) + '</div>').join('') + '</div></div>';
   }
   const 끝 = S.fbMore || 200; let 앞 = '';
@@ -21999,8 +21997,6 @@ async function txAct(a, el){
       catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); return; } }
     const j = 강의.ids.indexOf(id); if(j >= 0 && j < 강의.ids.length - 1) 강의.id = 강의.ids[j + 1]; render(); return; }
   if(a==='deskman'){ 강의.탭 = '홈'; 강의.칩 = '전체'; 강의.표편집 = false; 가기('manual'); return; }      /* 홈 「데스크 공지」 → 매뉴얼 첫 화면(필수 맨 위) */
-  if(a==='fbtalk'){ const ex = (document.getElementById('fbtex') || {}).value, t = ((document.getElementById('fbttx') || {}).value || '').trim(); S.fbTalkEx = ex; await 피드백바로남김(k, ex, t, (document.getElementById('fbtw') || {}).value || ''); return; }      /* 톡 남기기 (11/11) */
-  if(a==='fbexsend'){ const [m0, v0] = String(k).split('|'), t = ((document.getElementById('fbxtx') || {}).value || '').trim(); await 피드백바로남김(m0, v0, t, (document.getElementById('fbxw') || {}).value || ''); return; }      /* 종목별 남기기 (11/11) */
   if(a==='fbmode'){ S.fbMode = k; S.fbMore = 0; S.fbOpen = ''; render(); return; }      /* 피드백 보관함 (2026-11-02) */
   if(a==='fbper'){ S.fbPer = k; S.fbMore = 0; if((S.fbMode || '대화') === '대화') S.fbMode = '날짜'; render(); return; }
   if(a==='fbvid'){ S.fbVid = !S.fbVid; S.fbMore = 0; if((S.fbMode || '대화') === '대화') S.fbMode = '날짜'; render(); return; }
@@ -27461,7 +27457,7 @@ function 시연점검(){ if(!시안주소() || window.시안숫자없음) return
         const b = hd.querySelector('.mt b'); if(b) b.innerHTML = '종목 없이 보낸 요청' + (u ? ' ' + u.outerHTML : '');
         const sm = hd.querySelector('.mt small'); if(sm) sm.textContent = sm.textContent.replace(/^기타 · 피드백 0 · /, '회원 요청 · ');
         c.classList.add('ask0'); 판.prepend(c); }
-      if(u){ const q = (D.asks || []).find(a => a.member_id === mid && !a.done_at && (a.variant_id || '') === v); hd.insertAdjacentHTML('afterend', q ? '<button class="dx-reply" data-act="tx:ktre" data-k="' + esc(mid) + '" data-v2="' + esc(q.id) + '">답하기</button>' : '<button class="dx-reply" data-act="tx:ktopen" data-k="' + esc(mid) + '">답하기</button>'); } });
+      if(u){ const q = (D.asks || []).find(a => a.member_id === mid && !a.done_at && (a.variant_id || '') === v); if(q && q.workout_id) hd.insertAdjacentHTML('afterend', '<button class="dx-reply" data-act="tx:ktre" data-k="' + esc(mid) + '" data-v2="' + esc(q.id) + '">답하기</button>'); }      /* g157 — 수업 없는 요청엔 답하기 없음 */ });
     r.판 = t.innerHTML; return r; }; }
 function 피드백옆명단(mid){ const mine = m => S.who === '전체' || (memOf(m).trainer || '') === S.who;
   const 끝 = id => (D.c || []).filter(c => c.member_id === id).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
