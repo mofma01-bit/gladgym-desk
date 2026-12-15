@@ -6570,7 +6570,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '745';
+const BUILD = '746';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7134,6 +7134,11 @@ async function 쪽나눠받기(받기, 끝){ const 다 = [], 첫 = await 받기(
     let 끝남 = false; for(const r of 묶){ if(끝남) break; 다.push(...(r || [])); if(!r || r.length < 1000) 끝남 = true; } if(끝남) break; }
   return 다; }
 async function 전부받기(q){ return 쪽나눠받기(n => sget(q + '&limit=1000&offset=' + (n * 1000)), 100); }
+/* 받는 사이 새 줄이 끼어 쪽 끝이 밀리면 같은 줄이 두 번 온다 — id 로 한 번만 (2026-12-15) */
+const 한번씩 = L => { const 본 = new Set(); return (L || []).filter(x => !본.has(x.id) && 본.add(x.id)); };
+/* id 여러 개로 받기 — 주소가 길어지지 않게 80개씩 · 묶음마다 1000줄 넘어도 끝까지 (2026-12-15) */
+async function 묶어받기(앞, ids){ const 묶 = []; for(let i = 0; i < ids.length; i += 80) 묶.push(ids.slice(i, i + 80));
+  const r = await Promise.all(묶.map(b => 전부받기(앞 + '=in.(' + b.map(x => '"' + x + '"').join(',') + ')&order=id'))); return 한번씩([].concat(...r)); }
 async function sget(path){
   if(AUTH && Date.now() > (AUTH.exp || 0)) await refreshAuth().catch(() => {});      /* 끝난 토큰이면 먼저 새로 받는다 */
   const r = await 수파fetch(SB_URL+'/rest/v1/'+path, { headers:HD, cache:'no-store' });
@@ -10677,8 +10682,8 @@ function 보관윗줄(mid, 수){
     + '<button class="chip' + (S.fbVid ? ' on' : '') + '" data-act="tx:fbvid" data-k="' + esc(mid) + '">영상 있는 것만 ' + 수 + '</button></div></div>';
 }
 /* 💬 톡 — 날짜순 대화(앱 「톡」과 같은 꼴) · 아래에서 종목을 골라 바로 남김 (2026-11-11 대표 「앱 · 데스크 맞춰 피드백 톡 · 종목별 · 지난 수업별로 기록」) */
-function 피드백톡(mid){ const cs = (D.c || []).filter(c => c.member_id === mid).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || ''))); let 앞 = '';
-  const 종목 = [...new Set(cs.slice().reverse().map(c => c.variant_id).concat((D.wi || []).filter(i => (D.w || []).some(w => w.id === i.workout_id && w.member_id === mid)).map(i => i.variant_id)))].filter(Boolean).slice(0, 30);
+function 피드백톡(mid){ const cs = (D.c || []).filter(c => c.member_id === mid).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || ''))); let 앞 = ''; const 내운동 = new Set((D.w || []).filter(w => w.member_id === mid).map(w => w.id));
+  const 종목 = [...new Set(cs.slice().reverse().map(c => c.variant_id).concat((D.wi || []).filter(i => 내운동.has(i.workout_id)).map(i => i.variant_id)))].filter(Boolean).slice(0, 30);
   const 고 = S.fbTalkEx && 종목.includes(S.fbTalkEx) ? S.fbTalkEx : 종목[0] || '';
   return '<div class="fbt">' + (cs.length ? cs.map(c => { const 날 = 서울날(c.created_at) || '', h = 날 !== 앞 ? '<div class="fbt-d"><span>' + (+날.slice(5, 7)) + '월 ' + (+날.slice(8, 10)) + '일</span></div>' : ''; 앞 = 날;
       const 회 = c.trainer === '회원' || c.by === 'member';
@@ -16848,7 +16853,7 @@ function 기록남기기(o){ try{ const 누구 = (typeof 진짜ME !== 'undefined
 const 기록판 = { 줄:null, 중:false, 때:'', 기간:'7', 서비스:'', 작업:'', 누구:'', q:'' };
 async function 기록받기(힘){ if(기록판.중 || (!힘 && 기록판.줄 && Date.now() - (기록판.받은 || 0) < 60000)) return; 기록판.중 = true;
   const 부터 = 기록판.기간 === 'all' ? '' : 날더함(TODAY, -(+기록판.기간 - 1)) + 'T00:00:00+09:00';
-  try{ 기록판.줄 = await uget('tr_log?select=*' + (부터 ? '&at=gte.' + encodeURIComponent(부터) : '') + '&order=at.desc&limit=2000') || []; 기록판.없음 = false; }
+  try{ 기록판.줄 = 한번씩(await 모두가져('tr_log?select=*' + (부터 ? '&at=gte.' + encodeURIComponent(부터) : '') + '&order=at.desc,id'));      /* 12/15 2000 을 달라 해도 서버는 1000줄만 — 끝까지 */ 기록판.없음 = false; }
   catch(e){ 기록판.줄 = []; 기록판.없음 = /42P01|does not exist|404/.test(String(e.message || '')); }
   기록판.중 = false; 기록판.받은 = Date.now(); if(S.view === 'log') render(); }
 
@@ -19742,7 +19747,7 @@ const 배정상태 = ['진행중', '재연락 필요', '종료', '수업거부',
 async function 배정받기(){
   if(배정오늘() >= 배정넘김날) 배정정본 = '표';      /* 주말 내내 켜 둔 데스크도 월요일엔 표로 (한 방향) */
   if(배정.중) return; 배정.중 = true;
-  try{ const 번호 = 표쓰기번호, 새줄 = await 모두가져('assign_leads?select=*&order=created_at.desc'); if(!배정.줄 || !받는새낡음(번호)) 배정.줄 = 배정시연(새줄); 배정.왜 = '';
+  try{ const 번호 = 표쓰기번호, 새줄 = await 모두가져('assign_leads?select=*&progress=neq.' + encodeURIComponent('결제취소') + '&order=created_at.desc');      /* 12/15 CRM 에서 결제가 없어져 중앙이 닫은 줄은 안 받는다 — 결제가 다시 생기면 중앙이 「진행중」으로 되돌려 다시 보임 (조테스트) */ if(!배정.줄 || !받는새낡음(번호)) 배정.줄 = 배정시연(새줄); 배정.왜 = '';
     배정.끔 = new Set(((await sget('guide_optout?select=k').catch(() => [])) || []).map(r => r.k)); }      /* 자동 설문 끈 회원 (63단계) */
   catch(e){ 배정.줄 = null; 배정.왜 = (e && e.message) || '안 되었어요'; }
   배정.중 = false; 배정.때 = Date.now(); 배정배지(); if(S.view === 'assign' || S.view === 'home' || S.view === 'members') render();
@@ -22487,7 +22492,6 @@ async function txAct(a, el){
   if(a==='dxo'){ if(S.dx){ S.dx.열[k] = v2 !== '1'; render(); } return; }
   if(a==='dxp'){ S.ktV = k; S.ktW = v2 || null; S.ktQ = ''; render(); setTimeout(() => { const t = document.getElementById('ktx'); if(t) t.focus(); }, 40); return; }      /* 종목 선택 창에서 고름 */
   if(a==='dxre'){ const t = document.getElementById('ktx'); if(t) S.ktTxt = t.value; S.ktV = null; S.ktW = null; S.ktRe = null; render(); return; }
-  if(a==='ktopen'){ S.ktOpen = k; S.ktTxt = ''; S.ktV = null; S.ktW = null; S.ktQ = ''; render(); setTimeout(() => { const t = document.getElementById('ktx'); if(t) t.focus(); }, 40); return; }      /* 톡에서 바로 남기기 (2026-11-03) */
   if(a==='dmed'){ S.dmEd = S.dmEd === k ? null : k; render(); return; }      /* 식단 카드 「수정」 (2026-11-07 · 앱 한 끼 창과 같은 틀) */
   if(a==='dmopen'){ S.dmOpen = k; render(); setTimeout(() => { const t = document.getElementById('dmn_' + k); if(t) t.focus(); }, 40); return; }
   if(a==='dmx'){ S.dmOpen = null; render(); return; }
@@ -23443,8 +23447,8 @@ let 회원미리 = null;
 function 회원자료받기(){ const 뒤 = (p, 기본) => p.then(v => ({ ok:true, v }), () => ({ ok:false, v:기본 }));
   return Promise.all([Promise.all([
       전부받기('members?select=*&order=name,id'),      /* ⛔ 12/11 A100 1000줄 넘는 표는 쪽 나눠 받기 */
-      sget('workouts?select=id,member_id,on_date,done,title,kind,routine_id&order=on_date.desc&limit=600'),
-      쪽나눠받기(n => sget('workout_items?select=id,workout_id,variant_id,sort&order=id.desc&limit=1000&offset=' + (n * 1000)), 3),
+      전부받기('workouts?select=id,member_id,on_date,done,title,kind,routine_id&order=on_date.desc,id').then(한번씩),      /* ⛔ 12/15 최근 600개만 받아 11/19 전 기록이 안 보였다(19명은 하나도 없음) — 끝까지 받는다 */
+      전부받기('workout_items?select=id,workout_id,variant_id,sort&order=id.desc').then(한번씩),      /* 12/15 3,000줄에서 끊던 것 — 끝까지 */
       sget('routines?select=*'),
       전부받기('routine_items?select=*&order=sort,id'),
       sget('comments?select=*&order=created_at.desc&limit=600'),
@@ -23452,7 +23456,7 @@ function 회원자료받기(){ const 뒤 = (p, 기본) => p.then(v => ({ ok:true
       전부받기('exercises?select=*&order=part,sort,id'),
       전부받기('variants?select=*&order=sort,id'),
       sget('asks?select=*&limit=300').catch(()=>[]),
-      전부받기('comments?select=member_id,variant_id&order=id').catch(()=>null),
+      전부받기('comments?select=id,member_id,variant_id,created_at&order=id').then(한번씩).catch(()=>null),      /* 12/15 회원별 개수 · 마지막 날도 여기서 (피드백셈) */
     ]), Promise.all([뒤(sget('prep_sets?select=*&order=created_at'), []), 뒤(sget('routine_sheets?select=*&order=sort,created_at'), []), 뒤(sget('ex_favs?select=trainer,ex_id'), []),
       뒤(전부받기('ex_feedback?select=*&order=created_at.desc,id'), null), 뒤(sget('sheet_gives?select=*'), []), 뒤(sget('trainer_favs?select=trainer,member_id'), []),
       뒤(sget('ex_requests?select=*&order=created_at.desc&limit=300'), []), 뒤(sget('comment_media?select=comment_id,kind,path&order=id.desc&limit=1000'), null), 뒤(sget('prep_items?select=*&order=created_at'), [])])]); }
@@ -23467,7 +23471,7 @@ async function load(){
     setTimeout(() => { try{ 연장받기(); }catch(e){} }, 2600);      /* 12/11 PT 기간 연장 요청 */      /* 칼로리 · 식단표 요청 (2026-11-24) */      /* 선생님 팝업 — 켜자마자 */
     if(!document.getElementById('apprecp') && !navigator.webdriver) setTimeout(() => { try{ 앱창준비(); }catch(e){} }, 3000);      /* 데스크가 켜지면 앱 창을 뒤에서 미리 (2026-11-16) */
     D.aAll=g[6]; D.a=g[6].filter(x=>x.on_date===TODAY);
-    D.ex=g[7]; D.va=g[8]; D.asks=g[9]||[]; D.cv=g[10];
+    D.ex=g[7]; D.va=g[8]; D.asks=g[9]||[]; D.cv=g[10]; 마지막피드백받기();
     D.ps = x[0].v; D.rs = x[1].v; D.exfavs = x[2].v;      /* 종목 즐겨찾기 (107단계) */
     D.exfb = x[3].v;      /* 종목별 추천 피드백 (103단계 · 없으면 칩 없음) */
     D.gives = x[4].v;      /* 회원에게 준 루틴표 (84단계) */      /* 루틴표 (83단계 · 없으면 빈 채로) */
@@ -23483,6 +23487,19 @@ async function load(){
   }
 }
 
+/* 회원별 피드백 개수 · 마지막 — 본문은 최근 600개(D.c)만 받으므로 개수 · 날짜는 전체 짧은 목록(D.cv)으로 센다.
+   전엔 D.c 로 세어 11/15 전에만 받은 회원이 「아직 남긴 피드백 없음」 · 「피드백 0건」 으로 나왔다 (2026-12-15) */
+let 피드백셈틀 = null;
+function 피드백셈(mid){ const 옛 = 피드백셈틀, c = D.c || [], v = D.cv || [];
+  if(!옛 || 옛.c !== c || 옛.v !== v || 옛.cn !== c.length || 옛.vn !== v.length){ const 판 = new Map(), 본 = new Set();
+    const 넣 = x => { if(x.id != null){ if(본.has(x.id)) return; 본.add(x.id); } else if(x.created_at == null) return; let o = 판.get(x.member_id); if(!o) 판.set(x.member_id, o = { n:0, last:null }); o.n++; if(!o.last || String(x.created_at || '') > String(o.last.created_at || '')) o.last = x; };
+    c.forEach(넣); v.forEach(넣); 피드백셈틀 = { c, v, cn:c.length, vn:v.length, 판 }; }
+  const o = 피드백셈틀.판.get(mid); if(!o) return { n:0, last:null };
+  return { n:o.n, last: o.last && o.last.body == null && D.cl && D.cl[o.last.id] || o.last }; }
+/* 마지막 피드백이 최근 600개 밖인 회원 — 그 한 줄 본문만 따로 (D.c 에 섞지 않는다 : 회원을 열 때 사진까지 새로 받아야 하므로) */
+async function 마지막피드백받기(){ try{ const ids = (D.m || []).map(m => 피드백셈(m.id).last).filter(x => x && x.body == null && x.id != null).map(x => x.id); if(!ids.length) return;
+    const r = await 묶어받기('comments?select=id,member_id,variant_id,created_at,body&id', ids); D.cl = {}; r.forEach(x => { D.cl[x.id] = x; });
+    if(S.view === 'cmall' && !글쓰는중()) render(); }catch(e){ console.warn('마지막 피드백 못 받음 —', e && e.message); } }
 /* 피드백은 회원을 열 때 마저 읽는다 (2026-11-02 노션 피드백 준비) — 처음엔 센터 전체 최근 600줄 · 첨부 1000줄뿐이다 */
 async function 회원피드백받기(mid){
   try{ const 있음 = new Set(D.c.map(c => c.id)), 새 = (await 전부받기('comments?select=*&member_id=eq.' + encodeURIComponent(mid) + '&order=created_at.desc,id')).filter(c => !있음.has(c.id)); if(!새.length) return;
@@ -23509,11 +23526,10 @@ async function loadMember(mid){
   const ws = D.w.filter(w=>w.member_id===mid).map(w=>w.id);
   const inList = a => '(' + a.map(x=>'"'+x+'"').join(',') + ')';
   try{
-    const wi = ws.length ? await sget('workout_items?select=*&workout_id=in.'+inList(ws)+'&limit=3000') : [];
+    const wi = await 묶어받기('workout_items?select=*&workout_id', ws);
     모르는종목받기(wi.map(x => x.variant_id));      /* 2026-11-23 */
     const ids = wi.map(x=>x.id);
-    const wsets = ids.length
-      ? await sget('workout_sets?select=*&item_id=in.(' + ids.join(',') + ')&limit=9000') : [];
+    const wsets = await 묶어받기('workout_sets?select=*&item_id', ids);      /* 12/15 서버는 한 번에 1000줄 — 세트가 많은 회원도 끝까지 */
     const g = await Promise.all([
       sget('meals?select=*&member_id=eq.'+mid+'&order=on_date.desc&limit=120'),
       sget('body_logs?select=*&member_id=eq.'+mid),
@@ -24427,7 +24443,7 @@ document.addEventListener('click', async function(ev){
     const cid = act.dataset.c;
     const c0 = D.c.find(x=>x.id===cid);
     try{ await 휴지통으로('comments', c0, memOf(c0.member_id).name + ' · ' + (c0.body||''), ssend);
-      D.c = D.c.filter(x=>x.id!==cid); S.cmEdit=null; popClose();
+      D.c = D.c.filter(x=>x.id!==cid); if(D.cv) D.cv = D.cv.filter(x=>x.id!==cid); S.cmEdit=null; popClose();
       toast('휴지통으로 보냈어요. 60일 안에 복원할 수 있어요'); render(); }
     catch(e){ toast(e.message); }
     return;
@@ -25711,11 +25727,11 @@ function vCmAll(){
   const asks = D.asks.filter(a=>!a.done_at && mine(a.member_id));
   const cs = D.c.filter(c=>mine(c.member_id)).sort((a,b)=> (a.created_at||'') < (b.created_at||'') ? 1 : -1);
   if(S.cmChat && memOf(S.cmChat)) return 시안피드백한장(S.cmChat, cs, asks);
-  const 후보 = D.m.filter(x=>(x.role||'member')==='member' && mine(x.id) && (갈래of(x) !== '일반FC' || PT관리(x) || cs.some(c => c.member_id === x.id) || asks.some(a => a.member_id === x.id)));
+  const 후보 = D.m.filter(x=>(x.role||'member')==='member' && mine(x.id) && (갈래of(x) !== '일반FC' || PT관리(x) || 피드백셈(x.id).n || asks.some(a => a.member_id === x.id)));
   const 내별 = new Set((D.favs || []).filter(f => f.trainer === ((ME && ME.name) || '')).map(f => f.member_id));
   const 월 = (d => { const t = new Date(d + 'T12:00:00'), g = (t.getDay() + 6) % 7; return 날더함(d, -g); })(TODAY);
   const 주수업 = (D.w || []).filter(w => w.kind === '수업' && w.on_date >= 월 && w.on_date <= TODAY);
-  const rows = 후보.map(m => { const mine2 = cs.filter(c=>c.member_id===m.id); return { m, n: mine2.length, unread: mine2.filter(c=>!c.read_at).length, ask: asks.filter(a=>a.member_id===m.id).length, last: mine2[0] || null }; });
+  const rows = 후보.map(m => { const 셈 = 피드백셈(m.id); return { m, n: 셈.n, unread: cs.filter(c=>c.member_id===m.id && !c.read_at).length, ask: asks.filter(a=>a.member_id===m.id).length, last: 셈.last }; });
   const 구분 = m => (m.reg_kind || '').trim() || '미정';
   const 구분수 = { 신규:0, 재등록:0, 미정:0 }; rows.forEach(o => { const k = 구분(o.m); if(구분수[k] != null) 구분수[k]++; else 구분수.미정++; });
   const 고른구분 = S.cmReg || '';
@@ -27461,9 +27477,8 @@ function 시연점검(){ if(!시안주소() || window.시안숫자없음) return
       if(u){ const q = (D.asks || []).find(a => a.member_id === mid && !a.done_at && (a.variant_id || '') === v); if(q && q.workout_id) hd.insertAdjacentHTML('afterend', '<button class="dx-reply" data-act="tx:ktre" data-k="' + esc(mid) + '" data-v2="' + esc(q.id) + '">답하기</button>'); }      /* g157 — 수업 없는 요청엔 답하기 없음 */ });
     r.판 = t.innerHTML; return r; }; }
 function 피드백옆명단(mid){ const mine = m => S.who === '전체' || (memOf(m).trainer || '') === S.who;
-  const 끝 = id => (D.c || []).filter(c => c.member_id === id).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
-  const L = (D.m || []).filter(x => (x.role || 'member') === 'member' && mine(x.id) && (갈래of(x) !== '일반FC' || PT관리(x) || (D.c || []).some(c => c.member_id === x.id) || (D.asks || []).some(a => a.member_id === x.id)))
-    .map(m => ({ m, 요: (D.asks || []).filter(a => a.member_id === m.id && !a.done_at).length, 끝: 끝(m.id), n: (D.c || []).filter(c => c.member_id === m.id).length }))
+  const L = (D.m || []).filter(x => (x.role || 'member') === 'member' && mine(x.id) && (갈래of(x) !== '일반FC' || PT관리(x) || 피드백셈(x.id).n || (D.asks || []).some(a => a.member_id === x.id)))
+    .map(m => ({ m, 요: (D.asks || []).filter(a => a.member_id === m.id && !a.done_at).length, 끝: 피드백셈(m.id).last, n: 피드백셈(m.id).n }))
     .sort((a, b) => (b.요 > 0) - (a.요 > 0) || String((b.끝 || {}).created_at || '').localeCompare(String((a.끝 || {}).created_at || '')) || String(a.m.name || '').localeCompare(String(b.m.name || '')));
   const 날 = c => { if(!c) return '아직 피드백 없음'; const d = Math.round((new Date(TODAY) - new Date(서울날(c.created_at))) / 864e5); return (d <= 0 ? '오늘' : d + '일 전') + ' · 피드백 '; };
   return '<aside class="fx-ls"><div class="h"><b>회원</b><small>' + L.length + '명 · 요청 먼저</small></div><input class="fx-q" type="search" placeholder="이름으로 찾기" autocomplete="off">'
