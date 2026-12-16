@@ -6185,8 +6185,10 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 #popbox.kx-sd .l1w-no input{color-scheme:light !important;-webkit-appearance:checkbox !important;appearance:auto !important;accent-color:#447382;background:none !important;border:0 !important;width:18px;height:18px}
 #popbox.kx-sd .btn.sub{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important}
 #popbox.kx-sd .tx-nm{background:none !important;color:#1f1813 !important;padding:0 !important;font-weight:800 !important;border:0 !important}
+#popbox .svd .as-btn.sv-cap{border-radius:999px !important;padding:8px 16px !important}
+#popbox .svd .as-btn.sv-cp{border-radius:999px !important;padding:1px 9px !important;font-size:13px !important;margin:0 2px 0 8px;vertical-align:1px}
 /* 들어온 설문 — 줄 끝 단추 = 흰 바탕 + 브라운 테(삭제는 물러서기 회갈 테) · 고른 칩 = 브라운 꽉 참 (칩 점 색 = 설문 종류 뜻 색 · 그대로) */
-#popbox.kx-sd .sr .as-btn[data-act="tx:svone"]{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important}
+#popbox.kx-sd .sr .as-btn[data-act="tx:svone"],#popbox.kx-sd .sr .as-btn[data-act="tx:asopen"],#popbox .svd .as-btn.sv-cap,#popbox .svd .as-btn.sv-cp{background:#fff !important;border:1.5px solid #6f4a2f !important;color:#6f4a2f !important}
 #popbox.kx-sd .sr .as-btn[data-act="tx:svdel"]{background:#fff !important;border:1.5px solid #e2d8ca !important;color:#5d5249 !important}
 #popbox.kx-sd .chip.svk.on{background:#6f4a2f !important;border-color:#6f4a2f !important;color:#fff !important}
 
@@ -6570,7 +6572,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '749';
+const BUILD = '750';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -20541,17 +20543,27 @@ function 들어온설문판(){ const 모두 = 들어온설문(), q = 검색키(�
   const L = 찾음.filter(o => !들설.k || o.꼴 === 들설.k);
   const 상태 = x => 배정분(x) && 배정분말[배정분(x)] ? 배정분말[배정분(x)][0] + (배정담당(x) ? ' · ' + 배정담당(x) : '') : (배정담당(x) || '담당 없음');
   const 줄 = o => '<div class="sr" style="--c:' + 들설색(o.꼴) + '"><div class="n"><span class="kt">' + esc(o.이름) + '</span><b>' + esc(o.x.name || '') + (o.새 ? '<i class="newp">NEW</i>' : '') + '</b><small>' + esc(o.x.phone || '') + ' · ' + esc(배정때(o.at)) + ' 들어옴</small></div>'
-    + '<div class="k"><span class="as-tag ug" style="--c:' + 배정급색[배정급of(o.x)] + '">' + esc(상태(o.x)) + '</span></div><span class="svb"><button class="as-btn" data-act="tx:svone" data-k="' + esc(o.키) + '">응답 보기</button>' + (배정관리자() ? '<button class="as-btn" data-act="tx:svdel" data-k="' + esc(o.키) + '">삭제</button>' : '') + '</span></div>';
+    + '<div class="k"><span class="as-tag ug" style="--c:' + 배정급색[배정급of(o.x)] + '">' + esc(상태(o.x)) + '</span></div><span class="svb"><button class="as-btn" data-act="tx:asopen" data-k="' + esc(o.x.id) + '">고객 정보 보기</button><button class="as-btn" data-act="tx:svone" data-k="' + esc(o.키) + '">응답 보기</button>' + (배정관리자() ? '<button class="as-btn" data-act="tx:svdel" data-k="' + esc(o.키) + '">삭제</button>' : '') + '</span></div>';
   const 묶음 = 들설.k ? '<div class="svl">' + L.map(줄).join('') + '</div>'      /* 칩 하나 = 그 종류만 · 전체 = 종류마다 머리 */
     : 들설꼴.map(([k, 이름, c]) => { const xs = L.filter(o => o.꼴 === k); return xs.length ? '<div class="svg" style="--c:' + c + '"><div class="svg-h"><i></i>' + 이름 + '<b>' + xs.length + '</b></div><div class="svl">' + xs.map(줄).join('') + '</div></div>' : ''; }).join('');
-  const 열 = 들설.열 && 모두.find(o => o.키 === 들설.열), x = 열 && 열.x;
-  const 자세 = 열 ? '<div class="svd"><div class="dh"><div class="nm"><b>' + esc(x.name || '') + '</b><small>' + esc(x.phone || '') + ' · ' + esc(열.이름) + ' · ' + esc(배정때(열.at)) + ' 들어옴</small><span class="as-tag ug" style="--c:' + 배정급색[배정급of(x)] + '">' + esc(상태(x)) + '</span></div><button class="as-btn" data-act="tx:svx">닫기</button></div>'
-    + 설문답(x, 열.꼴) + '<div class="act">' + (배정미배(x) && 할수('assignset') && 배정쓰기(x) ? '<button class="btn main sm" data-act="tx:agpick" data-k="' + esc(x.id) + '">담당 정하기</button>' : 배정첫(x) && 첫단계(x) === '연락 전' && 배정쓰기(x) ? '<button class="btn main sm" data-act="tx:ascontact" data-k="' + esc(x.id) + '">연락했어요</button>' : '')
-    + '<button class="btn sm" data-act="tx:asopen" data-k="' + esc(x.id) + '">고객 정보 보기</button>' + (x.phone ? '<button class="btn ghost sm" data-act="tx:svcopy" data-k="' + esc(x.phone) + '">전화번호 복사</button>' : '') + '</div></div>' : '';
+  const 자세 = '';      /* 응답은 그 자리 펼침 대신 다음 화면(들설응답판) — 2026-12-16 대표 「응답보기 누르면 펼치지 말고 다음 페이지로 · 뒤로가기로 설문창」(중앙 전달) */
   판열기('들어온 설문', '<div class="svh"><input class="srch" id="svq" type="search" placeholder="고객 이름 · 전화번호로 검색" autocomplete="off" value="' + esc(들설.q) + '">'
     + '<span class="chips" style="margin:0">' + [['', '전체', '']].concat(들설꼴).map(([k, n, c]) => '<button class="chip svk' + (들설.k === k ? ' on' : '') + '" data-act="tx:svk" data-k="' + k + '"' + (c ? ' style="--c:' + c + '"' : '') + '>' + (c ? '<i></i>' : '') + n.replace(' 설문', '') + ' <b>' + (k ? 찾음.filter(o => o.꼴 === k).length : 찾음.length) + '</b></button>').join('') + '</span></div>'
     + 자세 + (L.length ? 묶음 : '<div class="empty why"><b>' + (들설.q ? '찾는 설문이 없습니다' : '들어온 설문이 없습니다') + '</b>' + (들설.q ? '이름이나 전화번호 뒷자리로 검색해 주세요' : '고객이 설문을 내면 여기에 모여요') + '</div>'));
-  const i = document.getElementById('svq'); if(i && 들설.q){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  const i = document.getElementById('svq'); if(i && 들설.q){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  if(판되돌림 && 들설.스크롤 != null){ const sc = document.querySelector('#popbox .tx-scroll'); if(sc) sc.scrollTop = 들설.스크롤; } }      /* 응답 화면에서 뒤로 = 보던 자리 그대로 */
+/* 응답 화면 — 들어온 설문 목록 다음 쪽 · 머리 「‹ 뒤로」(판길) · 폰 뒤로가기도 목록으로 (history 한 칸) */
+const 들설응답머리 = '설문 응답';
+function 들설응답판(k){ const 열 = 들어온설문().find(o => o.키 === k); if(!열){ toast('설문을 찾지 못했어요'); return 들어온설문판(); } const x = 열.x;
+  const 상태 = 배정분(x) && 배정분말[배정분(x)] ? 배정분말[배정분(x)][0] + (배정담당(x) ? ' · ' + 배정담당(x) : '') : (배정담당(x) || '담당 없음');
+  if(!판되돌림){ const sc = document.querySelector('#popbox .tx-scroll'); 들설.스크롤 = sc && 판머리 === '들어온 설문' ? sc.scrollTop : 들설.스크롤; }
+  판열기(들설응답머리, '<div class="svd"><div class="dh"><div class="nm"><b>' + esc(x.name || '') + '</b><small>' + esc(x.phone || '') + (x.phone ? '<button class="as-btn sv-cp" data-act="tx:svcopy" data-k="' + esc(x.phone) + '">번호 복사</button>' : '') + ' · ' + esc(열.이름) + ' · ' + esc(배정때(열.at)) + ' 들어옴</small><span class="as-tag ug" style="--c:' + 배정급색[배정급of(x)] + '">' + esc(상태) + '</span></div></div>'
+    + 설문답(x, 열.꼴) + '<div class="act">' + (배정미배(x) && 할수('assignset') && 배정쓰기(x) ? '<button class="btn main sm" data-act="tx:agpick" data-k="' + esc(x.id) + '">담당 정하기</button>' : 배정첫(x) && 첫단계(x) === '연락 전' && 배정쓰기(x) ? '<button class="btn main sm" data-act="tx:ascontact" data-k="' + esc(x.id) + '">연락했어요</button>' : '')
+    + '<button class="as-btn sv-cap" data-act="tx:asopen" data-k="' + esc(x.id) + '">고객 정보 보기</button></div></div>');      /* 번호 복사 = 번호 옆 · 고객 정보 = 캡슐 (2026-12-16 대표) */
+  들설한칸(k); }
+function 들설한칸(k){ if(!판되돌림){ try{ history.pushState(Object.assign({}, history.state || {}, { svd: k }), ''); }catch(e){} } }      /* 설문 목록에서 넘어간 판마다 history 한 칸 — 폰 뒤로가기 한 번 = 판 하나 뒤로 */
+const 들설안 = () => $('#pop').classList.contains('on') && 판길.some(e => e.머리 === '들어온 설문');
+window.addEventListener('popstate', e => { if(들설안()){ e.stopImmediatePropagation(); 판뒤로(); } });      /* 폰 뒤로가기 = 목록으로 (화면 뒤로가기보다 먼저 받음) */
 document.addEventListener('input', ev => { const t = ev.target; if(!t || t.id !== 'svq' || ev.isComposing) return; 들설.q = t.value; 들설.열 = ''; 들어온설문판(); });
 document.addEventListener('compositionend', ev => { const t = ev.target; if(!t || t.id !== 'svq') return; 들설.q = t.value; 들설.열 = ''; 들어온설문판(); });
 async function 배정링크보내기(id){ const x = (배정.줄 || []).find(r => String(r.id) === String(id)); if(!x) return;
@@ -21645,7 +21657,7 @@ async function txAct(a, el){
   const k = el.dataset.k, id = el.dataset.id, v2 = el.dataset.v2;
   if(/^(spstaff|sprow|spfold|spby|spoff|spsave)$/.test(a) && await 직원손(a, k, el)) return;      /* 직원 · 권한 (12/09) */
   if(/^ust/.test(a) && await 상담칸손(a, k, el)) return;      /* 상담 · VOC 칸 (12/09) */
-  if(a==='panback'){ await 판뒤로(); return; }
+  if(a==='panback'){ if(들설안() && history.state && history.state.svd){ history.back(); return; } await 판뒤로(); return; }      /* 응답 화면은 history 한 칸을 같이 걷음 */
   /* 내 메뉴에서 고른 갈래 하나만 연다 (2026-09-30) */
   if(a==='mego'){ 내메뉴닫기(); txMe(v2); return; }
   if(a==='lspc'){ 기록회원.칩 = k; const c = $('#lspcs'), l = $('#lspl'); if(c) c.innerHTML = 기록회원칩(); if(l) l.innerHTML = 기록회원줄(); return; }
@@ -21740,7 +21752,7 @@ async function txAct(a, el){
   if(a==='bkls'){ 예약없음판(k); return; }      /* 홈 PT 예약률 — 이번 주 예약 없는 회원 */
   if(a==='astab'){ 배정.탭 = k; 배정.페 = 0; render(); return; }      /* 가이드 · 체험 배정 */
   if(a==='asfold'){ 배정.펼 = 배정.펼 === k ? '' : k; 배정.g.q = ''; render(); return; }
-  if(a==='asopen'){ 배정.판쪽 = null; 배정판(k); return; }
+  if(a==='asopen'){ const 설문서 = !판되돌림 && (판머리 === '들어온 설문' || 판머리 === 들설응답머리) && $('#pop').classList.contains('on'); if(설문서 && 판머리 === '들어온 설문'){ const sc = document.querySelector('#popbox .tx-scroll'); if(sc) 들설.스크롤 = sc.scrollTop; } 배정.판쪽 = null; 배정판(k); if(설문서) 들설한칸(k); return; }      /* 설문에서 연 고객 정보도 폰 뒤로가기로 설문으로 (2026-12-16 대표) */
   if(a==='asgo'){ const 옛쪽 = 배정.판쪽 && 배정.판쪽.p; 배정.판쪽 = k ? { id:배정.판id, p:k } : null; 배정판(배정.판id); const sc = $('#popbox .tx-scroll'); if(sc) sc.scrollTop = 0; if(k === '일정 멘트' && 옛쪽 !== k){ 배정.일정칸 = [{}, {}]; 배정.일정글 = null; } if(k === '출석' && !배정출석.열림.has(배정.판id)){ const b = $('#popbox [data-act="tx:asatt"]'); if(b) b.click(); } return; }
   if(a==='applink'){ 앱링크판(k); return; }
   if(a==='applinkcp'){ 앱링크복사(k); return; }
@@ -22198,7 +22210,7 @@ async function txAct(a, el){
   if(a==='aspresend'){ const x0 = (배정.줄 || []).find(r => String(r.id) === String(k)); if(x0 && !x0.contact_at && 배정첫(x0) && !x0.pre_sent_at) return toast('「연락했어요」를 누른 뒤에 보낼 수 있어요'); await 수업전설문보내기(k); return; }
   if(a==='svlist'){ 들어온설문판(); return; }
   if(a==='svk'){ 들설.k = k || ''; 들어온설문판(); return; }
-  if(a==='svone'){ 들설.열 = k; 들설본(k); 들어온설문판(); return; }
+  if(a==='svone'){ 들설본(k); 들설응답판(k); return; }
   if(a==='svx'){ 들설.열 = ''; 들어온설문판(); return; }
   if(a==='svdel'){ await 들설삭제(k); return; }
   if(a==='svcopy'){ try{ await navigator.clipboard.writeText(String(k || '')); toast('전화번호를 복사했어요'); }catch(e){ toast('복사하지 못했어요 · 번호를 길게 눌러 복사해 주세요'); } return; }
