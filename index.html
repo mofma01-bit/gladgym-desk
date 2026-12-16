@@ -5238,7 +5238,7 @@ html.kx-bigon body{overflow:hidden}
 #popbox:has(.og-mark) .tx-head .tx-hb{width:36px;height:36px;border-radius:12px;border:1.5px solid #e2d8ca;background:#fff;color:#5d5249;font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;padding:0}
 #popbox:has(.og-mark) .tx-head .tx-hb[data-act="popclose"]{border-radius:50%;border-width:1px}
 #popbox:has(.og-mark) .tx-head .tx-hb.tx-back{width:auto;padding:0 12px;font-size:13px}
-#popbox:has(.og-mark) .tx-head .og-bk{border-radius:50%}
+#popbox:has(.og-mark) .tx-head .og-bk{width:auto;padding:0 12px;font-size:13px}
 #popbox:has(.og-mark) .tx-head .who2{display:flex;align-items:center;gap:8px}
 #popbox:has(.og-mark) .asp-nm{display:inline-flex;align-items:baseline;gap:6px;font-size:18px;font-weight:900;color:#1f1813;background:none;border:0;padding:0;cursor:pointer}
 #popbox:has(.og-mark) .asp-nm small{font-size:13px;font-weight:800;color:#6f4a2f;border:1.5px solid #6f4a2f;border-radius:8px;padding:1px 7px;background:#fff}
@@ -6572,7 +6572,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '751';
+const BUILD = '752';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -26960,7 +26960,7 @@ function 옆판다듬기(){
   /* 머리 — ‹(쪽 안) · 이름 「사진 보기」 */
   const hd = box.querySelector('.tx-head'), pg = sc.querySelector(':scope > .asp-pg');
   const nm = hd && hd.querySelector('.asp-nm small'); if(nm) nm.textContent = '사진 보기';
-  if(hd && pg && !hd.querySelector('.og-bk')){ const w = hd.querySelector('[data-act="tx:wide"]'), b = document.createElement('button'); b.type = 'button'; b.className = 'tx-hb og-bk'; b.dataset.act = 'tx:asgo'; b.dataset.k = ''; b.title = '입구로 (Esc)'; b.textContent = '‹'; hd.insertBefore(b, w || hd.firstChild); }
+  if(hd && pg && !hd.querySelector('.og-bk')){ const w = hd.querySelector('[data-act="tx:wide"]'), b = document.createElement('button'); b.type = 'button'; b.className = 'tx-hb og-bk'; b.dataset.act = 'tx:asgo'; b.dataset.k = ''; b.title = '고객 정보 처음으로 (Esc)'; b.textContent = '처음';      /* ‹ 가 「‹ 뒤로」 와 헷갈림 → 글자로 「처음」 (2026-12-16 대표) */ hd.insertBefore(b, w || hd.firstChild); }
   /* 입구 */
   const top = sc.querySelector(':scope > .asp-top');
   if(top){ const dam = top.querySelector('.asp-dam'), b = dam && dam.querySelector(':scope > b');
