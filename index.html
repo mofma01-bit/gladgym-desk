@@ -6570,7 +6570,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '746';
+const BUILD = '747';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -9804,7 +9804,7 @@ function 사진표판(){ const P = 사진표; if(!P) return; const { 다, 넣, �
       + (x.vid ? (x.on ? '' : '<span class="r">제외</span>') + '<button class="btn ed sm sp-fix" data-act="tx:spfind" data-k="' + k + '">수정</button>'
         : '<button class="btn gold sm sp-fix" data-act="tx:spfind" data-k="' + k + '">종목 선택</button>') + '</div>'; };
   const 지금 = 표 ? 루틴표루틴(표.id) : [], 지금종목 = (D.ri || []).filter(x => 지금.some(r => r.id === x.routine_id)).length;
-  const 발 = '<div class="sp-foot"><span>' + 다 + '개 중 <b>' + 넣 + '개</b>로 ' + (바꿈 ? '수정해요' : '만들어요') + (못 ? ' · 못 찾은 종목 ' + 못 + '개' : '') + '</span><span style="flex:1"></span><button class="btn ghost sm" data-act="popclose">취소</button><button class="btn gold sm" data-act="tx:spsave"' + (못 || !넣 ? ' disabled' : '') + '>' + (바꿈 ? '이대로 저장' : '이대로 만들기') + '</button></div>';
+  const 발 = '<div class="sp-foot"><span>' + 다 + '개 중 <b>' + 넣 + '개</b>로 ' + (바꿈 ? '수정해요' : '만들어요') + (못 ? ' · 못 찾은 종목 ' + 못 + '개' : '') + '</span><span style="flex:1"></span><button class="btn ghost sm" data-act="popclose">취소</button><button class="btn gold sm" data-act="tx:phsave"' + (못 || !넣 ? ' disabled' : '') + '>' + (바꿈 ? '이대로 저장' : '이대로 만들기') + '</button></div>';
   판열기(바꿈 ? '「' + esc((표 || {}).title || '') + '」 사진으로 다시 만들기' : '사진으로 만들기',
     (바꿈 ? '<div class="sp-warn">지금 이 루틴표의 <b>루틴 ' + 지금.length + '개 · 종목 ' + 지금종목 + '개</b>는 휴지통으로 가고<br>아래에서 체크한 종목으로 바뀌어요 · 60일 안에 다시 꺼낼 수 있어요</div>'
       : '<label class="lbl" style="display:block">루틴표 이름</label><input class="inp" id="sptitle" maxlength="30" value="' + esc(P.title) + '" style="margin-bottom:6px">')
@@ -10012,7 +10012,7 @@ function v내종목(){ const 나 = 나이름(), 칩들 = 내종목칩(), 부 = �
   const 단추0 = e => 종목고침(e) ? '<button class="btn ed sm" data-act="exedit" data-v2="' + esc(e.id) + '">수정</button>' : !e.owner ? '<button class="btn ed sm" data-act="tx:exreqf" data-k="' + esc(e.id) + '">수정 요청</button>' : '<span class="sub3">보기만</span>';
   const 그림고침 = e => 종목고침(e) || (!e.owner && 종목급());      /* g12f종목창 카드 = 그림에 마우스 → 두 단추 */
   const 단추 = e => 종목고침(e) ? '' : 단추0(e);
-  const 덮개 = e => (그림고침(e) || 종목고침(e)) ? '<span class="my-hov">' + (그림고침(e) ? '<button data-act="tx:cvopen" data-k="' + esc(e.id) + '">대표 그림 바꾸기</button>' : '') + (종목고침(e) ? '<button data-act="exedit" data-v2="' + esc(e.id) + '">종목 정보 수정</button>' : '') + '</span>' : '';      /* 12/11 관리자 = 카드에서 바로 대표 그림 */
+  const 덮개 = e => (그림고침(e) || 종목고침(e)) ? '<span class="my-hov">' + (그림고침(e) ? '<button data-act="tx:cvopen" data-k="' + esc(e.id) + '">대표 그림 수정</button>' : '') + (종목고침(e) ? '<button data-act="exedit" data-v2="' + esc(e.id) + '">종목 정보 수정</button>' : '') + '</span>' : '';      /* 12/11 관리자 = 카드에서 바로 대표 그림 */
   const 칸 = (그림칸, 이름, 작은, 누가, 수정, 덧, 보, 키) => '<div class="my-card" data-myk="' + esc(키) + '"' + 덧 + (보 ? '' : ' style="display:none"') + '>' + 그림칸 + '<b>' + esc(이름) + '</b><small>' + esc([작은, 누가 === 나 ? '' : 누가 + 'T'].filter(Boolean).join(' · ')) + '</small>' + 수정 + '</div>';
   const 키of = e => exKey(e) + '|' + 검색키(e.owner || '센터');      /* 별칭 · 소리까지 (2026-11-02) */
   const 보임 = e => q ? 찾음(키of(e), q) : 내종목보임(부, 종목표(e), !!e.owner, e.owner === 나);
@@ -10141,12 +10141,12 @@ document.addEventListener('click', ev => { const b = ev.target.closest && ev.tar
 function 운동종목창(){      /* g12f종목창 (12/11 21:50 대표) 2단 · 왼쪽 = 지금 대표 그림 하나(올리면 「대표 그림 변경」) · 오른쪽 = 칸 · 아래 = 운동 설명 사진 · 영상 */
   if(EXN && EXN.그림만) return '<div class="pzbox exw" style="width:min(520px,100%)">' + 대표고르기(EXN, true) + '</div>';
   const 칸이름 = (t, 덧) => '<div class="exl">' + t + (덧 ? '<span>' + 덧 + '</span>' : '') + '</div>';
-  const 작은 = (m, i) => '<span class="exm">' + (m.kind === 'video' ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(media(m.path)) + '" alt="">') + '<button data-act="exmrm" data-i="' + i + '" aria-label="빼기">✕</button></span>';
+  const 작은 = (m, i) => '<span class="exm">' + (m.kind === 'video' ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(media(m.path)) + '" alt="">') + '<button data-act="exmrm" data-i="' + i + '" aria-label="삭제">✕</button></span>';
   return '<div class="pzbox exw" style="width:min(760px,100%)">'
     + '<div class="exhd"><b>' + (EXN.새 ? '새 종목' : '종목 정보 수정') + '</b><button class="exx" data-act="exclose" aria-label="닫기">✕</button></div>'
     + '<div class="exbd"><div class="ex2">'
-      + '<div class="excv">' + (EXN.새 ? '<div class="excvb"><span class="excvi">' + 지금그림(EXN) + '</span><small>저장한 뒤 바꿀 수 있어요</small></div>'
-          : '<button class="excvb" data-act="tx:cvlayer"><span class="excvi">' + 지금그림(EXN) + '<span class="excvh"><em>대표 그림 바꾸기</em></span></span><small>대표 그림</small></button>') + '</div>'
+      + '<div class="excv">' + (EXN.새 ? '<div class="excvb"><span class="excvi">' + 지금그림(EXN) + '</span><small>저장한 뒤 수정할 수 있어요</small></div>'
+          : '<button class="excvb" data-act="tx:cvlayer"><span class="excvi">' + 지금그림(EXN) + '<span class="excvh"><em>대표 그림 수정</em></span></span><small>대표 그림</small></button>') + '</div>'
       + '<div class="exf">'
         + 칸이름('이름') + '<input class="exi" id="exnn" maxlength="24" value="' + esc(EXN.name) + '" placeholder="예) 밴드 팔로프 워킹">'
         + 칸이름('부위') + '<div class="exps">' + PARTS.filter(p => p !== '전체').map(p => '<button class="' + (EXN.part === p ? 'on' : '') + '" data-act="exnp" data-v2="' + p + '">' + p + '</button>').join('') + '</div>'
@@ -10154,7 +10154,7 @@ function 운동종목창(){      /* g12f종목창 (12/11 21:50 대표) 2단 · �
         + 칸이름('설명') + '<textarea class="exi" id="exnd" rows="2" maxlength="300" placeholder="예) 골반은 정면에 두고 몸통만 돌립니다">' + esc(EXN.descr) + '</textarea>'
       + '</div></div>'
       + 칸이름('운동 설명 사진 · 영상', '회원 앱 운동 설명 탭에 나와요')
-      + '<div class="exms">' + EXN.media.map(작은).join('') + (EXN.올릴 || []).map((o, i) => '<span class="exm nw">' + (o.v ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(o.url) + '" alt="">') + '<button data-act="tx:exupx" data-i="' + i + '" aria-label="빼기">✕</button><em>저장 전</em></span>').join('')
+      + '<div class="exms">' + EXN.media.map(작은).join('') + (EXN.올릴 || []).map((o, i) => '<span class="exm nw">' + (o.v ? '<span class="exv">▶ 영상</span>' : '<img src="' + esc(o.url) + '" alt="">') + '<button data-act="tx:exupx" data-i="' + i + '" aria-label="삭제">✕</button><em>저장 전</em></span>').join('')
         + '<label class="exup"><b>＋</b>올리기<small id="exnfn"></small><input type="file" id="exnfile" accept="image/*,video/*" multiple hidden></label></div>'
     + '</div>'
     + (EXN.cv열림 ? '<div class="excvl">' + 대표고르기(EXN, false) + '</div>' : '')
@@ -10689,7 +10689,7 @@ function 피드백톡(mid){ const cs = (D.c || []).filter(c => c.member_id === m
       const 회 = c.trainer === '회원' || c.by === 'member';
       return h + '<div class="fbt-m' + (회 ? ' me' : '') + '"><b>' + esc(vaName(c.variant_id) || '') + '</b>' + esc(c.body || '').replace(/\n/g, '<br>') + '<small>' + esc(c.trainer || '') + '</small></div>'; }).join('') : '<div class="empty why"><b>아직 나눈 피드백이 없습니다</b>아래에서 종목을 고르고 남겨 주세요</div>') + '</div>'
     + '<div class="empty why"><b>여기서는 피드백을 쓰지 않습니다</b>회원 → 수업 기록 → 종목에서 남깁니다</div>'; }      /* g157 12/12 「한 길로」 — 쓰기는 수업 기록 창에서만 */
-async function 피드백바로남김(mid, vid, 글, wid){ if(!vid || !글) return toast('종목과 내용을 입력해 주세요'); if(!wid) return toast('어느 수업 피드백인지 골라 주세요');
+async function 피드백바로남김(mid, vid, 글, wid){ if(!vid || !글) return toast('종목과 내용을 입력해 주세요'); if(!wid) return toast('어느 수업 피드백인지 선택해 주세요');
   const who = S.who === '전체' ? ((memOf(mid) || {}).trainer || 나이름() || '트레이너') : S.who;
   try{ await 피드백쓰기(mid, vid, wid, 글, who, []); toast('남겼어요'); render(); }catch(e){ toast('남기지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
 function 피드백보관함(mid){
@@ -14467,7 +14467,7 @@ function 연장대상판(){
       + (o ? '<span>늘려 달라는 날</span><em>' + esc(연장날(o.want_end)) + '</em>' : '') + '</div>'
       + '<div class="px-a">' + (o ? (o.status === '요청' && (o.trainer === 나 || 대표인가()) ? '<button class="btn ghost sm" data-act="tx:pxcancel" data-id="' + esc(o.id) + '">요청 취소</button>' : '')
           : '<button class="btn gold sm" data-act="tx:pxreq" data-k="' + esc(t.ticket_key) + '">연장 요청</button>') + '</div></div>'; };
-  판열기('PT 기간 끝 · 연장', '<div class="ck-act">기간이 끝났는데 횟수가 남은 수업권이에요<small>「연장 요청」 → 끝날을 고르면 대표 승인 뒤 전산(CRM)에 그대로 반영돼요</small></div>'
+  판열기('PT 기간 끝 · 연장', '<div class="ck-act">기간이 끝났는데 횟수가 남은 수업권이에요<small>「연장 요청」 → 끝날을 선택하면 대표 승인 뒤 전산(CRM)에 그대로 반영돼요</small></div>'
     + '<div class="lbl">기간 끝 · 횟수 남음 ' + L.length + '</div>' + (L.length ? L.map(줄).join('') : '<div class="sub3">지금은 없어요</div>')
     + (지난.length ? '<div class="lbl">지난 요청</div>' + 지난.map(연장지난줄).join('') : ''));
 }
@@ -14498,7 +14498,7 @@ function 연장달력(t){ return new Promise(끝 => {
     d.innerHTML = '<div class="bx"><b class="t">PT 기간 연장 요청</b><p>' + esc(t.member_name || '') + ' · ' + esc(t.ticket_name || '') + ' · ' + (+t.left_cnt) + '회 남음 · ' + esc(연장짧(t.cur_end)) + ' 끝</p>'
       + '<div class="q">' + [1, 2, 3].map(m => { const x = new Date(끝날); x.setMonth(x.getMonth() + m); return '<button data-m="' + m + '"' + (고른 && f(x) === f(고른) ? ' class="on"' : '') + '>' + m + '달</button>'; }).join('') + '</div>'
       + '<div class="h"><button data-mv="-1">‹</button><b>' + 달.getFullYear() + '년 ' + (달.getMonth() + 1) + '월</b><button data-mv="1">›</button></div><div class="c">' + c + '</div>'
-      + '<div class="rs"><span><b>' + (고른 ? f(고른) + ' 까지' : '날짜를 골라 주세요') + '</b><small>지금 끝날 ' + esc(연장날(t.cur_end)) + '</small></span><span class="n">' + (고른 ? '+' + 연장일수(t.cur_end, f(고른)) + '일' : '') + '</span></div>'
+      + '<div class="rs"><span><b>' + (고른 ? f(고른) + ' 까지' : '날짜를 선택해 주세요') + '</b><small>지금 끝날 ' + esc(연장날(t.cur_end)) + '</small></span><span class="n">' + (고른 ? '+' + 연장일수(t.cur_end, f(고른)) + '일' : '') + '</span></div>'
       + '<div class="r"><button class="btn ghost sm" data-n>취소</button><button class="btn gold sm" data-y' + (고른 ? '' : ' disabled') + '>대표에게 요청</button></div></div>'; };
   d.addEventListener('click', e => { const b = e.target.closest('button');
     if(e.target === d || (b && b.hasAttribute('data-n'))){ d.remove(); 끝(null); return; }
@@ -16365,7 +16365,7 @@ function 필자료줄(){ return ''; }
 function 필수자료줄(){
   if(필자.줄 === null && !필자.중) setTimeout(필자받기, 0);
   const 고 = 필자차례().filter(x => x.pinned).slice(0, 4), n = (필자.줄 || []).length;
-  return '<div class="mq"><span class="t">필수자료</span><input class="mqs" id="mqhome" placeholder="자료 이름으로 찾기" autocomplete="off" oninput="필자전체(this.value, true)">'
+  return '<div class="mq"><span class="t">필수자료</span><input class="mqs" id="mqhome" placeholder="자료 이름으로 검색" autocomplete="off" oninput="필자전체(this.value, true)">'
     + '<div class="g">' + 고.map(x => '<button data-act="tx:mqv" data-k="' + esc(x.id) + '">' + esc(x.title || '') + '</button>').join('') + (!n && 필자쓰기() && !필자.없음 ? '<span class="mqe">「전체」에서 「＋ 자료 추가」로 입력해 주세요</span>' : '') + (필자.없음 ? '<span class="mqe">아직 준비 중이에요</span>' : '') + '</div>'
     + '<button class="all" data-act="tx:mqall">전체 ' + n + ' ›</button></div>'; }
 /* 전체 창 — 검색 · ★ 고정 · 나머지 · 끌어서 차례 */
@@ -18660,7 +18660,7 @@ async function txSave(){
     상태('같은 날 이미 들어가 있어요', true); toast('같은 선생님 · 같은 날 연월차가 이미 있어요 — 날짜를 수정해 주세요'); return; }      /* 겹친 줄 막음 (2026-10-26 대표 결정 off) */
   if(key==='leave' && id){ const 옛 = (W.leave || []).find(x => x.id === id);      /* 12/11 당직을 바꾸면 사유 꼭 · 기록 */
     if(옛 && 옛.kind === '당직' && (옛.staff_id !== body.staff_id || 옛.day !== body.day)){
-      const 답 = await 사유묻기(날짜한글(옛.day) + ' 당직을 바꿀까요?', 당직이름(옛.staff_id) + ' → ' + 당직이름(body.staff_id) + (옛.day !== body.day ? ' · ' + 날짜한글(body.day) : '') + ' · 사유를 남겨야 바뀌어요', '바꾸기'); if(!답) return;
+      const 답 = await 사유묻기(날짜한글(옛.day) + ' 당직을 수정할까요?', 당직이름(옛.staff_id) + ' → ' + 당직이름(body.staff_id) + (옛.day !== body.day ? ' · ' + 날짜한글(body.day) : '') + ' · 사유를 남겨야 바뀌어요', '수정'); if(!답) return;
       const e2 = Object.assign({}, 옛.extra || {}, body.extra || {}); if(!e2.순번) e2.순번 = 옛.staff_id;
       e2.이력 = ((옛.extra || {}).이력 || []).concat([{ from:당직이름(옛.staff_id), to:당직이름(body.staff_id), 맞:옛.day !== body.day ? 날짜한글(옛.day) + ' → ' + 날짜한글(body.day) : '', 사유:답.사유, 글:답.글, 승인:나이름(), at:new Date().toISOString() }]); body.extra = e2; } }
   if(key==='leave' && 대청소연차막힘(body)){ const 대 = 대청소연차막힘(body); 상태('대청소 날이라 안 돼요', true); toast(청소짧은날(대) + '은 대청소 날이라 연차 · 월차 신청이 안 돼요 — 다른 날짜로 해 주세요'); return; }      /* 2026-11-20 대표 */
@@ -19929,7 +19929,7 @@ function v배정(){
       : (할합 ? '<div class="as-hint">카드를 누르면 여기에 명단이 펼쳐져요</div>' : '<div class="hz-done"><b>0</b><span>지금 연락할 고객이 없어요</span></div>');
     const 레일 = '<div class="nh-rail"><div class="as-railbtn">' + 들설단추() + '<button class="as-bigbtn" data-act="tx:astradd">＋ 체험 예약자</button>' + (배정정본 === '표' ? '<button class="as-bigbtn" data-act="tx:asdirect">TG 설문보내기</button>' : '') + '</div><div class="rc-hd">보기<small>지금 할 일은 없는 고객 · 누르면 명단</small></div>'
       + 보묶.map(g => '<button class="asr' + (배정.펼 === g.k ? ' kx-on' : '') + '" data-act="tx:asfold" data-k="' + g.k + '"><span class="nic" style="--ic:' + esc(네모주소(g.이름)) + '"></span><span class="asr-t"><b>' + g.이름 + '</b><small>' + esc(g.설.split(' · ')[0]) + '</small></span><em>' + 셈(g).toLocaleString() + '</em></button>').join('')
-      + '<button class="asr all' + (배정.펼 === '전체' ? ' kx-on' : '') + '" data-act="tx:asfold" data-k="전체"><span class="nic" style="--ic:' + esc(네모주소('전체')) + '"></span><span class="asr-t"><b>전체</b><small>끝난 고객까지 찾기 · 거르기</small></span><em>' + D.length.toLocaleString() + '</em></button></div>';
+      + '<button class="asr all' + (배정.펼 === '전체' ? ' kx-on' : '') + '" data-act="tx:asfold" data-k="전체"><span class="nic" style="--ic:' + esc(네모주소('전체')) + '"></span><span class="asr-t"><b>전체</b><small>끝난 고객까지 검색 · 거르기</small></span><em>' + D.length.toLocaleString() + '</em></button></div>';
     h += '<div class="nwh as-home"><div class="nh-main"><div class="as-entry"><div class="ae-hd"><div class="ae-t"><small>지금 할 일</small><b>' + 할합 + '<span>명</span></b></div>'
       + (오늘수 ? '<span class="hz-ur">오늘 꼭 ' + 오늘수 + '가지</span>' : 할합 ? '<span class="hz-ok">급한 일 없음</span>' : '') + '</div>'
       + '<div class="ae-grid">' + 할묶0.slice().sort((p, q) => ((셈(q) > 0) - (셈(p) > 0)) || (묶.indexOf(p) - 묶.indexOf(q))).map(큰).join('') + '</div></div>'
@@ -19948,7 +19948,7 @@ function v배정(){
     L.sort((a, b) => G.o === 'old' ? 배정최신(b, a) : 배정최신(a, b));      /* 전체 탭도 최신순 (2026-11-02 대표 「모든 탭」) · 「배정」 머리 누르면 오래된 순 (2026-11-16) */
     const 끝 = L.filter(x => x.progress === '종료'), 등 = 끝.filter(x => x.reg === 'PT등록').length, 쪽 = Math.max(1, Math.ceil(L.length / 20)); 배정.페 = Math.min(배정.페, 쪽 - 1);
     const 고 = (f, 이름, 값들) => '<select class="srch" data-asf="' + f + '"><option value="">' + 이름 + '</option>' + 값들.map(v => '<option value="' + esc(v) + '"' + (G[f] === v ? ' selected' : '') + '>' + esc(v === '가이드' ? 'TG' : v) + '</option>').join('') + '</select>';
-    h += '<div class="as-ttl">' + '<button type="button" class="as-hbk" title="앞서 본 화면으로">‹ 이전</button>' + '<b>전체</b><em>' + L.length + '명</em></div><div class="as-sum">끝난 고객까지 찾기 · 거르기</div>' + '<div class="as-flt"><input class="srch" id="asq" placeholder="이름 · 전화로 검색" value="' + esc(G.q) + '">' + (할수('assignall') ? 고('t', '담당 전체', 배정선생()) : '') + 고('k', 'TG · 체험', ['가이드', '체험']) + 고('s', '진행상황 전체', 배정상태) + 고('r', '등록여부 전체', ['PT등록', 'PT미등록', '기존PT고객', '없음'])
+    h += '<div class="as-ttl">' + '<button type="button" class="as-hbk" title="앞서 본 화면으로">‹ 이전</button>' + '<b>전체</b><em>' + L.length + '명</em></div><div class="as-sum">끝난 고객까지 검색 · 거르기</div>' + '<div class="as-flt"><input class="srch" id="asq" placeholder="이름 · 전화로 검색" value="' + esc(G.q) + '">' + (할수('assignall') ? 고('t', '담당 전체', 배정선생()) : '') + 고('k', 'TG · 체험', ['가이드', '체험']) + 고('s', '진행상황 전체', 배정상태) + 고('r', '등록여부 전체', ['PT등록', 'PT미등록', '기존PT고객', '없음'])
       + '<select class="srch" data-asf="m">' + [['', '회원권 전체'], ['유효', '회원권 유효'], ['끝남', '회원권 끝남']].map(([v, n]) => '<option value="' + v + '"' + ((G.m || '') === v ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>'      /* 종료 + 회원권 유효 = 다시 연락할 분 (2026-11-16 대표) */
       + '<span class="as-chips">' + [['', '진행 중 ' + 열수.toLocaleString()], ['끝', '끝남 ' + (D.length - 열수).toLocaleString()], ['다시', '다시 관리 ' + 다시L.length.toLocaleString()]].map(([v, l]) => '<button class="chip' + (!G.q && (G.e || '') === v ? ' on' : '') + '" data-act="tx:asall" data-k="' + v + '">' + l + '</button>').join('') + '</span>'      /* 처음 = 진행 중 · 찾으면 끝난 분까지 (2026-10-29 대표 「전체는 말 그대로 전체 + 검색」) */
       + '<span class="as-sum" style="margin:0 0 0 auto"><b>' + L.length.toLocaleString() + '</b>건 · 끝난 ' + 끝.length + '건 중 PT 등록 <b style="color:#8fd19e">' + 등 + '</b>' + (끝.length ? ' (' + Math.round(등 / 끝.length * 100) + '%)' : '') + '</span></div>'
@@ -21099,7 +21099,7 @@ async function 지난손(a, k){ const o = 지난.보[+k], 나 = 나이름();
 const 피드백붙임 = {};      /* 키 = 회원#종목 (12/11 봉투 — 종목으로만 두면 다른 회원 같은 종목 창에 섞인다) */
 function 붙임키(mid, vid){ return (mid && vid) ? mid + '#' + vid : ''; }
 function 받는회원확인(mid, wid, 파일){ const 흠 = [];      /* 보내기 직전 마지막 대조 — 어긋나면 보내지 않는다 */
-  if(wid == null || wid === '') throw new Error('어느 수업 피드백인지 골라 주세요');      /* g157 피드백 주인 (12/12) — 피드백은 수업 기록 하나에 붙는다 · 받는 회원 = 그 기록의 주인(서버 157단계) */
+  if(wid == null || wid === '') throw new Error('어느 수업 피드백인지 선택해 주세요');      /* g157 피드백 주인 (12/12) — 피드백은 수업 기록 하나에 붙는다 · 받는 회원 = 그 기록의 주인(서버 157단계) */
   if(!mid || !(D.m || []).some(x => x.id === mid)) 흠.push('받는 회원 없음');
   if((파일 || []).some(f => f.mid !== mid)) 흠.push('붙인 파일 주인과 다름');
   const w = wid ? (D.w || D.workouts || []).find(x => x.id === wid) : null; if(w && w.member_id && w.member_id !== mid) 흠.push('수업 주인과 다름');
@@ -21872,7 +21872,7 @@ async function txAct(a, el){
   if(a==='spvarx'){ 사진그림닫기(); return; }
   if(a==='spfind'){ 사진표.title = (($('#sptitle') || {}).value || 사진표.title); 사진종목창(k); return; }      /* 종목 선택 · 수정 = 큰 창 */
   if(a==='sppick'){ const [i, j, vid] = String(k).split('|'), x = 사진표 && 사진표.routines[+i] && 사진표.routines[+i].items[+j]; 사진그림닫기(); if(x && vid){ x.vid = vid; x.on = true; 사진표.title = (($('#sptitle') || {}).value || 사진표.title); 사진표판(); } return; }
-  if(a==='spsave'){ await 사진표저장(); return; }
+  if(a==='phsave'){ await 사진표저장(); return; }
   if(a==='ascontact'){ await 연락했어요(k); if(현황판) 현황판그리기(); return; }
   if(a==='fcopy'){ 카톡인사복사(k, +v2, el); return; }
   if(a==='fcsch'){ 배정.일정칸 = [{}, {}]; 배정.일정글 = null; 배정.판쪽 = { id:String(k), p:'일정 멘트' }; 배정판(k); const sc = $('#popbox .tx-scroll'); if(sc) sc.scrollTop = 0; return; }      /* 일정 = 옆 판 안 「일정 멘트」 쪽으로 (2026-12-03 대표 「해당 페이지로 이동 · 뒤로가기로 입구」) */
@@ -23886,7 +23886,7 @@ document.addEventListener('click', async function(ev){
   if(add){
     const vid = add.dataset.add;
     const items = D.ri.filter(x=>x.routine_id===S.rid);
-    if(items.some(x => String(x.variant_id) === String(vid)) && !await 묻기('이미 들어 있는 종목이에요' + String.fromCharCode(10) + '한 번 더 넣을까요?')) return;      /* 12/12 루틴 겹침 */
+    if(items.some(x => String(x.variant_id) === String(vid)) && !await 묻기('이미 들어 있는 종목이에요' + String.fromCharCode(10) + '한 번 더 추가할까요?')) return;      /* 12/12 루틴 겹침 */
     try{
       const made = await ssend('routine_items', 'POST',
         [{ routine_id:S.rid, sort:items.length, variant_id:vid, kg:20, reps:10, sets:3, rest:60 }],
@@ -24962,19 +24962,19 @@ function 기억꺼내기(){ try{ const o = JSON.parse(localStorage.getItem(기�
     const L = 로그인, box = document.getElementById('txlnew'); if(!box) return;
     if(L.판 === 'lock' && !L.고른 && 처음열림 && !(typeof ME !== 'undefined' && ME)){
       const h = box.querySelector('.lg-lt h2'), p = box.querySelector('.lg-lt p'), ic = box.querySelector('.lg-lt div');
-      if(ic) ic.remove(); if(h) h.textContent = '계정을 골라 주세요';
+      if(ic) ic.remove(); if(h) h.textContent = '계정을 선택해 주세요';
       if(p) p.textContent = '이 기기에 저장된 계정이에요 · 잠금 번호 4자리로 들어가요';
       const 추가 = box.querySelector('[data-lg="go"][data-v="login"]'); if(추가) 추가.textContent = '다른 계정으로 로그인'; }
     if(L.판 === 'login' && !box.querySelector('.lg-keep')){
       const go = box.querySelector('#lggo');
       if(go) go.insertAdjacentHTML('afterend', '<div class="lg-keep">들어가면 <b>이 기기에 계정이 저장</b>돼요<br>다음부턴 이름 누르고 잠금 번호 4자리만</div>'); }
     if(L.판 === 'login' && 처음열림 && !(typeof ME !== 'undefined' && ME)){ const 뒤 = box.querySelector('[data-lg="go"][data-v="lock"]'); if(뒤) 뒤.textContent = '‹ 저장된 계정으로'; }
-    box.querySelectorAll('.lg-out').forEach(b => b.title = '이 기기에서 계정 빼기'); }; }
+    box.querySelectorAll('.lg-out').forEach(b => b.title = '이 기기에서 계정 삭제'); }; }
 { const 옛단추 = 로그인단추;
   로그인단추 = async function(b){
     if(b && b.dataset.lg === 'out'){ const v = b.dataset.v || '';
-      if(!await 묻기(계정직함(v) + '를 이 기기에서 뺄까요? · 다음엔 비밀번호로 들어와요')) return;
-      계정빼기(v); toast('이 기기에서 뺐어요'); if(AUTH && AUTH.name === v) AUTH = null; 로그인그리기(); return; }
+      if(!await 묻기(계정직함(v) + '를 이 기기에서 삭제할까요? · 다음엔 비밀번호로 들어와요')) return;
+      계정빼기(v); toast('이 기기에서 삭제했어요'); if(AUTH && AUTH.name === v) AUTH = null; 로그인그리기(); return; }
     return 옛단추(b); }; }
 
 boot();
@@ -25178,7 +25178,7 @@ function vKits(){ 시연자료();
         + '<span class="kx-s">' + (들.length ? esc(들.slice(0, 3).map(x => x.m.name).join(' · ') + (들.length > 3 ? ' 외 ' + (들.length - 3) : '')) : '없어요') + '</span></button>'; }).join('')
     + '</div>';
   const 칸 = 자료칸.find(c => c[0] === F), 보일 = 칸 ? 다.filter(칸[2]) : 다;
-  const 띠 = '<div class="kx-bar"><input class="kx-q" placeholder="회원 이름으로 찾기" oninput="시안자료찾기(this.value)">'
+  const 띠 = '<div class="kx-bar"><input class="kx-q" placeholder="회원 이름으로 검색" oninput="시안자료찾기(this.value)">'
     + (칸 ? '<button type="button" class="kx-chip" onclick="시안자료거름(\'' + F + '\')">' + 칸[1] + ' ' + 보일.length + '<i>✕</i></button>' : '')
     + '<span class="kx-hint">사진 · 영상 · 인바디는 앱에서 자동으로 가져와요</span></div>';
   const n = v => '<td class="n"><span class="' + (v ? 'kx-v' : 'kx-0') + '">' + v + '</span></td>';
@@ -25190,7 +25190,7 @@ function vKits(){ 시연자료();
             + '<td><b class="kx-nm">' + esc(m.name) + '</b></td><td>' + esc(m.trainer || '담당 없음') + '</td>'
             + n(있.수업) + n(있.인바디) + n(있.사진 + 붙임(k, '사진').length) + n(있.영상 + 붙임(k, '영상').length)
             + '<td class="n"><span class="kx-v ' + (w === 5 ? 'ok' : 'w') + '">' + w + '<em> / 5</em></span></td>'
-            + '<td>' + 초딱(k) + '</td><td>' + 상딱(k) + '</td><td class="e"><span class="kx-open">열기 ›</span></td></tr>'; }).join('')
+            + '<td>' + 초딱(k) + '</td><td>' + 상딱(k) + '</td><td class="e"><span class="kx-open">보기 ›</span></td></tr>'; }).join('')
       + '</tbody></table></div><div class="kx-empty kx-nomatch" style="display:none">없어요</div>';
   return 카드 + '<div class="kx-box">' + 띠 + 표 + '</div>';
 }
@@ -25231,7 +25231,7 @@ function vKit(){ 시연자료();
   const 초칸 = (v, 풀이) => '<button type="button" class="kx-p' + (k.portrait === v ? ' on' : '') + '" data-act="kitport" data-v2="' + v + '"><b>' + v + '</b><small>' + 풀이 + '</small></button>';
   const 초 = '<div class="kx-card"><div class="kx-h"><b>초상권</b>' + (k.portrait ? '<span>' + esc(k.portrait_by === '트레이너' ? '트레이너가 입력 · 회원 동의 아님' : String(k.portrait_at || '').slice(0, 10) + ' 회원이 직접 고름') + '</span>' : '<span>아직 선택 전</span>') + '</div>'
     + '<div class="kx-pick">' + 초칸('노출', '얼굴이 보여도 됨') + 초칸('모자이크', '얼굴을 가림') + 초칸('미협의', '쓰지 않음') + '</div>'
-    + '<div class="kx-note">여기서 고르면 <b>트레이너가 입력한 것</b>으로 남아요. 회원이 직접 고르게 하려면 링크를 보내 주세요</div>'
+    + '<div class="kx-note">여기서 선택하면 <b>트레이너가 입력한 것</b>으로 남아요. 회원이 직접 선택하게 하려면 링크를 보내 주세요</div>'
     + '<button type="button" class="kx-link" data-act="kitpkey">회원에게 동의 링크 보내기</button></div>';
   const w = 쓴글수(k);
   const 글 = '<div class="kx-card"><div class="kx-h"><b>트레이너만 아는 내용</b><span>여기만 쓰면 돼요</span><span class="r">쓴 칸 ' + w + ' / 5</span></div>'
@@ -25276,10 +25276,10 @@ function 자료판(id, 쪽){
       + 글칸들.map(([f, 이름, 힌트, 줄]) => '<label class="kx-fl"><span>' + 이름 + (String(k[f] || '').trim() ? '<i class="ok">씀</i>' : '') + '</span>'
           + '<textarea id="kit_' + f + '" rows="' + 줄 + '" placeholder="' + esc(힌트) + '">' + 값(f) + '</textarea></label>').join('')
       + '<button type="button" class="btn main kp-main" data-act="kitsave">저장</button></div>',
-    '초상권': '<div class="kx-card"><div class="kx-h"><b>회원에게 묻기</b><span>회원이 직접 고르면 「회원 동의」로 남아요</span></div>'
+    '초상권': '<div class="kx-card"><div class="kx-h"><b>회원에게 묻기</b><span>회원이 직접 선택하면 「회원 동의」로 남아요</span></div>'
       + '<button type="button" class="btn main kp-main" data-act="kitpkey">회원에게 동의 링크 보내기</button>'
       + '<div class="kx-note">한 번만 쓰는 링크 · 설치도 로그인도 필요 없어요</div></div>'
-      + '<div class="kx-card"><div class="kx-h"><b>직접 고르기</b><span>' + (k.portrait ? esc(k.portrait_by === '트레이너' ? '트레이너가 입력 · 회원 동의 아님' : String(k.portrait_at || '').slice(0, 10) + ' 회원이 직접 고름') : '트레이너가 입력한 것으로 남아요') + '</span></div>'
+      + '<div class="kx-card"><div class="kx-h"><b>직접 선택</b><span>' + (k.portrait ? esc(k.portrait_by === '트레이너' ? '트레이너가 입력 · 회원 동의 아님' : String(k.portrait_at || '').slice(0, 10) + ' 회원이 직접 고름') : '트레이너가 입력한 것으로 남아요') + '</span></div>'
       + '<div class="kx-pick">' + 초칸('노출', '얼굴이 보여도 됨') + 초칸('모자이크', '얼굴을 가림') + 초칸('미협의', '쓰지 않음') + '</div></div>',
     '사진': '<div class="kx-card"><div class="kx-h"><b>촬영 사진</b><span>회원 앱에서 찍으면 자동으로 있음</span><span class="r">' + 사진수 + ' / ' + 사진칸.length + '</span></div><div class="kx-grid">' + 사진칸.map(t => 체크(t, (있.방향 || {})[t] || 0, t)).join('') + '</div>' + 파일들(t => 사진칸.includes(t)) + '</div>'
       + '<div class="kx-card"><div class="kx-h"><b>평가 영상</b><span class="r">' + 영상수 + ' / ' + 영상칸.length + '</span></div><div class="kx-grid">' + 영상칸.map(t => 체크(t, 0, t)).join('') + '</div>' + 파일들(t => 영상칸.includes(t)) + '</div>',
@@ -25366,7 +25366,7 @@ function vTrash(){ 시연휴지통();
   const 종류들 = [...new Set(볼것.map(t => t.tbl))];
   const K = 종류들.includes(S.trK) ? S.trK : '';
   const 보일 = 볼것.filter(t => (!F || 남은날(t) <= 7) && (!K || t.tbl === K));
-  const 띠 = '<div class="tz-bar"><input class="tz-q" placeholder="이름으로 찾기" oninput="시안휴지통찾기(this.value)">'
+  const 띠 = '<div class="tz-bar"><input class="tz-q" placeholder="이름으로 검색" oninput="시안휴지통찾기(this.value)">'
     + '<select class="tz-sel" onchange="시안휴지통종류(this.value)"><option value="">모든 종류 ' + 볼것.length + '</option>'
     + 종류들.map(k => '<option value="' + esc(k) + '"' + (K === k ? ' selected' : '') + '>' + esc(이름(k)) + ' ' + 볼것.filter(t => t.tbl === k).length + '</option>').join('') + '</select>'
     + (F ? '<button type="button" class="tz-chip" onclick="시안휴지통거름(\'soon\')">7일 안에 사라짐 ' + 보일.length + '<i>✕</i></button>' : '')
@@ -25376,7 +25376,7 @@ function vTrash(){ 시연휴지통();
   /* 2차 (12/07 대표 「휴지통도 더 보기 편하게」) — 표 머리 · 칸 없음 · 줄 = 종류 아이콘 + 이름 + 한 줄(종류 · 지운 날 · 누가) · 남은 날 막대 · 복원
      묶음 = 종류가 아니라 「때」(7일 안에 사라짐 → 이번 주 지운 것 → 그 전) — 방금 지운 것을 찾으러 오니까 */
   const 지운지 = t => Math.floor((지금 - new Date(t.deleted_at).getTime()) / 864e5);
-  const 때들 = [['곧', '7일 안에 사라짐', t => 남은날(t) <= 7], ['주', '이번 주에 지운 것', t => 남은날(t) > 7 && 지운지(t) < 7], ['전', '그 전', t => 남은날(t) > 7 && 지운지(t) >= 7]];
+  const 때들 = [['곧', '7일 안에 사라짐', t => 남은날(t) <= 7], ['주', '이번 주에 삭제한 것', t => 남은날(t) > 7 && 지운지(t) < 7], ['전', '그 전', t => 남은날(t) > 7 && 지운지(t) >= 7]];
   const 차례 = 보일.slice().sort((a, b) => String(b.deleted_at).localeCompare(String(a.deleted_at)));
   const 줄 = t => { const d = 남은날(t), 곧 = d <= 7, 날 = (t.deleted_at || '').slice(0, 10).split('-');
     return '<div class="tz-r" data-nm="' + esc(t.label || '') + '"><span class="tz-ic" style="--ic:' + esc(네모주소(이름(t.tbl))) + '"></span>'
@@ -25471,7 +25471,7 @@ function 전체서랍(){
   const t = document.createElement('div'); t.innerHTML = h;
   t.querySelectorAll('.as-tabs, .as-ttl, .as-stop, .as-hbk').forEach(x => x.remove());
   const 수 = (배정.줄 || []).length, 설 = t.querySelector('.as-sum'); if(설 && /끝난 고객까지/.test(설.textContent)) 설.remove();
-  return '<div class="as-drawer kx-all"><div class="dw-hd"><div class="dw-t"><b>전체 <span>' + 수 + '</span></b><small>끝난 고객까지 찾기 · 거르기 · 20명씩</small></div>'
+  return '<div class="as-drawer kx-all"><div class="dw-hd"><div class="dw-t"><b>전체 <span>' + 수 + '</span></b><small>끝난 고객까지 검색 · 거르기 · 20명씩</small></div>'
     + '<button class="dw-x" data-act="tx:asfold" data-k="전체">접기 ✕</button></div>' + t.innerHTML + '</div>';
 }
 function 크게입히기(){
@@ -25533,7 +25533,7 @@ function 내메뉴열기(){
     if(갈래 === 'staff'){ const f = document.querySelector('#popbox .tx-sadd'); if(f) f.remove(); const n = document.querySelector('#popbox .note'); if(n) n.textContent = '새 직원은 본인이 전화번호로 가입 → 대표자가 「직원 · 권한」에서 승인해요'; return; }
     if((갈래 || 'profile') !== 'profile') return;
     const t = document.querySelector('#popbox .card.rowc .t2'); if(!t) return;
-    const 입 = 시입사(ME); t.textContent = 보임직함(ME) + ' · ' + (입 ? '입사 ' + 입.replace(/-/g, '.') : '입사일 없음 · 대표가 「직원 · 권한」에서 넣어요'); }; }
+    const 입 = 시입사(ME); t.textContent = 보임직함(ME) + ' · ' + (입 ? '입사 ' + 입.replace(/-/g, '.') : '입사일 없음 · 대표가 「직원 · 권한」에서 추가해요'); }; }
 function 시입사(p){ if(!p) return ''; if(시직.입사[p.id] !== undefined) return 시직.입사[p.id]; try{ return ((휴설().사람 || {})[p.id] || {}).입사 || ''; }catch(e){ return ''; } }
 const 시등급색 = g => 'g' + Math.max(0, 등급들.indexOf(g));
 /* 직원 · 권한 한 화면 */
@@ -25546,7 +25546,7 @@ function 권한화면(){
   const 대 = 권한.대기 || [];
   h += '<div class="sp-sec"><div class="sp-hd"><b>가입 승인 대기</b>' + (대.length ? '<em>' + 대.length + '명</em>' : '') + '<small>' + (권한.대기왜 ? esc(권한.대기왜) : 대.length ? '본인이 데스크 첫 화면에서 전화번호로 가입했어요 · 승인하면 바로 로그인' : '기다리는 사람이 없어요') + '</small></div>'
     + (대.length ? '<table class="sp-tb"><tbody>' + 대.map(x => '<tr class="sp-wait"><td style="width:1%">' + 선생님칩(x['이름'] || '') + '</td><td><b>' + esc(x['이름'] || '') + '</b> <span class="mu">· 전화 ****-' + esc(x.phone4 || '') + ' · ' + esc(String(x['때'] || '').slice(5, 16).replace('T', ' ')) + '</span></td>'
-        + '<td class="mu">' + ((W.staff || []).some(p => p.name === x['이름']) ? '브로제이 재직 확인' : '<span class="need">브로제이 명단에 없음 · 확인 필요</span>') + '</td>'
+        + '<td class="mu">' + ((W.staff || []).some(p => p.name === x['이름']) ? '전산 재직 확인' : '<span class="need">전산 명단에 없음 · 확인 필요</span>') + '</td>'
         + '<td style="text-align:right;white-space:nowrap"><button class="sp-btn gy" data-act="tx:pwdec" data-k="' + esc(x.phone4 || '') + '" data-v2="' + esc(x['이름'] || '') + '" data-v="거절">거절</button> <button class="sp-btn" data-act="tx:pwdec" data-k="' + esc(x.phone4 || '') + '" data-v2="' + esc(x['이름'] || '') + '" data-v="승인">승인</button></td></tr>').join('') + '</tbody></table>' : '')
     + '</div>';
   /* ② 직원 명단 */
@@ -25569,7 +25569,7 @@ function 권한화면(){
   { const 있 = new Set(켜.map(x => String(x.name).trim())), 퇴 = [...퇴사명()].filter(n => n && !있.has(n)).sort((a, b) => a.localeCompare(b, 'ko'));
     h += '<button class="sp-fold" data-act="tx:spfold" data-k="퇴">' + (시직.퇴펼 ? '⌃' : '⌄') + ' 퇴사 후 수업 이어가는 분 · 인턴으로 추가 <span class="mu">' + 퇴.length + '명</span></button>'
       + (시직.퇴펼 ? '<table class="sp-tb"><tbody>' + (퇴.length ? 퇴.map(n => '<tr><td style="width:1%">' + 선생님칩(n) + '</td><td><b>' + esc(n) + '</b> <span class="mu">· 퇴사 · 추가하면 담당 회원 운동 기록 · 피드백만</span></td><td style="text-align:right"><button class="sp-btn gy" data-act="tx:permretire" data-v2="' + esc(n) + '">인턴으로 추가</button></td></tr>').join('') : '<tr><td class="mu">추가할 퇴사자가 없어요</td></tr>') + '</tbody></table>' : ''); }
-  h += '<div class="sp-note"><b>새 직원은</b> 본인이 데스크 첫 화면에서 전화번호로 가입해요 → 위 「가입 승인 대기」에서 승인 · 퇴사는 브로제이에서 처리하면 같이 막혀요</div></div>';
+  h += '<div class="sp-note"><b>새 직원은</b> 본인이 첫 화면에서 전화번호로 가입 → 위에서 승인 · 퇴사는 전산에서 하면 같이 막혀요</div></div>';
   /* ③ 등급 · 할 수 있는 것 */
   h += '<div class="sp-sec"><div class="sp-hd"><b>등급마다 할 수 있는 것</b><small>등급은 위 직원 줄에서 정해요</small><span class="r"><button class="sp-btn gy" data-act="tx:spfold" data-k="표">' + (시직.표펼 ? '접기 ⌃' : '표 펼치기 ⌄') + '</button></span></div>'
     + '<div class="sp-gd">' + 등급들.map(g => { const 사 = 켜.filter(p => 등급of(p) === g).map(p => p.name);
@@ -25650,7 +25650,7 @@ function 시안찾기(q){ const b = document.getElementById('sxres'), go = docum
   b.innerHTML = 시안찾은.length ? 시안찾은.map(m => { const 남 = 시안남은(m);
       return '<div class="sx-fr" data-sx="app" data-id="' + esc(m.id) + '">' + 시안딱(시안갈래(m)) + '<span class="sx-t"><b>' + esc(m.name || '') + '</b><small>' + [남, '담당 ' + (m.trainer || '없음'), '뒤 ****'].filter(Boolean).join(' · ') + '</small></span>'
         + '<span class="sx-fb"><button type="button" class="sx-cs" data-m="' + esc(m.id) + '" data-tab="info">상담지</button>' + (할수('cmall') ? '<button type="button" class="sx-cs" data-sx="fb" data-id="' + esc(m.id) + '">피드백</button>' : '') + '<button type="button" class="sx-act go" data-sx="app" data-id="' + esc(m.id) + '">앱 열기</button></span></div>'; }).join('')
-    : '<div class="sx-fr0">「' + esc(q) + '」 회원이 없어요 · 이름이나 전화 뒷자리로 찾아요</div>';
+    : '<div class="sx-fr0">「' + esc(q) + '」 회원이 없어요 · 이름이나 전화 뒷자리로 검색해요</div>';
   b.classList.add('on'); }
 function 시안보기줄(v){
   const 예 = 할수('today') ? 오늘예약목록(true) : null, 요 = +((document.getElementById('cmbdg') || {}).textContent || 0), 리 = +((document.getElementById('rsbdg') || {}).textContent || 0);
@@ -25754,9 +25754,9 @@ function vCmAll(){
     { k:'none', 이름:'피드백 0건', 수: rows.filter(x=>!x.n).length, 귀띔:'피드백을 아직 한 번도 안 남긴 회원' },
     { k:'all',  이름:'전체',       수: rows.length, 귀띔:'PT 관리 회원 전부' } ];
   const 위 = '<div class="sx-fbf">' + 거르개.map(x => '<button type="button" class="' + (만 === x.k ? 'on' : '') + '" data-cmonly="' + x.k + '" title="' + x.귀띔 + '">' + x.이름 + ' <small>' + x.수 + '</small></button>').join('') + '</div>'
-    + '<div class="sx-fbs"><input class="sx-in" id="cmq" placeholder="회원 이름 · 전화 뒷자리로 찾기" value="' + esc(S.cmQ || '') + '" autocomplete="off">'
+    + '<div class="sx-fbs"><input class="sx-in" id="cmq" placeholder="회원 이름 · 전화 뒷자리로 검색" value="' + esc(S.cmQ || '') + '" autocomplete="off">'
     + ((구분수.신규 || 구분수.재등록) ? '<span class="sx-ql">구분</span><span class="sx-seg">' + [['', '전체', rows.length], ['신규', '신규', 구분수.신규], ['재등록', '재등록', 구분수.재등록], ['미정', '미정', 구분수.미정]].map(x => '<button type="button" class="' + (고른구분 === x[0] ? 'on' : '') + '" data-cmreg="' + x[0] + '">' + x[1] + ' <i>' + x[2] + '</i></button>').join('') + '</span>' : '')
-    + '<button type="button" class="sx-srt" data-cmsort="' + (차례 === 'old' ? 'recent' : 'old') + '" title="눌러서 순서 바꾸기">' + (차례 === 'old' ? '↓ 오래 안 남긴 순' : '↑ 최근 남긴 순') + '</button></div>';
+    + '<button type="button" class="sx-srt" data-cmsort="' + (차례 === 'old' ? 'recent' : 'old') + '" title="눌러서 순서 옮기기">' + (차례 === 'old' ? '↓ 오래 안 남긴 순' : '↑ 최근 남긴 순') + '</button></div>';
   const 묶음틀 = [['pt', 'PT'], ['tg', 'TG'], ['ex', '체험'], ['fc', 'FC'], ['', '갈래 모름']];
   const 묶 = {}; 정렬된.forEach(o => { const g = (갈래딱[갈래of(o.m)] || ['', ''])[1]; (묶[g] = 묶[g] || []).push(o); });
   const 줄 = o => { const m = o.m, kk = 구분(m), 지난날 = o.last ? Math.round((new Date(TODAY) - new Date(서울날(o.last.created_at))) / 864e5) : null;
@@ -25826,7 +25826,7 @@ function 시안수업틀(){
   top.innerHTML = '<h1>수업 기록</h1><span class="cnt">' + 시안날(TODAY) + ' · 내 회원</span>';
   let 몸 = '';
   if(v === 'lesson'){
-    몸 = '<div class="sx-cols"><div class="sx-card">' + 시안보기줄('lesson') + (할수('today') ? 시안오늘수업() : '<div class="sx-emp"><b>위 단추에서 볼 것을 골라 주세요</b></div>') + '</div>' + 시안오른쪽() + '</div>';
+    몸 = '<div class="sx-cols"><div class="sx-card">' + 시안보기줄('lesson') + (할수('today') ? 시안오늘수업() : '<div class="sx-emp"><b>위 단추에서 볼 것을 선택해 주세요</b></div>') + '</div>' + 시안오른쪽() + '</div>';
   } else if(v === 'rtmake'){
     const 길 = 루틴표길(); 몸 = '<div class="sx-card">' + 시안뒤줄('루틴표 · 스트레칭', '회원 없이 만드는 틀 · 회원에게는 「회원에게 주기」', 길) + v루틴만들기() + '</div>';
   } else {
@@ -25975,8 +25975,8 @@ gz손.lgsel = () => {};
 gz손.lgrow = i => { const x = gz기록[+i]; if(!x) return;
   판열기('<b>작업기록 ' + esc(String(x.no)) + '</b>', '<div class="gz-np"><div class="gz-nt">' + esc(x.detail || x.action || '작업기록') + '</div>'
     + gz.pp('작업 일시', esc(x.때)) + gz.pp('서비스', esc(x.area || '')) + gz.pp('작업', esc(x.action || '')) + gz.pp('고객', x.customer ? esc(x.customer) + (x.phone ? ' · ' + esc(번호보기(x.phone)) : '') : '<span style="color:#837666">없음</span>')
-    + gz.pp('내용', esc(x.detail || '')) + gz.pp('사유', x.reason ? esc(x.reason) : '<span style="color:#837666">적지 않음</span>') + gz.pp('작업자', esc(x.by_name || '')) + gz.pp('어디서', esc(x.src || '데스크'))
-    + gz.exp('작업기록은 고칠 수 없어요', ['데스크에서 저장할 때마다 한 줄씩 자동으로 쌓여요 · 「중앙」은 서버 자동화가 한 일이에요', '같은 기록이 업무 · 상담 줄을 열었을 때 맨 아래 「작업기록」에도 보여요']) + '</div>'); };
+    + gz.pp('내용', esc(x.detail || '')) + gz.pp('사유', x.reason ? esc(x.reason) : '<span style="color:#837666">입력하지 않음</span>') + gz.pp('작업자', esc(x.by_name || '')) + gz.pp('어디서', esc(x.src || '데스크'))
+    + gz.exp('작업기록은 수정할 수 없어요', ['데스크에서 저장할 때마다 한 줄씩 자동으로 쌓여요 · 「중앙」은 서버 자동화가 한 일이에요', '같은 기록이 업무 · 상담 줄을 열었을 때 맨 아래 「작업기록」에도 보여요']) + '</div>'); };
 function 시안기록거름(k, v){ 기록판[k] = v || ''; render(); }
 function v작업기록(){ 시연작업기록();
   if(!기록판.줄){ 기록받기(); return '<div class="gz">' + gz.빈('작업기록을 받는 중이에요', '곧 보입니다') + '</div>'; }
@@ -26019,7 +26019,7 @@ function v건강검진(){ 시연건강();
     + '<div class="gz-lr"><div class="gz-box">' + (줄.length ? '<div class="gz-tw"><table class="gz-t"><colgroup><col><col style="width:86px"><col style="width:30%"><col style="width:176px"></colgroup><thead><tr><th>점검</th><th>상태</th><th>까닭</th><th>때 · 어디</th></tr></thead><tbody>'
         + 묶('서버', 줄.filter(z => z['자리'] !== '데스크')) + 묶('데스크 · 회원 앱', 줄.filter(z => z['자리'] === '데스크')) + '</tbody></table></div>'
       : 다.length ? gz.빈('해당하는 점검이 없습니다', '위 카드를 다시 눌러 풀어 주세요') : gz.빈('점검 줄이 없습니다', '서버가 밤 10시대에 새로 만듭니다'))
-    + gz.exp('상태 뜻', ['문제 = 일이 안 됐어요 · 늦음 = 정한 때에 안 돌았어요 · 없음 = 오늘은 할 일이 없었어요 · 정상 = 잘 됐어요', '이 화면은 보기만 해요 · 서버는 밤 10시대에, 데스크 · 회원 앱은 올릴 때 새로 적혀요']) + '</div>' + 느 + '</div></div>';
+    + gz.exp('상태 뜻', ['문제 = 안 됨 · 늦음 = 제때 안 돎 · 없음 = 할 일 없음 · 정상 = 잘 됨', '이 화면은 보기만 해요 · 서버는 밤 10시대에, 데스크 · 회원 앱은 올릴 때 새로 적혀요']) + '</div>' + 느 + '</div></div>';
 }
 
 /* ══ 5. 규칙 — 카드 43장 바둑판 → 표 한 줄 = 규칙 하나 · 누르면 옆 판 · 위에 「최신화 필요」 카드 ══ */
@@ -26051,10 +26051,10 @@ function v규칙(){ 시연규칙();
     + gz.카({ 손:'rbf', k:'없음', 아:'?', 이름:'근거 원문 없음', n:없음.length + '<small>개</small>', 말: 없음.length ? '원문 절을 아직 안 이음' : '없어요', 급: 없음.length ? ' g2' : ' zero', on: 거 === '없음' }) + '</div>'
     + '<div class="gz-box"><div class="gz-row"><div class="gz-pills">' + ['전체'].concat(파트).map(p => { const n = 카드.filter(c => p === '전체' || c['파트'] === p).length, 주 = p !== '전체' && 카드.some(c => c['파트'] === p && c['상태'] === '최신화 필요');
         return '<button type="button" class="' + (칩 === p ? 'on' : '') + '" data-act="tx:rbchip" data-k="' + esc(p) + '"' + (주 ? ' title="최신화 필요가 있어요"' : '') + '>' + esc(p) + ' <small>' + n + '</small>' + (주 ? '<i></i>' : '') + '</button>'; }).join('') + '</div></div>'
-    + '<div class="gz-row">' + (거 ? '<button type="button" class="gz-chip" data-gz="rbf" data-gk="' + 거 + '">' + (거 === '필요' ? '최신화 필요' : '근거 원문 없음') + '만 ✕</button>' : '') + '<span class="sp2"></span>' + gz.찾('gzrq', 규칙판.q, '규칙 찾기 — 낱말 · 시각 · 누가') + '</div>'
+    + '<div class="gz-row">' + (거 ? '<button type="button" class="gz-chip" data-gz="rbf" data-gk="' + 거 + '">' + (거 === '필요' ? '최신화 필요' : '근거 원문 없음') + '만 ✕</button>' : '') + '<span class="sp2"></span>' + gz.찾('gzrq', 규칙판.q, '규칙 검색 — 낱말 · 시각 · 누가') + '</div>'
     + (들.length ? '<div class="gz-tw"><table class="gz-t"><colgroup><col style="width:110px"><col><col style="width:170px"><col style="width:120px"><col style="width:70px"><col style="width:110px"><col style="width:96px"></colgroup><thead><tr><th>파트</th><th>규칙</th><th>언제</th><th>누가</th><th>검사기</th><th>상태</th><th></th></tr></thead><tbody>'
         + 들.map(c => '<tr data-gz="rbrow" data-gk="' + esc(c['id'] || '') + '"><td><span class="gz-pa">' + esc(c['파트'] || '') + '</span></td><td class="nm"><b>' + esc(c['제목'] || '') + '</b></td><td>' + esc(c['언제'] || '') + '</td><td class="sub">' + esc(c['누가'] || '') + '</td><td class="sub">' + ((c['검사기'] || []).length ? c['검사기'].length + '개' : '') + '</td><td>' + gz규칙딱(c['상태']) + '</td><td class="en"><button type="button" class="gz-b" data-gz="rbrow" data-gk="' + esc(c['id'] || '') + '">열기</button></td></tr>').join('') + '</tbody></table></div>'
-      : gz.빈('찾는 규칙이 없어요', '검색어나 거름을 풀어 보세요')) + '<p class="gz-hint">보기만 해요 · 정본은 지침 · 코드예요</p></div></div>';
+      : gz.빈('찾는 규칙이 없어요', '검색어나 거름을 풀어 보세요')) + '<p class="gz-hint">보기만 해요</p></div></div>';
 }
 
 /* ══ 6. 보안 — 요약 4칸 → 할 일 카드 · 일지 = 표 줄 + 꽉 찬 딱지 · 조치 입력 = 옆 판 · 접근 요약 네 칸(옛 「[object Object]」 고침) ══ */
@@ -26175,18 +26175,18 @@ gz손.mdoc = k => 매뉴얼문서판(k);
 /* ══ 시연 자료 — 주소가 /시안_/ 이고 자료가 비었을 때만 (가짜 이름 · 저장 없음) ══ */
 function 시연요청함(){ if(!gz시안()) return; const 날 = n => new Date(Date.now() - n * 864e5).toISOString();
   if(!(D.xr || []).length && !D.xr_시연){ D.xr_시연 = 1; XR없음 = false; const ex = (D.ex || []).filter(e => !e.owner).slice(0, 4);
-    D.xr = [{ id:'xr_s1', kind:'바꿈', ex_id:(ex[0] || {}).id, vkey:'기본', part:'등', body:'설명에 그립 너비를 더 자세히 적어 주세요', by:'오태민', created_at:날(1), status:'대기' },
+    D.xr = [{ id:'xr_s1', kind:'바꿈', ex_id:(ex[0] || {}).id, vkey:'기본', part:'등', body:'설명에 그립 너비를 더 자세히 입력해 주세요', by:'오태민', created_at:날(1), status:'대기' },
       { id:'xr_s2', kind:'덧붙이기', ex_id:(ex[1] || {}).id, vkey:'', new_name:'발 높게', part:'하체', body:'발을 높게 두면 둔근에 더 들어가요', by:'한지우', created_at:날(2), status:'대기' },
       { id:'xr_s3', kind:'새 종목', new_name:'케이블 페이스풀', part:'어깨', body:'센터 케이블 기구로 자주 해요', by:'서민재', created_at:날(4), status:'대기' },
       { id:'xr_s4', kind:'바꿈', ex_id:(ex[2] || {}).id, vkey:'기본', part:'하체', body:'무릎 방향 설명 보완', by:'오태민', created_at:날(9), status:'반영', done_by:'양인수' },
       { id:'xr_s5', kind:'새 종목', new_name:'버피 점프', part:'전신', body:'이미 「버피」가 있어요', by:'윤채아', created_at:날(12), status:'반려', done_by:'양인수' }]; }
   if(!(챗.요청 || []).length && !챗.요청_시연){ 챗.요청_시연 = 1; 챗.요청받음 = true;
-    챗.요청 = [{ kind:'버그', title:'피드백 사진이 가끔 안 올라가요', body:'갤러리에서 고른 사진이 두 장 넘으면 멈춰요 · 아이폰', staff_name:'오태민', created_at:날(1), status:'확인 중' },
-      { kind:'요청', title:'루틴표에 메모 칸이 있으면 좋겠어요', body:'회원마다 주의할 점을 적어 두고 싶어요', staff_name:'한지우', created_at:날(2), status:'받음' },
+    챗.요청 = [{ kind:'버그', title:'피드백 사진이 가끔 안 올라가요', body:'갤러리에서 선택한 사진이 두 장 넘으면 멈춰요 · 아이폰', staff_name:'오태민', created_at:날(1), status:'확인 중' },
+      { kind:'요청', title:'루틴표에 메모 칸이 있으면 좋겠어요', body:'회원마다 주의할 점을 입력해 두고 싶어요', staff_name:'한지우', created_at:날(2), status:'받음' },
       { kind:'요청', title:'', body:'당직표를 달력으로도 볼 수 있을까요', staff_name:'윤채아', created_at:날(3), status:'받음' }]; } }
 function 시연챗봇(){ if(!gz시안() || (W.botqa || []).length) return;
   W.botqa = [['피드백은 어디서 보내나요', '피드백, 사진, 영상', '수업 기록 › 피드백에서 회원을 고르고 글 · 사진 · 영상을 보내요', 'cmall', 1, false], ['휴무는 어떻게 신청해요', '휴무, 연차, 쉬는 날', '당직/휴무에서 날짜를 누르고 「휴무 신청」을 눌러요 · 대표 승인 뒤 확정돼요', 'leave', 2, false],
-    ['환불은 어떻게 계산해요', '환불, 위약금', '매뉴얼 「환불 규정 · 계산하는 법」을 봐 주세요', 'manual', 3, false], ['회원이 앱에 안 보여요', '회원 없음, 명단, 추가', '회원 화면 「＋ 회원 추가」에서 전산 이름으로 찾아 넣어요', 'members', 4, false],
+    ['환불은 어떻게 계산해요', '환불, 위약금', '매뉴얼 「환불 규정 · 계산하는 법」을 봐 주세요', 'manual', 3, false], ['회원이 앱에 안 보여요', '회원 없음, 명단, 추가', '회원 화면 「＋ 회원 추가」에서 전산 이름으로 검색해 추가해요', 'members', 4, false],
     ['루틴표는 어디서 만들어요', '루틴표, 스트레칭', '루틴표 · 스트레칭에서 「＋ 웨이트 루틴표」를 눌러요', 'rtmake', 5, false], ['옛 예약 화면은 어디 있나요', '예약', '지금은 쓰지 않아요', 'home', 9, true]]
     .map((a, i) => ({ id:'bq_s' + i, q:a[0], keys:a[1], a:a[2], view:a[3], sort:a[4], done:a[5], vis:'all', viewers:[], created_at:new Date().toISOString() })); }
 function 시연작업기록(){ if(!gz시안() || (기록판.줄 && 기록판.줄.length) || 기록판.시연) return; 기록판.시연 = 1; 기록판.없음 = false; 기록판.받은 = Date.now();
@@ -26198,9 +26198,9 @@ function 시연작업기록(){ if(!gz시안() || (기록판.줄 && 기록판.줄
 function 시연건강(){ if(!gz시안() || 건강판.답) return; const t = (n, h) => { const d = new Date(Date.now() - n * 864e5); d.setHours(h, 5, 0, 0); return d.toISOString(); };
   건강판.왜 = ''; 건강판.답 = { 만든때:t(1, 22), 문제수:1, 병행:true, 줄:[
     { 이름:'알림톡 발송', 뜻:'수업 기록 · 리마인드 알림톡이 나가는지', 상태:'문제', 까닭:'09:00 발송 12건 중 2건 실패 · 잔액 아님 · 번호 형식', 때:t(0, 9), 어디:'서버', 자리:'서버' },
-    { 이름:'CRM 받기', 뜻:'브로제이 회원 · 예약을 매시 받는지', 상태:'늦음', 까닭:'마지막 받은 때가 75분 전', 때:t(0, 13), 어디:'서버', 자리:'서버' },
+    { 이름:'CRM 받기', 뜻:'전산 회원 · 예약을 매시 받는지', 상태:'늦음', 까닭:'마지막 받은 때가 75분 전', 때:t(0, 13), 어디:'서버', 자리:'서버' },
     { 이름:'밤 백업', 뜻:'자료를 밤마다 따로 담는지', 상태:'정상', 까닭:'', 때:t(1, 22), 어디:'서버', 자리:'서버' },
-    { 이름:'로그인 감시', 뜻:'네이버 · 브로제이 로그인이 살아 있는지', 상태:'정상', 까닭:'', 때:t(1, 22), 어디:'서버', 자리:'서버' },
+    { 이름:'로그인 감시', 뜻:'네이버 · 전산 로그인이 살아 있는지', 상태:'정상', 까닭:'', 때:t(1, 22), 어디:'서버', 자리:'서버' },
     { 이름:'통화 요약', 뜻:'수신 통화가 노션에 요약되는지', 상태:'없음', 까닭:'오늘 통화 없음', 때:t(1, 22), 어디:'서버', 자리:'서버' },
     { 이름:'데스크 올리기 점검', 뜻:'올릴 때 단추를 다 눌러 봤는지', 상태:'정상', 까닭:'', 때:t(3, 20), 어디:'올릴 때', 자리:'데스크' },
     { 이름:'권한 점검', 뜻:'등급별로 보이면 안 되는 것이 안 보이는지', 상태:'정상', 까닭:'', 때:t(3, 20), 어디:'올릴 때', 자리:'데스크' }] };
@@ -26208,7 +26208,7 @@ function 시연건강(){ if(!gz시안() || 건강판.답) return; const t = (n, 
 function 시연규칙(){ if(!gz시안() || 규칙판.답) return; 규칙판.왜 = '';
   const c = (id, 파트, 제목, 한줄, 흐름, 대상, 제외, 언제, 누가, 상태, 원문, 검사기, 대표말) => ({ id, 파트, 제목, 한줄, 흐름, 대상, 제외, 언제, 누가, 확정:'2026-10-26', 대표말, 상태, 확인때: 원문 ? '2026-11-18 16:46' : '', 원문: 원문 ? { 파일:원문[0], 절:원문[1] } : null, 검사기 });
   규칙판.답 = { 파트:['작업 원칙', '발송', '상담', '매출'], 카드:[
-    c('move_rules', '작업 원칙', '노션 기능을 옮길 때는 규칙까지 전부', '화면 · 데이터만이 아니라 노션 자동화 조건 · 버튼 동작 · 체크박스 조건까지 그대로 옮긴다', ['조건 목록 뽑기', '지침 · DB 로 확인', '규칙 탭에 적기', '대표 카드로 시험', '켜기'], ['노션 → 데스크로 옮기는 모든 기능'], ['확인 안 된 조건으로 켜기'], '옮기기 전 · 켜기 전', '중앙 · 6번', '최신', ['판정기준_확정.md', '10. 2차 리마케팅'], [], '규칙까지 다 가져와야 되는 게 기본'),
+    c('move_rules', '작업 원칙', '노션 기능을 옮길 때는 규칙까지 전부', '화면 · 데이터만이 아니라 노션 자동화 조건 · 버튼 동작 · 체크박스 조건까지 그대로 옮긴다', ['조건 목록 뽑기', '지침 · DB 로 확인', '규칙 탭에 입력', '대표 카드로 시험', '켜기'], ['노션 → 데스크로 옮기는 모든 기능'], ['확인 안 된 조건으로 켜기'], '옮기기 전 · 켜기 전', '중앙 · 6번', '최신', ['판정기준_확정.md', '10. 2차 리마케팅'], [], '규칙까지 다 가져와야 되는 게 기본'),
     c('send_gate', '작업 원칙', '새 자동 발송은 발송 관문을 거친다', '대표 승인 전엔 대표 카드 말고 한 통도 안 나감 · 승인 뒤에도 한 번에 상한', ['대상 수 세기', '대표 카드 시험', '대표 「진행」 → 승인', '상한 안에서만 발송'], ['알림톡 · 문자를 보내는 새 자동화'], ['승인 전 손님 발송'], '늘', '중앙 자물쇠', '최신화 필요', ['발송관문.md', '1. 관문'], ['발송규칙_검사.py'], '다 확인하고 보내'),
     c('send_lead1', '발송', '상담 1차 안내', '「1차 안내」 칸의 「보내기」 단추 → 카톡(안 되면 문자)', ['상담 줄 「보내기」', '카톡 · 안 되면 문자', '「다시 보내기」는 확인 창'], ['새 상담'], ['번호 없음'], '단추를 누를 때', '데스크', '최신', ['에이전트_워크시트.md', '1차 안내'], ['발송규칙_검사.py'], ''),
     c('send_survey2', '발송', '3차 설문톡 (상담 뒤 미등록)', '상담 5~14일 · 미등록 · 1차 완료인 분께 매일 14:10 자동', ['매일 14:10 상담 표를 읽음', '5~14일 · 미등록 · 1차 완료만', '설문톡 · 안 되면 문자'], ['상담 뒤 아직 등록 안 한 분'], ['이미 등록 · 이미 받은 분'], '매일 14:10', '중앙 자동', '최신', ['에이전트_워크시트.md', '3차 설문톡'], ['발송규칙_검사.py'], '상담하고 안 오신 분께 한 번 더'),
@@ -26267,7 +26267,7 @@ function 시안UL카드들(key){
     const 삼차 = 다.filter(r => { const x = r.extra || {}; return x.s2 && !x.c2 && !x.crm_reg; });
     return [
       { k:'today', 이름:'오늘 예약', 줄:오늘, 단:'명', 그:'시계', 급:2, 부:오늘.length ? 시안UL몇(오늘, r => 시안UL때(r.at) + ' ' + esc(r.name || '')) : '없어요' },
-      { k:'res',   이름:'결과 적기', 줄:결과, 단:'명', 그:'연필', 급:1, 꼭:true, 부:결과.length ? 시안UL몇(결과, r => 시안UL날(r.at) + ' ' + esc(r.name || '')) : '없어요' },
+      { k:'res',   이름:'결과 입력', 줄:결과, 단:'명', 그:'연필', 급:1, 꼭:true, 부:결과.length ? 시안UL몇(결과, r => 시안UL날(r.at) + ' ' + esc(r.name || '')) : '없어요' },
       { k:'one',   이름:'1차 안내 보낼 것', 줄:일차, 단:'명', 그:'편지', 급:1, 부:일차.length ? 시안UL몇(일차, r => esc(r.name || '') + (r.reg === 'x' ? ' · 미등록' : r.segment ? ' · ' + esc(r.segment) : '')) : '없어요' },
       { k:'s3',    이름:'3차 후 연락', 줄:삼차, 단:'명', 그:'전화', 급:1, 부:삼차.length ? 시안UL몇(삼차, r => esc(r.name || '') + ' · 설문톡 ' + 시안UL날(r.extra.s2)) : '없어요' } ];
   }
@@ -26278,7 +26278,7 @@ function 시안UL카드들(key){
   const 못 = 다.filter(r => 열(r) && r.status === '발송불가');
   const 요 = r => esc(r.summary || '(요약 없음)');
   return [
-    { k:'ans',  이름:'답 적기', 줄:답, 단:'건', 그:'연필', 급:1, 꼭:답.some(r => r.urgency === '높음'), 부:답.length ? 시안UL몇(답, 요) : '없어요' },
+    { k:'ans',  이름:'답 입력', 줄:답, 단:'건', 그:'연필', 급:1, 꼭:답.some(r => r.urgency === '높음'), 부:답.length ? 시안UL몇(답, 요) : '없어요' },
     { k:'new',  이름:'새 글 확인', 줄:새, 단:'건', 그:'체크', 급:1, 부:새.length ? 시안UL몇(새, 요) : '없어요' },
     { k:'wait', 이름:'18:00 발송 기다림', 줄:기, 단:'건', 그:'시계', 급:2, 부:기.length ? 시안UL몇(기, 요) : '없어요' },
     { k:'fail', 이름:'발송 못 함', 줄:못, 단:'건', 그:'느낌', 급:1, 부:못.length ? 시안UL몇(못, 요) + ' · 직접 연락' : '없어요' } ];
@@ -26368,7 +26368,7 @@ function 시안UL판꾸미기(key, id){
   const 상 = r.status || '대기';
   b.insertAdjacentHTML('afterend', '<div class="ust-send">' + (상 === '답변완료' ? '<div class="ust-sent">보냈어요<small>' + esc(r.sent_at ? 시안UL날(r.sent_at) : '') + '</small></div>'
     : 상 === '발송불가' ? '<div class="ust-sent">발송 못 함<small>직접 연락해 주세요</small></div>'
-    : r.send_check ? '<div class="ust-sent">오늘 18:00 에 보내요<small>발송체크 ✓</small><button data-act="tx:ustvoff" data-id="' + esc(r.id) + '">발송 빼기</button></div>'
+    : r.send_check ? '<div class="ust-sent">오늘 18:00 에 보내요<small>발송체크 ✓</small><button data-act="tx:ustvoff" data-id="' + esc(r.id) + '">발송 삭제</button></div>'
     : '<button class="ust-go" data-act="tx:ustvsend" data-id="' + esc(r.id) + '">오늘 18:00 보내기</button><small class="sub3">누르면 발송체크가 켜지고 18:00 에 회원에게 나가요</small>') + '</div>');
 }
 
@@ -26423,8 +26423,8 @@ async function 상담칸손(a, k, el){
   if(a === 'ustauto'){ 시안UL.자동펼 = !시안UL.자동펼; if(시트 && 시안UL키(시트.key)) 속성줄다시(시트.key, 시트.id); return true; }
   if(a === 'ustvsend' || a === 'ustvoff'){ const r = (W.voc || []).find(x => String(x.id) === String(id)); if(!r) return true;
     const 켬 = a === 'ustvsend';
-    if(켬){ const 글 = document.getElementById('txblocks'); if(!String(r.reply || '').trim() && !(글 && 글.innerText.trim())){ toast('답을 먼저 적어 주세요'); return true; } }
-    if(!await 묻기(켬 ? '이 답을 오늘 18:00 에 보낼까요?' + String.fromCharCode(10) + '발송체크가 켜지고 18:00 에 회원에게 나가요' : '오늘 18:00 발송에서 뺄까요?' + String.fromCharCode(10) + '발송체크가 꺼져요', 켬 ? '보내기' : '빼기')) return true;
+    if(켬){ const 글 = document.getElementById('txblocks'); if(!String(r.reply || '').trim() && !(글 && 글.innerText.trim())){ toast('답을 먼저 입력해 주세요'); return true; } }
+    if(!await 묻기(켬 ? '이 답을 오늘 18:00 에 보낼까요?' + String.fromCharCode(10) + '발송체크가 켜지고 18:00 에 회원에게 나가요' : '오늘 18:00 발송에서 삭제할까요?' + String.fromCharCode(10) + '발송체크가 꺼져요', 켬 ? '보내기' : '삭제')) return true;
     await 속성저장('voc', r.id, 'send_check', 켬); await txView('voc', r.id); render(); return true; }
   return false;
 }
@@ -26474,7 +26474,7 @@ function 시연UL(key){
       줄({ summary:'수건이 모자라요', received_at:날(3, [10, 5]), cat:'청결·위생', urgency:'보통' }),
       줄({ summary:선 + ' 선생님 PT 설명이 친절해요', received_at:날(4, [21, 30]), cat:'PT·수업', urgency:'낮음', memo:'칭찬 · 선생님께 전달' }),
       줄({ summary:'옆 사람이 기구를 안 닦아요', received_at:날(5, [18, 2]), phone:'010-****-0104', cat:'회원 매너', urgency:'보통', want_reply:true, status:'발송불가', reply:'불편을 드려 죄송해요', memo:'번호 없음 · 직접 연락' }),
-      줄({ summary:'주차 안내가 헷갈려요', received_at:날(8, [9, 40]), cat:'운영·시간', urgency:'낮음', want_reply:true, status:'답변완료', reply:'입구 안내판을 바꿨어요', send_check:true, sent_at:일(7), done:true }),
+      줄({ summary:'주차 안내가 헷갈려요', received_at:날(8, [9, 40]), cat:'운영·시간', urgency:'낮음', want_reply:true, status:'답변완료', reply:'입구 안내판을 수정했어요', send_check:true, sent_at:일(7), done:true }),
       줄({ summary:'런닝머신 한 대 소리가 나요', received_at:날(9, [15, 20]), cat:'시설', urgency:'보통', status:'답변완료', done:true }) ]);
   }
   if(key === 'tasks' && 팝 && !팝.없음 && !(팝.줄 || []).some(x => x._시연)){
@@ -26515,15 +26515,15 @@ function 시안휴내카드(){ const p = 휴나(), c = 휴잔여(p), 받 = 휴�
   const 내당 = (W.leave || []).filter(r => r.kind === '당직' && r.staff_id === p.id && r.day >= TODAY && r.status !== 'no').sort((a, b) => a.day < b.day ? -1 : 1);
   return '<div class="lx-card"><div class="lx-h">내 휴무 <small>' + esc(휴지금글(p)) + '</small><button class="lx-more-b" onclick="시안휴내역()">사용 내역 · 받은 휴무 ›</button></div>'
     + '<button class="lx-rmb" onclick="시안휴내역()"><div class="lx-rm"><b>' + 휴수(Math.max(0, c.잔)) + '</b><span>일 남음</span></div><div class="lx-nx">' + 휴다음글(p).replace(/<br>/g, ' · ') + '</div></button>'
-    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:hmreq" data-k="기본">휴무 신청<small>날짜 고르기</small></button>'
-    + (내당.length ? '<button class="lx-bt sub" data-act="tx:open" data-k="leave" data-id="' + esc(내당[0].id) + '">당직 바꾸기<small>내 당직 ' + 내당.length + '번</small></button>' : '<span class="lx-bt off">당직 바꾸기<small>앞으로 내 당직 없음</small></span>') + '</div>'
+    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:hmreq" data-k="기본">휴무 신청<small>날짜 선택</small></button>'
+    + (내당.length ? '<button class="lx-bt sub" data-act="tx:open" data-k="leave" data-id="' + esc(내당[0].id) + '">당직 수정<small>내 당직 ' + 내당.length + '번</small></button>' : '<span class="lx-bt off">당직 수정<small>앞으로 내 당직 없음</small></span>') + '</div>'
     + '<div class="lx-sp">' + 받.map(g => '<div class="r"><b>' + esc(g.n) + '</b><span>' + 휴수(Math.max(0, g.잔)) + '일 남음' + (g.까지 ? ' · ' + esc(휴달글(g.까지)) : '') + '</span><button class="lx-btn" data-act="tx:hmreq" data-k="받은" data-id="' + esc(g.id) + '">신청</button></div>').join('')
     + '<div class="r"><b>결혼 · 가족 상</b><span>일이 생기면</span><button class="lx-btn" data-act="tx:hmreq" data-k="스스로">신청</button></div></div></div>'; }
 function 시안휴일정(나칸){ const 줄 = (W.leave || []).filter(r => r.staff_id === ME.id && r.status !== 'no' && (r.kind === '당직' || r.kind === '당직 교체' || 휴갈래(r)) && (r.day_end || r.day) >= TODAY).sort((a, b) => a.day < b.day ? -1 : 1).slice(0, 10);
   if(!나칸 && !줄.length) return '';
   return '<div class="lx-card"><div class="lx-h">내 일정 <small>앞으로</small></div><div class="lx-list">' + (줄.length ? 줄.map(r => { const 당 = r.kind === '당직', 교 = r.kind === '당직 교체';
       return '<div class="lx-it"><span class="lx-tg ' + (당 ? 'du' : 교 ? 'ex' : 'lv') + '">' + esc(당 ? '당직' : 교 ? '교체' : 휴줄이름(r)) + '</span><button class="t" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '"><b>' + esc(휴기간글(r.day, r.day_end)) + '</b><small>' + esc(당 ? '당직' : 교 ? '당직 교체 신청' : 휴줄이름(r) + ' ' + 휴수(휴일수(r)) + '일' + (r.reason ? ' · ' + r.reason : '')) + '</small>' + (r.status === 'req' ? '<span class="lx-st">승인 기다림</span>' : !당 && !교 ? '<span class="lx-st ok">승인됨</span>' : '') + '</button>'
-        + (당 ? '<button class="lx-btn" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '">바꾸기</button>' : 교 ? '' : '<button class="lx-btn g" data-act="tx:hmedit" data-id="' + esc(r.id) + '">수정</button><button class="lx-btn g" data-act="tx:hmcancel" data-id="' + esc(r.id) + '">취소</button>') + '</div>'; }).join('')
+        + (당 ? '<button class="lx-btn" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '">수정</button>' : 교 ? '' : '<button class="lx-btn g" data-act="tx:hmedit" data-id="' + esc(r.id) + '">수정</button><button class="lx-btn g" data-act="tx:hmcancel" data-id="' + esc(r.id) + '">취소</button>') + '</div>'; }).join('')
       : '<div class="lx-none">앞으로 잡힌 휴무 · 당직이 없어요</div>') + '</div>'
     + (나칸 ? '<div class="lx-note">취소하면 바로 지워지고 잔여가 돌아와요 · 수정하면 대표가 다시 승인해요</div>' : '') + '</div>'; }
 function 시안휴내역(){ const p = 휴나(), 받 = 휴받은(p), c = 휴잔여(p);
@@ -26531,9 +26531,9 @@ function 시안휴내역(){ const p = 휴나(), 받 = 휴받은(p), c = 휴잔�
     + 받.map(g => '<div class="v s">' + esc(g.n) + ' ' + 휴수(Math.max(0, g.잔)) + '일' + (g.까지 ? ' <span>(' + 휴날글(g.까지) + '까지)</span>' : '') + '</div>').join('') + '</div>'
     + '<div class="hm-bx"><div class="k">다음</div><div class="v s">' + 휴다음글(p) + '</div></div>' + 휴쓴날(p) + '</div>'); }
 function 시안휴관리(){
-  return '<div class="lx-card"><div class="lx-h">관리자 <small>휴무 승인 · 넣기</small></div>'
-    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:new" data-k="leave">휴무 · 당직 넣기<small>아무 날 · 아무 선생님</small></button><button class="lx-bt sub" data-act="tx:dutyord">당직 순서표<small>누가 언제</small></button></div>'
-    + '<div class="lx-note">관리자가 넣으면 바로 승인 · 달력 날짜를 눌러도 그날로 넣어요</div></div>'; }
+  return '<div class="lx-card"><div class="lx-h">관리자 <small>휴무 승인 · 추가</small></div>'
+    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:new" data-k="leave">휴무 · 당직 추가<small>아무 날 · 아무 선생님</small></button><button class="lx-bt sub" data-act="tx:dutyord">당직 순서표<small>누가 언제</small></button></div>'
+    + '<div class="lx-note">관리자가 추가하면 바로 승인 · 달력 날짜를 눌러도 그날로 추가해요</div></div>'; }
 function 시안휴대기(){ const W2 = (W.leave || []).filter(r => r.status === 'req').sort((a, b) => a.day < b.day ? -1 : 1);
   return '<div class="lx-card"><div class="lx-h">승인 기다림 <small>' + W2.length + '건</small></div><div class="lx-list">' + (W2.length ? W2.map(r => { const 교 = r.kind === '당직 교체', 당 = r.kind === '당직';
       return '<div class="lx-it"><span class="lx-tg ' + (교 ? 'ex' : 당 ? 'du' : 'lv') + '">' + esc(교 ? '교체' : 당 ? '당직' : 휴줄이름(r) || r.kind || '') + '</span><button class="t" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '"><b>' + esc(시안휴이름(r)) + ' · ' + esc(휴기간글(r.day, r.day_end)) + '</b><small>' + esc((교 ? '당직 교체 신청' : 시안휴종(r) + (휴갈래(r) ? ' ' + 휴수(휴일수(r)) + '일' : '')) + (r.reason ? ' · ' + r.reason : '')) + '</small></button>'
@@ -26551,7 +26551,7 @@ function 시안휴달력(){
   for(let i = 0; i < 첫; i++) h += '<div class="lx-e"></div>';
   for(let n = 1; n <= 끝; n++){ const k = y + '-' + p2(m + 1) + '-' + p2(n), 쉬 = 공휴일명(k) || 당직쉼(k), 것 = 전체.filter(r => r.day <= k && (r.day_end || r.day) >= k);
     const 내당 = !관 && 것.find(r => r.kind === '당직' && r.staff_id === ME.id && r.status !== 'no');
-    h += '<div class="lx-d' + (쉬 ? ' off' : '') + (k === TODAY ? ' now' : '') + '" ' + (내당 ? 'data-act="tx:open" data-k="leave" data-id="' + esc(내당.id) + '" title="내 당직 — 바꾸기"' : 'data-act="tx:calday" data-k="leave" data-v2="' + k + '" title="' + (관 ? '눌러서 이 날짜로 넣기' : '눌러서 휴무 신청') + '"') + '><span class="n">' + n + '</span>'
+    h += '<div class="lx-d' + (쉬 ? ' off' : '') + (k === TODAY ? ' now' : '') + '" ' + (내당 ? 'data-act="tx:open" data-k="leave" data-id="' + esc(내당.id) + '" title="내 당직 — 수정"' : 'data-act="tx:calday" data-k="leave" data-v2="' + k + '" title="' + (관 ? '눌러서 이 날짜로 추가' : '눌러서 휴무 신청') + '"') + '><span class="n">' + n + '</span>'
       + (쉬 ? '<span class="ofs">' + esc(쉬) + '</span>' : '') + (대청.includes(k) ? '<span class="lx-ch big2">대청소 14시</span>' : '')
       + 것.map(r => { const 당 = r.kind === '당직', 이 = 시안휴이름(r);
           return '<span class="lx-ch ' + (당 ? 'du' : 'lv') + (!관 && r.staff_id === ME.id ? ' mine' : '') + (r.status === 'req' ? ' wait' : r.status === 'no' ? ' no' : '') + '" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '" title="' + esc(시안휴종(r) + ' · ' + 이 + (r.status === 'req' ? ' · 승인 기다림' : r.status === 'no' ? ' · 반려' : '')) + '">' + (r.status === 'req' ? '' : esc(당 ? '당직' : /반/.test(r.kind || '') ? '반차' : '휴무') + ' · ') + esc(이) + '</span>'; }).join('') + '</div>'; }
@@ -26559,7 +26559,7 @@ function 시안휴달력(){
   return '<div class="lx-cal"><div class="lx-calh"><button class="lx-ar" data-act="tx:calm" data-k="-1" title="지난달">‹</button><b>' + y + '년 ' + (m + 1) + '월</b><button class="lx-ar" data-act="tx:calm" data-k="1" title="다음 달">›</button>'
     + (달력달 ? '<button class="lx-chip" data-act="tx:calm" data-k="0">이번 달로</button>' : '')
     + '<span class="lx-lg"><span><i class="du"></i>당직</span><span><i class="lv"></i>휴무</span><span><em>대기</em>승인 기다림</span><span><i class="of"></i>센터 쉼</span><button class="lx-chip" data-act="tx:dutyord">당직 순서표</button></span></div>'
-    + '<div class="lx-g">' + h + '</div><div class="lx-rule">' + (관 ? '날짜를 누르면 그날로 「넣기」 · 딱지를 누르면 그 일정 (승인 · 수정 · 지우기)' : '날짜를 누르면 그날 휴무 신청 · 내 당직 날 · 딱지를 누르면 당직 바꾸기 · 일정 보기') + '</div></div>'; }
+    + '<div class="lx-g">' + h + '</div><div class="lx-rule">' + (관 ? '날짜를 누르면 그날로 「추가」 · 딱지를 누르면 그 일정 (승인 · 수정 · 삭제)' : '날짜를 누르면 그날 휴무 신청 · 내 당직 날 · 딱지를 누르면 당직 수정 · 일정 보기') + '</div></div>'; }
 /* 시연 — 가짜 자료엔 휴무 · 당직이 거의 없다 (주소가 /시안_/ 일 때만 · 가짜 이름 · 저장 없음) */
 function 시연휴무(){ if(시연휴무.됨 || !/시안_/.test(decodeURIComponent(location.pathname)) || !ME || !W.staff || !W.meta) return; 시연휴무.됨 = true;
   const 나 = ME.id, 남 = (W.staff || []).filter(p => p.id !== 나 && p.active !== false && p.name).map(p => p.id), d = n => 날더함(TODAY, n);
@@ -26640,7 +26640,7 @@ function 옆판타일(grid, x){
   /* 더보기 → 담당 교체(요청 · 이유 고르기) · 판정은 아래 줄로 */
   const more = 타('더보기'), 더 = document.createElement('div'); 더.innerHTML = 배정더칸(x);
   const 교b = 더.querySelector('[data-act="tx:asswap"]');
-  if(more){ if(교b){ more.dataset.act = 'tx:asswap'; more.dataset.k = String(x.id); 머(more).textContent = '담당 교체'; 밑(more).textContent = '요청 · 이유 고르기'; }
+  if(more){ if(교b){ more.dataset.act = 'tx:asswap'; more.dataset.k = String(x.id); 머(more).textContent = '담당 교체'; 밑(more).textContent = '요청 · 이유 선택'; }
     else if(x.swap_at){ 머(more).textContent = '담당 교체'; 밑(more).textContent = '요청함' + (x.swap_by ? ' · ' + x.swap_by : '') + (x.swap_why ? ' · ' + x.swap_why : ''); }
     else more.remove(); }
   const 판h = 배정판정칸(x); if(판h){ const t = document.createElement('div'); t.innerHTML = 판h; const jb = t.querySelector('[data-act="tx:asjudge"]'), jn = t.querySelector('[data-act="tx:asjudgeno"]'), tg = t.querySelector('.as-tag');
@@ -26757,7 +26757,7 @@ const 팝대기묶음 = () => 팝묶음((팝.줄 || []).filter(r => r.wait && !r
 const 팝내묶음 = () => 팝묶음((팝.줄 || []).filter(r => r.by_name === 팝나()));
 const 팝보낸묶음 = () => 팝묶음((팝.줄 || []).filter(r => !r.wait && !r.reject && (팝승인권() || r.by_name === 팝나())));
 const 팝묶음찾기 = id => 팝묶음(팝.줄 || []).find(g => g.some(r => String(r.id) === String(id))) || [];
-const 팝칸없음말 = e => /wait|ok_by|reject|PGRST204|column/i.test(String((e && e.message) || '')) ? '승인 칸이 아직 없어요 · SQL(tr_pops wait · ok_by · reject)을 먼저 돌려 주세요' : '저장하지 못했어요 — ' + String((e && e.message) || '').slice(0, 60);
+const 팝칸없음말 = e => /wait|ok_by|reject|PGRST204|column/i.test(String((e && e.message) || '')) ? '승인 칸이 아직 준비 안 됐어요 · 대표님께 알려 주세요' : '저장하지 못했어요 — ' + String((e && e.message) || '').slice(0, 60);
 const 팝결과봄 = (() => { let o = {}; try{ o = JSON.parse(localStorage.getItem('gg_pop_result_seen') || '{}') || {}; }catch(e){} return o; })();
 const 팝결과봄표 = g => { g.forEach(r => 팝결과봄[r.id] = 1); try{ localStorage.setItem('gg_pop_result_seen', JSON.stringify(팝결과봄)); }catch(e){} };
 const 팝반려안봄 = () => 팝내묶음().filter(g => g.some(z => z.reject) && !g.some(z => 팝결과봄[z.id]));
@@ -26769,7 +26769,7 @@ function 팝보내기열기(탭){ if(!ME) return toast('로그인이 필요해�
 function 팝승인카드(g){ const r = g[0], id = String(r.id), P = 팝.판, 받 = g.map(z => z.to_name), 몸 = String(r.body || '').split(/\n/);
   if(P.고침 === id){ const E = P.편 || (P.편 = { 글:r.body || '', 답:!!r.need_answer, 뺌:[] });
     return '<div class="kpp-rq"><div class="hd"><b>' + esc(보임이름(r.by_name || '')) + '</b><span class="kpp-st ad">고치는 중</span><small>' + esc(팝때(r.created_at)) + '</small></div>'
-      + '<div class="kpp-fd"><span>받는 사람<small>✕ 로 빼기</small></span><div class="kpp-tags">' + 받.filter(n => !E.뺌.includes(n)).map(n => '<span class="kpp-tag">' + esc(보임이름(n)) + '<button type="button" data-kpp="edrm" data-k="' + esc(n) + '" title="빼기">✕</button></span>').join('') + '</div></div>'
+      + '<div class="kpp-fd"><span>받는 사람<small>✕ 로 삭제</small></span><div class="kpp-tags">' + 받.filter(n => !E.뺌.includes(n)).map(n => '<span class="kpp-tag">' + esc(보임이름(n)) + '<button type="button" data-kpp="edrm" data-k="' + esc(n) + '" title="삭제">✕</button></span>').join('') + '</div></div>'
       + '<div class="kpp-fd"><span>내용<small>첫 줄이 제목이 돼요</small></span><textarea class="kpp-in" id="kppedbody">' + esc(E.글) + '</textarea></div>'
       + '<div class="kpp-ans' + (E.답 ? ' on' : '') + '" data-kpp="edans"><i></i><span><b>답 받기</b><small>켜면 받는 사람이 답을 적어야 닫혀요</small></span></div>'
       + '<div class="ac"><button type="button" class="kpp-b g" data-kpp="edx">취소</button><button type="button" class="kpp-b y" data-kpp="edok" data-k="' + esc(id) + '">고친 대로 승인</button></div></div>'; }
@@ -26787,11 +26787,11 @@ function 팝보내기그리기(){ const o = 팝.보낼; if(!o) return; const 글
   let 속 = '<div class="kpp-tabs">' + 탭들.map(([t, n]) => '<button type="button" class="' + (P.탭 === t ? 'on' : '') + '" data-kpp="tab" data-k="' + t + '">' + t + (n ? '<b>' + n + '</b>' : '') + '</button>').join('') + '</div>', 발 = '';
   if(P.탭 === '보내기'){ const 받 = o.받는, 모두 = 받.includes('모두에게'), 선 = 팝선생들(), 수 = 모두 ? 선.length : 받.length, 됨 = 받.length && String(o.글 || '').trim();
     속 += '<div class="kpp-flow">' + (승 ? '관리자 · 대표자가 보내면 바로 떠요' : '관리자가 먼저 확인하고 승인하면 보내져요 · 결과는 「내 팝업」에서') + '</div>'
-      + '<div class="kpp-fd"><span>받는 사람<small>여럿 가능</small></span><select class="kpp-in" id="tppto2"><option value="">' + (받.length ? '더 고르기' : '선택') + '</option><option value="모두에게"' + (모두 ? ' disabled' : '') + '>모두에게</option>'
+      + '<div class="kpp-fd"><span>받는 사람<small>여럿 가능</small></span><select class="kpp-in" id="tppto2"><option value="">' + (받.length ? '더 선택' : '선택') + '</option><option value="모두에게"' + (모두 ? ' disabled' : '') + '>모두에게</option>'
       + 선.map(n => '<option value="' + esc(n) + '"' + (받.includes(n) || 모두 ? ' disabled' : '') + '>' + esc(보임이름(n)) + '</option>').join('') + '</select>'
-      + (받.length ? '<div class="kpp-tags">' + 받.map(n => '<span class="kpp-tag">' + esc(n === '모두에게' ? n + ' ' + 선.length + '명' : 보임이름(n)) + '<button type="button" data-act="tx:tppto" data-k="' + esc(n) + '" title="빼기">✕</button></span>').join('') + '</div>' : '') + '</div>'
+      + (받.length ? '<div class="kpp-tags">' + 받.map(n => '<span class="kpp-tag">' + esc(n === '모두에게' ? n + ' ' + 선.length + '명' : 보임이름(n)) + '<button type="button" data-act="tx:tppto" data-k="' + esc(n) + '" title="삭제">✕</button></span>').join('') + '</div>' : '') + '</div>'
       + '<div class="kpp-fd"><span>내용<small>첫 줄이 제목이 돼요</small></span><textarea class="kpp-in" id="tppbody" placeholder="예) 김OO 회원 재등록 상담 확인해 주세요">' + esc(o.글) + '</textarea></div>'
-      + '<div class="kpp-fd"><span>사진 · 파일<small>10개까지 · Ctrl+V 로 붙여도 돼요</small></span><div class="kpp-att">' + o.첨부.map((f, i) => '<span class="kpp-th">' + (/^image\//.test(f.type || '') ? '<img src="' + esc(f.미리 || '') + '" alt="">' : '<em>' + esc(f.name || '파일') + '</em>') + '<button type="button" data-act="tx:tppdrop" data-k="send|' + i + '" title="빼기">✕</button></span>').join('')
+      + '<div class="kpp-fd"><span>사진 · 파일<small>10개까지 · Ctrl+V 로 붙여도 돼요</small></span><div class="kpp-att">' + o.첨부.map((f, i) => '<span class="kpp-th">' + (/^image\//.test(f.type || '') ? '<img src="' + esc(f.미리 || '') + '" alt="">' : '<em>' + esc(f.name || '파일') + '</em>') + '<button type="button" data-act="tx:tppdrop" data-k="send|' + i + '" title="삭제">✕</button></span>').join('')
       + (o.첨부.length < 10 ? '<button type="button" class="kpp-add" data-act="tx:tppclip" data-k="send">사진 · 파일 추가</button>' : '') + '</div></div>'
       + '<div class="kpp-ans' + (o.답 ? ' on' : '') + '" data-act="tx:tppans" role="checkbox" aria-checked="' + (o.답 ? 'true' : 'false') + '"><i></i><span><b>답 받기</b><small>켜면 받는 사람이 답을 적어야 닫혀요</small></span></div>';
     발 = '<div class="kpp-foot"><button type="button" class="kpp-n" data-act="popclose">취소</button><button type="button" class="kpp-y" data-act="tx:tppsend"' + (됨 ? '' : ' disabled') + '>'
@@ -26852,7 +26852,7 @@ async function 팝승인(id, 고침){ const g = 팝묶음찾기(id).filter(r => 
     if(빠.length){ const 몸2 = { wait:false, off:true, ok_by:나 }; await usend(팝아이디(빠), 'PATCH', 몸2, 'return=minimal'); 빠.forEach(z => Object.assign(z, 몸2)); }
     P.고침 = ''; P.편 = null; toast(고침 ? '고친 대로 보냈어요' : '승인했어요 · 보냈어요'); 팝보내기그리기(); 팝배지(); }
   catch(e){ toast(팝칸없음말(e)); } }
-async function 팝반려(id){ const w = String((document.getElementById('kpprj') || {}).value || '').trim(); if(!w){ toast('반려 사유를 적어 주세요'); const i = document.getElementById('kpprj'); if(i) i.focus(); return; }
+async function 팝반려(id){ const w = String((document.getElementById('kpprj') || {}).value || '').trim(); if(!w){ toast('반려 사유를 입력해 주세요'); const i = document.getElementById('kpprj'); if(i) i.focus(); return; }
   const g = 팝묶음찾기(id).filter(r => r.wait && !r.reject); if(!g.length) return toast('요청을 찾지 못했어요'); const r = g[0];
   if(!await 묻기('반려할까요? — ' + 보임이름(r.by_name || '') + ' 님 팝업 「' + 팝제목(r) + '」' + 팝새줄 + '사유 · ' + w + 팝새줄 + '보낸 사람에게 사유가 보여요', '반려')) return;
   const 몸 = { reject:w, ok_by:팝나(), off:true };
@@ -26913,9 +26913,9 @@ async function 공지팝업(id){ const r = (W.tasks || []).find(x => x.id === id
     + ((r.files || []).length ? '<div class="ntp-files">' + 첨부칸('tasks', r, false, (r.files || []).map(f => urlmap[f.path])) + '</div>' : '')
     + (의 ? '<div class="ntp-op"><div class="t">의견 남기기<small>' + (관 ? '선생님들 의견 ' + (W.cm || []).filter(c => c.tbl === 'tr_tasks' && c.row_id === id).length + '개' : '대표에게 보여요') + '</small></div>'
         + cs.map(c => '<div class="it">' + esc(c.body || '') + '<small>' + esc((사람(c.created_by) || {}).name || '') + ' · ' + esc(시각한글(c.created_at)) + '</small></div>').join('')
-        + '<textarea id="ntpop" placeholder="이 공지에 대한 의견을 적어 주세요"></textarea><div class="r"><button class="btn sub sm" data-ntp="op">의견 보내기</button></div></div>' : '')
+        + '<textarea id="ntpop" placeholder="이 공지에 대한 의견을 입력해 주세요"></textarea><div class="r"><button class="btn sub sm" data-ntp="op">의견 보내기</button></div></div>' : '')
     + (관 ? '<div class="ntp-adm"><span>읽음 <b>' + L.length + '/' + 대.length + '</b>' + (아직.length ? ' · 아직 ' + esc(아직.join(' · ')) : ' · 모두 읽음') + '</span>'
-        + '<button class="btn ghost sm" data-ntp="ask">' + (의 ? '의견 받기 끄기' : '의견 받기 켜기') + '</button><button class="btn ghost sm" data-ntp="edit">편집 화면</button></div>' : '')
+        + '<button class="btn ghost sm" data-ntp="ask">' + (의 ? '의견 받기 끄기' : '의견 받기 켜기') + '</button><button class="btn ghost sm" data-ntp="edit">수정 화면</button></div>' : '')
     + '<div class="ps-foot">' + (내 ? '<span class="ntp-ok">✓ 읽었어요 · ' + esc(시각한글(내.at)) + '</span><button class="btn ghost" data-ntp="close">닫기</button>'
         : '<button class="ntp-read" data-ntp="read">읽었어요</button>') + '</div></div>'); }
 document.addEventListener('click', async e => {
@@ -26927,13 +26927,13 @@ document.addEventListener('click', async e => {
   if(k === 'read'){ const 나 = (ME && ME.name) || ''; if(!나) return;
     try{ await usend('tr_manual_read', 'POST', { manual_id:id, name:나 }, 'return=minimal'); W.mread = (W.mread || []).concat([{ manual_id:id, name:나, at:new Date().toISOString() }]); toast('읽었어요'); 공지팝업(id); render(); }
     catch(err){ toast('저장하지 못했어요 — ' + String(err.message || '').slice(0, 60)); } return; }
-  if(k === 'op'){ const t = String((document.getElementById('ntpop') || {}).value || '').trim(); if(!t){ toast('의견을 적어 주세요'); return; }
+  if(k === 'op'){ const t = String((document.getElementById('ntpop') || {}).value || '').trim(); if(!t){ toast('의견을 입력해 주세요'); return; }
     if(!await 묻기('의견을 보낼까요?' + String.fromCharCode(10) + '대표에게 보여요')) return;
     try{ const z = await usend('tr_comments', 'POST', { tbl:'tr_tasks', row_id:id, body:t }, 'return=representation'); W.cm = (W.cm || []).concat([(z && z[0]) || { id:'l' + Date.now(), tbl:'tr_tasks', row_id:id, body:t, created_by:ME && ME.id, created_at:new Date().toISOString() }]); toast('보냈어요'); 공지팝업(id); }
     catch(err){ toast('보내지 못했어요 — ' + String(err.message || '').slice(0, 60)); } return; }
   if(k === 'ask'){ const 켬 = !공지의견받음(r); if(!await 묻기(켬 ? '이 공지에서 의견을 받을까요?' + String.fromCharCode(10) + '선생님 팝업에 의견 쓰는 칸이 생겨요' : '의견 받기를 끌까요?' + String.fromCharCode(10) + '남은 의견은 그대로 있어요')) return;
     try{ await usend('tr_tasks?id=eq.' + encodeURIComponent(id), 'PATCH', { ask_opinion:켬 }, 'return=minimal'); r.ask_opinion = 켬; toast('저장했어요'); 공지팝업(id); }
-    catch(err){ toast(/ask_opinion|PGRST204|column/i.test(String(err.message)) ? '의견 받기 칸이 아직 없어요 · SQL(tr_tasks ask_opinion)을 먼저 돌려 주세요' : '저장하지 못했어요 — ' + String(err.message || '').slice(0, 60)); } return; }
+    catch(err){ toast(/ask_opinion|PGRST204|column/i.test(String(err.message)) ? '의견 받기 칸이 아직 준비 안 됐어요 · 대표님께 알려 주세요' : '저장하지 못했어요 — ' + String(err.message || '').slice(0, 60)); } return; }
 }, true);
 { const 옛 = 필자전체; 필자전체 = function(q, 집에서){ if(!집에서) return 옛.apply(this, arguments);
     const h = document.getElementById('mqhome'); if(!h) return 옛.apply(this, arguments);
@@ -26984,7 +26984,7 @@ function 새공지표시(){ const 나 = (ME && ME.name) || ''; if(!나 || !W || 
 const 필자아이콘 = '<svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12.5h7M8.5 16h5"/></svg>';
 function 필자단추(){ if(필자.줄 === null && !필자.중) setTimeout(필자받기, 0);
   const 다 = 필자차례(), 고 = 다.filter(x => x.pinned), 미 = (고.length ? 고 : 다).slice(0, 3).map(x => x.title || '').join(' · ');
-  return '<button type="button" class="mqb" onclick="필자창()"><span class="ic">' + 필자아이콘 + '</span><span class="t"><b>필수자료</b><small>' + esc(미 || (필자.없음 ? '아직 준비 중이에요' : '자료 찾기 · 자주 찾는 자료')) + '</small></span><em>' + 다.length + ' ›</em></button>'; }
+  return '<button type="button" class="mqb" onclick="필자창()"><span class="ic">' + 필자아이콘 + '</span><span class="t"><b>필수자료</b><small>' + esc(미 || (필자.없음 ? '아직 준비 중이에요' : '자료 검색 · 자주 찾는 자료')) + '</small></span><em>' + 다.length + ' ›</em></button>'; }
 { const 옛 = 이번주카드; 이번주카드 = function(){ return 옛.apply(this, arguments) + 필자단추(); }; }
 { const 옛 = 새레일; 새레일 = function(){ return String(옛.apply(this, arguments)).replace(/공지 · 필수자료/g, '공지'); }; }
 function 필자창속(q){ const t = String(q || '').trim().toLowerCase(), 다 = 필자차례(), 줄 = x => '<button data-act="tx:mqv" data-k="' + esc(x.id) + '"><b>' + esc(x.title || '') + '</b><small>' + 필자종류(x) + '</small><em>›</em></button>';
@@ -26996,8 +26996,8 @@ function 필자창속(q){ const t = String(q || '').trim().toLowerCase(), 다 = 
   return (고.length ? '<div class="g">자주 찾는 자료</div><div class="fav">' + 고.map(x => '<button data-act="tx:mqv" data-k="' + esc(x.id) + '"><b>' + esc(x.title || '') + '</b><small>' + (필자종류(x) || '열어 보기') + '</small></button>').join('') + '</div>' : '')
     + (나.length ? '<div class="g">그 밖의 자료 ' + 나.length + '</div><div class="ls">' + 나.map(줄).join('') + '</div>' : ''); }
 function 필자창(){
-  popOpen('<div class="ps-pop mqp"><div class="ps-h">필수자료 <small>' + (필자.줄 || []).length + '</small></div><div class="sub3">이름이나 내용 낱말로 찾아요 · 자주 찾는 것은 아래 단추</div>'
-    + '<input class="mqp-q" id="mqpq" placeholder="자료 이름으로 찾기 — 예) 페이킹 · 무이자" autocomplete="off"><div class="mqp-w" id="mqpw">' + 필자창속('') + '</div>'
+  popOpen('<div class="ps-pop mqp"><div class="ps-h">필수자료 <small>' + (필자.줄 || []).length + '</small></div><div class="sub3">이름이나 내용 낱말로 검색해요 · 자주 찾는 것은 아래 단추</div>'
+    + '<input class="mqp-q" id="mqpq" placeholder="자료 이름으로 검색 — 예) 페이킹 · 무이자" autocomplete="off"><div class="mqp-w" id="mqpw">' + 필자창속('') + '</div>'
     + '<div class="ps-foot">' + (필자쓰기() ? '<button class="btn ghost" data-act="tx:mqall">자료 정리 · 추가</button>' : '') + '<button class="btn" data-act="popclose">닫기</button></div></div>');
   const i = document.getElementById('mqpq'); if(i){ i.oninput = () => { const w = document.getElementById('mqpw'); if(w) w.innerHTML = 필자창속(i.value); }; setTimeout(() => i.focus(), 30); } }
 if(/시안_/.test(decodeURIComponent(location.pathname))){ const 옛 = 필자받기; 필자받기 = async function(){ await 옛.apply(this, arguments);
@@ -27118,7 +27118,7 @@ function vMembers(){ 시연회원();
     + '<div class="fr"><span class="fl">종목</span>' + 단('data-mkind=""', !S.kind, '전체', 다.length) + 갈래차례.map(k => 단('data-mkind="' + esc(k) + '"', S.kind === k, esc(갈이름[k] || k), 셈[k])).join('')
       + (직원줄들().length ? 단('data-mkind="직원"', S.kind === '직원', '직원', 직원줄들().length, '직원이 앱 「내 운동」으로 남긴 기록') : '')
       + '<span class="fg"><span class="fl g">상태</span>' + 상태칸 + '</span></div>'
-    + '<div class="fr"><span class="fl">골라 보기</span>' + 단('data-act="goneonly"', S.goneOnly, '2주 넘게 안 옴', 뜸전체, '전산 수업 · 앱 기록 모두 14일 넘게 없는 회원')
+    + '<div class="fr"><span class="fl">보기 선택</span>' + 단('data-act="goneonly"', S.goneOnly, '2주 넘게 안 옴', 뜸전체, '전산 수업 · 앱 기록 모두 14일 넘게 없는 회원')
       + (나이름 ? 단('data-act="favonly"', S.favOnly, '★ 즐겨찾기', 내별.size) : '') + 단('data-act="handonly"', S.handOnly, '수기', 수기수, '전산 연결이 안 될 때 직접 추가한 회원')
       + (입력수 || S.todoOnly ? 단('data-act="todoonly"', S.todoOnly, '입력할 것 있음', 입력수, '상담일지나 운동계획이 비어 있는 회원') : '')
       + '<span class="fl g">순서</span>' + 단('data-act="mrem" data-v2="few"', S.mRem === 'few', '남은 수업 적은 순') + 단('data-act="mrem" data-v2="many"', S.mRem === 'many', '남은 수업 많은 순') + 단('data-act="mold"', S.mOld, '오래 안 온 순') + '</div></div>';
@@ -27126,7 +27126,7 @@ function vMembers(){ 시연회원();
   const 찾기줄 = '<div class="mm-tl">' + (g0 ? '<button type="button" class="mm-chip" data-mmgrp="' + G + '">' + g0[1] + ' 만 ✕</button>' : 빈켬 ? '<button type="button" class="mm-chip" data-who="' + esc(돌아갈) + '">체험 · PT 담당 없음 만 ✕</button>' : '')
     + '<span class="sp"></span><label class="mm-fq">' + 시안svg(시안그림.find) + '<input class="srch" id="q" type="search" placeholder="회원 검색 — 이름 · 전화 뒷자리 · 치면 센터 전체" value="' + esc(S.q) + '" autocomplete="off"></label></div>';
   const 머리 = 요약 + '<div class="mm-box">' + 거름 + 찾기줄;
-  if(S.who === '전체' && !q && S.kind !== '직원' && !G) return 머리 + '<div id="mlist"><div class="mm-emp"><b>전체에서는 목록을 띄우지 않아요</b>위에서 선생님을 고르거나 회원을 검색해 주세요</div></div></div>';
+  if(S.who === '전체' && !q && S.kind !== '직원' && !G) return 머리 + '<div id="mlist"><div class="mm-emp"><b>전체에서는 목록을 띄우지 않아요</b>위에서 선생님을 선택하거나 회원을 검색해 주세요</div></div></div>';
   if(!rows.length) return 머리 + '<div id="mlist">' + (q || G ? '<div class="mm-emp">해당하는 회원이 없어요</div>' : '<div class="mm-emp"><b>보이는 회원관리 회원이 없어요</b>다른 회원은 위 검색창에서 이름 · 전화 뒷자리로 검색해 주세요</div>') + '</div></div>';
 
   /* 표 8칸 — ★ · 이름 · (담당) · 종목 · 상태 · 남은 수업 · 마지막 운동 · 단추 */
@@ -27154,7 +27154,7 @@ function vMembers(){ 시연회원();
         + '<td class="en"><span class="mm-eb">' + (m.role === 'trainer' ? '' : '<button type="button" class="cs" data-m="' + id + '" data-tab="info" title="상담 · 상담일지">상담지</button><button type="button" class="cs" data-m="' + id + '" data-tab="comment" title="피드백">피드백' + (i.ask ? '<i title="피드백 요청 ' + i.ask + '건"></i>' : '') + '</button>')
           + 시안여는단추(m, 'go3') + '<button type="button" class="mo" data-mmmore="' + id + '" title="더 보기">⋯</button></span></td></tr>'; };
   const 표 = 시안묶어(rows, x => x.m.role === 'trainer' ? '직원' : 시안분류(x.m), (g, xs) => 시안묶음머리(g, xs.length) + '<div class="mm-tbw">' + 표머 + xs.map(줄).join('') + '</tbody></table></div>', 'mm');
-  return 머리 + '<div id="mlist">' + 표 + (q || S.kind === '직원' ? '' : '<div class="mm-hint">' + (회원범위() === 'a' ? '선생님을 고르면 그 선생님 담당 회원 · ' : '내 담당 회원과 ★ 누른 회원만 보여요 · ') + '검색은 센터 전체에서 찾아요</div>') + '</div></div>';
+  return 머리 + '<div id="mlist">' + 표 + (q || S.kind === '직원' ? '' : '<div class="mm-hint">' + (회원범위() === 'a' ? '선생님을 선택하면 그 선생님 담당 회원 · ' : '내 담당 회원과 ★ 누른 회원만 보여요 · ') + '검색하면 센터 전체 회원이 나와요</div>') + '</div></div>';
 }
 /* 머리줄 — 「체험 · PT 담당 없음」 칩은 할 일 카드로 옮김 · 이번 달 진행(옛 도넛 옆) · 담당 확인(옛 거름 상자) 을 회원 추가 옆으로 */
 function 시안회원머리(top){ if(!top) return; top.insertAdjacentHTML('beforeend', '<i class="mmmk" hidden></i>');
@@ -27203,7 +27203,7 @@ function v점검(){ 시연점검();
     const 글 = esc(이) + (p4 ? '<small>···' + esc(p4) + '</small>' : '');
     const 딱 = 시안분류딱(['TG', '체험', 'PT'].includes(z.c.갈) ? z.c.갈 : m ? 시안분류(m) : '');
     const tg = ['TG', '체험'].includes(z.c.갈);
-    return (배 ? '<button type="button" class="kk-lk" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG 관리 — 배정 판 · 담당 이력 · 메모">' + 글 + ' ›</button>' : tg ? '<button type="button" class="kk-lk" data-tgfind="' + esc(이) + '" title="TG · 체험 배정에서 이 이름 찾기">' + 글 + ' ›</button>' : m ? '<button type="button" class="kk-lk" data-mmapp="' + esc(m.id) + '" title="그 회원 앱 화면">' + 글 + ' ›</button>' : '<b>' + 글 + '</b>') + 딱; };
+    return (배 ? '<button type="button" class="kk-lk" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG 관리 — 배정 판 · 담당 이력 · 메모">' + 글 + ' ›</button>' : tg ? '<button type="button" class="kk-lk" data-tgfind="' + esc(이) + '" title="TG · 체험 배정에서 이 이름 검색">' + 글 + ' ›</button>' : m ? '<button type="button" class="kk-lk" data-mmapp="' + esc(m.id) + '" title="그 회원 앱 화면">' + 글 + ' ›</button>' : '<b>' + 글 + '</b>') + 딱; };
   const 기록칸 = z => { const 종 = 메모종류(z.c.k), o = z.o;
     if(종 && 메모적나(z.c, o)){ const m = 메모마지막(o.key, 종);
       if(메모이번(z.c, o)) return '<span class="kk-dg gn" title="' + esc([m.reason, m.trainer].filter(Boolean).join(' · ')) + '">' + esc(메모말(종, m.status)) + '</span>';
@@ -27213,7 +27213,7 @@ function v점검(){ 시연점검();
   const 단추칸 = z => { const 종 = 메모종류(z.c.k), m = 사람(z.o.r[0]);
     if(종 && 메모적나(z.c, z.o) && !점검메모.없음) return '<button type="button" class="kk-go" data-kkrec="' + esc(z.c.k) + '" data-kki="' + z.i + '">' + (메모이번(z.c, z.o) ? '수정' : '기록') + '</button>';
     if(['TG', '체험'].includes(z.c.갈)){ const t = String(z.o.r[0] || ''), mm = /^(.*?)\s*\((\d{4})\)\s*$/.exec(t), 배 = 시안배정찾기((mm ? mm[1] : t).trim(), mm ? mm[2] : '');
-      return 배 ? '<button type="button" class="kk-ln tgm" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG · 체험 배정 판">' + z.c.갈 + ' 관리</button>' : '<button type="button" class="kk-ln tgm" data-tgfind="' + esc((mm ? mm[1] : t).trim()) + '" title="TG · 체험 배정에서 이 이름 찾기">' + z.c.갈 + ' 관리</button>'; }
+      return 배 ? '<button type="button" class="kk-ln tgm" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG · 체험 배정 판">' + z.c.갈 + ' 관리</button>' : '<button type="button" class="kk-ln tgm" data-tgfind="' + esc((mm ? mm[1] : t).trim()) + '" title="TG · 체험 배정에서 이 이름 검색">' + z.c.갈 + ' 관리</button>'; }
     return m ? '<button type="button" class="kk-ln" data-mmapp="' + esc(m.id) + '">앱 열기</button>' : ''; };
   const 마칸 = z => { const j = (z.c.머리 || []).findIndex(h => /마지막/.test(h)); return j >= 0 ? esc(String(z.o.r[j] == null ? '' : z.o.r[j]) || '없음') : '없음'; };
   const 표 = '<div class="kk-box"><div class="kk-h3"><b>이번 주 연락할 회원</b><small>' + g[3] + (거름 ? ' · ' + esc(거름) + ' 선생님 것만' : R.관 ? '' : ' · 내 회원만') + '</small><span class="sp"></span><button type="button" class="kk-more" data-act="tx:cklv" data-k="' + H + '" title="칸(할 일)별로 묶어 보기">칸별로 보기 ›</button></div>'
@@ -27282,7 +27282,7 @@ function 시안명단꾸밈(){ const box = document.getElementById('popbox'); if
 function 시안여는단추(m, cls, 글){ const g = 시안분류(m), id = esc(m.id);
   const 배 = ['TG', '체험'].includes(g) ? 시안배정찾기(String(m.name || '').trim(), m.phone4 || '') : null;
   if(배) return '<button type="button" class="' + cls + ' tgm" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG · 체험 배정 판">' + (글 || g + ' 관리') + '</button>';
-  if(['TG', '체험'].includes(g)) return '<button type="button" class="' + cls + ' tgm" data-tgfind="' + esc(String(m.name || '').trim()) + '" title="TG · 체험 배정에서 이 이름 찾기">' + (글 || g + ' 관리') + '</button>';
+  if(['TG', '체험'].includes(g)) return '<button type="button" class="' + cls + ' tgm" data-tgfind="' + esc(String(m.name || '').trim()) + '" title="TG · 체험 배정에서 이 이름 검색">' + (글 || g + ' 관리') + '</button>';
   return '<button type="button" class="' + cls + '" data-mmapp="' + id + '" title="그 회원 앱 화면">' + (글 || '앱 열기') + '</button>'; }
 /* 12/07 22:25 대표 「홈에서 피드백 요청 타고 들어가니 또 과거 페이지 나오는데」 — 현황판 「보기 ›」 · 매출 · 예약 명단 등 회원 이름(data-mfull)도 같은 길로
    PT · FC = 앱 화면 · TG · 체험 = 배정 판(없으면 배정 「전체」 찾기). 회원 옆판 안의 「⤢ 크게 보기」는 일부러 큰 페이지를 여는 것이라 그대로 둔다. */
@@ -27367,7 +27367,7 @@ function v예약점검(){ 시연점검();
   const 갈들 = 점검갈래.map(x => x[0]), 보통 = 이번.filter(r => 갈들.includes(r.grp)), 빈줄 = r => !String(r.note || '').trim();
   const 그림 = { '첫 수업 대기':'clock', '잠수 의심':'moon', '관리 필요':'target' }, W = 시안점검.예묶;
   const 이름들 = xs => esc(xs.slice(0, 4).map(r => r.name).join(' · ') + (xs.length > 4 ? ' 외 ' + (xs.length - 4) : ''));
-  const 카 = (k, 이름, xs, 급, 그) => '<button type="button" class="kk-tc ' + (xs.length ? 급 : 'zero') + (W === k ? ' on' : '') + '" data-kkwg="' + esc(k) + '"><span class="k"><i>' + 시안svg(시안그림[그]) + '</i>' + 이름 + '</span><span class="n">' + xs.length + '<small>명</small></span><span class="s">' + (xs.length ? 이름들(xs) : k === '빈' ? '다 적었어요' : '없어요') + '</span></button>';
+  const 카 = (k, 이름, xs, 급, 그) => '<button type="button" class="kk-tc ' + (xs.length ? 급 : 'zero') + (W === k ? ' on' : '') + '" data-kkwg="' + esc(k) + '"><span class="k"><i>' + 시안svg(시안그림[그]) + '</i>' + 이름 + '</span><span class="n">' + xs.length + '<small>명</small></span><span class="s">' + (xs.length ? 이름들(xs) : k === '빈' ? '다 입력했어요' : '없어요') + '</span></button>';
   const 카드 = '<div class="kk-todo">' + 카('빈', '사유 · 조치 빈 칸', 보통.filter(빈줄), 'g1', 'pen') + 갈들.map(g => 카(g, g, 보통.filter(r => r.grp === g), 'g2', 그림[g])).join('') + '</div>';
   const 선순 = (a, b) => (a.trainer === '미정') - (b.trainer === '미정') || 선생순(a.trainer, b.trainer) || 갈들.indexOf(a.grp) - 갈들.indexOf(b.grp) || String(a.name).localeCompare(String(b.name), 'ko');
   const 들 = 보통.filter(r => !W || (W === '빈' ? 빈줄(r) : r.grp === W)).sort(선순);
@@ -27394,7 +27394,7 @@ function v기록안함(){ 시연점검();
   return '<div class="kk-box"><div class="kk-flt"><span class="fl">선생님</span><button type="button" class="' + (!기록안함거름.t ? 'on' : '') + '" data-act="tx:lst" data-k="">전체 <small>' + 다.length + '</small></button>'
     + 선들.map(t => '<button type="button" class="' + (기록안함거름.t === t ? 'on' : '') + '" data-act="tx:lst" data-k="' + esc(t) + '">' + esc(t) + ' <small>' + 셈(t) + '</small></button>').join('')
     + '<span class="sp"></span><input id="lsq" type="search" placeholder="회원 이름 · 전화 뒤 4자리로 검색" value="' + esc(기록안함거름.q) + '" autocomplete="off"></div>'
-    + '<div class="kk-hint" style="margin:6px 2px 4px">11/10부터 · 전산엔 수업했는데 앱 기록이 없는 수업 전부 · 기록하면 빠져요 · 선생님이 알림을 닫아도 여기엔 남아요</div>'
+    + '<div class="kk-hint" style="margin:6px 2px 4px">전산엔 있는데 앱 기록이 없는 수업 (11/10부터) · 기록하면 빠져요</div>'
     + (보.length ? '<div class="kk-tbw"><table class="kk-tb"><colgroup><col style="width:150px"><col style="width:150px"><col style="width:90px"><col style="width:170px"><col><col style="width:130px"></colgroup><thead><tr><th>수업한 날</th><th>회원</th><th>선생님</th><th>종류 · 상품</th><th>알림</th><th></th></tr></thead><tbody>'
       + 보.map(o => '<tr><td>' + 날글2(o.L.날짜) + ' ' + esc(o.L.시각 || '') + '</td><td class="nm"><b>' + esc(o.L.name || '') + '</b><small>···' + esc(o.L.phone4 || '') + '</small></td><td>' + esc(선(o)) + '</td><td title="' + esc([o.L.종류, o.L.상품].filter(Boolean).join(' · ')) + '">' + esc([o.L.종류, o.L.상품].filter(Boolean).join(' · ')) + '</td><td>' + 상태(o.L) + '</td>'
         + '<td class="en">' + (o.m ? '<button type="button" class="kk-go" data-act="tx:lsrec" data-k="' + esc(o.m.id + '|' + o.L.날짜) + '">기록하기 ›</button>' : '<span class="kk-sub">앱에 없는 회원</span>') + '</td></tr>').join('') + '</tbody></table></div>'
@@ -27481,7 +27481,7 @@ function 피드백옆명단(mid){ const mine = m => S.who === '전체' || (memOf
     .map(m => ({ m, 요: (D.asks || []).filter(a => a.member_id === m.id && !a.done_at).length, 끝: 피드백셈(m.id).last, n: 피드백셈(m.id).n }))
     .sort((a, b) => (b.요 > 0) - (a.요 > 0) || String((b.끝 || {}).created_at || '').localeCompare(String((a.끝 || {}).created_at || '')) || String(a.m.name || '').localeCompare(String(b.m.name || '')));
   const 날 = c => { if(!c) return '아직 피드백 없음'; const d = Math.round((new Date(TODAY) - new Date(서울날(c.created_at))) / 864e5); return (d <= 0 ? '오늘' : d + '일 전') + ' · 피드백 '; };
-  return '<aside class="fx-ls"><div class="h"><b>회원</b><small>' + L.length + '명 · 요청 먼저</small></div><input class="fx-q" type="search" placeholder="이름으로 찾기" autocomplete="off">'
+  return '<aside class="fx-ls"><div class="h"><b>회원</b><small>' + L.length + '명 · 요청 먼저</small></div><input class="fx-q" type="search" placeholder="이름으로 검색" autocomplete="off">'
     + '<div class="fx-L">' + L.map(o => '<button type="button" class="fx-r' + (o.m.id === mid ? ' on' : '') + '" data-act="cmchat" data-k="' + esc(o.m.id) + '" data-n="' + esc(o.m.name || '') + '">' + 회원얼굴(o.m.id, 32)
       + '<span><b>' + esc(o.m.name || '') + '</b><small>' + 날(o.끝) + (o.끝 ? o.n + '개' : '') + '</small></span>' + (o.요 ? '<em>요청 ' + o.요 + '</em>' : '') + '</button>').join('') + '</div></aside>'; }
 { const 옛 = 시안피드백한장; 시안피드백한장 = function(mid){ return '<div class="fx-two">' + 옛.apply(this, arguments) + 피드백옆명단(mid) + '</div>'; }; }
@@ -27642,7 +27642,7 @@ function 알약접기(){
   document.querySelectorAll('.pk').forEach(w => { (w._단추 || []).forEach(b => b.classList.remove('pk-hid')); w.remove(); });
   document.querySelectorAll('.fl.pk-hid, .sx-ql.pk-hid').forEach(x => x.classList.remove('pk-hid'));
   document.querySelectorAll('.mm-flt').forEach(f => { f.classList.add('pk-on');
-    f.querySelectorAll(':scope > .fr').forEach(fr => { let 이름 = '', 묶 = []; const 끝 = () => { if(묶.length) 알약묶음(묶[0], 묶, 이름, /골라/.test(이름) ? '고르기' : /순서/.test(이름) ? '기본' : '전체'); 묶 = []; };
+    f.querySelectorAll(':scope > .fr').forEach(fr => { let 이름 = '', 묶 = []; const 끝 = () => { if(묶.length) 알약묶음(묶[0], 묶, 이름, /골라/.test(이름) ? '선택' : /순서/.test(이름) ? '기본' : '전체'); 묶 = []; };
       const 펼 = el => [...el.children].flatMap(c => c.classList.contains('fg') ? 펼(c) : [c]);
       펼(fr).forEach(c => { if(c.classList.contains('fl')){ 끝(); 이름 = c.textContent.trim(); c.classList.add('pk-hid'); } else if(c.tagName === 'BUTTON' && !c.classList.contains('pk-b')) 묶.push(c); });
       끝(); }); });
@@ -27903,7 +27903,7 @@ function 연현미리(t){ const 갈 = 연현.갈래, L = (연현묶(갈).find(([
     + '<span class="kq-ac"><button type="button" class="kpp-b y" data-kqdo="연락했어요">연락했어요</button><button type="button" class="kpp-b g" data-kqdo="다시 연락">다시 연락</button><button type="button" class="kpp-b g" data-kqdo="담당 종료">담당 종료</button></span></div>';
   const ov = document.createElement('div'); ov.className = 'kq-ov';
   ov.innerHTML = '<div class="kq-pop"><div class="kq-h"><b>' + esc(연현이름(갈)) + ' 확인</b><span class="kq-n">' + L.length + '</span><button type="button" class="kq-x" data-kqclose="1">✕</button></div>'
-    + '<div class="kq-sub">연락했으면 「연락했어요」 · 못 닿았으면 「다시 연락」 · 안 하기로 했으면 「담당 종료」 — 다 누르면 닫혀요</div>'
+    + '<div class="kq-sub">「연락했어요」 · 「다시 연락」 · 「담당 종료」 중 하나를 누르면 닫혀요</div>'
     + '<div class="kq-bd">' + L.map(줄).join('') + '</div>'
     + '<div class="kq-ft"><span class="kq-who">미리 보기 · ' + esc(보임이름(t)) + ' 선생님 화면</span><button type="button" class="kpp-b g" data-kqclose="1">나중에</button></div></div>';
   document.body.appendChild(ov); }
@@ -27915,7 +27915,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.kq-ov [da
   if(b.dataset.kqclose) return b.closest('.kq-ov').remove();
   const 줄 = b.closest('.kq-row2'), 이름 = 줄.dataset.nm, ac = 줄.querySelector('.kq-ac');
   if(b.dataset.kqre){ ac.innerHTML = 줄.dataset.btn; return; }
-  묻기(이름 + ' 님 — 「' + b.dataset.kqdo + '」로 적을까요?').then(ok => { if(!ok) return; toast('미리 보기라 저장하지 않아요');
+  묻기(이름 + ' 님 — 「' + b.dataset.kqdo + '」로 입력할까요?').then(ok => { if(!ok) return; toast('미리 보기라 저장하지 않아요');
     줄.dataset.btn = ac.innerHTML; ac.innerHTML = '<span class="kq-done">' + b.dataset.kqdo + '</span><button type="button" class="kpp-b g" data-kqre="1">수정</button>'; }); }, true);
 document.addEventListener('change', e => { if(!e.target || e.target.id !== 'kqday') return; 연현.기준 = +e.target.value; if(연현.갈래 && 팝.보낼){ 팝.보낼.받는 = 연현묶(연현.갈래).map(([t]) => t); 팝.보낼.글 = 연현글(연현.갈래); 연현글칸(팝.보낼.글); } 팝보내기그리기(); });
 </script>
@@ -27988,7 +27988,7 @@ function 당직달줄(관){
     return '<div class="dt-dl' + (뺌 ? ' off' : '') + '"><b>' + esc(날짜한글(r.day)) + '</b><div>' + (뺌 ? '<span class="nm">빠짐</span> <span class="was">' + esc(당직이름(r.staff_id)) + '</span>' : 이름딱지(r.staff_id) + (원 ? ' <span class="was">' + esc(원) + '</span>' : ''))
       + (끝 && 끝.사유 ? '<span class="why">' + esc(끝.사유) + (끝.글 ? ' · 「' + esc(끝.글) + '」' : '') + '</span>' : '') + '</div><span class="sp"></span>'
       + (끝 ? '<span class="tag">' + (뺌 ? '빠짐' : '바뀜') + '</span>' : '')
-      + (관 && !뺌 && r.day >= TODAY ? '<button class="x" data-act="tx:dtoff" data-id="' + esc(r.id) + '" title="이 날 당직 빼기">✕</button>' : '') + '</div>'; };
+      + (관 && !뺌 && r.day >= TODAY ? '<button class="x" data-act="tx:dtoff" data-id="' + esc(r.id) + '" title="이 날 당직 삭제">✕</button>' : '') + '</div>'; };
   const 기록 = [];
   L.forEach(r => ((r.extra || {}).이력 || []).forEach(h => 기록.push(Object.assign({ day:r.day }, h))));
   기록.sort((a, b) => a.at < b.at ? 1 : -1);
@@ -27997,7 +27997,7 @@ function 당직달줄(관){
     + (관 && 빈 ? '<div class="dt-fill" style="margin-top:8px"><button class="btn gold sm" data-act="tx:dtfill" data-k="' + 당직판달 + '">빈 날 ' + 빈 + '일 순서대로 채우기</button></div>' : '')
     + '<div class="sub3" style="margin-top:6px">바뀐 날도 원래 차례로 세요 — 다음 차례는 순서표대로 이어져요</div>'
     + '<div class="lbl" style="margin-top:14px">바뀐 기록</div>'
-    + (기록.length ? 기록.map(h => '<div class="dt-lg"><span class="tg' + (h.to ? '' : ' off') + '">' + (h.to ? '교체' : '빠짐') + '</span><div><b>' + esc(날짜한글(h.day)) + '</b> ' + (h.to ? esc(h.from || '') + ' → <b>' + esc(h.to) + '</b>' : '당직 빼기 · ' + esc(h.from || '')) + ' · ' + esc(h.사유 || '사유 없음 (예전 기록)')
+    + (기록.length ? 기록.map(h => '<div class="dt-lg"><span class="tg' + (h.to ? '' : ' off') + '">' + (h.to ? '교체' : '빠짐') + '</span><div><b>' + esc(날짜한글(h.day)) + '</b> ' + (h.to ? esc(h.from || '') + ' → <b>' + esc(h.to) + '</b>' : '당직 삭제 · ' + esc(h.from || '')) + ' · ' + esc(h.사유 || '사유 없음 (예전 기록)')
         + '<span class="sub3">' + (h.글 ? '「' + esc(h.글) + '」 · ' : '') + (h.신청 ? esc(h.신청) + ' 신청 · ' : '') + esc(h.승인 || '') + (h.신청 ? ' 승인' : '') + ' · ' + esc(시각한글(h.at)) + '</span></div></div>').join('')
       : '<div class="sub3">이 달은 순서대로예요</div>'); }
 /* 사유 창 — 빼기 · 바꾸기 · 교체 승인 때 꼭 · 사유를 고르고 글을 적어야 누를 수 있다. 돌려주는 값 { 사유, 글 } 또는 null */
@@ -28015,11 +28015,11 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
   if(b.dataset.act === 'tx:dtmo'){ 당직판달 = +b.dataset.k; 당직순서판(); return; }
   const r = (W.leave || []).find(x => x.id === b.dataset.id); if(r && await 당직빼기(r)) 당직순서판(); }, true);
 async function 당직빼기(r){      /* 지우지 않고 status no + 이력 — 원래 차례는 그대로 세어 다음 차례가 흔들리지 않음 */
-  const 답 = await 사유묻기(날짜한글(r.day) + ' 당직을 뺄까요?', 당직이름(r.staff_id) + ' 선생님 · 사유를 남겨야 빠져요', '빼기'); if(!답) return false;
+  const 답 = await 사유묻기(날짜한글(r.day) + ' 당직을 삭제할까요?', 당직이름(r.staff_id) + ' 선생님 · 사유를 남겨야 빠져요', '삭제'); if(!답) return false;
   const ex = Object.assign({}, r.extra || {}); if(!ex.순번) ex.순번 = r.staff_id;
   ex.이력 = (ex.이력 || []).concat([{ from:당직이름(r.staff_id), to:'', 사유:답.사유, 글:답.글, 승인:나이름(), at:new Date().toISOString() }]);
   try{ await usend('tr_leave?id=eq.' + encodeURIComponent(r.id), 'PATCH', { status:'no', extra:ex }); Object.assign(r, { status:'no', extra:ex });
-    기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:r.id, detail:'당직 빼기 — ' + 날짜한글(r.day) + ' ' + 당직이름(r.staff_id) + ' · ' + 답.사유 + ' · ' + 답.글 }); toast('뺐어요 — 바뀐 기록에 남았어요'); render(); return true; }
+    기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:r.id, detail:'당직 삭제 — ' + 날짜한글(r.day) + ' ' + 당직이름(r.staff_id) + ' · ' + 답.사유 + ' · ' + 답.글 }); toast('삭제했어요 — 바뀐 기록에 남았어요'); render(); return true; }
   catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); return false; } }
 </script>
 <script>/* g12f루틴정리 ② 부위 선택창 → 칩 누름과 같은 길 */
@@ -28049,34 +28049,34 @@ const 대표후보 = x => { const 행 = 대표행(x.id), 기 = 종목그림있�
     .concat((행.cover_ups || []).filter(u => u && u.id && u.path).map((u, i) => ({ k:'up:' + u.id, 이름:'올린 그림 ' + (i + 1), 속:'<img src="' + esc(media(u.path)) + '" alt="">', 지움:u.id }))); };
 function 지금그림(x){ const k = 대표행(x.id).cover || '', h = 대표후보(x).find(o => o.k === k) || 대표후보(x)[0]; return h.속; }
 function 대표고르기(x, 혼자){ const 지금 = 대표행(x.id).cover || '', 올 = (대표행(x.id).cover_ups || []).length, 꽉 = 올 >= 3;
-  return '<div class="cvcard"><div class="exhd"><b>대표 그림 고르기</b><small>' + esc(x.name) + '</small><button class="exx" data-act="' + (혼자 ? 'exclose' : 'tx:cvclose') + '" aria-label="닫기">✕</button></div>'
+  return '<div class="cvcard"><div class="exhd"><b>대표 그림 선택</b><small>' + esc(x.name) + '</small><button class="exx" data-act="' + (혼자 ? 'exclose' : 'tx:cvclose') + '" aria-label="닫기">✕</button></div>'
     + '<div class="exbd"><div class="cvg">' + 대표후보(x).map(o => '<div class="cvt' + (o.k === 지금 ? ' on' : '') + '"><button data-act="tx:cvpick" data-k="' + esc(o.k) + '">' + (o.k === 지금 ? '<i>지금</i>' : '') + '<span class="im">' + o.속 + '</span><b>' + o.이름 + '</b></button>'
-        + (o.지움 ? '<button class="cvdx" data-act="tx:cvdel" data-k="' + esc(o.지움) + '" aria-label="지우기">✕</button>' : '') + '</div>').join('') + '</div>'
-      + (꽉 ? '<div class="cvhint">올린 그림은 3개까지예요 · 하나를 지우고 추가해 주세요</div>' : '') + '</div>'
-    + '<div class="exft"><span class="cvsm">고르면 앱 · 데스크 모든 화면에서 바뀌어요</span><span style="flex:1"></span>'
+        + (o.지움 ? '<button class="cvdx" data-act="tx:cvdel" data-k="' + esc(o.지움) + '" aria-label="삭제">✕</button>' : '') + '</div>').join('') + '</div>'
+      + (꽉 ? '<div class="cvhint">올린 그림은 3개까지예요 · 하나를 삭제하고 추가해 주세요</div>' : '') + '</div>'
+    + '<div class="exft"><span class="cvsm">선택하면 앱 · 데스크 모든 화면에서 바뀌어요</span><span style="flex:1"></span>'
       + (꽉 ? '<button class="exsv" disabled>＋ 대표 그림 추가</button>' : '<label class="exsv cvaddb">＋ 대표 그림 추가<input type="file" accept="image/*" data-cvadd="1" hidden></label>') + '</div></div>'; }
 const 대표다시 = () => { 세트창(); try{ if(['rtmake', 'rtedit', 'exreq'].includes(S.view) || document.querySelector('#body .my-card')) render(); }catch(e){} };
 async function 대표그림고름(k){ const x = EXN; if(!x) return; const o = 대표후보(x).find(z => z.k === k); if(!o) return;
   if((대표행(x.id).cover || '') === k){ EXN.cv열림 = false; 세트창(); return; }
-  if(!await 묻기('「' + x.name + '」 대표 그림을 ' + o.이름 + '으로 바꿀까요?\n앱 · 데스크 모든 화면에서 바뀌어요', '바꾸기')) return;
-  try{ await 대표저장D(x.id, { cover:k }); }catch(e){ toast('못 바꿨어요 — ' + (e.message || '').slice(0, 60)); return; }
-  if(EXN){ EXN.cv열림 = false; if(EXN.그림만) EXN = null; } toast('대표 그림을 바꿨어요'); 대표다시(); }
+  if(!await 묻기('「' + x.name + '」 대표 그림을 ' + o.이름 + '으로 수정할까요?\n앱 · 데스크 모든 화면에서 바뀌어요', '수정')) return;
+  try{ await 대표저장D(x.id, { cover:k }); }catch(e){ toast('수정하지 못했어요 — ' + (e.message || '').slice(0, 60)); return; }
+  if(EXN){ EXN.cv열림 = false; if(EXN.그림만) EXN = null; } toast('대표 그림을 수정했어요'); 대표다시(); }
 document.addEventListener('click', async ev => { const b = ev.target.closest && ev.target.closest('[data-act="tx:cvlayer"],[data-act="tx:cvclose"],[data-act="tx:cvdel"]'); if(!b || !EXN) return; ev.preventDefault(); ev.stopImmediatePropagation();
   const a = b.dataset.act;
   if(a === 'tx:cvlayer'){ EXN.cv열림 = true; 세트창(); return; }
   if(a === 'tx:cvclose'){ EXN.cv열림 = false; 세트창(); return; }
   if(a === 'tx:cvdel'){ const id = EXN.id, 행 = 대표행(id), u = (행.cover_ups || []).find(z => z.id === b.dataset.k); if(!u) return;
-    if(!await 묻기('이 그림을 지울까요?\n대표 그림이면 기본 그림으로 돌아가요', '지우기')) return;
+    if(!await 묻기('이 그림을 삭제할까요?\n대표 그림이면 기본 그림으로 돌아가요', '삭제')) return;
     const 값 = { cover_ups:(행.cover_ups || []).filter(z => z.id !== u.id) }; if(행.cover === 'up:' + u.id) 값.cover = '';
-    try{ await 대표저장D(id, 값); }catch(e){ toast('못 지웠어요 — ' + (e.message || '').slice(0, 60)); return; }
-    파일지우기([u.path], 'exmedia/' + id + '/'); toast('지웠어요'); 대표다시(); } }, true);
+    try{ await 대표저장D(id, 값); }catch(e){ toast('삭제하지 못했어요 — ' + (e.message || '').slice(0, 60)); return; }
+    파일지우기([u.path], 'exmedia/' + id + '/'); toast('삭제했어요'); 대표다시(); } }, true);
 document.addEventListener('change', async ev => { const f = ev.target; if(!f || !f.dataset || !f.dataset.cvadd || !EXN || !f.files[0]) return;
   const id = EXN.id, 파 = f.files[0], 행 = 대표행(id); f.value = '';
   if((행.cover_ups || []).length >= 3){ toast('올린 그림은 3개까지예요'); return; }
   try{ toast('올리는 중이에요'); const blob = await 줄이기(파), uid = 'u' + Date.now(), path = 'exmedia/' + id + '/cover_' + uid + '.jpg';
     const r = await fetch(SB_URL + '/storage/v1/object/media/' + path, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + 열쇠(), 'Content-Type':'image/jpeg' }, body: blob });
     if(!r.ok) throw new Error(await r.text());
-    await 대표저장D(id, { cover_ups:(행.cover_ups || []).concat([{ id:uid, path }]) }); toast('추가했어요 · 눌러서 대표로 고르세요'); 세트창(); }
+    await 대표저장D(id, { cover_ups:(행.cover_ups || []).concat([{ id:uid, path }]) }); toast('추가했어요 · 눌러서 대표로 선택하세요'); 세트창(); }
   catch(e){ toast('그림을 못 올렸어요 — ' + (e.message || '').slice(0, 60)); } }, true);
 </script>
 </body></html>
