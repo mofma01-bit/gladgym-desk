@@ -6570,7 +6570,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '748';
+const BUILD = '749';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -12667,7 +12667,7 @@ function 매출카드값(g){
   const pm = 결 === '고름' ? 수ks.join('+') : '';
   const 결필요 = 결 === '고름' && (!(o && o['고름']) || 수덜);
   const 메쓸 = !!o && 매확쓸수() && !매확잠금(o) && !매확메모잠김(o);
-  const 빈 = { t: !t, c: !c, e: c === '기타' && !String(e || '').trim(), cl: 수업고름 && !cl, pm: 결필요 && (!pm || 수덜) };
+  const 빈 = { t: !t, c: !c, e: c === '기타' && !String(e || '').trim(), cl: false, pm: 결필요 && (!pm || 수덜) };
   return { id, o, r, t, c, e, 담, 쓸, 수업고름, cl, pm0, 결, pm, 수, 수ks, 결필요, 메쓸, m: 임.m || '', 빈, 다됨: !Object.keys(빈).some(k => 빈[k]) };
 }
 function 매출카드(g, 번, st, 안){
@@ -12682,7 +12682,7 @@ function 매출카드(g, 번, st, 안){
   const 매담 = sel('t', [['__센터', '센터 매출(워크인)']].concat(선.map(t => [t, t])), V.t, '선택');
   const 유형 = sel('c', 유.map(c => [c, c === '기타' ? '기타 (직접 입력)' : c]), V.c, '선택') + (V.c === '기타' ? '<input class="pq-etc" id="pse_' + esc(id) + '"' + 속('e') + ' maxlength="20" value="' + esc(V.e || '') + '" placeholder="무엇인지 입력">' : '');
   const 수업 = !V.r ? 자동('<em>' + (배정.줄 ? '배정 표에 아직 없어요' : '불러오는 중이에요') + '</em>')
-    : V.수업고름 ? sel('cl', 배정고를선생().map(t => { const 정 = 정지판정(t, 배정희망(V.r)); return [t, t + (정 ? ' (' + 정.글 + ')' : '')]; }), V.cl, '선택')
+    : V.수업고름 ? sel('cl', 배정고를선생().map(t => { const 정 = 정지판정(t, 배정희망(V.r)); return [t, t + (정 ? ' (' + 정.글 + ')' : '')]; }), V.cl, '나중에 정하기')      /* 비워도 저장 · 「담당 정하기」 에 뜸 (2026-12-16 대표 「센터 매출인데 담당 안 고르면 매출 확인이 안 돼」) */
     : !V.쓸 ? 자동(V.담 ? esc(V.담) : '<em>아직 없음</em>')
     : V.t ? 자동(esc(V.담 || V.t), '= 매출 담당') : 자동('<em>매출 담당을 선택하면 같이</em>');
   const 결 = V.결 === '고름' ? 매확수단칸(V.o, V.수 || { 금액: V.pm0 ? { [V.pm0]: +V.o['합'] || 0 } : {} }, 'tx:pqm')
@@ -12917,7 +12917,7 @@ async function 매출고르기(id){
   if(!줄들.length && !수업함 && !결함 && !메함){ toast('이미 같은 값입니다'); 매출.고침 = ''; delete 매출.임[id]; 매출다시(); return; }
   const 다시 = 줄들.some(x => x.status !== '미확인'), 합 = 매출묶음합(g), 줄바꿈 = String.fromCharCode(10);
   if(!await 묻기(g.머리.name + ' · ' + 원(합) + (g.줄.length > 1 ? ' (' + g.줄.length + '줄 한 결제)' : '') + 줄바꿈 + '매출 담당 ' + (t || '센터 매출(워크인)') + ' · ' + c
-    + (수업함 ? 줄바꿈 + '수업 담당 ' + 수업함 : '') + (결함 ? 줄바꿈 + '결제수단 ' + 결함 : '') + (메함 ? 줄바꿈 + '결제메모 「' + 메함.slice(0, 30) + '」' + 줄바꿈 + 매확CRM누구(V.o) : '') + 줄바꿈
+    + (수업함 ? 줄바꿈 + '수업 담당 ' + 수업함 : V && V.수업고름 && !V.cl && !V.담 ? 줄바꿈 + '수업 담당은 비워 둠 — 「담당 정하기」 에 떠요' : '') + (결함 ? 줄바꿈 + '결제수단 ' + 결함 : '') + (메함 ? 줄바꿈 + '결제메모 「' + 메함.slice(0, 30) + '」' + 줄바꿈 + 매확CRM누구(V.o) : '') + 줄바꿈
     + (!줄들.length ? '이대로 저장할까요?' : 다시 ? '이대로 수정할까요? 관리자가 다시 확인해요' : '이대로 저장할까요? 관리자가 확인하면 확정돼요'))) return;
   const 나 = (ME && ME.name) || '', 앞 = 묶음고른값(g), 말 = 다시 && 앞 ? '담당 ' + (앞.trainer || '센터') + ' → ' + (t || '센터') + ' · ' + (앞.category || '—') + ' → ' + c : '담당 ' + (t || '센터 매출') + ' · ' + c;
   const 몸 = Object.assign({ trainer:t, category:c, status:'선택됨', chosen_by:나 }, 다시 ? { change_kind:'사람수정', change_by:나, change_note:말 } : {});
