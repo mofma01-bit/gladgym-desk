@@ -2538,6 +2538,64 @@ body{word-break:keep-all}
 .pq.in{background:none;border:0;border-top:1px solid #dddcda;border-radius:0;padding:12px 0 0;margin:12px 0 0}
 .pq-int{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#5d5249;margin-bottom:10px}
 .pq-adm{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}
+#popbox .sc-pop .sc-how{font-size:13px;color:#837666;margin:-2px 0 12px}
+#popbox .sc-pop .sc-fx:not(.sc-open) > :not(.sc-r1):not(.sc-r2):not(.ps-top):not(.ps-sub):not(.pq-hd):not(.pq-sub){display:none !important}
+#popbox .sc-pop .sc-fx > .sc-r1,#popbox .sc-pop .sc-fx > .ps-top,#popbox .sc-pop .sc-fx > .pq-hd{cursor:pointer;position:relative;padding-right:24px}
+#popbox .sc-pop .sc-fx > .sc-r2,#popbox .sc-pop .sc-fx > .ps-sub,#popbox .sc-pop .sc-fx > .pq-sub{cursor:pointer}
+#popbox .sc-pop .sc-fx > .sc-r1::after,#popbox .sc-pop .sc-fx > .ps-top::after,#popbox .sc-pop .sc-fx > .pq-hd::after{content:'';position:absolute;right:6px;top:50%;width:7px;height:7px;border-right:1.6px solid #a8998a;border-bottom:1.6px solid #a8998a;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+#popbox .sc-pop .sc-fx.sc-open > .sc-r1::after,#popbox .sc-pop .sc-fx.sc-open > .ps-top::after,#popbox .sc-pop .sc-fx.sc-open > .pq-hd::after{transform:translateY(-20%) rotate(225deg)}
+#popbox .sc-pop .sc-fx.sc-open{box-shadow:inset 0 0 0 1.5px #447382}
+#popbox .sc-pop .sc-snz2{width:auto;padding:6px 10px;font-size:13px;border-radius:10px}
+.pq-adm .sc-own{margin-right:auto;}.ps-act .sc-own{margin-left:auto;}.pq-adm .sc-own,.ps-act .sc-own{font-size:13px;font-weight:700;color:#6f4a2f;border:1px solid #d9cfc2;border-radius:7px;padding:1px 8px;background:#fff}
+#popbox .sc-pop .ps-foot .ps-ck{margin-right:auto}
+/* 확인할 것 = 팝업틀2 시안 꼴 (2026-12-16 대표 「톤을 맞춰야지」) — 접힌 카드 #faf6f0 · 연 카드 흰 + #447382 테 · 저장한 카드 흰 + #eee6da 테 · 딱지 PT 브라운 · FC 청록 · TG 짙은 청록 */
+#popbox .sc-pop .sc-hd .n{background:#2a211b !important;color:#fff !important;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:800;margin-left:6px}
+#popbox .sc-pop .sc-sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;flex-wrap:wrap}
+#popbox .sc-pop .sc-sec b{font-size:15px;color:#2a211b}
+#popbox .sc-pop .sc-sec > span{color:#837666;font-size:13px;font-weight:600}
+#popbox .sc-pop .sc-sec .sc-chips{margin:0 0 0 auto !important;display:flex;gap:4px;flex-wrap:wrap}
+#popbox .sc-pop .sc-sec .sc-chips .chip{border:1.5px solid #e2d8ca !important;background:#fff !important;color:#5d5249 !important;border-radius:9px !important;padding:3px 10px !important;font-size:13px !important;font-weight:800}
+#popbox .sc-pop .sc-sec .sc-chips .chip.on{background:#d9d2c8 !important;border-color:#d9d2c8 !important;color:#2a211b !important}
+#popbox .sc-pop .sc-div{border:0 !important;border-top:1px solid #eee6da !important;height:0 !important;background:none !important;margin:16px 0 0 !important}#popbox .sc-pop .sc-div::before,#popbox .sc-pop .sc-div::after{display:none !important}
+#popbox .sc-pop .sc-sec{border-top:0 !important;padding-top:0 !important}
+#popbox .sc-pop .sc-sec .sc-chips .chip b,#popbox .sc-pop .sc-sec .sc-chips .chip.on b{color:inherit !important;background:none !important;margin-left:2px;font-size:13px !important;padding:0 !important}
+#popbox .sc-pop .sc-grp{background:none !important;border:0 !important;padding:0 !important;margin:0 0 8px !important;display:flex;flex-direction:column;gap:8px}
+#popbox .sc-pop .sc-grp > .sc-gh{display:none !important}
+#popbox .sc-pop .sc-card,#popbox .sc-pop .sc-grp > .ps-row{background:#faf6f0 !important;border:1.5px solid transparent !important;border-radius:14px !important;box-shadow:none !important;padding:11px 12px !important;margin:0 !important}
+#popbox .sc-pop .sc-card.sc-open,#popbox .sc-pop .sc-grp > .ps-row.sc-open{background:#fff !important;border-color:#447382 !important;box-shadow:0 10px 28px -14px rgba(31,24,19,.45) !important}
+#popbox .sc-pop .sc-card.done{background:#fff !important;border-color:#eee6da !important}
+#popbox .sc-pop .sc-fx.sc-open{box-shadow:0 10px 28px -14px rgba(31,24,19,.45) !important}
+#popbox .sc-pop .sc-r1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#popbox .sc-pop .sc-r1 .sc-nm,#popbox .sc-pop .pq-nm,#popbox .sc-pop .ps-who{font-size:14px;font-weight:800;color:#2a211b}
+#popbox .sc-pop .sc-r1 .sc-amt2{margin-left:auto;font-size:14px;font-weight:800}
+#popbox .sc-pop .sc-r2,#popbox .sc-pop .pq-sub,#popbox .sc-pop .ps-sub{color:#837666 !important;font-size:13px !important;font-weight:500;margin-top:2px}
+#popbox .sc-pop .sc-r2 b{font-weight:600;color:#837666}
+#popbox .sc-pop .sc-kd{flex:none;font-size:13px;font-weight:800;padding:1px 7px;border-radius:7px;color:#fff;background:#6f4a2f}
+#popbox .sc-pop .sc-kd.k-FC{background:#447382}#popbox .sc-pop .sc-kd.k-TG{background:#2e4f59}
+#popbox .sc-pop .sc-reg{font-size:13px !important;font-weight:800 !important;padding:1px 7px !important;border-radius:7px !important;background:#fff !important;color:#6f4a2f !important;box-shadow:inset 0 0 0 1.5px #6f4a2f !important;border:0 !important}
+#popbox .sc-pop .sc-reg.new{color:#2e4f59 !important;box-shadow:inset 0 0 0 1.5px #447382 !important}
+#popbox .sc-pop .sc-open > :not(.sc-r1):not(.sc-r2):not(.pq-hd):not(.pq-sub):not(.ps-top):not(.ps-sub){margin-top:8px}
+#popbox .sc-pop .sc-lkst{background:#e9f0f1 !important;border:0 !important;border-radius:10px !important;padding:9px 11px !important}
+#popbox .sc-pop .sc-lkq{color:#2e4f59 !important;font-size:13px !important;font-weight:700 !important}
+#popbox .sc-pop .sc-lkq.soft{color:#5d5249 !important;font-weight:600 !important}
+#popbox .sc-pop .sc-fr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#popbox .sc-pop .sc-fr > .k{width:72px;flex:none;color:#5d5249;font-size:13px;font-weight:700}
+#popbox .sc-pop .sc-fr > select,#popbox .sc-pop .sc-fr > .lk-memo{flex:1;min-width:0}
+#popbox .sc-pop .sc-fr .sc-alt{flex:1;color:#2e4f59;font-size:13px;font-weight:700}
+#popbox .sc-pop .lk-memo{display:flex;gap:6px;margin:0 !important}
+#popbox .sc-pop .lk-memo .inp{flex:1;min-width:0}
+#popbox .sc-pop .lk2-b{border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;border-radius:10px;padding:6px 11px;font-weight:800;font-size:13px;flex:none}
+#popbox .sc-pop .sc-cdf{display:flex;justify-content:flex-end;gap:8px}
+#popbox .sc-pop .sc-lkb{background:#447382 !important;border:1.5px solid #447382 !important;color:#fff !important;border-radius:10px !important;padding:7px 12px !important;font-weight:800 !important;font-size:13px !important}
+#popbox .sc-pop .inp,#popbox .sc-pop select{border:1.5px solid #e2d8ca !important;border-radius:10px !important;background:#fff !important;font-size:13px}
+#popbox .sc-pop .pq-int{display:none !important}
+#popbox .sc-pop .ps-row.pq.in{background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+#popbox .sc-pop .pq-g{gap:8px 10px !important}
+#popbox .sc-pop .sc-sub2{margin:8px 2px 0;color:#2a211b;font-size:15px;font-weight:800}
+#popbox .sc-pop .sc-sub2 small{color:#837666;font-size:13px;font-weight:500;margin-left:6px}
+#popbox .sc-pop .sc-pay button,#popbox .sc-pop .pq-pm button{border:1.5px solid #e2d8ca !important;background:#fff !important;color:#5d5249 !important;border-radius:10px !important;font-weight:700 !important;font-size:13px !important}
+#popbox .sc-pop .sc-pay button.on,#popbox .sc-pop .pq-pm button.on{border-color:#447382 !important;background:#e9f0f1 !important;color:#2e4f59 !important}
+#popbox .sc-pop .sc-how{color:#5d5249;font-weight:600;font-size:14px;padding-bottom:12px;border-bottom:1px solid #eee6da;margin:0 0 4px}
 .fq-ok{height:34px;border-radius:9px;border:1px solid #9fd8c8;background:#e9eeed;color:#2e4f59;font:inherit;font-size:14px;font-weight:800;padding:0 14px;cursor:pointer}
 .fq-lock{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#2e4f59;background:#e9eeed;border-radius:999px;padding:3px 12px}
 .fq-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid #dddcda}.fq-row small{margin-right:auto;font-size:13px;color:#837666}
@@ -6572,7 +6630,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '752';
+const BUILD = '753';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -12704,7 +12762,7 @@ function 매출카드(g, 번, st, 안){
 }
 function 매출쉼칸(g){ const x = g.머리, id = x.id;
   return 매출쉼(g) ? '<span class="tag">' + 정오글(x.snooze_until) + '에 다시 알림</span><button class="btn ghost sm" data-act="tx:psnzoff" data-k="' + esc(id) + '">알림 다시 켜기</button>'
-    : '<label class="sc-days"><input class="inp" type="number" min="1" max="30" value="3" id="psn_' + esc(id) + '"><span>일 뒤</span></label><button class="btn ghost sm" data-act="tx:psnz" data-k="' + esc(id) + '">다시 알림</button>'; }
+    : '<span class="sc-own">관리자만</span><select class="inp sc-snz2" id="psn_' + esc(id) + '" aria-label="다시 알림"><option value="">다시 알림 안 함</option><option value="1">1일 뒤 다시 알림</option><option value="3">3일 뒤 다시 알림</option><option value="7">7일 뒤 다시 알림</option><option value="14">14일 뒤 다시 알림</option></select><button class="btn ghost sm" hidden data-act="tx:psnz" data-k="' + esc(id) + '">다시 알림</button>'; }
 /* 칸을 고르면 그 카드만 다시 — 글 칸(기타 · 메모)은 다시 그리지 않고 점선 · 저장만 맞춘다(쓰는 중 글자가 안 날아가게) */
 function 매출카드다시(id){ const el = document.getElementById('psr_' + id), g = 묶음of(id); if(!el || !g) return; const n = +el.dataset.n || 0; el.outerHTML = el.dataset.in ? 매출카드(g, 0, 묶음상태(g), true) : 매출줄(g, undefined, n || undefined); }
 function 매출카드맞춤(id){ const g = 묶음of(id), el = document.getElementById('psr_' + id); if(!g || !el) return; const V = 매출카드값(g);
@@ -12743,7 +12801,7 @@ function 매출줄(g, 손, 번){
       + '<button class="btn ghost sm" data-act="tx:plog" data-k="' + esc(id) + '">' + (매출.연기록 === id ? '접기' : '자세히') + '</button>'
       + (매출관리자() && (st === '미확인' || st === '선택됨') ? (매출쉼(g)
           ? '<span class="tag">' + 정오글(x.snooze_until) + '에 다시 알림</span><button class="btn ghost sm" data-act="tx:psnzoff" data-k="' + esc(id) + '">알림 다시 켜기</button>'
-          : '<label class="sc-days"><input class="inp" type="number" min="1" max="30" value="3" id="psn_' + esc(id) + '"><span>일 뒤</span></label><button class="btn ghost sm" data-act="tx:psnz" data-k="' + esc(id) + '">다시 알림</button>') : '')      /* 관리자만 · 비품 다시 알림과 같은 꼴 (2026-10-26) */
+          : '<span class="sc-own">관리자만</span><select class="inp sc-snz2" id="psn_' + esc(id) + '" aria-label="다시 알림"><option value="">다시 알림 안 함</option><option value="1">1일 뒤 다시 알림</option><option value="3">3일 뒤 다시 알림</option><option value="7">7일 뒤 다시 알림</option><option value="14">14일 뒤 다시 알림</option></select><button class="btn ghost sm" hidden data-act="tx:psnz" data-k="' + esc(id) + '">다시 알림</button>') : '')      /* 관리자만 · 비품 다시 알림과 같은 꼴 (2026-10-26) */
       + '</div>')
     + (매출.연기록 === id ? 매출기록칸(g) : '') + '</div>';
 }
@@ -14389,19 +14447,27 @@ async function 매확락커미룸(id, 동작){
 const 매확락눌 = () => { try{ return JSON.parse(localStorage.getItem('gg_lk_done') || '{}') || {}; }catch(e){ return {}; } };
 const 매확락눌림 = x => { const t = 매확락눌()[x.id]; if(!t) return false; const 회 = Date.parse(String((매확.답 || {})['회원자료때'] || '').replace(' ', 'T')); return !(회 > t); };
 const 매확락할일 = () => 매확미배정().filter(x => !매확락눌림(x));
+function 매확락커알림칸(x){      /* 다시 알림 = 고르기 (2026-12-16 팝업틀2 시안 · 쉼 = 서버 「n일」 그대로) */
+  if(!매확미룸가능() || x['상태'] === '배정됨' || (매확락커쉼(x) && !x['미룸'])) return '';
+  const 끔 = x['미룸'] && x['미룸']['끔'], 까지 = x['미룸'] && x['미룸']['까지'];
+  const 글 = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00'); return (t.getMonth() + 1) + '월 ' + t.getDate() + '일 (' + '일월화수목금토'[t.getDay()] + ')에 다시 알림'; };
+  if(끔 || 까지) return '<span class="sc-alt">' + (끔 ? '알림 꺼짐' : 글(까지)) + '</span><button class="btn ghost sm" data-act="tx:sclock" data-k="켜기" data-v2="' + esc(x.id) + '">지금 켜기</button>';
+  return '<select class="inp sc-lksnz" data-v2="' + esc(x.id) + '" aria-label="다시 알림"><option value="">안 함</option><option value="1일">1일 뒤</option><option value="3일">3일 뒤</option><option value="7일">7일 뒤</option><option value="14일">14일 뒤</option></select>'; }
 function 매확락커줄(x){
-  const 눌 = 매확락눌림(x), 진함 = x['알림'] === true;
-  return '<div class="sc-card sc-lkc' + (진함 && !눌 ? ' strong' : '') + (눌 ? ' done' : '') + '"><div class="sc-r1"><span class="sc-nm">' + esc(x['이름'] || '') + '</span>' + (눌 ? '' : '<button class="btn sm sc-lkb" data-act="tx:sclkdone" data-v2="' + esc(x.id) + '">배정했어요</button>') + (x['금액'] ? '<span class="sc-amt2">' + 매확원(x['금액']) + '원</span>' : '') + '</div>'      /* 배정했어요 = 네임택 오른쪽 (2026-11-05 시안 「배정했어요 버튼을 네임택 우측으로」) */
-    + '<div class="sc-r2"><b>' + esc(x['상품'] || '') + '</b> · ' + 매확때(x['때']) + ' · ' + esc(x['판매자'] || '—') + '</div>'
+  const 눌 = 매확락눌림(x), 진함 = x['알림'] === true, 알 = 매확락커알림칸(x);
+  return '<div class="sc-card sc-lkc' + (눌 ? ' done' : '') + '"><div class="sc-r1"><span class="sc-nm">' + esc(x['이름'] || '') + '</span>' + (x['금액'] ? '<span class="sc-amt2">' + 매확원(x['금액']) + '원</span>' : '') + '</div>'
+    + '<div class="sc-r2">' + esc(x['상품'] || '') + ' · ' + 매확때(x['때']) + ' · ' + esc(x['판매자'] || '—') + '</div>'
     + '<div class="sc-lkst">' + (눌 ? '<span class="sc-lkq soft">정각에 CRM으로 확인합니다</span>'
-        : '<span class="sc-lkq' + (진함 ? '' : ' soft') + '">' + (진함 ? 'CRM에 락커 배정해주세요' : 'CRM에 락커 배정 했나요?') + ' · 배정하면 자동으로 사라져요</span>') + '</div>'
-    + (매확미룸가능() && 매확미룸단추(x) ? '<div class="sc-sum"><span class="sp"></span>' + 매확미룸단추(x) + '</div>' : '') + 락커메모칸('판매', x['이름'], x['전화']) + '</div>';
+        : '<span class="sc-lkq' + (진함 ? '' : ' soft') + '">' + (진함 ? 'CRM에 락커 배정해 주세요' : 'CRM에 락커 배정했나요?') + ' · 배정하면 저절로 사라져요</span>') + '</div>'
+    + (알 ? '<div class="sc-fr"><span class="k">다시 알림</span>' + 알 + '</div>' : '')
+    + '<div class="sc-fr"><span class="k">락커 메모</span>' + 락커메모칸('판매', x['이름'], x['전화'], true) + '</div>'
+    + (눌 ? '' : '<div class="sc-cdf"><button class="btn sm sc-lkb" data-act="tx:sclkdone" data-v2="' + esc(x.id) + '">배정했어요</button></div>') + '</div>';      /* 배정했어요 = 카드 아래 오른쪽 (2026-12-16 팝업틀2 시안 · 11/05 「이름 옆」 을 시안이 바꿈) */
 }
 const 매확판묶음 = (k, 제목, 카드들, 남) => 카드들.length ? '<div class="sc-grp" style="--c:' + 매확색(k) + '"><div class="sc-gh"><span class="sc-gi">' + (k === '락커' ? '락' : k) + '</span><span class="sc-gt">' + 제목 + '</span>' + (남 != null ? '<span class="sc-gn">' + 남 + '건</span>' : '') + '</div>' + 카드들.join('') + '</div>' : '';
 /* 팝업 — 락커 1/2 → 매출 2/2 */
 function 매확팝업(강제){
   if(!매확.답 || 진짜ME) return; if(!강제 && ($('#pop').classList.contains('on') || 글쓰는중())){ 팝업차례('확인할매출', () => 매확팝업()); return; } 팝업줄빼기('확인할매출');
-  if(!강제){ 매확.팝칩 = ''; 매확.방금.clear(); }      /* 새로 뜰 땐 칩 「전체」 — 고른 칩이 남아 새 결제가 가려졌다 (2026-10-26) · 방금 저장한 카드(잠김)는 그 팝업 안에서만 — ✕ 로 닫고 새 결제로 다시 뜨면 확정한 것까지 같이 떴다 (2026-11-10 대표 「이미 확정한 것도 계속 같이 뜰 필요 없어」) */
+  if(!강제){ 매확.팝칩 = ''; 매확.방금.clear(); 확접.키 = null; 확접.닫음 = false; 확접.손 = false; }      /* 새로 뜰 땐 칩 「전체」 — 고른 칩이 남아 새 결제가 가려졌다 (2026-10-26) · 방금 저장한 카드(잠김)는 그 팝업 안에서만 — ✕ 로 닫고 새 결제로 다시 뜨면 확정한 것까지 같이 떴다 (2026-11-10 대표 「이미 확정한 것도 계속 같이 뜰 필요 없어」) */
   const 매 = 매출.줄 && !진짜ME ? 매출팝계산() : { 새:[], 확:[], 바:[], 줄그림:() => '' };
   const lk = 매확락할일().concat(매확미배정().filter(x => 매확락눌림(x) && 매확.방금.has('l' + x.id)));
   const 결 = 매확결제().filter(o => 매확미확인(o) || 매확.방금.has(String(o.id))), tg = 매확TG만().filter(x => !매확TG끝(x) || 매확.방금.has('t' + x['주문']));
@@ -14409,6 +14475,8 @@ function 매확팝업(강제){
   const 매남 = 매새.filter(g => 묶음상태(g) === '미확인').length + 매.확.filter(g => 묶음상태(g) === '선택됨').length + 매.바.length;
   const 매출있음 = 결.length || tg.length || 매새.length || 매.확.length || 매.바.length;
   if(!lk.length && !매출있음){ if(강제 && $('#pop').classList.contains('on') && $('#popbox .sc-pop')) popClose(); return; }      /* 다 처리 · 다 미뤘으면 닫는다 (2026-10-27) */
+  const 쉼값 = lk.map(x => 'l' + x.id).concat(결.map(o => String(o.id)), tg.map(x => 't' + x['주문']), 매새.map(g => String(g.키)), 매.확.map(g => String(g.키)));      /* 오늘 하루 안 보기 = 이 기기 · 그날 · 그 건들만 — 새 건이 생기면 또 뜸 (2026-12-16 팝업틀2) */
+  if(!강제 && !매.바.length && 쉼값.length && 쉼값.every(v => !알림볼것('확인할매출', v))) return;
   매확.팝 = true; 매확.마지막 = Date.now();
   /* 한 장 (2026-10-26 대표) — 위 = 락커(늘 맨 위) · 굵은 구분 선 · 아래 = 매출(칩 전체 · FC · PT · TG) · 1/2 · 2/2 쪽 나눔 없음 */
   const PT결 = o => (o['갈래'] || []).indexOf('PT') >= 0, 남수 = xs => xs.filter(o => 매확미확인(o)).length;
@@ -14419,15 +14487,53 @@ function 매확팝업(강제){
   const PT칸 = (매.바.length ? '<div class="sc-chg"><b>매출이 바뀌었습니다</b>' + 매.바.slice(0, 8).map(x => '<div class="ps-note">' + 매출바뀜짧게(x) + '</div>').join('') + (매.바.length > 8 ? '<div class="sub3">외 ' + (매.바.length - 8) + '건</div>' : '') + '</div>' : '')
     + PT.map(매확줄).join('') + 매새.slice(0, 6).map((g, i) => 매.줄그림(g, '새', i + 1)).join('') + (매새.length > 6 ? '<div class="sub3">외 ' + (매새.length - 6) + '건은 「PT 매출 보기」</div>' : '')
     + (매.확.length ? '<div class="sc-sub2">관리자 확정 <small>담당 · 매출 유형이 맞으면 「확정」</small></div>' + 매.확.slice(0, 6).map(g => 매.줄그림(g, '확')).join('') : '');
-  popOpen('<div class="ps-pop sc-pop"><div class="sc-hd"><h2>확인할 것</h2><span class="n">' + (락남 + 남수(결) + tg남 + 매남) + '건</span></div>'
+  popOpen('<div class="ps-pop sc-pop"><div class="sc-hd"><h2>확인할 것</h2><span class="n">' + (락남 + 남수(결) + tg남 + 매남) + '</span></div>'
+    + '<div class="sc-how">하나씩 펼쳐서 정하면 저장돼요 · 저장하면 다음 건이 열려요</div>'
     + (lk.length ? '<div class="sc-sec lk"><b>락커 배정 확인</b><span>' + 락남 + '건</span></div>' + 매확판묶음('락커', 'CRM에서 락커 번호 지정', lk.map(매확락커줄), null) : '')
     + (lk.length && 매출있음 ? '<hr class="sc-div">' : '')
-    + (매출있음 ? '<div class="sc-sec"><b>매출 확인</b><span>' + (남수(결) + tg남 + 매남) + '건</span></div>'
-      + (칩들.length > 2 ? '<div class="chips sc-chips">' + 칩들.map(([k, n]) => '<button class="chip' + (칩 === k ? ' on' : '') + '" data-act="tx:scpchip" data-k="' + k + '">' + k + ' <b>' + n + '</b></button>').join('') + '</div>' : '')
+    + (매출있음 ? '<div class="sc-sec"><b>매출 확인</b><span>' + (남수(결) + tg남 + 매남) + '건</span>'
+      + (칩들.length > 2 ? '<div class="chips sc-chips">' + 칩들.map(([k, n]) => '<button class="chip' + (칩 === k ? ' on' : '') + '" data-act="tx:scpchip" data-k="' + k + '">' + k + ' <b>' + n + '</b></button>').join('') + '</div>' : '') + '</div>'
       + (보('PT') && PT있 ? 매확판묶음('PT', 'PT 매출 · 담당 · 결제수단', [PT칸], 남수(PT) + 매남) : '') + (보('FC') ? 매확판묶음('FC', 'FC 매출 · 결제수단', FC.map(매확줄), 남수(FC)) : '')
       + (보('TG') ? 매확판묶음('TG', 'TG만 따로 발급 · TG메모', tg.map(매확TG줄), tg남) : '') : '')
-    + '<div class="ps-foot"><button class="btn ghost" data-act="tx:sclater">닫기</button>' + (PT있 ? '<button class="btn ghost" data-act="tx:plist">PT 매출 보기</button>' : '') + '<button class="btn main" data-act="tx:sclist">확인할 매출 보기</button></div></div>');
+    + '<div class="ps-foot">' + 알림쉼칸('확인할매출', 쉼값) + '<button class="btn ghost" data-act="tx:sclater">나중에</button>' + (PT있 ? '<button class="btn ghost" data-act="tx:plist">PT 매출 보기</button>' : '') + '<button class="btn main" data-act="tx:sclist">확인할 매출 보기</button></div></div>');
 }
+/* ══ 확인할 것 — 카드 접기 · 하나씩 펼침 (2026-12-16 대표 「넣어」 · 팝업틀2_시안 12/10 확정) ══
+   카드 머리(이름 · 금액 · 상품 줄)만 보이고 하나만 펼침 · 처음 = 아직 할 일이 남은 첫 카드 · 저장해서 끝나면 다음 할 일 카드가 열림
+   카드 속 기능은 그대로(결제수단 나눠 내기 · 메모 · 수업 담당 · 확정 · 다시 알림 · 자세히) — 보이는 방식만 바꿈 */
+const 확접 = { 키:null, 닫음:false, 손:false, 할일였:false };
+const 확카드들 = () => [...document.querySelectorAll('#popbox .sc-pop .sc-card, #popbox .sc-pop .ps-row')].filter(c => !c.parentElement.closest('.sc-card, .ps-row'));
+const 확키 = c => ['.sc-nm, .ps-who, .pq-nm', '.sc-amt2, .ps-amt', '.sc-r2, .ps-sub, .pq-sub'].map(q => ((c.querySelector(q) || {}).textContent || '').trim().slice(0, 40)).join('|');
+const 확할일 = c => !c.classList.contains('done') && !c.classList.contains('lock') && !c.closest('.ps-locked') && !!c.querySelector('select:not(.sc-snz2):not([disabled]), input:not([type=hidden]):not([disabled]), .sc-pay button, .sc-lkb, [data-act="tx:pconf"], [data-act="tx:sctopen"]');
+function 확인접기(){
+  const cs = 확카드들(); if(!cs.length) return;
+  cs.forEach(c => { const g = c.closest('.sc-grp'), k = g && ((g.querySelector('.sc-gi') || {}).textContent || '').trim(), h = c.querySelector(':scope > .sc-r1 .sc-nm, :scope > .pq-hd .pq-nm, :scope > .ps-top .ps-who');      /* 갈래 딱지 = 카드 머리 이름 옆 (시안 · 묶음 머리 대신) */
+    if(h && k && k !== '락' && !c.querySelector('.sc-kd')) h.insertAdjacentHTML('afterend', '<span class="sc-kd k-' + k + '">' + k + '</span>');
+    c.querySelectorAll('[data-act="tx:plog"]').forEach(b => { if(b.textContent.trim() === '자세히') b.textContent = '기록 보기'; }); });
+  const 그 = 확접.키 && cs.find(c => 확키(c) === 확접.키);
+  let 열 = 그 && (확할일(그) || (확접.손 && !확접.할일였)) ? 그 : null;
+  if(!열 && !확접.닫음){ const i = 그 ? cs.indexOf(그) : -1; 열 = cs.slice(i + 1).find(확할일) || cs.find(확할일) || null; if(열 !== 그) 확접.손 = false; }
+  cs.forEach(c => { const 끝 = c.classList.contains('done') || !!c.closest('.ps-locked'); if(끝){ c.classList.remove('sc-fx', 'sc-open'); return; }      /* 저장한 카드 = 안 접음 · 「저장함 ✓ · 수정」 이 늘 보임 */
+    c.classList.add('sc-fx'); const on = c === 열; if(c.classList.contains('sc-open') !== on) c.classList.toggle('sc-open', on); });
+  if(열){ 확접.키 = 확키(열); if(!확접.손) 확접.할일였 = 확할일(열); }
+}
+document.addEventListener('click', e => {
+  const h = e.target.closest && e.target.closest('#popbox .sc-pop .sc-fx > .sc-r1, #popbox .sc-pop .sc-fx > .sc-r2, #popbox .sc-pop .sc-fx > .ps-top, #popbox .sc-pop .sc-fx > .ps-sub, #popbox .sc-pop .sc-fx > .pq-hd, #popbox .sc-pop .sc-fx > .pq-sub');
+  if(!h || e.target.closest('button, a, input, select, textarea, label')) return;
+  const c = h.parentElement;
+  if(c.classList.contains('sc-open')){ c.classList.remove('sc-open'); 확접.키 = null; 확접.닫음 = true; 확접.손 = false; return; }
+  확접.키 = 확키(c); 확접.닫음 = false; 확접.손 = true; 확접.할일였 = 확할일(c);
+  확카드들().forEach(x => x.classList.toggle('sc-open', x === c));
+});
+document.addEventListener('change', async e => {      /* 락커 다시 알림 고르기 = n일 쉼 (확인 창은 미룸 쪽) */
+  const s = e.target.closest && e.target.closest('select.sc-lksnz'); if(!s || !s.value) return;
+  const v = s.value; await 매확락커미룸(s.dataset.v2, v); if(s.isConnected) s.value = '';
+});
+document.addEventListener('change', e => {      /* 다시 알림 고르기 = 바로 미룸 */
+  const s = e.target.closest && e.target.closest('select.sc-snz2'); if(!s || !s.value) return;
+  const b = s.parentElement.querySelector('[data-act="tx:psnz"]'); if(b) b.click(); setTimeout(() => { if(s.isConnected) s.value = ''; }, 1500);      /* 「아니요」 면 다시 「안 함」 으로 — 값은 누르는 즉시 읽혀요 */
+});
+let 확접대기 = 0;
+new MutationObserver(() => { if(확접대기 || !document.querySelector('#popbox .sc-pop')) return; 확접대기 = requestAnimationFrame(() => { 확접대기 = 0; 확인접기(); }); }).observe(document.body, { childList:true, subtree:true });      /* #popbox 를 새로 갈아 끼우는 팝업이 있어 body 를 본다 */
 /* 목록 판 */
 /* 한 결제에 같은 상품이 여러 줄이면 「PT 30회 × 2」 — 이어 붙이면 「PT 30회 + … + PT 30회」로 두 번 보였다 (2026-10-23 대표 「이거 왜 이래?」) */
 /* ══ 수업 기록 = 앱 기록 화면 그대로 ══ 2026-10-23 확정 C-2 「데스크도 앱 기록 화면 그대로」 — 데스크용을 따로 만들지 않고 가운데 큰 창에 앱을 띄운다(고칠 때 한 번만)
