@@ -6572,7 +6572,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '750';
+const BUILD = '751';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -15967,7 +15967,7 @@ function 늘림칩(key, r){
 /* 대표공지 — 담당자를 비우면 모두 · 정하면 그 사람만(+ 업무 전체 보기) (2026-10-26 대표 「대표공지인데 담당자를 조민철로 했으면 조민철만 보여야」) */
 const 공지보임 = r => !(r.owners || []).length || 내것(r.owners) || 할수('taskall');
 const 공지중 = r => r.kind === '대표공지' && !r.done && (!r.due || r.due >= TODAY);      /* 올라가 있는 공지 = 안 내림 + 기한 없음 또는 기한 안 (2026-10-27 대표) */
-const 공지대상 = r => (W.staff || []).filter(p => p.active !== false && p.name && !퇴사명().has(String(p.name).trim()) && (!(r.owners || []).length || (r.owners || []).includes(p.id))).map(p => p.name);
+const 공지대상 = r => (W.staff || []).filter(p => p.active !== false && p.name && !퇴사명().has(String(p.name).trim()) && (!(r.owners || []).length || (r.owners || []).includes(p.id)) && !(r.created_by && p.id === r.created_by && !(r.owners || []).includes(p.id))).map(p => p.name);      /* 받는 사람 = 담당(비면 모두) · 올린 사람은 빼요 — 자기가 낸 공지를 읽었어요 누를 일 없음 (2026-12-16 대표) */
 const 공지읽음 = (r, 이름) => (W.mread || []).some(x => x.manual_id === r.id && x.name === 이름);
 const 업무내것 = r => 내것(r.owners) || (r.kind === '대표공지' && 공지보임(r) && (공지중(r) || 할수('popup')));
 const 볼줄 = key => key === 'tasks' && (!할수('taskall') || (표상태.tasks.범위 || '내') === '내') ? (W.tasks || []).filter(업무내것) : (W[key] || []);      /* 업무 처음 = 내 담당 (2026-10-29 대표) · 선생님별 · 전체는 업무 전체 보기 권한만 */
@@ -26558,7 +26558,7 @@ function 시안UL카드들(key){
     const 다 = 볼줄('tasks'), 나 = (ME && ME.name) || '';
     const 할 = 다.filter(r => !r.done && 내것(r.owners) && r.kind !== '대표공지');
     const 지남 = 다.filter(r => !r.done && r.due && r.due < TODAY && r.kind !== '대표공지');
-    const 공 = (W.tasks || []).filter(r => r.kind === '대표공지' && 공지중(r) && 공지보임(r) && !공지읽음(r, 나));
+    const 공 = (W.tasks || []).filter(r => r.kind === '대표공지' && 공지중(r) && 공지대상(r).includes(나) && !공지읽음(r, 나));      /* 받는 사람에게만 (2026-12-16 대표) */
     return [
       { k:'mine', 이름:'내가 할 일', 줄:할, 단:'건', 그:'체크', 급:1, 부:할.length ? 시안UL몇(할, r => esc(r.title || '')) : '없어요' },
       { k:'late', 이름:'기한 지남', 줄:지남, 단:'건', 그:'시계', 급:1, 부:지남.length ? 시안UL몇(지남, r => esc(r.title || '') + ' · ' + 시안UL날(r.due) + '까지') : '없어요' },
