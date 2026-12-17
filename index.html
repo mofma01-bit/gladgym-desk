@@ -854,6 +854,8 @@ body.tx-moving .tx-x{cursor:grabbing}
 .tx-th>.tx-td i{font-style:normal;opacity:.75;font-size:13px}
 .tx-tr:hover>.tx-td{background:rgba(90,64,40,0.02)}
 .tx-tr.pk>.tx-td{background:rgba(230,196,135,.08)}
+.tx-tr.pk{display:contents !important;position:static !important}      /* 다른 화면의 .pk(inline-flex) 가 고른 줄에 걸려 줄이 표 밖으로 빠지고 칸이 뭉개졌다 (2026-12-17 대표 사진) */
+.tx-tr.pk>.tx-td,.tx-tr.pk>.tx-td.tx-tck,.tx-tr.pk>.tx-td.tx-t1,#body.lite .tx-tr.pk>.tx-td{background:#e9f0f1 !important}.tx-tr.pk>.tx-td:first-child{box-shadow:inset 3px 0 0 #447382}      /* 고른 줄 = 옅은 청록 + 왼쪽 띠 (대표 「체크하면 그 줄이 선택된 표시」) */
 .tx-td.tx-tck{justify-content:center;padding:8px 4px;background:var(--dark-2)}
 .tx-th>.tx-td.tx-tck{background:var(--dark-3)}
 .tx-td.tx-t1{cursor:pointer;font-size:13px;background:var(--dark-2)}
@@ -1398,7 +1400,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .tx-emojis button{font-size:19px;padding:5px 0;border-radius:7px;line-height:1.1}
 .tx-emojis button:hover{background:var(--dark-3)}
 .tx-egrp{font-size:12px;font-weight:700;color:#837666;grid-column:1/-1;padding:6px 4px 2px}
-#txself{position:fixed;z-index:75}#txself .tx-selall.on{position:static;margin:0;background:#f1f1f0;border:1.5px solid #fbfbfb;box-shadow:0 8px 22px rgba(60,40,20,0.122)}
+#txself{position:fixed;z-index:45}#txself .tx-selall.on{position:static;margin:0;background:#f1f1f0;border:1.5px solid #fbfbfb;box-shadow:0 8px 22px rgba(60,40,20,0.122)}
 #txself .tx-selall.on b{color:#6f4a2f}#txself .tx-selall .acts button{background:#ecebea;color:#6f4a2f;border:1px solid #d1ceca}#txself .tx-selall .acts button.wn{background:#e7dad8;color:#6f4a2f;border-color:#a5473a}      /* 흰 표 위에서도 티 나게 — 검은 바탕 · 검은 테 (2026-10-28 저녁 노션) */
 .mrd-big{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;align-self:stretch;padding:12px 18px;border-radius:14px;animation:mrdpulse 1.8s ease-in-out infinite}.mrd-big b{font-size:16px;font-weight:900}.mrd-big small{font-size:13px;font-weight:700;opacity:.8}
 @keyframes mrdpulse{0%{box-shadow:0 0 0 0 rgba(226,193,132,.6)}70%{box-shadow:0 0 0 12px rgba(226,193,132,0)}100%{box-shadow:0 0 0 0 rgba(226,193,132,0)}}      /* 크기는 안 바꿈 — 빛만 퍼짐 */
@@ -2548,6 +2550,47 @@ body{word-break:keep-all}
 #popbox .sc-pop .sc-snz2{width:auto;padding:6px 10px;font-size:13px;border-radius:10px}
 .pq-adm .sc-own{margin-right:auto;}.ps-act .sc-own{margin-left:auto;}.pq-adm .sc-own,.ps-act .sc-own{font-size:13px;font-weight:700;color:#6f4a2f;border:1px solid #d9cfc2;border-radius:7px;padding:1px 8px;background:#fff}
 #popbox .sc-pop .ps-foot .ps-ck{margin-right:auto}
+/* 매출 옆 판(PT · FC) 전체 = 팝업틀2 꼴 (2026-12-17 대표 「같은 꼴로 맞춰야 안 헷갈려」) */
+#popbox .ps-row.pq:not(.in){background:#faf6f0 !important;border:1.5px solid transparent !important;border-radius:14px !important;box-shadow:none !important;padding:11px 12px !important}
+#popbox .pq-nm{font-size:14px !important;font-weight:800 !important;color:#2a211b !important}#popbox .pq-amt{font-size:14px !important;font-weight:800 !important}
+#popbox .pq-sub{color:#837666 !important;font-size:13px !important;font-weight:500 !important}
+#popbox .pq-f{color:#5d5249 !important;font-size:13px !important;font-weight:700 !important}
+#popbox .pq-f select,#popbox .pq-f .inp,#popbox .pq-m .inp,#popbox .pq-m textarea,#popbox .pq-m input{border:1.5px solid #e2d8ca !important;border-radius:10px !important;background:#fff !important;font-size:13px !important;box-shadow:none !important}
+#popbox .pq-f.need select,#popbox .pq-f.need .inp{border-style:solid !important;border-color:#9bb5bd !important}
+#popbox .pq-auto{background:#fff !important;border:1.5px solid #e2d8ca !important;border-radius:10px !important;color:#837666 !important;font-size:13px !important}
+#popbox .pq-ok{background:#447382 !important;border:1.5px solid #447382 !important;color:#fff !important;border-radius:10px !important;font-weight:800 !important;font-size:13px !important;padding:7px 14px !important}
+#popbox .pq-ok:disabled{background:#d9d2c8 !important;border-color:#d9d2c8 !important;color:#837666 !important}
+#popbox .pq-more{background:#fff !important;border:1.5px solid #c9bba8 !important;color:#5d5249 !important;border-radius:10px !important;font-weight:800 !important;font-size:13px !important;padding:6px 11px !important;text-decoration:none !important}
+#popbox .sc-hint{color:#837666 !important;font-size:13px !important}
+#popbox .pq-adm{border-top:1px solid #eee6da !important}
+#popbox .nmtab{border:1.5px solid #e2d8ca !important;background:#fff !important;color:#5d5249 !important;border-radius:9px !important;font-size:13px !important;font-weight:800 !important;box-shadow:none !important}
+#popbox .nmtab.on{background:#d9d2c8 !important;border-color:#d9d2c8 !important;color:#2a211b !important}
+#popbox .tg{background:#fff !important;border:1.5px solid #eee6da !important;border-radius:14px !important;box-shadow:none !important}
+#popbox .ps-row.pq .pq-g{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px 10px !important}
+@media (max-width:520px){#popbox .ps-row.pq .pq-g{grid-template-columns:1fr !important}}
+#popbox .ps-row.pq .pq-f{display:flex !important;flex-direction:column;gap:4px;min-width:0}
+#popbox .pq-pmsel{border:1.5px solid #e2d8ca;border-radius:10px;background:#fff;font:inherit;font-size:13px;padding:9px 10px;color:#2a211b;width:100%}
+#popbox .pq-f.need .pq-pmsel{border-color:#9bb5bd}
+#popbox .pq-f:not(.pq-split) > .sc-hint,#popbox .pq-f:not(.pq-split) > .sc-pay{display:none !important}
+#popbox .pq-f.pq-split{grid-column:1 / -1}
+#popbox .ps-row.pq .pq-ft{display:flex !important;flex-wrap:wrap;align-items:center;gap:8px}
+#popbox .ps-row.pq .pq-ft > .pq-m{flex:1 1 100% !important}
+#popbox .ps-row.pq .pq-ft > .pq-m input{width:100%;padding:9px 10px}
+#popbox .pq-hint{margin-left:auto;color:#837666;font-size:13px}
+#popbox .ps-row.pq .pq-adm{display:flex;align-items:center;gap:8px;padding-top:8px}
+#popbox .pq-adm .sc-snz2{flex:none !important;width:auto !important;max-width:200px}#popbox .pm-nav .btn{background:#fff !important;border:1.5px solid #c9bba8 !important;color:#5d5249 !important;border-radius:10px !important}
+#popbox .tgrp{background:#fff !important;border:1.5px solid #eee6da !important;border-radius:14px !important;box-shadow:none !important}
+
+/* 확인할 매출 옆 판도 팝업틀2 꼴 (2026-12-17 대표 「확정 사이드 페이지 단추도 과거 버전」) — 팝업과 같은 카드 함수라 꼴도 같게 */
+#popbox .sc-card{background:#faf6f0 !important;border:1.5px solid transparent !important;border-radius:14px !important;box-shadow:none !important}
+#popbox .sc-card.done{background:#fff !important;border-color:#eee6da !important}
+#popbox .btn.sx-ed{background:#fff !important;border:1.5px solid #c9bba8 !important;color:#6f4a2f !important;border-radius:10px !important;padding:5px 11px !important;font-size:13px !important;font-weight:800 !important}
+#popbox .btn.sx-ed:hover{border-color:#6f4a2f !important}
+#popbox [data-act="tx:pconf"],#popbox .fq-ok{background:#447382 !important;border:1.5px solid #447382 !important;color:#fff !important;border-radius:10px !important;padding:6px 14px !important;font-size:13px !important;font-weight:800 !important}
+#popbox .sc-saved{background:#fff !important;color:#2e4f59 !important;box-shadow:inset 0 0 0 1.5px #447382 !important;border:0 !important;border-radius:7px !important;font-size:13px !important;font-weight:800 !important;padding:1px 7px !important}
+#popbox .sc-pay button{border:1.5px solid #e2d8ca !important;background:#fff !important;color:#5d5249 !important;border-radius:10px !important;font-weight:700 !important;font-size:13px !important}
+#popbox .sc-pay button.on{border-color:#447382 !important;background:#e9f0f1 !important;color:#2e4f59 !important}
+
 /* 확인할 것 = 팝업틀2 시안 꼴 (2026-12-16 대표 「톤을 맞춰야지」) — 접힌 카드 #faf6f0 · 연 카드 흰 + #447382 테 · 저장한 카드 흰 + #eee6da 테 · 딱지 PT 브라운 · FC 청록 · TG 짙은 청록 */
 #popbox .sc-pop .sc-hd .n{background:#2a211b !important;color:#fff !important;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:800;margin-left:6px}
 #popbox .sc-pop .sc-sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;flex-wrap:wrap}
@@ -6630,7 +6673,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '753';
+const BUILD = '754';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -12754,7 +12797,7 @@ function 매출카드(g, 번, st, 안){
     + '<div class="pq-g">' + 칸('매출 담당', 매담, V.빈.t) + 칸('매출 유형', 유형, V.빈.c || V.빈.e) + 칸('수업 담당', 수업, V.빈.cl) + (V.결 === '고름' ? '' : 칸('결제수단', 결, V.빈.pm)) + '</div>' + (V.결 === '고름' ? '<div class="pq-g pq-pm">' + 칸('결제수단', 결, V.빈.pm) + '</div>' : '')
     + g.줄.map(매출환줄).join('') + (g.줄.length > 1 && 산.some(y => y.status !== st) ? '<div class="ps-chg">한 결제 중 일부가 아직 ' + ({ 미확인:'담당 선택 필요', 선택됨:'관리자 확정 대기' }[st] || st) + ' — 저장하면 같은 값으로 맞춥니다</div>' : '')
     + '<div class="pq-ft">' + (V.메쓸 ? '<label class="pq-m"><input id="pmm_' + esc(id) + '"' + 속('m') + ' maxlength="200" value="' + esc(V.m) + '" placeholder="결제메모 (선택입력)"></label>' : '<span class="pq-m"></span>')
-      + '<button class="pq-more" data-act="tx:plog" data-k="' + esc(id) + '">' + (매출.연기록 === id ? '접기' : '자세히') + '</button>'
+      + '<button class="pq-more" data-act="tx:plog" data-k="' + esc(id) + '">' + (매출.연기록 === id ? '기록 접기' : '기록 보기') + '</button>'
       + (st !== '미확인' ? '<button class="btn ghost sm" data-act="tx:psedit" data-k="' + esc(id) + '">취소</button>' : '')
       + '<button class="pq-ok" id="pqok_' + esc(id) + '" data-act="tx:psave" data-k="' + esc(id) + '"' + (V.다됨 ? '' : ' disabled title="금색 점선 칸을 모두 선택하면 저장이 켜져요"') + '>저장</button></div>'
     + (매출관리자() && (st === '미확인' || st === '선택됨') ? '<div class="pq-adm">' + 매출쉼칸(g) + '</div>' : '')
@@ -12798,7 +12841,7 @@ function 매출줄(g, 손, 번){
       + (매출관리자() && st === '선택됨' && !고침 ? '<button class="btn main sm" data-act="tx:pconf" data-k="' + esc(id) + '">확정</button>' : '')
       + (매출관리자() && st !== '삭제됨' && !고침 ? '<button class="btn ghost sm" data-act="tx:pdel" data-k="' + esc(id) + '">삭제</button>' : '')
       + (할수('saleback') && g.줄.some(y => y.status === '삭제됨') ? '<button class="btn ghost sm" data-act="tx:psback" data-k="' + esc(id) + '">복원</button>' : '')
-      + '<button class="btn ghost sm" data-act="tx:plog" data-k="' + esc(id) + '">' + (매출.연기록 === id ? '접기' : '자세히') + '</button>'
+      + '<button class="btn ghost sm" data-act="tx:plog" data-k="' + esc(id) + '">' + (매출.연기록 === id ? '기록 접기' : '기록 보기') + '</button>'
       + (매출관리자() && (st === '미확인' || st === '선택됨') ? (매출쉼(g)
           ? '<span class="tag">' + 정오글(x.snooze_until) + '에 다시 알림</span><button class="btn ghost sm" data-act="tx:psnzoff" data-k="' + esc(id) + '">알림 다시 켜기</button>'
           : '<span class="sc-own">관리자만</span><select class="inp sc-snz2" id="psn_' + esc(id) + '" aria-label="다시 알림"><option value="">다시 알림 안 함</option><option value="1">1일 뒤 다시 알림</option><option value="3">3일 뒤 다시 알림</option><option value="7">7일 뒤 다시 알림</option><option value="14">14일 뒤 다시 알림</option></select><button class="btn ghost sm" hidden data-act="tx:psnz" data-k="' + esc(id) + '">다시 알림</button>') : '')      /* 관리자만 · 비품 다시 알림과 같은 꼴 (2026-10-26) */
@@ -14347,7 +14390,7 @@ function 매확수업줄(o){ if(!배정.줄 || !o) return null; const 키 = Stri
   return L.length ? (L.find(x => x.kind === 'PT') || L.find(x => x.kind === '체험') || L[0]) : null; }
 /* 저장한 카드 1안 — 줄마다 「색 딱지 | 값 | ✏ 수정」 · 단추는 대상 바로 옆 (2026-11-12 대표 「수정/수정/수정 정리 · 추천으로 · 너무 무채색」) */
 const 매확딱 = (k, 글) => '<span class="sc-gtag" style="--c:' + 매확색(k) + '">' + 글 + '</span>';
-const 매확고침단추 = (act, 속, 글) => '<button class="btn sm sx-ed" data-act="' + act + '" ' + 속 + '>✏ ' + (글 || '수정') + '</button>';
+const 매확고침단추 = (act, 속, 글) => '<button class="btn sm sx-ed" data-act="' + act + '" ' + 속 + '>' + (글 || '수정') + '</button>';      /* ✏ 빼기 — 폰 · 윈도에서 「━」 로 깨져 보였다 (2026-12-17 대표 「확정 옆 판 단추 옛 버전」) */
 function 매확칸줄(딱, 값, 단추){ return '<div class="sx-r"><span>' + 딱 + '</span><span class="sx-v">' + 값 + '</span>' + (단추 || '<span></span>') + '</div>'; }
 function 매확PT칸(o){ const g = 매확PT묶음(o), 앞 = g && 묶음고른값(g), st = g && 묶음상태(g);
   if(앞 && (st === '선택됨' || st === '확정')) return 매확칸줄(매확딱('PT', '매출 담당'), '<b>' + esc(앞.trainer || '센터 매출(워크인)') + '</b>' + (앞.category ? ' <span class="sub3">· ' + esc(앞.category) + '</span>' : '') + ' <span class="sc-saved">' + (st === '확정' ? '확정 ✓' : '고름 ✓') + '</span>', 매확고침단추('tx:scptg', 'data-k="' + esc(g.머리.id) + '"'));
@@ -14534,6 +14577,32 @@ document.addEventListener('change', e => {      /* 다시 알림 고르기 = 바
 });
 let 확접대기 = 0;
 new MutationObserver(() => { if(확접대기 || !document.querySelector('#popbox .sc-pop')) return; 확접대기 = requestAnimationFrame(() => { 확접대기 = 0; 확인접기(); }); }).observe(document.body, { childList:true, subtree:true });      /* #popbox 를 새로 갈아 끼우는 팝업이 있어 body 를 본다 */
+/* PT 매출 카드 = 팝업틀2 시안 배치 (2026-12-17 대표 「새로 바뀐 판이랑 맞추는 거 아니야」) — 팝업 · 옆 판 둘 다
+   고르기 넷 두 칸씩(결제 담당 · 매출 유형 · 결제수단 · PT 수업 담당) · 결제수단 = 고르기 하나 + 「여러 수단(나눠 내기)」 고르면 단추 9개 · 아래 줄 기록 보기 | 빈 칸을 고르면 저장돼요 | 저장
+   값 · 저장은 원래 길 그대로(매확.고침 · tx:psave) — 꼴만 옮김 */
+const PT나눔 = new Set();
+function PT수단하나(id, m){ const o = 매확찾(id); if(!o) return;
+  if(m === '*'){ PT나눔.add(String(id)); 매확다시(); const g = (매출.줄 || []).length ? 매확PT묶음(o) : null; if(g) 매출카드다시(g.머리.id); return; }
+  PT나눔.delete(String(id)); if(!매확.고침[id] && o['고름']) 매확.고침[id] = { 금액: Object.assign({}, o['고름']['금액'] || {}) }; const 임 = 매확.고침[id] || (매확.고침[id] = { 금액:{} }); 임['금액'] = {};      /* 하나 고름 = 비우고 원래 길(PT수단누름) 그대로 */
+  if(m) return PT수단누름(id, m); if(!o['고름']) delete 매확.고침[id]; 매확다시(); const g = (매출.줄 || []).length ? 매확PT묶음(o) : null; if(g) 매출카드다시(g.머리.id); }
+function PT카드다듬기(){
+  document.querySelectorAll('#popbox .ps-row.pq:not([data-dg])').forEach(c => { c.dataset.dg = '1';
+    const g = c.querySelector(':scope > .pq-g:not(.pq-pm)'), pm = c.querySelector(':scope > .pq-pm'); if(!g || !pm) return;
+    const 칸 = [...g.querySelectorAll(':scope > .pq-f')], 수업 = 칸.find(f => /수업 담당/.test((f.querySelector('span') || {}).textContent || ''));
+    const 담 = 칸.find(f => /매출 담당/.test((f.querySelector('span') || {}).textContent || '')); if(담) 담.querySelector('span').textContent = '결제 담당';
+    if(수업){ 수업.querySelector('span').textContent = 'PT 수업 담당'; }
+    const pf = pm.querySelector('.pq-f'); if(!pf) return; const 단 = [...pf.querySelectorAll('.sc-pay button[data-act="tx:pqm"]')]; if(!단.length) return;
+    const id = 단[0].dataset.v2, 켠 = 단.filter(b => b.classList.contains('on')).map(b => b.dataset.k), 나눔 = PT나눔.has(String(id)) || 켠.length > 1;
+    const sel = document.createElement('select'); sel.className = 'pq-pmsel'; sel.dataset.v2 = id; sel.setAttribute('aria-label', '결제수단');
+    sel.innerHTML = '<option value="">선택</option>' + 단.map(b => '<option value="' + esc(b.dataset.k) + '">' + esc(b.dataset.k) + '</option>').join('') + '<option value="*">여러 수단 (나눠 내기)</option>';
+    sel.value = 나눔 ? '*' : (켠[0] || '');
+    pf.querySelector('span').after(sel); pf.classList.toggle('pq-split', 나눔);
+    if(수업) g.insertBefore(pf, 수업); else g.appendChild(pf); pm.remove();
+    const ft = c.querySelector(':scope > .pq-ft'), ok = ft && ft.querySelector('.pq-ok');
+    if(ok && !ft.querySelector('.pq-hint')) ok.insertAdjacentHTML('beforebegin', '<span class="pq-hint">빈 칸을 고르면 저장돼요</span>');
+  }); }
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('select.pq-pmsel'); if(!s) return; PT수단하나(s.dataset.v2, s.value); });
+new MutationObserver(() => { if(document.querySelector('#popbox .ps-row.pq:not([data-dg])')){ PT카드다듬기(); setTimeout(PT카드다듬기, 80); } }).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
 /* 목록 판 */
 /* 한 결제에 같은 상품이 여러 줄이면 「PT 30회 × 2」 — 이어 붙이면 「PT 30회 + … + PT 30회」로 두 번 보였다 (2026-10-23 대표 「이거 왜 이래?」) */
 /* ══ 수업 기록 = 앱 기록 화면 그대로 ══ 2026-10-23 확정 C-2 「데스크도 앱 기록 화면 그대로」 — 데스크용을 따로 만들지 않고 가운데 큰 창에 앱을 띄운다(고칠 때 한 번만)
