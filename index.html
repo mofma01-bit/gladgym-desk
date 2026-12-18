@@ -2642,7 +2642,7 @@ body{word-break:keep-all}
 .fq-ok{height:34px;border-radius:9px;border:1px solid #9fd8c8;background:#e9eeed;color:#2e4f59;font:inherit;font-size:14px;font-weight:800;padding:0 14px;cursor:pointer}
 .fq-lock{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#2e4f59;background:#e9eeed;border-radius:999px;padding:3px 12px}
 .fq-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid #dddcda}.fq-row small{margin-right:auto;font-size:13px;color:#837666}
-.fq-wait{display:block;width:max-content;margin:0 0 8px auto;font:inherit;font-size:13.5px;font-weight:800;color:#2e4f59;background:#e9eeed;border:1px solid #ccd7d4;border-radius:999px;padding:3px 12px;cursor:pointer}.fq-wait b{margin-left:4px}
+#popbox .sc-mon{margin:16px 0 8px;font-size:15px;font-weight:800;color:#1f1813}#popbox .sc-mon b{margin-left:6px;color:#447382}#popbox .sc-bulk{margin:0 0 10px;padding:10px 12px;border-top:0;background:#fff;border:1px solid #e2d8ca;border-radius:12px}.sc-mon b{margin-left:4px;color:var(--teal)}#popbox .fq-ok.fq-big{padding:9px 28px !important;font-size:15px !important}.fq-wait{display:block;width:max-content;margin:0 0 8px auto;font:inherit;font-size:13.5px;font-weight:800;color:#2e4f59;background:#e9eeed;border:1px solid #ccd7d4;border-radius:999px;padding:3px 12px;cursor:pointer}.fq-wait b{margin-left:4px}
 @media (max-width:520px){.pq-g{grid-template-columns:1fr}.pq-sub{margin-left:0}}
 .ps-row{background:var(--dark-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
 .ps-row.neg{border-color:rgba(232,146,124,.45)}.ps-row.gone{opacity:.55}
@@ -6674,7 +6674,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '759';
+const BUILD = '761';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -11559,7 +11559,7 @@ async function 챗손(a, k, el){
   if(a === 'gcreadall'){ const 방 = [...new Set(챗.글.map(m => m.room))].filter(r => 챗안읽음(r)); if(!방.length) return toast('안 읽은 글이 없어요'), true; for(const r of 방) await 챗읽음(r); toast('모두 읽었어요'); 챗그리기(); return true; }
   if(a === 'gctab'){ 챗.탭 = k; 챗.사진 = []; 챗.링크 = null; 챗그리기(); return true; }
   if(a === 'gcq'){ const x = 챗.답.find(z => String(z.id) === String(k)); if(x){ 챗.도.push({ me:x.q }, { a:x.a, view:x.view }); 챗그리기(); } return true; }
-  if(a === 'gcask'){ const i = document.getElementById('gcin'), t = ((i || {}).value || '').trim(); if(!t) return true; 챗.도.push({ me:t }, 챗찾기(t)); 챗그리기(); const n = document.getElementById('gcin'); if(n) n.focus(); return true; }
+  if(a === 'gcask'){ const i = document.getElementById('gcin'), t = ((i || {}).value || '').trim(); if(!t){ toast('물어볼 말을 써 주세요'); if(i) i.focus(); return true; }      /* 빈 칸 보내기 = 반응 없음이던 것 (2026-12-18 데스크 테스터 761) */ 챗.도.push({ me:t }, 챗찾기(t)); 챗그리기(); const n = document.getElementById('gcin'); if(n) n.focus(); return true; }
   if(a === 'gcman'){ 챗.열림 = false; 챗그리기(); if(!document.querySelector('.nav[data-v="manual"]')){ toast('그 화면은 권한이 없어요'); return true; } 강의.표편집 = false; if(S.view !== 'manual'){ 강의.탭 = '홈'; 가기('manual'); } 매뉴얼문서판(k); return true; }      /* 챗봇 → 그 매뉴얼 (2026-10-27) */
   if(a === 'gcgo'){ if(!k) return true; 챗.열림 = false; 챗그리기(); if(document.querySelector('.nav[data-v="' + k + '"]')) 가기(k); else toast('그 화면은 권한이 없어요'); return true; }
   if(a === 'gcroom'){ 챗.방 = k || null; 챗.사진 = []; 챗.링크 = null; 챗.공지 = false; if(k){ await 챗읽음(k); } 챗그리기(); return true; }
@@ -14278,6 +14278,15 @@ function 매확FC칩(){ const b = document.getElementById('gfc'); if(!b) return;
 function 매확확정줄(x, id){ const f = x['확정'], 권 = 매확확정권한();
   if(f) return '<div class="fq-row"><span class="fq-lock">관리자 확정 · ' + esc(매확누가(f['누가'])) + ' ' + esc(매확때(f['때'])) + '</span>' + (권 ? '<button class="btn ghost sm" data-act="tx:scunconf" data-v2="' + esc(id) + '">확정 풀기</button>' : '') + '</div>';
   return 권 ? '<div class="fq-row"><small>확정 전 · 트레이너 · FC 도 수정할 수 있어요</small><button class="fq-ok" data-act="tx:scconf" data-v2="' + esc(id) + '">확정</button></div>' : ''; }
+async function 매확한꺼번에(m){      /* 그 달 「확정 전」(지금 보는 갈래) 전부 — 하나씩 sales_check_confirm · 중간에 막히면 거기서 멈추고 몇 건 했는지 알림 */
+  const ids = ((매확.한꺼번 || {})[m] || []).slice(); if(!ids.length) return toast('확정할 것이 없어요');
+  const 합 = ids.reduce((s, id) => { const o = 매확찾(id); return s + (o ? (매확.chip === 'FC' && (o['갈래'] || []).indexOf('PT') >= 0 ? 매확FC합(o) : (+o['합'] || 0)) : 0); }, 0);
+  if(!await 묻기((+m.slice(5, 7)) + '월 확정 전 ' + ids.length + '건 · ' + 매확원(합) + '원' + String.fromCharCode(10) + '한꺼번에 확정할까요?' + String.fromCharCode(10) + '확정하면 트레이너 · FC 는 수정할 수 없어요 · 하나씩 「확정 풀기」는 돼요')) return;
+  let 됨 = 0; const 지금 = new Date(Date.now() + 9 * 36e5).toISOString().replace('T', ' ').slice(0, 16);
+  for(const id of ids){ try{ const r = await crm('sales_check_confirm', { id, act: '확정' }); if(!r || r.ok === false){ toast(됨 + '건 확정 · 나머지는 못 했어요 — ' + ((r && r.why) || '')); break; }
+      const o = 매확찾(id), x = o || 매확TG만().find(y => String(y['주문']) === id); if(o && r['결제']) Object.assign(o, r['결제']); else if(x) x['확정'] = { 누가: (ME && ME.name) || '', 때: 지금 }; 됨++; }
+    catch(e){ toast(됨 + '건 확정 · 나머지는 못 했어요 — ' + String(e.message || '').slice(0, 60)); break; } }
+  if(됨 === ids.length) toast(됨 + '건 확정했어요'); 매확다시(); }
 async function 매확확정(id, act){
   const o = 매확찾(id), t = o ? null : 매확TG만().find(x => String(x['주문']) === String(id)), x = o || t; if(!x) return toast('목록을 새로 불러 주세요');
   if(!await 묻기((x['이름'] || '') + ' · ' + (o ? (매확.chip === 'FC' && (o['갈래'] || []).indexOf('PT') >= 0 ? 'FC 몫 ' + 매확원(매확FC합(o)) + '원 (결제 전체 ' + 매확원(o['합']) + '원)' : 매확원(o['합']) + '원') : 'TG만 따로 발급') + String.fromCharCode(10) + (act === '확정' ? '이 매출을 확정할까요?' + String.fromCharCode(10) + '확정하면 트레이너 · FC 는 수정할 수 없어요' : '확정을 풀까요?' + String.fromCharCode(10) + '트레이너 · FC 도 다시 수정할 수 있어요'))) return;
@@ -15053,15 +15062,23 @@ function 매확판(){
   const 칩수 = c => c === '락커' ? 매확미배정().length : 매확결제().filter(o => (c === '전체' || (o['갈래'] || []).indexOf(c) >= 0) && 매확미확인(o)).length + (c === '전체' || c === 'FC' ? 매확TG만().filter(x => !매확TG끝(x)).length : 0) + (c === '전체' ? 매확미배정().length : 0);
   const 락 = 매확.chip === '락커';
   if(매확.tab === '락커') 매확.tab = '고를것';
-  매확.몫 = 매확.chip === 'FC'; const 볼 = 락 ? 매확미배정().map(매확락커줄) : 매확.tab === '고른것' ? 고른.map(매확줄).concat(TG고른.map(매확TG줄)) : 고를.map(매확줄).concat(TG고를.map(매확TG줄)); 매확.몫 = false;      /* FC 매출 탭 = 회원권 · 락커 몫만 (2026-12-17 대표 「PT랑 합쳐진 매출이 섞였어」 · 시안 FC매출_몫만_1217 「이대로 확정」) */
+  /* 탭 셋 — 선택할 것 · 확정 기다림 · 확정됨 (2026-12-18 대표 「확정 기다림 144 작게 · 11월 것도 · 매출 탭에 확정 속성도 · 작게 해 놓으면 어떻게 눌러」) · 기다림 · 확정됨은 달 머리(최근 먼저) */
+  const 기다 = 고른.filter(o => !o['확정']), 확됨 = 고른.filter(o => o['확정']), TG기다 = TG고른.filter(x => !x['확정']), TG확 = TG고른.filter(x => x['확정']);
+  const 달묶 = (os, ts) => { const 줄 = os.map(o => [o['때'], 매확줄(o)]).concat(ts.map(x => [x['때'], 매확TG줄(x)])).sort((a, b) => String(b[0] || '').localeCompare(String(a[0] || ''))), 셈 = {};
+    줄.forEach(([w]) => { const m = String(w || '').slice(0, 7); 셈[m] = (셈[m] || 0) + 1; }); let 앞 = null;
+    const 묶 = 매확.tab === '고른것' && 매확확정권한(); if(묶){ 매확.한꺼번 = {}; os.filter(o => !(+o['미수'] > 0)).forEach(o => { const m = String(o['때'] || '').slice(0, 7); (매확.한꺼번[m] = 매확.한꺼번[m] || []).push(String(o.id)); }); ts.forEach(x => { const m = String(x['때'] || '').slice(0, 7); (매확.한꺼번[m] = 매확.한꺼번[m] || []).push(String(x['주문'])); }); }
+    return 줄.map(([w, h]) => { const m = String(w || '').slice(0, 7), 머 = m !== 앞 ? '<div class="sc-mon">' + (m ? (+m.slice(5, 7)) + '월' : '날짜 없음') + '<b>' + 셈[m] + '</b></div>' + (묶 && m && (매확.한꺼번[m] || []).length > 1 ? '<div class="fq-row sc-bulk"><small>' + (+m.slice(5, 7)) + '월 확정 전 ' + 매확.한꺼번[m].length + '건' + (셈[m] > 매확.한꺼번[m].length ? ' · 미수 남은 ' + (셈[m] - 매확.한꺼번[m].length) + '건은 빼요' : '') + '</small><button class="fq-ok fq-big" data-act="tx:scbulk" data-v2="' + m + '">' + 매확.한꺼번[m].length + '건 한꺼번에 확정</button></div>' : '') : ''; 앞 = m; return 머 + h; }); };
+  if(매확.tab === '확정' && 락) 매확.tab = '고를것';
+  매확.몫 = 매확.chip === 'FC'; const 볼 = 락 ? 매확미배정().map(매확락커줄) : 매확.tab === '고른것' ? 달묶(기다, TG기다) : 매확.tab === '확정' ? 달묶(확됨, TG확) : 고를.map(매확줄).concat(TG고를.map(매확TG줄)); 매확.몫 = false;      /* FC 매출 탭 = 회원권 · 락커 몫만 (2026-12-17 대표 「PT랑 합쳐진 매출이 섞였어」 · 시안 FC매출_몫만_1217 「이대로 확정」) */
   매확.팝 = false;
   const 기다림 = 매확확정권한() ? 매확미확정수() : 0;
-  판열기(매확단추봄() ? '확인할 매출' : '매출', 매출큰탭('FC') + (기다림 ? '<button class="fq-wait" data-act="tx:sctab" data-k="고른것">확정 기다림 <b>' + 기다림 + '</b></button>' : '') + '<div class="sub3">수기 결제 · 결제수단을 고르고 메모를 남겨요 · 키오스크 · 운톡마켓 · 바우처는 자동이라 여기 안 와요' + (매확.답['만든때'] ? ' · ' + esc(매확때(매확.답['만든때'])) + ' 기준' : '') + '</div>'
+  판열기(매확단추봄() ? '확인할 매출' : '매출', 매출큰탭('FC') + '<div class="sub3">수기 결제 · 결제수단을 고르고 메모를 남겨요 · 키오스크 · 운톡마켓 · 바우처는 자동이라 여기 안 와요' + (매확.답['만든때'] ? ' · ' + esc(매확때(매확.답['만든때'])) + ' 기준' : '') + '</div>'
     + '<div class="nmtabs">' + ['전체', 'FC', 'PT', '락커'].map(c => '<button class="nmtab' + (매확.chip === c ? ' on' : '') + '" data-act="tx:scchip" data-k="' + c + '">' + c + '<b>' + 칩수(c) + '</b></button>').join('')
     + '<button class="btn ghost sm" style="margin-left:auto" data-act="tx:sclk">락커 배정 확인 ›</button></div>'
     + (락 ? '<div class="sub3" style="margin:4px 0 10px">락커 번호가 아직 없는 판매 · CRM 에서 지정하면 다음 정시에 저절로 빠져요</div>'
-      : '<div class="sc-stabs">' + [['고를것', '선택할 것', 고를.length + TG고를.length], ['고른것', '선택한 것', 고른.length + TG고른.length]].map(([k, l, n]) => '<button class="sc-stab' + (매확.tab === k ? ' on' : '') + '" data-act="tx:sctab" data-k="' + k + '">' + l + '<b>' + n + '</b></button>').join('') + '</div>')
-    + (볼.length ? 볼.join('') : '<div class="empty why"><b>' + (락 ? '지정 안 된 락커가 없습니다' : 매확.tab === '고른것' ? '아직 선택한 결제가 없습니다' : '고를 결제가 없습니다') + '</b>' + (락 ? '전체 판매는 「락커 배정 확인」에서 봐요' : 매확.tab === '고를것' ? '새 결제는 매시 정각에 들어와요' : '') + '</div>'));
+      : '<div class="sc-stabs">' + [['고를것', '선택 전', 고를.length + TG고를.length], ['고른것', '확정 전', 기다.length + TG기다.length], ['확정', '확정', 확됨.length + TG확.length]].map(([k, l, n]) => '<button class="sc-stab' + (매확.tab === k ? ' on' : '') + '" data-act="tx:sctab" data-k="' + k + '">' + l + '<b>' + n + '</b></button>').join('') + '</div>'
+        + (매확.tab === '확정' ? '<div class="sub3" style="margin:-4px 0 6px">이번 달 · 지난달 결제만 보여요</div>' : ''))
+    + (볼.length ? 볼.join('') : '<div class="empty why"><b>' + (락 ? '지정 안 된 락커가 없습니다' : 매확.tab === '고른것' ? '확정 전 결제가 없습니다' : 매확.tab === '확정' ? '확정한 결제가 없습니다' : '고를 결제가 없습니다') + '</b>' + (락 ? '전체 판매는 「락커 배정 확인」에서 봐요' : 매확.tab === '고를것' ? '새 결제는 매시 정각에 들어와요' : 매확.tab === '확정' ? '이번 달 · 지난달 결제만 보여요' : '') + '</div>'));
 }
 function 매확락커판(){
   const 목 = 매확락커();
@@ -22178,7 +22195,8 @@ async function txAct(a, el){
   if(a==='pqm'){ PT수단누름(v2, k); return; }
   if(a==='scsave'){ await 매확저장(v2); return; }
   if(a==='pspay'){ 결제창열기(k); return; }
-  if(a==='scconf'){ await 매확확정(v2, '확정'); return; }      /* FC 매출 관리자 확정 · 풀기 (2026-11-17) */
+  if(a==='scconf'){ await 매확확정(v2, '확정'); return; }
+  if(a==='scbulk'){ await 매확한꺼번에(v2); return; }      /* 그 달 확정 전 한꺼번에 확정 (2026-12-18 대표 「한꺼번에 확정 단추」) */      /* FC 매출 관리자 확정 · 풀기 (2026-11-17) */
   if(a==='scunconf'){ await 매확확정(v2, '풀기'); return; }
   if(a==='pspayx'){ 쪽지닫기(); return; }      /* PT 매출 카드 → 결제수단 수정 (2026-11-04 대표) */
   if(a==='jbopen'){ 종목만들기열기(k); return; }
@@ -25629,6 +25647,7 @@ const 레일선 = {
     return 칸.map((x, i) => [x, i]).sort((a, b) => 자리(a[0]) - 자리(b[0]) || a[1] - b[1]).map(x => x[0]).join('').replace(/<b>내 이름표<\/b>/g, '<b>내 프로필</b>')
       /* 12/07 21:28 대표 「비품 눌러서 비품 요청만 나오게 할 거면 불필요 · 바로 누르는 게 낫지」 — 접힘 없이 바로 「비품 구매 요청」 + 작은 「목록 · 구매 입력」 */
       .replace(/<details class="rc[^"]*" data-k="supply"[\s\S]*?<\/details>/, m => { const ic = (m.match(/<span class="rc-ic">[\s\S]*?<\/span>/) || [''])[0];
+        if(대표인가()) return '<div class="rc rc-flat" data-k="supply"><button type="button" class="rc-go" data-act="tx:bplist2">' + ic + '<span class="rc-t"><b>비품 목록 · 구매 입력</b><small>요청 · 구매 필요 · 장바구니 한 곳에서</small></span><em>›</em></button></div>';      /* 대표자 = 구매자 — 요청 단추 없이 목록 하나 (2026-12-18 대표 「비품요청이 필요없지 내가 구매자인데 · 요청한 걸 보는 건 비품 탭에 다 들어 있으면 되는 거잖아」) */
         return '<div class="rc rc-flat" data-k="supply"><button type="button" class="rc-go" data-act="tx:rqopen">' + ic + '<span class="rc-t"><b>비품 구매 요청</b><small>부족한 걸 바로 요청 · 대표에게 알림</small></span><em>›</em></button>'
           + '<button type="button" class="rc-sub" data-act="tx:bplist2">비품 목록 · 구매 입력 ›</button></div>'; })
       /* 12/07 21:44 대표 「프로필 없애고 · 공지도 필수자료처럼 버튼으로 · 수업 개인운동도 버튼 · 내 청소만 펼치기로」
