@@ -6674,7 +6674,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '761';
+const BUILD = '762';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -13117,7 +13117,7 @@ const 비품필요 = () => ((비품.답 || {})['목록'] || []).filter(x => x['�
    단추는 중앙 답 「장바구니」:true 일 때만(창구가 생긴 뒤) · 관리자(넣기)만 · 기본은 모두 고름 → 눌러서 뺀다 */
 const 비품장 = () => (비품.답 || {})['장바구니'] === true && (비품.답 || {})['넣기'] === true;
 /* 담은 품목 = 구매 입력 전까지 잠김 (2026-12-18 대표 「구매완료 안 눌렀으면 장바구니에 담은 상품은 잠금」) — 담은 날은 중앙 답 품목마다 「장바구니담은날」(구매 입력 때 중앙이 지움) · 7일 지나면 풀림 */
-const 비품담은날 = x => { const d = 비품.담음.get(x['품목']) || x['장바구니담은날'] || ''; return d && d >= 날더함(TODAY, -7) ? d : ''; };
+const 비품담은날 = x => { const d = 비품.담음.get(x['품목']) || x['장바구니담은날'] || ''; return d && d >= 날더함(TODAY, -7) && !(x['마지막구매'] && x['마지막구매'] >= d) ? d : ''; };      /* 담은 날 이후에 산 기록이 있으면 풂 (2026-12-18 대표 「세모컵 구매해도 장바구니에 담겼다고 안 풀려」) */
 const 비품장칸 = x => 비품장() && !비품.방금.has(x['품목']) && !비품담은날(x);
 const 비품장고른 = () => 비품필요().slice(0, 8).filter(x => 비품장칸(x) && !비품.뺌.has(x['품목'])).map(x => x['품목']);
 const 비품미룸단추 = x => (비품.답 || {})['미루기'] === true && (x['상태'] === '구매 필요' || x['상태'] === '곧') ? '<button class="btn ghost sm" data-act="tx:bpsnz" data-v2="' + esc(x['품목'] || '') + '">다시 알림 ▾</button>' : '';
@@ -13328,11 +13328,12 @@ async function 비품넣기(종류, 품목){
   const 도착 = (($('#bpa') || {}).value || '');
   if(도착 && 도착 < 날) return toast('배송 도착일은 산 날과 같거나 뒤여야 해요');
   if(도착 && 도착 > 날더함(날, 60)) return toast('배송 도착일은 산 날로부터 60일 안으로 입력해 주세요');
-  if(!await 묻기('「' + 품목 + '」 ' + 종류 + ' ' + 수 + '개를 추가할까요?' + String.fromCharCode(10) + (날 === TODAY ? '오늘' : 날) + (도착 ? ' · 도착 ' + 도착 : '') + '')) return;
+  const 겹 = (((비품.답 || {})['기록']) || []).filter(r => r['품목'] === 품목 && r['날짜'] === 날 && !r['취소']);      /* 같은 날 같은 품목이 이미 있으면 먼저 알림 (2026-12-18 대표 「구매확인하면 최근 구매내역으로 계속 추가」 · 비누 · 청소포 · 세모컵 두 번 들어감) */
+  if(!await 묻기((겹.length ? '「' + 품목 + '」 ' + (날 === TODAY ? '오늘' : 날) + ' 이미 ' + 겹.map(r => r['수량'] + '개').join(' · ') + ' 넣었어요' + String.fromCharCode(10) + '한 번 더 넣을까요?' + String.fromCharCode(10) : '') + '「' + 품목 + '」 ' + 종류 + ' ' + 수 + '개를 추가할까요?' + String.fromCharCode(10) + (날 === TODAY ? '오늘' : 날) + (도착 ? ' · 도착 ' + 도착 : '') + '')) return;
   쪽지닫기();
   try{ const r = await crm('supplies_buy', Object.assign({ 품목, 수량: 수, 종류 }, 날 !== TODAY ? { 날짜: 날 } : {}, 도착 ? { 도착일: 도착 } : {}));
     if(!r || r.ok === false) return toast((r && r.why) || '넣지 못했어요');
-    await 요청자동닫기(품목);
+    비품.담음.delete(품목); await 요청자동닫기(품목);
     if(비품팝열림()){ 비품.방금.set(품목, { 종류:'구매', 수, 단위: ((((비품.답 || {})['목록'] || []).find(y => y['품목'] === 품목) || {})['단위']) || '개' }); 비품팝업(true); }      /* 팝업에서 넣었으면 그 박스 잠김 (2026-10-22) */
     toast(품목 + ' ' + 종류 + ' ' + 수 + '개를 추가했어요' + String.fromCharCode(10) + '다음 구매일을 다시 계산하는 중이에요'); 비품다시(r['다시']); }
   catch(e){ toast('넣지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
