@@ -2391,7 +2391,7 @@ body{word-break:keep-all}
 .bp-pbox .a{display:flex;align-items:baseline;gap:8px}.bp-pbox .a b{font-weight:800}.bp-pbox .a small{margin-left:auto;color:#837666;font-size:13px}
 .bp-pbox .b{margin-top:3px;color:#5d5249;font-size:13.5px}.bp-pbox .bp-jl{margin:6px 0 0}
 .bp-pbox .c{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:8px}.bp-pbox .c .bp-done{margin-right:auto}
-.bp-pbox .bp-done{font-weight:800;color:var(--teal);font-size:13.5px}.bp-ck{flex:none;width:22px;height:22px;border-radius:5px;border:1.5px solid #c9bba8;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;align-self:center}.bp-ck.on{background:var(--teal);border-color:var(--teal)}.bp-ck.on::after{content:'✓';color:#fff;font-size:13px;font-weight:900}.bp-pbox.off{opacity:.6}.bp-pbox.cart{background:var(--dark-4)}.bp-pbox.cart .a b,.bp-pbox.cart .b{color:var(--sub)}.bp-cart{font-weight:800;color:var(--cream);font-size:13px}.bp-pbox.snz{opacity:.72}.bp-pbox.ps-locked .c{margin-top:6px}
+.bp-pbox .bp-done{font-weight:800;color:var(--teal);font-size:13.5px}.bp-ck{flex:none;width:22px;height:22px;border-radius:5px;border:1.5px solid #c9bba8;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;align-self:center}.bp-ck.on{background:var(--teal);border-color:var(--teal)}.bp-ck.on::after{content:'✓';color:#fff;font-size:13px;font-weight:900}.bp-pbox.off{opacity:.6}.bp-pbox.cart,.bp-row2.cart{background:var(--dark-4)}.bp-row2.cart .a b,.bp-row2.cart .b{color:var(--sub)}.bp-row2 .a .bp-ck{width:22px;height:22px}#popbox .tgrp .bp-row2.cart{background:var(--dark-4)!important}.sp-foot .bp-cartgo{flex:none}.bp-pbox.cart .a b,.bp-pbox.cart .b{color:var(--sub)}.bp-cart{font-weight:800;color:var(--cream);font-size:13px}.bp-pbox.snz{opacity:.72}.bp-pbox.ps-locked .c{margin-top:6px}
 .cl-its{display:flex;flex-direction:column;gap:4px;margin:8px 0 4px}.cl-it{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--dark-3);border:1px solid var(--line);font-size:14px}
 .cl-qs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cl-qs button{border:1px solid var(--line);background:var(--dark-3);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;color:var(--cream)}
 .cl-qs button.on{background:#f2e3c6;color:#1b1813;border-color:#f2e3c6}
@@ -6674,7 +6674,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '758';
+const BUILD = '759';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -13100,7 +13100,7 @@ async function 매출기록열기(id){
 }
 /* ══ 비품 주문 알림 ══ 2026-10-20 대표 「자주 주문하는 품목은 주기마다 주문 알림 · 홈 화면에 매출 발생처럼」
    자료 = 중앙 POST /app/crm/supplies (판정 · 주기는 중앙 정본 · 데스크는 받은 그대로). 팝업은 이 기기에서 하루 한 번(「나중에」 → 오늘은 다시 안 뜸) · 홈 단추로 언제든 다시 연다 */
-const 비품 = { 답:null, 중:false, 때:0, 방금:new Map(), 뺌:new Set(), 담음:new Map() };      /* 방금 = 팝업에서 처리한 품목 → { 종류:'구매', 수, 단위 } | { 종류:'쉼', 날 } — 닫을 때까지 그 박스가 잠긴 채 남는다 (2026-10-22) */
+const 비품 = { 답:null, 중:false, 때:0, 방금:new Map(), 뺌:new Set(), 담음:new Map(), 목고름:new Set() };      /* 방금 = 팝업에서 처리한 품목 → { 종류:'구매', 수, 단위 } | { 종류:'쉼', 날 } — 닫을 때까지 그 박스가 잠긴 채 남는다 (2026-10-22) */
 const 비품본날 = () => { try{ return localStorage.getItem('gg_bipum_seen') || ''; }catch(e){ return ''; } };
 async function 비품받기(){
   if(!ME || 비품.중) return; 비품.중 = true;
@@ -13274,13 +13274,16 @@ function 비품거르기(){
 document.addEventListener('input', e => { if(!e.target || e.target.id !== 'bpsq') return; 비품.q = e.target.value; 비품거르기(); });
 function 비품판(){
   const d = 비품.답 || {}, 목 = d['목록'] || [], 어 = d['어려움'] || [], 넣 = d['넣기'] === true, 기 = (d['기록'] || []).slice(0, 30);
-  const 단추 = x => 넣 ? '<span class="bp-act">' + 비품미룸단추(x) + (x['상태'] === '구매 필요' ? '<button class="btn sub sm" data-act="tx:bpbuy" data-k="구매" data-v2="' + esc(x['품목']) + '">구매 입력</button>' : '<button class="btn ghost sm" data-act="tx:bpbuy" data-k="선구매" data-v2="' + esc(x['품목']) + '">선구매</button>') + '</span>'      /* 구매 필요 = 구매 입력 · 곧 · 여유(아직 팝업에 안 뜸) = 선구매 · 양식은 같다 (2026-10-22 대표) */ : '';
+  const 단추 = x => 넣 ? '<span class="bp-act">' + (비품담은날(x) ? '' : 비품미룸단추(x)) + (x['상태'] === '구매 필요' ? '<button class="btn sub sm" data-act="tx:bpbuy" data-k="구매" data-v2="' + esc(x['품목']) + '">구매 입력</button>' : '<button class="btn ghost sm" data-act="tx:bpbuy" data-k="선구매" data-v2="' + esc(x['품목']) + '">선구매</button>') + '</span>'      /* 구매 필요 = 구매 입력 · 곧 · 여유(아직 팝업에 안 뜸) = 선구매 · 양식은 같다 (2026-10-22 대표) */ : '';
   const 상태칩 = x => '<em class="bp-st ' + ({ '구매 필요':'now', '곧':'soon' }[x['상태']] || '') + '">' + esc(x['상태'] || '') + '</em>';
-  const 줄 = x => '<div class="bp-row2"><div class="a"><b>' + esc(x['품목'] || '') + '</b>' + 상태칩(x) + '</div>'
-    + '<div class="b"><span>' + esc(비품한줄(x)) + '</span>' + (비품수량(x) ? '<span>' + esc(비품수량(x)) + '</span>' : '') + (비품쉼(x) ? '<span class="bp-snz">' + 비품날(비품쉼날(x)) + '까지 알림 쉼</span>' : '') + '</div>' + 비품일지줄(x)
+  /* 장바구니 고르기 (2026-12-18 대표 「안 뜬 품목도 장바구니에 넣고 싶어」) — 목록 판 = 기본 안 고름 → 눌러 고름 · 담은 품목 = 회색 잠금 · 구매 입력 · 선구매만 */
+  const 장 = 비품장(), 고칸 = x => { const 담 = 비품담은날(x); return 장 && !담 ? '<button class="bp-ck' + (비품.목고름.has(x['품목']) ? ' on' : '') + '" data-act="tx:bplck" data-v2="' + esc(x['품목'] || '') + '" title="장바구니에 넣을 품목"></button>' : ''; };
+  const 담줄 = x => 비품담은날(x) ? '<span class="bp-cart">장바구니에 넣음 · ' + 비품날(비품담은날(x)) + '</span>' : '';
+  const 줄 = x => '<div class="bp-row2' + (비품담은날(x) ? ' cart' : '') + '"><div class="a">' + 고칸(x) + '<b>' + esc(x['품목'] || '') + '</b>' + 상태칩(x) + '</div>'
+    + '<div class="b"><span>' + esc(비품한줄(x)) + '</span>' + 담줄(x) + (비품수량(x) ? '<span>' + esc(비품수량(x)) + '</span>' : '') + (비품쉼(x) ? '<span class="bp-snz">' + 비품날(비품쉼날(x)) + '까지 알림 쉼</span>' : '') + '</div>' + 비품일지줄(x)
     + '<div class="c"><small>' + esc(x['위치'] || '') + '</small>' + 단추(x) + '</div></div>';
   const 칸 = (제목, 줄들) => 줄들.length ? '<div class="lbl" style="margin:14px 0 6px">' + 제목 + ' ' + 줄들.length + '</div>' + 줄들.map(줄).join('') : '';
-  const 어줄 = x => '<div class="bp-row2 dim"><div class="a"><b>' + esc(x['품목'] || '') + '</b></div><div class="b"><span>주기 배우는 중</span></div>' + 비품일지줄(x) + '<div class="c"><small>' + esc(x['위치'] || '') + '</small>' + 단추(x) + '</div></div>';
+  const 어줄 = x => '<div class="bp-row2 dim' + (비품담은날(x) ? ' cart' : '') + '"><div class="a">' + 고칸(x) + '<b>' + esc(x['품목'] || '') + '</b></div><div class="b"><span>주기 배우는 중</span>' + 담줄(x) + '</div>' + 비품일지줄(x) + '<div class="c"><small>' + esc(x['위치'] || '') + '</small>' + 단추(x) + '</div></div>';
   const 기줄 = r => '<div class="bp-log' + (r['취소'] ? ' off' : '') + '"><span>' + 비품날(r['날짜']) + (r['도착일'] ? ' → 도착 ' + 비품날(r['도착일']) : '') + '</span><b>' + esc(r['품목'] || '') + '</b><span>' + esc(r['종류'] || '') + ' ' + (+r['수량'] || 0) + '개</span><small>' + esc(r['누가'] || '') + (r['취소'] ? ' · 취소됨' : '') + '</small>'
     + (넣 && !r['취소'] && r.id != null && (d['남의취소'] === true || String(r['누가'] || '') === String((ME && ME.name) || '')) ? '<button class="btn ghost sm" data-act="tx:bpundo" data-v2="' + esc(String(r.id)) + '" data-k="' + esc((r['품목'] || '') + ' ' + (r['종류'] || '') + ' ' + (+r['수량'] || 0) + '개') + '">취소</button>' : '') + '</div>';
   setTimeout(비품거르기, 0);
@@ -13291,7 +13294,8 @@ function 비품판(){
       + 칸('구매 필요', 목.filter(x => x['상태'] === '구매 필요')) + 칸('곧(3일 안)', 목.filter(x => x['상태'] === '곧')) + 칸('여유', 목.filter(x => x['상태'] !== '구매 필요' && x['상태'] !== '곧'))
       + (어.length ? '<div class="lbl" style="margin:14px 0 6px">주기 배우는 중 ' + 어.length + '</div>' + 어.map(어줄).join('') : '')
       + (기.length ? '<div class="lbl" style="margin:18px 0 6px">최근 구매 기록 ' + 기.length + '</div>' + 기.map(기줄).join('') : '')
-      + '<div class="sub3" style="margin-top:12px">' + (d['잰때'] ? esc(String(d['잰때']).slice(5, 16).replace('T', ' ')) + ' 기준 · ' : '') + '매일 10:10 다시 셉니다' + (넣 ? '' : ' · 구매 입력은 관리자만 할 수 있어요') + '</div>');
+      + '<div class="sub3" style="margin-top:12px">' + (d['잰때'] ? esc(String(d['잰때']).slice(5, 16).replace('T', ' ')) + ' 기준 · ' : '') + '매일 10:10 다시 셉니다' + (넣 ? '' : ' · 구매 입력은 관리자만 할 수 있어요') + '</div>',
+    비품.답 && 장 ? '<div class="sp-foot"><span style="margin-right:auto">' + (비품.목고름.size ? '고른 품목 ' + 비품.목고름.size + '개' : '장바구니에 넣을 품목을 눌러 고르세요') + '</span><button class="btn main bp-cartgo" data-act="tx:bplcart">장바구니 넣기' + (비품.목고름.size ? ' ' + 비품.목고름.size : '') + '</button></div>' : '');
 }
 /* 구매 입력 · 선구매 — 단추 옆 작은 창에 수량(+ 산 날짜) → 확인 창 → 서버 · 서버가 다시 셈하면(「다시」 초) 새로 받음 */
 /* 수량 = 그 품목의 「한 번 n개」로 채워 잠가 둔다 · 🔒 를 누르면 풀려 고칠 수 있다 (2026-10-20 대표 「구매 수량은 잠가 놓고 풀어서 수정 · 그 수량만큼 안 살 수도 있으니까」) */
@@ -13309,6 +13313,14 @@ function 비품입력창(el, 종류, 품목){
 const 비품쉼날들 = [[3, '3일 뒤'], [7, '1주 뒤'], [14, '2주 뒤']];      /* 다시 알림 — 2026-10-22 22:52 대표 「1일 · 2일 단위 말고 · 추천안으로」 → 3 · 7 · 14일(주기 대부분 14~35일 · 28일은 한 번 살 때를 건너뜀) */
 const 비품미뤘나 = 품 => { const 방 = 비품.방금.get(품); if(방) return 방.종류 === '쉼'; return 비품쉼(((비품.답 || {})['목록'] || []).find(x => x['품목'] === 품)); };
 const 비품팝열림 = () => $('#pop').classList.contains('on') && !$('#pop').classList.contains('tx-side') && !!$('#popbox .bp-pbox');
+async function 비품장담기(고른){      /* 장바구니 넣기 — 팝업 · 목록 판 같은 길 (2026-12-18) · 담기면 true */
+  if(!await 묻기('「' + 고른.join(' · ') + '」 ' + 고른.length + '개를 장바구니에 넣을까요?' + String.fromCharCode(10) + '다 담기면 문자로 알려 드려요')) return false;
+  try{ const r = await crm('supplies_cart', { 품목: 고른.join(','), 목록: 고른 }); if(!r || r.ok === false){ toast((r && r.why) || '장바구니에 넣지 못했어요'); return false; }
+    const 못 = ((r && r['못담음']) || []).map(y => typeof y === 'string' ? y : String((y && y['품목']) || '')).filter(Boolean);      /* 중앙이 평소 상품 없는 품목(종량제 등)은 빼고 담음 → 그 품목은 잠그지 않음 (2026-12-18 중앙 답) */
+    고른.filter(n => 못.indexOf(n) < 0).forEach(n => 비품.담음.set(n, TODAY)); if(비품팝열림()) 비품팝업(true);
+    toast('장바구니에 넣는 중이에요 · 다 담기면 문자가 가요' + (못.length ? String.fromCharCode(10) + '못 담는 품목: ' + 못.join(' · ') : '')); return true; }
+  catch(e){ toast(String(e.message || '').indexOf('노트북') >= 0 ? '노트북을 켜 주세요' : '장바구니에 넣지 못했어요 — ' + String(e.message || '').slice(0, 60)); return false; }
+}
 async function 비품넣기(종류, 품목){
   const 수 = Math.round(+(($('#bpq') || {}).value || 0)), 날 = (($('#bpd') || {}).value || TODAY);
   if(!(수 >= 1 && 수 <= 1000)) return toast('수량을 1~1000 사이로 입력해 주세요');
@@ -22150,14 +22162,9 @@ async function txAct(a, el){
   if(a==='bpunlock'){ const q = $('#bpq'), b = $('#bplk'); if(q){ q.readOnly = false; q.focus(); q.select(); } if(b){ b.textContent = '🔓'; b.classList.add('on'); } return; }      /* 구매 수량 잠금 풀기 */
   if(a==='bpundo'){ await 비품취소(v2, k); return; }
   if(a==='bpck'){ if(비품.뺌.has(v2)) 비품.뺌.delete(v2); else 비품.뺌.add(v2); const b = $('#popbox'), y = b ? b.scrollTop : 0; 비품팝업(true); const b2 = $('#popbox'); if(b2) b2.scrollTop = y; return; }      /* 장바구니에 넣을 품목 고르기 (2026-12-18) */
-  if(a==='bpcart'){ const 고른 = 비품장고른(); if(!고른.length) return toast('장바구니에 넣을 품목을 골라 주세요');
-    if(!await 묻기('「' + 고른.join(' · ') + '」 ' + 고른.length + '개를 장바구니에 넣을까요?' + String.fromCharCode(10) + '다 담기면 문자로 알려 드려요')) return;
-    try{ const r = await crm('supplies_cart', { 품목: 고른.join(','), 목록: 고른 }); if(!r || r.ok === false) return toast((r && r.why) || '장바구니에 넣지 못했어요');
-      const 못 = ((r && r['못담음']) || []).map(y => typeof y === 'string' ? y : String((y && y['품목']) || '')).filter(Boolean);      /* 중앙이 평소 상품 없는 품목(종량제 등)은 빼고 담음 → 그 품목은 잠그지 않음 (2026-12-18 중앙 답) */
-      고른.filter(n => 못.indexOf(n) < 0).forEach(n => 비품.담음.set(n, TODAY)); if(비품팝열림()) 비품팝업(true);
-      toast('장바구니에 넣는 중이에요 · 다 담기면 문자가 가요' + (못.length ? String.fromCharCode(10) + '못 담는 품목: ' + 못.join(' · ') : '')); }
-    catch(e){ toast(String(e.message || '').indexOf('노트북') >= 0 ? '노트북을 켜 주세요' : '장바구니에 넣지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
-    return; }
+  if(a==='bplck'){ if(비품.목고름.has(v2)) 비품.목고름.delete(v2); else 비품.목고름.add(v2); 비품판(); return; }      /* 목록 판에서 장바구니 품목 고르기 (2026-12-18) */
+  if(a==='bplcart'){ const 고른 = [...비품.목고름].filter(n => !비품.담음.has(n)); if(!고른.length) return toast('장바구니에 넣을 품목을 골라 주세요'); if(await 비품장담기(고른)){ 비품.목고름.clear(); if(판머리 === '비품 주문') 비품판(); } return; }
+  if(a==='bpcart'){ const 고른 = 비품장고른(); if(!고른.length) return toast('장바구니에 넣을 품목을 골라 주세요'); await 비품장담기(고른); return; }
   if(a==='bplist2'){ 비품판(); return; }
   if(a==='scopen'){ popClose(); 매확.방금.clear(); 매확.팝 = false; 매확팝업(true); return; }
   if(a==='scpchip'){ const b = $('#popbox'), y = b ? b.scrollTop : 0; 매확.팝칩 = k; 매확팝업(true); const b2 = $('#popbox'); if(b2) b2.scrollTop = y; return; }      /* 매출 칩 전체 · FC · PT · TG (2026-10-26 한 장) */
