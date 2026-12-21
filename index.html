@@ -1446,10 +1446,11 @@ body.resizing{cursor:col-resize;user-select:none}
 .pop.tx-side .tx-page .tx-ttl{font-size:26px;letter-spacing:-.03em}
 .pop.tx-side.tx-wide .tx-scroll{padding:26px max(26px,calc((100vw - 900px)/2)) 40px}
 @media (max-width:720px){ .pop.tx-side .popbox{width:100vw;border-radius:0} .tx-scroll{padding:16px 14px 22px} }
-.tx-cmts{display:flex;flex-direction:column;gap:8px}
+.tx-cmts{display:flex;flex-direction:column;gap:16px}
 .tx-cmt{display:flex;gap:9px;align-items:flex-start}
 .tx-cmt .b{flex:1;min-width:0;background:var(--dark-3);border-radius:0 11px 11px 11px;padding:8px 11px;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.tx-cmt .m{font-size:12px;color:#837666;margin-top:3px}
+.tx-cmt .m{font-size:12px;color:#837666;margin:0 0 4px}
+.tx-cmt .rd{text-align:right;font-size:12px;color:#a89f94;margin-top:6px;white-space:normal}
 .callbar{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#40C1BD 12%,var(--dark-3));border:1px solid color-mix(in srgb,#40C1BD 40%,transparent);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:13.5px}.callbar .btn{margin-left:auto}
 .callck{font-size:13px;color:var(--sub);margin-top:4px}.callck b{color:var(--teal)}
 .tx-cmt .m button{color:#837666;margin-left:6px}
@@ -6360,6 +6361,13 @@ html .gz-tis{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 #dtwhy textarea{width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #d8cbb9;border-radius:10px;padding:8px;font:inherit;font-size:13px;background:#fff;color:#1f1813}
 #dtwhy .r{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 #dtwhy .r .btn[disabled]{opacity:.45;pointer-events:none}
+/* 당직 다시 맞추기 확인 창 · 연월차 띠 (2026-12-21 대표 「적용된 옵션에 따라 바뀌게」 · 상세는 토글) */
+#dtwhy .fl{border:1px solid #e9e9e7;border-radius:10px;max-height:46vh;overflow:auto}
+#dtwhy .fl div{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid #e9e9e7;font-size:13px}#dtwhy .fl div:first-child{border-top:0}
+#dtwhy .fl .d{width:72px;font-weight:700;flex:none}#dtwhy .fl s{color:#8a7f73}#dtwhy .fl .a{color:#8a7f73}
+#dtwhy .fl .g{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;font-size:12px;background:#6b4a32;color:#fff}#dtwhy .fl .g.off{background:#ece6dc;color:#8a7c6a}
+.dt-more{margin-top:10px;font-size:13px;color:#787774}.dt-more summary{cursor:pointer;font-weight:700;color:#6b4a32;list-style:none}.dt-more summary::-webkit-details-marker{display:none}.dt-more summary::before{content:'▸ '}.dt-more[open] summary::before{content:'▾ '}.dt-more div{margin-top:6px;line-height:1.7}
+.dt-fitbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fbf3db;border:1px solid #ecd9a6;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px;color:#37352f}.dt-fitbar .t{flex:1;min-width:0}.dt-fitbar .btn{white-space:nowrap}
 </style>
 
 <style>/* g12d연장 12/11 PT 기간 연장 요청 — 옆 판 줄 · 달력 창 (데스크 팝업 효과 : 브라운 50% + 흐림 3px · 스케일 페이드 .18s) */
@@ -6674,7 +6682,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '762';
+const BUILD = '763';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -12720,14 +12728,14 @@ const 묶음달 = g => g.줄[g.줄.length - 1].month;
 const 묶음of = id => 매출묶음들(매출.줄).find(g => g.줄.some(x => String(x.id) === String(id)));
 function 매출칩(){
   const b = $('#gsale'); if(!b) return;
-  if(!매출.줄){ b.hidden = true; 매출홈단추그리기(); return; }
+  if(!매출.줄 || 진짜등급() === 'FC'){ b.hidden = true; 매출홈단추그리기(); return; }      /* FC 는 매출 단추 없음 — 팀 매출 · 트레이너 매출이 보여서 (2026-12-21 대표) */
   const gs = 매출묶음들(매출.줄), n = gs.filter(g => 묶음상태(g) === '미확인').length + (매출관리자() ? gs.filter(g => 묶음상태(g) === '선택됨').length : 0);
   b.hidden = false; b.classList.toggle('hot', n > 0); const 합 = n + 시안FC수(); b.classList.toggle('hot', 합 > 0); b.innerHTML = '<i></i>매출 <b>' + 합 + '</b>';      /* 이름 「PT 매출」 · 볼 건 있을 때만 반딧불이 (2026-10-23 대표 시안 ⓐ) */
   매출홈단추그리기();
 }
 /* 홈 단추 — 팝업을 실수로 닫아도 여기서 다시 연다 (2026-10-16 대표 「홈 화면에 매출이 발생했다는 별도의 버튼 · 애니메이션」) */
 function 매출홈단추(){
-  if(!매출.줄) return '';
+  if(!매출.줄 || 진짜등급() === 'FC') return '';
   const gs = 매출묶음들(매출.줄).filter(g => !매출쉼(g)), 미 = gs.filter(g => 묶음상태(g) === '미확인').length, 확 = 매출관리자() ? gs.filter(g => 묶음상태(g) === '선택됨').length : 0;
   if(!미 && !확) return '';
   /* 두 갈래로 가른다 (2026-10-21 대표 「첫째는 담당 · 매출 유형이 필요한 것 = 모두에게 / 둘째는 확정이 필요한 것 = 관리자」) */
@@ -12943,6 +12951,7 @@ function 매출팝업(강제){
         : '<div class="ps-foot"><button class="btn ghost" data-act="tx:plater">닫기</button><button class="btn main" data-act="tx:plist">PT 매출 보기</button></div></div>'));
 }
 function 매출판(){
+  if(진짜등급() === 'FC') return 시안FC();      /* FC 는 PT 매출 판(팀 매출 · 순위)을 못 연다 — FC 매출만 (2026-12-21 대표) */
   if(!매출.줄){ 판열기('PT 매출', '<div class="empty">' + (매출.없음 ? '매출 기능을 아직 준비 중이에요' : '불러오는 중이에요…') + '</div>'); if(!매출.없음) 매출받기().then(() => 매출판()); return; }
   /* 목록은 고른 달 하나만 (2026-10-21 대표 「매출 리스트는 해당 월 매출만 보게」) — 처음은 이번 달 · ‹ › 로 다른 달 · 다른 달에 남은 미확인 · 확인 대기는 위에 한 줄로 알려 놓친 건이 숨지 않게 */
   const 이 = 이번달(), 다 = 매출묶음들(매출.줄), 달들 = [...new Set(다.map(묶음달).concat([이]))].filter(Boolean).sort();
@@ -13115,7 +13124,7 @@ const 비품쉼 = x => { const d = 비품쉼날(x); return !!d && !정오지남(
 const 비품필요 = () => ((비품.답 || {})['목록'] || []).filter(x => x['상태'] === '구매 필요' && !비품쉼(x));
 /* 장바구니 넣기 (2026-12-18 대표) — 팝업에서 고른 품목 이름을 쉼표로 묶어 중앙 POST /app/crm/supplies_cart {품목:'면봉,세모컵', 목록:[…]} → 중앙이 노트북 8801 로 담고 완료 문자 · 노트북 꺼짐 = {ok:false, why:'노트북을 켜 주세요'}
    단추는 중앙 답 「장바구니」:true 일 때만(창구가 생긴 뒤) · 관리자(넣기)만 · 기본은 모두 고름 → 눌러서 뺀다 */
-const 비품장 = () => (비품.답 || {})['장바구니'] === true && (비품.답 || {})['넣기'] === true;
+const 비품장 = () => (비품.답 || {})['장바구니'] === true && (비품.답 || {})['미루기'] === true;      /* 장바구니 = 관리자만 (2026-12-21 대표 「관리자만 있어야지」) — 「넣기」는 직원 모두(구매 입력)라 관리자 판정 「미루기」(대표 · 비품관리 세 분)로 */
 /* 담은 품목 = 구매 입력 전까지 잠김 (2026-12-18 대표 「구매완료 안 눌렀으면 장바구니에 담은 상품은 잠금」) — 담은 날은 중앙 답 품목마다 「장바구니담은날」(구매 입력 때 중앙이 지움) · 7일 지나면 풀림 */
 const 비품담은날 = x => { const d = 비품.담음.get(x['품목']) || x['장바구니담은날'] || ''; return d && d >= 날더함(TODAY, -7) && !(x['마지막구매'] && x['마지막구매'] >= d) ? d : ''; };      /* 담은 날 이후에 산 기록이 있으면 풂 (2026-12-18 대표 「세모컵 구매해도 장바구니에 담겼다고 안 풀려」) */
 const 비품장칸 = x => 비품장() && !비품.방금.has(x['품목']) && !비품담은날(x);
@@ -13493,10 +13502,53 @@ const 당직쉼 = k => { const o = ((W.duty || {}).off || []).find(x => x.d === 
 const 당직날인가 = k => { if(당직쉼(k)) return false; const g = new Date(k + 'T12:00:00').getDay(); return g === 0 || g === 6 || !!공휴일명(k); };
 const 당직순서 = () => { const 재 = (W.staff || []).filter(p => p.active !== false && p.name && !퇴사명().has(String(p.name).trim())), 있 = new Set(재.map(p => p.id));
   const o = ((W.duty || {}).ord || []).filter(id => 있.has(id)); return o.length ? o : 당직기본순서.map(n => (재.find(p => p.name === n) || {}).id).filter(Boolean); };
+/* 당직 다시 맞추기 — 적용된 설정(휴무일 · 공휴일 · 순서 · 퇴사)대로 내일부터 다시 짠다 (2026-12-21 대표 「휴무날에 맞춰 순서대로 재배치」 · 「누가 퇴사할 수도」 · 「적용된 옵션에 따라 바뀌게」)
+   · 지난 날 · 오늘은 안 건드림 · 내일부터 이미 만든 달 끝까지
+   · 고정 = 사람이 정한 날(교체 승인 · 빼기 · 손으로 넣은 당직) — 그대로 두고 그 차례로 셈 · 단 쉬는 날이 되면 빠짐 */
+const 당직고정 = r => { const ex = r.extra || {}; return !ex.자동 || (ex.이력 || []).some(h => !h.다시맞춤); };
+function 당직맞춤계획(){ const ord = 당직순서(); if(!ord.length) return [];
+  const 모두 = (W.leave || []).filter(r => r.kind === '당직'), 내일 = 날더함(TODAY, 1); if(!모두.some(r => r.day >= 내일)) return [];
+  const 끝달 = 모두.map(r => String(r.day || '').slice(0, 7)).sort().pop(), [ey, em] = 끝달.split('-').map(Number), 끝 = 끝달 + '-' + String(new Date(ey, em, 0).getDate()).padStart(2, '0');
+  const 순 = r => (r.extra || {}).순번 || r.staff_id;
+  const 첫달 = 모두.filter(r => r.day >= 내일 && (r.extra || {}).자동).map(r => r.day.slice(0, 7)).sort()[0]; if(!첫달) return [];      /* 자동으로 만든 달부터 — 손으로 짠 달 · 빈 달은 안 채움 */
+  const 시작 = 내일 > 첫달 + '-01' ? 내일 : 첫달 + '-01';
+  const 앞 = 모두.filter(r => r.day < 시작 && (r.status !== 'no' || 당직고정(r))).sort((a, b) => a.day < b.day ? 1 : -1)[0];
+  let i = 앞 ? ord.indexOf(순(앞)) : -1; const 계 = [];
+  for(let k = 시작; k <= 끝; k = 날더함(k, 1)){ const 그날 = 모두.filter(r => r.day === k), 살 = 그날.filter(r => r.status !== 'no');
+    if(!당직날인가(k)){ 살.forEach(r => 계.push({ r, day:k, to:null })); continue; }
+    const 고 = 그날.find(당직고정);
+    if(고){ if(ord.includes(순(고))) i = ord.indexOf(순(고)); 살.filter(r => r !== 고 && !당직고정(r)).forEach(r => 계.push({ r, day:k, to:null })); continue; }
+    i = (i + 1) % ord.length; const 누구 = ord[i], 쓸 = 살[0] || 그날[0];
+    if(!쓸) 계.push({ day:k, to:누구, 새:true });
+    else if(쓸.status === 'no' || 쓸.staff_id !== 누구) 계.push({ r:쓸, day:k, to:누구 });
+    살.filter(r => r !== 쓸).forEach(r => 계.push({ r, day:k, to:null })); }
+  return 계; }
+const 당직맞춤표 = 계 => '<div class="fl">' + 계.map(x => '<div><span class="d">' + esc(날짜한글(x.day)) + '</span>' + (x.r && x.r.status !== 'no' ? '<s>' + esc(당직이름(x.r.staff_id)) + '</s>' : '<s>없음</s>') + '<span class="a">→</span>'
+  + (x.to ? '<span class="g">' + esc(당직이름(x.to)) + '</span>' : '<span class="g off">쉼</span>') + '</div>').join('') + '</div>';
+const 당직맞춤설명 = '<details class="dt-more"><summary>자세히</summary><div>· 적용된 설정(휴무일 · 공휴일 · 순서 · 퇴사)에 맞춰 순서대로 다시 짜요<br>· 지난 날 · 오늘은 안 바꿔요 · 내일부터 만들어 둔 달까지만<br>· 교체 승인으로 바뀐 날 · 직접 뺀 날은 그대로 둬요<br>· 바뀐 당직엔 이력이 한 줄 남아요</div></details>';
+function 당직맞춤묻기(제목, 계, 단추){ return new Promise(끝 => { const d = document.createElement('div'); d.id = 'dtwhy';
+  d.innerHTML = '<div class="bx"><b class="t">' + esc(제목) + '</b><p>바뀌는 당직 ' + 계.length + '개</p>' + 당직맞춤표(계) + 당직맞춤설명
+    + '<div class="r"><button class="btn ghost sm" data-n>취소</button><button class="btn gold sm" data-y>' + esc(단추) + '</button></div></div>';
+  d.addEventListener('click', e => { if(e.target.closest('[data-n]') || e.target === d){ d.remove(); 끝(false); return; } if(e.target.closest('[data-y]')){ d.remove(); 끝(true); } });
+  document.body.appendChild(d); }); }
+async function 당직맞춤적용(계, 까닭){ const 때 = new Date().toISOString(), 새것 = [];
+  for(const x of 계){ const 기록 = { 다시맞춤:true, from:x.r && x.r.status !== 'no' ? 당직이름(x.r.staff_id) : '', to:x.to ? 당직이름(x.to) : '', 사유:'다시 맞춤', 글:까닭, 승인:나이름(), at:때 };
+    if(x.새){ 새것.push({ kind:'당직', staff_id:x.to, day:x.day, status:'ok', vis:'all', reason:'', extra:{ 순번:x.to, 자동:true, 이력:[기록] } }); continue; }
+    const ex = Object.assign({}, x.r.extra || {}); ex.이력 = (ex.이력 || []).concat([기록]); const 바꿈 = x.to ? { staff_id:x.to, status:'ok', extra:Object.assign(ex, { 순번:x.to }) } : { status:'no', extra:ex };
+    await usend('tr_leave?id=eq.' + encodeURIComponent(x.r.id), 'PATCH', 바꿈); Object.assign(x.r, 바꿈); }
+  if(새것.length) await 당직넣기(새것);
+  기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:'당직', detail:'당직 다시 맞춤 ' + 계.length + '개 — ' + 까닭 }); }
+function 당직맞춤띠(){ if(!할수('leaveok') || W.duty없음) return ''; const 계 = 당직맞춤계획(); if(!계.length) return '';
+  const 퇴 = 계.filter(x => x.r && x.r.status !== 'no' && 퇴사명().has(String(당직이름(x.r.staff_id)).trim())), 쪽 = 퇴.length ? 퇴 : 계, 보일 = 쪽.slice(0, 3).map(x => 날짜한글(x.day).replace(/\(.\)/, '')).join(' · ');
+  return '<div class="dt-fitbar"><span>⚠</span><span class="t"><b>' + (퇴.length ? '퇴사자 당직 ' + 퇴.length + '개' : '설정과 다른 당직 ' + 계.length + '개') + '</b> · ' + esc(보일) + (쪽.length > 3 ? ' …' : '') + '</span>'
+    + '<button class="btn gold sm" data-act="tx:dtfit">다시 맞추기</button>'
+    + '<details class="dt-more" style="flex-basis:100%;margin-top:0"><summary>자세히</summary><div>· 지금 설정대로 짠 당직과 실제 당직이 다르면 떠요 (퇴사 · 설정 변경 등)<br>· 누르면 바뀌는 당직 목록을 보고 확인해요</div></details></div>'; }
 async function 당직받기(){ try{ const r = await uget('tr_duty_conf?select=*&id=eq.main'); W.duty = (r && r[0]) || { id:'main', ord:[], off:[], hol:[] }; W.duty없음 = false; }catch(e){ W.duty = { id:'main', ord:[], off:[], hol:[] }; W.duty없음 = true; }
   await 당직자동(); if(S.view === 'leave') render(); 당직표알림(); }
-async function 당직설정저장(바꿈, 말){ if(!await 묻기(말)) return false; const 줄 = Object.assign({ id:'main', ord:당직순서(), off:(W.duty || {}).off || [], hol:(W.duty || {}).hol || [] }, 바꿈, { by:나이름(), at:new Date().toISOString() });
-  try{ await usend('tr_duty_conf?on_conflict=id', 'POST', [줄], 'resolution=merge-duplicates'); W.duty = 줄; 기록남기기({ area:'연월차', action:'수정', tbl:'tr_duty_conf', row_id:'main', detail:'당직 설정 — ' + 말.split(String.fromCharCode(10))[0] }); toast('저장했어요'); return true; }
+async function 당직설정저장(바꿈, 말, 단추){ const 옛 = W.duty; W.duty = Object.assign({}, 옛 || {}, 바꿈); let 계 = []; try{ 계 = 당직맞춤계획(); }finally{ W.duty = 옛; }
+  if(!(계.length ? await 당직맞춤묻기(말.split(String.fromCharCode(10))[0], 계, 단추 || '저장') : await 묻기(말))) return false; const 줄 = Object.assign({ id:'main', ord:당직순서(), off:(W.duty || {}).off || [], hol:(W.duty || {}).hol || [] }, 바꿈, { by:나이름(), at:new Date().toISOString() });
+  try{ await usend('tr_duty_conf?on_conflict=id', 'POST', [줄], 'resolution=merge-duplicates'); W.duty = 줄; 기록남기기({ area:'연월차', action:'수정', tbl:'tr_duty_conf', row_id:'main', detail:'당직 설정 — ' + 말.split(String.fromCharCode(10))[0] });
+    const 다시 = 당직맞춤계획(); if(다시.length){ try{ await 당직맞춤적용(다시, 말.split(String.fromCharCode(10))[0].replace(/할까요\?$/, '')); toast('저장했어요 · 당직 ' + 다시.length + '개 다시 맞췄어요'); }catch(e){ toast('설정은 저장했고 당직은 못 바꿨어요 — 연월차 맨 위 「다시 맞추기」 · ' + String(e.message || '').slice(0, 40)); } } else toast('저장했어요'); return true; }
   catch(e){ toast('저장하지 못했어요 — ' + (/tr_duty_conf|404|42P01/.test(String(e.message)) ? '서버 준비(85단계)가 아직이에요' : String(e.message || '').slice(0, 60))); return false; } }
 const 달날들 = (y, m) => { const 끝 = new Date(y, m + 1, 0).getDate(), p = n => String(n).padStart(2, '0'); return Array.from({ length:끝 }, (_, i) => y + '-' + p(m + 1) + '-' + p(i + 1)); };
 /* 빈 당직 날을 순서표대로 — 그 날 앞의 마지막 당직(원래 순번) 다음 사람 · 이미 있는 날은 안 건드림 */
@@ -18026,14 +18078,15 @@ function 댓글칸(key, id){
   const cs = W.cm.filter(c => c.tbl===T.table && c.row_id===id);
   const 나 = (ME && ME.name) || '';
   return '<div class="tx-cmts" id="txcmts" data-k="' + key + '" data-id="' + esc(id) + '">' + (cs.length ? cs.map(c => { const 불 = 불린사람(c);
+      /* 이름은 글 위 · 읽음은 말풍선 안 오른쪽 아래 옅게 — 이름이 글 밑이면 다음 댓글 이름처럼 보였다 (2026-12-21 대표) */
+      const 읽음 = 불.length ? '<div class="rd">' + 불.map(n => { const a = (W.ack || []).find(x => x.comment_id === c.id && x.name === n); return a ? '✓ ' + esc(n) + ' 읽음 · ' + esc(시각한글(a.at)) : esc(n) + ' 아직'; }).join(' · ') + '</div>' : '';
       return '<div class="tx-cmt">'
-      + '<div style="flex:1;min-width:0">' + (불.indexOf(나) >= 0 && c.created_by !== (ME && ME.id) && !확인한(c.id, 나) ? '<div class="callbar"><b>' + esc((사람(c.created_by) || {}).name || '') + '님이 불렀어요</b><button class="btn gold sm" data-act="tx:callok" data-v2="' + esc(c.id) + '">확인했어요</button></div>' : '')
-      + (댓글수정 === c.id ? '<div class="tx-cmed"><textarea class="inp" id="txcmed">' + esc(c.body || '') + '</textarea><div class="r"><button class="btn ghost sm" data-act="tx:pgcmcancel">취소</button><button class="btn gold sm" data-act="tx:pgcmsave" data-id="' + esc(c.id) + '">저장</button></div></div>'
-         : '<div class="b">'+본문렌더(c.body)+'</div>')
-      + (불.length ? '<div class="callck">' + 불.map(n => { const a = (W.ack || []).find(x => x.comment_id === c.id && x.name === n); return a ? '<b>✓ ' + esc(n) + ' ' + esc(시각한글(a.at)) + ' 확인</b>' : esc(n) + ' 아직'; }).join(' · ') + '</div>' : '')
-      + '<div class="m">'+이름딱지(c.created_by)+' · '+시각한글(c.created_at)
+      + '<div style="flex:1;min-width:0">' + '<div class="m">'+이름딱지(c.created_by)+' · '+시각한글(c.created_at)
       + ((할수('otheredit') || c.created_by===(ME&&ME.id)) ? '<button class="ed" data-act="tx:pgcmedit" data-id="'+c.id+'">수정</button><button data-act="tx:pgcmdel" data-id="'+c.id+'">삭제</button>' : '')
-      + '</div></div></div>'; }).join('') : '<div class="tx-meta">댓글 없음</div>')
+      + '</div>' + (불.indexOf(나) >= 0 && c.created_by !== (ME && ME.id) && !확인한(c.id, 나) ? '<div class="callbar"><b>' + esc((사람(c.created_by) || {}).name || '') + '님이 불렀어요</b><button class="btn gold sm" data-act="tx:callok" data-v2="' + esc(c.id) + '">확인했어요</button></div>' : '')
+      + (댓글수정 === c.id ? '<div class="tx-cmed"><textarea class="inp" id="txcmed">' + esc(c.body || '') + '</textarea><div class="r"><button class="btn ghost sm" data-act="tx:pgcmcancel">취소</button><button class="btn gold sm" data-act="tx:pgcmsave" data-id="' + esc(c.id) + '">저장</button></div></div>'
+         : '<div class="b">'+본문렌더(c.body)+읽음+'</div>')
+      + '</div></div>'; }).join('') : '<div class="tx-meta">댓글 없음</div>')
     + '</div>'
     /* 부르기 — 누르면 `@이름` 이 들어간다. 부른 사람의 현황판에 뜬다 (2026-09-29 대표) */
     + '<div class="tx-at fold" id="txat"><span class="k">부르기</span>'      /* 늘 펼쳐 두면 정신없다 — 「@ 부르기」나 댓글 칸에 @ 를 치면 펼침 (2026-10-28 저녁 노션) */
@@ -22841,10 +22894,12 @@ async function txAct(a, el){
   if(a==='dtfill'){ const t = new Date(TODAY); t.setDate(1); t.setMonth(t.getMonth() + 달력달); const 계획 = 당직채울것(t.getFullYear(), t.getMonth()); if(!계획.length) return;
     if(!await 묻기((t.getMonth() + 1) + '월 빈 당직 ' + 계획.length + '일을 순서대로 채울까요?' + String.fromCharCode(10) + 계획.slice(0, 6).map(x => x.day.slice(5).replace('-', '/') + ' ' + ((사람(x.staff_id) || {}).name || '')).join(' · ') + (계획.length > 6 ? ' …' : ''))) return;
     try{ await 당직넣기(계획); toast('채웠어요'); 당직순서판(); render(); }catch(e){ toast('채우지 못했어요 — ' + String(e.message || '').slice(0, 60)); } return; }
+  if(a==='dtfit'){ const 계 = 당직맞춤계획(); if(!계.length){ toast('다시 맞출 당직이 없어요'); render(); return; } if(!await 당직맞춤묻기('당직을 설정대로 다시 맞출까요?', 계, '다시 맞추기')) return;
+    try{ await 당직맞춤적용(계, '설정대로 다시 맞춤'); toast('당직 ' + 계.length + '개 다시 맞췄어요'); }catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); } render(); return; }
   if(a==='dthadd'){ const dd = ($('#dtd') || {}).value, nn = (($('#dtn') || {}).value || '').trim(); if(!dd){ toast('날짜를 선택해 주세요'); return; } const f = v2 === 'off' ? 'off' : 'hol', c = W.duty || {};
     const 새 = (c[f] || []).filter(x => x.d !== dd).concat([{ d:dd, n:nn || (f === 'off' ? '센터 휴무' : '공휴일') }]).sort((a, b) => a.d < b.d ? -1 : 1);
-    if(await 당직설정저장({ [f]:새 }, 날짜한글(dd) + '을 ' + (f === 'off' ? '센터 휴무일(당직 없음)' : '공휴일(당직 있음)') + '로 추가할까요?')) render(); 당직순서판(); return; }
-  if(a==='dthrm'){ const f = v2 === 'off' ? 'off' : 'hol', c = W.duty || {}; if(await 당직설정저장({ [f]:(c[f] || []).filter(x => x.d !== k) }, 날짜한글(k) + ' ' + (f === 'off' ? '센터 휴무일' : '공휴일') + '을 삭제할까요?')) render(); 당직순서판(); return; }
+    if(await 당직설정저장({ [f]:새 }, 날짜한글(dd) + '을 ' + (f === 'off' ? '센터 휴무일(당직 없음)' : '공휴일(당직 있음)') + '로 추가할까요?', '추가')) render(); 당직순서판(); return; }
+  if(a==='dthrm'){ const f = v2 === 'off' ? 'off' : 'hol', c = W.duty || {}; if(await 당직설정저장({ [f]:(c[f] || []).filter(x => x.d !== k) }, 날짜한글(k) + ' ' + (f === 'off' ? '센터 휴무일' : '공휴일') + '을 삭제할까요?', '삭제')) render(); 당직순서판(); return; }
   if(a==='dswapt'){ 교체편 = { duty:id, 상대:v2 }; txView('leave', id); return; }      /* 서로 교체 (2026-10-28) */
   if(a==='dswap'){ const r = (W.leave || []).find(x => x.id === id), z = (W.leave || []).find(x => x.id === v2); if(!r || !z) return;
     const 말 = 날짜한글(r.day) + ' ' + 당직이름(r.staff_id) + ' ↔ ' + 날짜한글(z.day) + ' ' + 당직이름(z.staff_id);
@@ -25607,6 +25662,7 @@ setTimeout(바로가기띠, 800);
 function 시안FC수(){ try{ if(!매확.답 || !매확쓸수() || 매확단추봄()) return 0; return 매확결제().filter(o => (o['갈래'] || []).indexOf('FC') >= 0 && 매확미확인(o)).length; }catch(e){ return 0; } }
 function 시안PT수(){ try{ if(!매출.줄) return 0; const gs = 매출묶음들(매출.줄); return gs.filter(g => 묶음상태(g) === '미확인').length + (매출관리자() ? gs.filter(g => 묶음상태(g) === '선택됨').length : 0); }catch(e){ return 0; } }
 function 매출큰탭(k){ const p = 시안PT수(), f = 시안FC수();
+  if(진짜등급() === 'FC') return '';      /* FC = PT 매출 탭 없음 (2026-12-21) */
   return '<div class="mbig"><button class="' + (k === 'PT' ? 'on' : '') + '" onclick="시안PT()">PT 매출' + (p ? ' <b>' + p + '</b>' : '') + '</button><button class="' + (k === 'FC' ? 'on' : '') + '" onclick="시안FC()">FC 매출' + (f ? ' <b>' + f + '</b>' : '') + '</button></div>'; }
 function 시안PT(){ 매출.탭 = ''; 매출판(); }
 function 시안FC(){ 매확.방금.clear(); 매확.chip = 'FC'; 매확.tab = 매확결제().some(o => (o['갈래'] || []).indexOf('FC') >= 0 && 매확미확인(o)) ? '고를것' : '고른것'; 매확판(); }
@@ -27076,7 +27132,7 @@ function 시안휴내역(){ const p = 휴나(), 받 = 휴받은(p), c = 휴잔�
     + 받.map(g => '<div class="v s">' + esc(g.n) + ' ' + 휴수(Math.max(0, g.잔)) + '일' + (g.까지 ? ' <span>(' + 휴날글(g.까지) + '까지)</span>' : '') + '</div>').join('') + '</div>'
     + '<div class="hm-bx"><div class="k">다음</div><div class="v s">' + 휴다음글(p) + '</div></div>' + 휴쓴날(p) + '</div>'); }
 function 시안휴관리(){
-  return '<div class="lx-card"><div class="lx-h">관리자 <small>휴무 승인 · 추가</small></div>'
+  return '<div class="lx-card">' + 당직맞춤띠() + '<div class="lx-h">관리자 <small>휴무 승인 · 추가</small></div>'
     + '<div class="lx-big"><button class="lx-bt main" data-act="tx:new" data-k="leave">휴무 · 당직 추가<small>아무 날 · 아무 선생님</small></button><button class="lx-bt sub" data-act="tx:dutyord">당직 순서표<small>누가 언제</small></button></div>'
     + '<div class="lx-note">관리자가 추가하면 바로 승인 · 달력 날짜를 눌러도 그날로 추가해요</div></div>'; }
 function 시안휴대기(){ const W2 = (W.leave || []).filter(r => r.status === 'req').sort((a, b) => a.day < b.day ? -1 : 1);
