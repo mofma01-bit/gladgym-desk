@@ -3601,6 +3601,8 @@ button.ed:not(.btn){color:var(--cream)!important;border:1.5px solid var(--cream)
 #dreqbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--teal-dim,#e5ebed);border:1px solid #a9bec5}#dreqbar b{color:var(--teal);font-size:14px}
 #dreqbar span{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(90,64,40,0.054)}#dreqbar small{font-size:13px;color:var(--sub);font-weight:500}#dreqbar .h{flex-basis:100%}
 .l1w .a{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.l1w .a b{font-size:15px;font-weight:800}.l1w-c{margin:4px 0 8px;line-height:1.45}
+/* 현황판 옆 판 — 이름 · 줄을 누르면 상세로 (2026-12-22) */
+.go-row{cursor:pointer}.go-row:hover b,.go-nm[data-act]:hover,.go-nm[data-mfull]:hover{text-decoration:underline}.go-nm[data-act],.go-nm[data-mfull]{cursor:pointer}.go-nm i,.go-row i{font-style:normal;color:var(--sub,#8a7f72);font-weight:600}
 .l1w-b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.l1w-no{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}.l1w-no input{width:18px;height:18px}
 .l1w-off{margin-top:14px}.l1w-off summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub);padding:6px 0}
 .da-tip{margin:6px 0 2px;font-size:13.5px;font-weight:700;color:var(--gold);line-height:1.45}
@@ -6682,7 +6684,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '763';
+const BUILD = '764';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -14742,7 +14744,7 @@ function 연장대상판(){
   const 나 = 연장나(), L = (연장.끝 || []).filter(t => +t.left_cnt > 0 && 연장내것(t)).sort((a, b) => 연장날(b.cur_end).localeCompare(연장날(a.cur_end)));
   const 지난 = (연장.요 || []).filter(r => r.trainer === 나 && !(r.status === '요청' || r.status === '승인')).slice(0, 10);
   const 줄 = t => { const o = 연장열림(t.ticket_key);
-    return '<div class="px-r"><div class="t"><b>' + esc(t.member_name || '') + '</b><small>' + esc(t.ticket_name || t.kind || '') + '</small><span class="sp"></span>' + (o ? '<span class="px-tg">' + (o.status === '승인' ? '승인 · 반영 기다림' : '요청함 · 승인 기다림') + '</span>' : '') + '</div>'
+    return '<div class="px-r"><div class="t">' + 회원가는이름(t.member_name || '') + '<small>' + esc(t.ticket_name || t.kind || '') + '</small><span class="sp"></span>' + (o ? '<span class="px-tg">' + (o.status === '승인' ? '승인 · 반영 기다림' : '요청함 · 승인 기다림') + '</span>' : '') + '</div>'
       + '<div class="px-g"><span>끝난 날</span><em>' + esc(연장날(t.cur_end)) + '</em><span>남은 횟수</span><em>' + (+t.left_cnt) + '회</em>' 
       + (o ? '<span>늘려 달라는 날</span><em>' + esc(연장날(o.want_end)) + '</em>' : '') + '</div>'
       + '<div class="px-a">' + (o ? (o.status === '요청' && (o.trainer === 나 || 대표인가()) ? '<button class="btn ghost sm" data-act="tx:pxcancel" data-id="' + esc(o.id) + '">요청 취소</button>' : '')
@@ -14751,7 +14753,7 @@ function 연장대상판(){
     + '<div class="lbl">기간 끝 · 횟수 남음 ' + L.length + '</div>' + (L.length ? L.map(줄).join('') : '<div class="sub3">지금은 없어요</div>')
     + (지난.length ? '<div class="lbl">지난 요청</div>' + 지난.map(연장지난줄).join('') : ''));
 }
-const 연장지난줄 = r => '<div class="px-r"><div class="t"><b>' + esc(r.member_name || '') + '</b><small>' + esc(r.ticket_name || '') + '</small><span class="sp"></span><span class="px-tg' + (r.status === '반영됨' ? ' ok' : r.status === '실패' ? ' no' : '') + '">' + esc(r.status) + '</span></div>'
+const 연장지난줄 = r => '<div class="px-r"><div class="t">' + 회원가는이름(r.member_name || '') + '<small>' + esc(r.ticket_name || '') + '</small><span class="sp"></span><span class="px-tg' + (r.status === '반영됨' ? ' ok' : r.status === '실패' ? ' no' : '') + '">' + esc(r.status) + '</span></div>'
   + '<div class="px-nt">' + esc(연장날(r.cur_end)) + ' → ' + esc(연장날(r.want_end)) + ' · ' + esc(r.trainer || '') + ' 요청' + (r.decided_by ? ' · ' + esc(r.decided_by) + ' 처리' : '') + (r.result_note ? ' · ' + esc(r.result_note) : '') + '</div></div>';
 let 연장거름 = '요청';
 function 연장요청판(){
@@ -14759,7 +14761,7 @@ function 연장요청판(){
   판열기('PT 기간 연장 요청', '<div class="ck-act">승인하면 그 수업권 끝날만 늘어나요<small>다른 회원권 · 기간은 안 건드려요 · 반영되면 「반영됨」, 안 되면 「실패 · 까닭」</small></div>'
     + '<div class="pchips" style="position:static"><button class="tx-pchip' + (연장거름 === '요청' ? ' on' : '') + '" data-act="tx:pxf" data-k="요청">기다림 ' + 연장기다림().length + '</button><button class="tx-pchip' + (연장거름 !== '요청' ? ' on' : '') + '" data-act="tx:pxf" data-k="끝">처리함</button></div>'
     + (L.length ? L.map(r => r.status !== '요청' ? 연장지난줄(r)
-        : '<div class="px-r"><div class="t"><b>' + esc(r.member_name || '') + '</b><small>' + esc(r.ticket_name || '') + '</small></div>'
+        : '<div class="px-r"><div class="t">' + 회원가는이름(r.member_name || '') + '<small>' + esc(r.ticket_name || '') + '</small></div>'
           + '<div class="px-g"><span>끝난 날</span><em>' + esc(연장날(r.cur_end)) + '</em><span>남은 횟수</span><em>' + (r.left_cnt == null ? '-' : (+r.left_cnt) + '회') + '</em>'
           + '<span>늘려 달라는 날</span><em>' + esc(연장날(r.want_end)) + '</em><span>늘어나는 기간</span><em class="pl">+' + 연장일수(r.cur_end, r.want_end) + '일</em>'
           + '<span>요청</span><em>' + esc(r.trainer || '') + ' · ' + esc(연장짧(r.created_at)) + '</em></div>'
@@ -15591,9 +15593,9 @@ function 못감판(){
   const L = 못감줄(), 이름 = mid => ((D.m || []).find(m => m.id === mid) || {}).name || '이름 없음';
   판열기('알림톡 못 감', '<div class="ck-act">카카오톡도 문자도 가지 않았어요<small>기다리지 말고 다시 보내거나 직접 연락해 주세요</small></div>'
     + (L.length ? [['식단', '식단 알림톡'], ['', 'TG 설문']].map(([갈, 말]) => { const xs = L.filter(o => 갈 ? o.갈 === 갈 : o.갈 !== '식단'); return xs.length ? '<div class="lbl">' + 말 + ' ' + xs.length + '건</div>' + xs.map(o => o.갈 === '식단'
-        ? '<div class="bp-row2"><div class="a"><b>' + esc(이름(o.x.member_id)) + '</b><span class="as-tag">식단 알림톡</span><span class="sub3" style="margin-left:auto">' + esc(서울날(o.x.created_at).slice(5, 10).replace('-', '/')) + '</span></div>'
+        ? '<div class="bp-row2"><div class="a">' + 가는이름(이름(o.x.member_id), (D.m || []).some(m => m.id === o.x.member_id) ? 'data-mfull="' + esc(o.x.member_id) + '" role="button"' : '') + '<span class="as-tag">식단 알림톡</span><span class="sub3" style="margin-left:auto">' + esc(서울날(o.x.created_at).slice(5, 10).replace('-', '/')) + '</span></div>'
           + '<div class="sub3" style="margin:4px 0">' + esc(o.x.error || '이유를 받지 못했어요') + '</div><button class="btn sub sm" data-act="tx:dietre" data-k="' + esc(o.x.id) + '">다시 보내기</button></div>'
-        : '<div class="bp-row2"><div class="a"><b>' + esc(o.x.name || '') + '</b><span class="as-tag">TG 설문</span>' + (o.x.phone ? '<a class="sub3" style="margin-left:8px;color:var(--gold)" href="tel:' + esc(o.x.phone) + '">' + esc(o.x.phone) + '</a>' : '') + '<span class="sub3" style="margin-left:auto">' + esc(배정담당(o.x) || '담당 없음') + '</span></div>'
+        : '<div class="bp-row2"><div class="a">' + 가는이름(o.x.name || '', 'data-act="tx:asopen" data-k="' + esc(o.x.id) + '" role="button"') + '<span class="as-tag">TG 설문</span>' + (o.x.phone ? '<a class="sub3" style="margin-left:8px;color:var(--gold)" href="tel:' + esc(o.x.phone) + '">' + esc(o.x.phone) + '</a>' : '') + '<span class="sub3" style="margin-left:auto">' + esc(배정담당(o.x) || '담당 없음') + '</span></div>'
           + '<div class="sub3" style="margin:4px 0">' + esc(o.x.survey_error || '카톡도 문자도 실패했어요') + '</div><button class="btn sub sm" data-act="tx:asresend" data-k="' + esc(o.x.id) + '">다시 보내기</button></div>').join('') : ''; }).join('')
       : '<div class="empty why"><b>못 간 알림톡이 없습니다</b>카톡과 문자가 다 실패하면 여기에 뜹니다</div>'));
 }
@@ -15646,10 +15648,11 @@ async function TG정리받기(강){ if(!TG정리권() || TG정리.중 || (!강 &
 const TG정리줄 = k => (TG정리.r && Array.isArray(TG정리.r[k])) ? TG정리.r[k] : [];
 const TG정리할 = () => TG정리줄('회수').concat(TG정리줄('추가')).filter(o => !o['둠']);
 const TG칸말 = [['수업권', '수업권'], ['지금권', '지금 수업권'], ['남음', '남음'], ['처음', '처음'], ['회원권끝', '회원권 끝'], ['수업권끝', '수업권 끝'], ['상품', '상품'], ['결제', '결제'], ['줄시작', '배정 줄']];
+const TG정리고객 = o => { const 끝 = String(o['전화4'] || '').replace(/\D/g, ''), xs = (배정.줄 || []).filter(r => r.name === o['이름'] && (!끝 || String(r.phone || '').replace(/\D/g, '').endsWith(끝))); return xs.length === 1 ? xs[0] : null; };
 function TG정리판(){
   const 탭 = TG정리.탭, L = TG정리줄(탭), 수 = k => TG정리줄(k).filter(o => !o['둠']).length;
   const 칸 = o => TG칸말.filter(([k]) => o[k] != null && o[k] !== '').map(([k, 말]) => 말 + ' ' + esc(String(o[k]))).join(' · ');
-  const 줄 = o => '<div class="bp-row2 tf-row' + (o['둠'] ? ' keep' : '') + '"><div class="a"><b>' + esc(o['이름'] || '') + '</b>' + (o['전화4'] ? '<span class="sub3" style="margin-left:6px">' + esc(String(o['전화4'])) + '</span>' : '') + (o['둠'] ? '<span class="tf-why">' + (탭 === '추가' ? 'TG추가 제외함' : '그대로 둠') + '</span>' : '') + '</div>'
+  const 줄 = o => '<div class="bp-row2 tf-row' + (o['둠'] ? ' keep' : '') + '"><div class="a">' + 가는이름(o['이름'] || '', (x => x ? 'data-act="tx:asopen" data-k="' + esc(x.id) + '" role="button"' : '')(TG정리고객(o))) + (o['전화4'] ? '<span class="sub3" style="margin-left:6px">' + esc(String(o['전화4'])) + '</span>' : '') + (o['둠'] ? '<span class="tf-why">' + (탭 === '추가' ? 'TG추가 제외함' : '그대로 둠') + '</span>' : '') + '</div>'
     + '<div class="tf-in">' + 칸(o) + '</div><div class="tf-b">'
     + (o['둠'] ? '<button class="btn ghost sm" data-act="tx:tgfixundo" data-k="' + esc(o['키']) + '">되돌리기</button>'
       : '<button class="btn ghost sm" data-act="tx:tgfixkeep" data-k="' + esc(o['키']) + '">' + (탭 === '추가' ? 'TG추가 제외' : '그대로 두기') + '</button>' + (탭 === '추가' && o['상품'] ? '<button class="btn ghost sm" data-act="tx:tgfixprod" data-k="' + esc(o['키']) + '">이 상품 TG 없음</button>' : ''))
@@ -15702,7 +15705,7 @@ function 락커한줄(o, tm){ const k = 락커키(o), n = 락커경과(o), c = t
   const 설명 = c ? '연락 ' + 락커때(c.at) + (c.by ? ' · ' + esc(c.by) : '') + (c['메모'] ? ' · <q>' + esc(c['메모']) + '</q>' : '')
     : [o['전화'] ? '<a href="tel:' + esc(o['전화']) + '">' + esc(o['전화']) + '</a>' : '', '만료 ' + 짧(o['끝']), n == null || n >= 15 ? '' : (15 - n) + '일 뒤 회수',
        tm && o['지난날'] != null && o['지난날'] !== '' ? '폐기 안내 뒤 ' + esc(String(o['지난날'])) + '일' : ''].filter(Boolean).join(' · ');
-  return '<div class="lk2-i"><div class="lk2-h">' + 락커날표(n) + '<div class="lk2-t"><div class="lk2-n"><i>' + (o['번호'] != null && o['번호'] !== '' ? esc(String(o['번호'])) + '번' : '번호 없음') + '</i>' + esc(o['이름'] || '') + '</div><div class="lk2-s">' + 설명 + '</div></div>'
+  return '<div class="lk2-i"><div class="lk2-h">' + 락커날표(n) + '<div class="lk2-t"><div class="lk2-n"><i>' + (o['번호'] != null && o['번호'] !== '' ? esc(String(o['번호'])) + '번' : '번호 없음') + '</i>' + 회원가는이름(o['이름'] || '') + '</div><div class="lk2-s">' + 설명 + '</div></div>'
     + '<button class="lk2-b" data-act="tx:lkmfold" data-k="' + esc(k) + '">' + (펼 ? '메모 접기' : '메모' + (락커사람메모(o['이름'], o['전화']).length ? ' ' + 락커사람메모(o['이름'], o['전화']).length : '')) + '</button>'
     + (tm ? '<button class="lk2-b chk' + (c ? ' on' : '') + '" data-act="tx:lktm" data-k="' + esc(k) + '">연락함</button>' : '') + '</div>'
     + (() => { const ms = 락커사람메모(o['이름'], o['전화']); return ms.length ? '<div class="lk2-ms">' + (펼 ? ms : ms.slice(0, 1)).map(락커메모한줄).join('') + (!펼 && ms.length > 1 ? '<div class="lk2-mm more">메모 ' + (ms.length - 1) + '개 더 — 「메모」를 누르면 다 보여요</div>' : '') + '</div>' : ''; })()
@@ -15732,7 +15735,7 @@ function 락커판(k){
       + (L.length ? 락커TM묶음() + (나머지.length ? 락커만료묶음(나머지) : '') : '<div class="empty why"><b>만료된 락커가 없습니다</b>기간이 끝나고 회수 안 된 락커가 여기에 뜹니다</div>')); return; }
   판열기(k === 'TM' ? '락커 TM' : '락커 만료자', '<div class="ck-act">' + (k === 'TM' ? '폐기 안내 뒤 15일이 지나도 회수 안 된 락커예요<small>전화해 회수 · 연장을 안내해 주세요 · 전산 ' + esc((락커.r || {})['자료'] || '') + ' 기준</small>' : '만료된 락커 ' + L.length + '개<small>보관은 만료일부터 최대 15일이에요 · 15일이 지나면 연락하거나 물품을 회수해요(그 뒤 폐기) · 전산 ' + esc((락커.r || {})['자료'] || '') + ' 기준</small>') + '</div>'
     + (k === '만료' && L.length ? 락커만료묶음(L)
-      : L.length ? L.map(o => '<div class="bp-row2"><div class="a"><b>' + (o['번호'] != null && o['번호'] !== '' ? esc(String(o['번호'])) + '번 · ' : '') + esc(o['이름'] || '') + '</b>'
+      : L.length ? L.map(o => '<div class="bp-row2"><div class="a">' + (o['번호'] != null && o['번호'] !== '' ? '<b>' + esc(String(o['번호'])) + '번 ·&nbsp;</b>' : '') + 회원가는이름(o['이름'] || '')
         + (o['전화'] ? '<a class="sub3" style="margin-left:8px;color:var(--gold)" href="tel:' + esc(o['전화']) + '">' + esc(o['전화']) + '</a>' : '')
         + '<span class="sub3" style="margin-left:auto">만료일 ' + 짧(o['끝']) + (o['안내일'] ? ' · 안내 ' + 짧(o['안내일']) : '') + (o['지난날'] != null && o['지난날'] !== '' ? ' · 안내 뒤 ' + esc(String(o['지난날'])) + '일' : '') + '</span></div></div>').join('')
       : '<div class="empty why"><b>' + (k === 'TM' ? '전화할 락커가 없습니다' : '만료된 락커가 없습니다') + '</b>' + (k === 'TM' ? '폐기 안내 뒤 15일이 지나도 회수 안 되면 여기에 뜹니다' : '기간이 끝나고 회수 안 된 락커가 여기에 뜹니다') + '</div>'));
@@ -15741,7 +15744,7 @@ function 다음주쉼판(){
   const L = 다음주쉼();
   판열기('다음 주 연차', '<div class="ck-act">다음 주에 쉬는 선생님이에요<small>승인된 연차 · 반차 · OFF 만 · 당직은 제외해요</small></div>'
     + (L.length ? [...new Set(L.map(o => o.t))].map(t => '<div class="lbl">' + 청소짧은날(t) + ' ' + L.filter(o => o.t === t).length + '명</div>'      /* 날마다 색 판 (2026-10-30 대표 「옆 판 톤앤매너」) */
-        + L.filter(o => o.t === t).map(o => '<div class="bp-row2"><div class="a">' + 이름딱지(o.r.staff_id) + '<span class="sub3" style="margin-left:auto">' + esc(o.r.kind || '') + '</span></div></div>').join('')).join('')
+        + L.filter(o => o.t === t).map(o => '<div class="bp-row2"><div class="a go-row" data-act="tx:open" data-k="leave" data-id="' + esc(o.r.id) + '" role="button">' + 이름딱지(o.r.staff_id) + '<span class="sub3" style="margin-left:auto">' + esc(o.r.kind || '') + ' <i>›</i></span></div></div>').join('')).join('')
       : '<div class="empty why"><b>다음 주에 쉬는 선생님이 없습니다</b>연차는 「연월차」에서 신청 · 승인해요</div>'));
 }
 const 발송실패 = r => r.state === '실패';
@@ -19734,9 +19737,13 @@ const 일차대기줄 = () => (W.leads || []).filter(r => { const x = r.extra ||
 const 일차안보냄줄 = () => (W.leads || []).filter(r => { const x = r.extra || {}; return x.need1 && x.no1 && !x.archived; });
 const 일차며칠 = r => { const d = (r.at || r.created_at) ? 서울날(r.at || r.created_at) : ''; if(!d) return ''; const n = Math.round((new Date(TODAY + 'T00:00:00') - new Date(d + 'T00:00:00')) / 86400000); return d.slice(5).replace('-', '/') + (n > 0 ? ' · ' + n + '일 전' : ' · 오늘'); };
 const 일차용건 = r => { const t = String(r.content || ''), m = t.match(/용건\s*[:：]\s*([^\n]+)/); return (m ? m[1] : t.replace(/\s+/g, ' ')).trim().slice(0, 60); };
+/* 현황판 옆 판 이름 = 상세로 가는 단추 (2026-12-22 대표 「1차안내 안나갔다고해서 상세 내용 보려는데 이동이 안돼 · 현황판중 이런부분 있으면 다 연결」) — 회원은 이름이 하나뿐일 때만 잇는다(같은 이름 둘이면 엉뚱한 회원) · 여는 길 = data-mfull(PT · FC = 앱 화면 · TG · 체험 = 배정 판) */
+const 이름회원 = n => { const xs = (D.m || []).filter(m => m.name && m.name === n); return xs.length === 1 ? xs[0].id : ''; };
+const 가는이름 = (n, 속) => 속 ? '<b class="go-nm" ' + 속 + '>' + esc(n) + ' <i>›</i></b>' : '<b>' + esc(n) + '</b>';
+const 회원가는이름 = n => { const mid = 이름회원(n); return 가는이름(n, mid ? 'data-mfull="' + esc(mid) + '" role="button"' : ''); };
 function 일차대기판(){ const L = 일차대기줄(), 안 = 일차안보냄줄();
-  const 줄 = (r, 안보냄) => '<div class="bp-row2 l1w"><div class="a"><b>' + esc(r.name || '이름 없음') + '</b>' + (r.channels || []).slice(0, 2).map(c => '<span class="as-tag">' + esc(c) + '</span>').join('') + '<span class="sub3" style="margin-left:auto">' + esc(일차며칠(r)) + '</span></div>'
-    + '<div class="sub3 l1w-c">' + esc(일차용건(r) || '용건이 적혀 있지 않아요') + '</div>'
+  const 줄 = (r, 안보냄) => '<div class="bp-row2 l1w"><div class="a go-row" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '" role="button">' + 가는이름(r.name || '이름 없음', ' ') + (r.channels || []).slice(0, 2).map(c => '<span class="as-tag">' + esc(c) + '</span>').join('') + '<span class="sub3" style="margin-left:auto">' + esc(일차며칠(r)) + '</span></div>'
+    + '<div class="sub3 l1w-c go-row" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '" role="button">' + esc(일차용건(r) || '용건이 적혀 있지 않아요') + '</div>'
     + (안보냄 ? '<div class="l1w-b"><span class="sub3">' + esc(((r.extra || {}).no1 || {}).누가 || '') + ' · ' + esc(((r.extra || {}).no1 || {}).때 || '') + ' 안 보냄</span><button class="btn ed sm" data-act="tx:no1back" data-id="' + esc(r.id) + '">복원</button></div>'
       : '<div class="l1w-b">' + (r.phone ? '<button class="btn gold sm" data-act="tx:l1wgo" data-id="' + esc(r.id) + '">1차 안내 보내기</button>' : '<span class="sub3">전화번호가 없어요</span>') + '<label class="l1w-no"><input type="checkbox" data-act="tx:no1" data-id="' + esc(r.id) + '"> 안 보냄</label></div>') + '</div>';
   판열기('1차 안내 안 나간 새 손님 ' + L.length + '명', '<div class="ck-act">최근 14일 새 상담 중 1차 안내가 안 나간 분<small>보낼 분은 「1차 안내 보내기」 · 일부러 안 보낸 분은 「안 보냄」 체크 → 명단에서 빠져요</small></div>'
@@ -23853,9 +23860,12 @@ function gnbDraw(){
   { const n = $('#gnm'); if(n){ const 칠 = ME ? 사람색칠(ME.name) : ''; n.classList.toggle('tx-nm', !!칠); n.setAttribute('style', 칠 || ''); } }
 }
 let 넓게 = false;
-function popOpen(html){ if(typeof 다음팝업 !== 'undefined'){ const 이름 = 다음팝업, 저절로 = !다음강제; 다음팝업 = null; 다음강제 = false;
-    if(이름 && 저절로 && 팝업막힘(이름) && 팝업지문[이름] === String(html)) return;      /* 닫은 것과 같은 내용 = 좀비 · 안 띄움 */
-    지금팝업 = 이름; 지금지문 = String(html); } if(typeof 판길 !== 'undefined' && !판되돌림){ 판길 = []; 판원인 = null; }
+function popOpen(html){ if(typeof 다음팝업 !== 'undefined'){ const 이름 = 다음팝업, 열림 = !!($('#pop') && $('#pop').classList.contains('on')), 저절로 = !다음강제 && !손으로연때(); 다음팝업 = null; 다음강제 = false;
+    const 열쇠 = 팝업열쇠(html), 다시그림 = 열림 && 이름 && 지금팝업 === 이름;
+    if(이름 && 저절로 && !다시그림 && 팝업막힘(이름) && 팝업같음(이름, 열쇠)) return;      /* 닫은 것과 같은 건들 = 좀비 · 안 띄움 (2026-12-22 대표 「끄자마자 바로뜨고」 — 글자 하나만 달라도 또 떴다 → 건 번호로 비교) */
+    if(이름){ 지금팝업 = 이름; 지금지문 = 다시그림 ? [...new Set(지금지문.concat(열쇠))] : 열쇠; }
+    else if(열림 && 지금팝업) 지금지문 = [...new Set(지금지문.concat(열쇠))];      /* 열린 팝업을 이름 없이 다시 그림 — 닫은 기록이 지워져 닫자마자 또 떴다 (2026-12-22) */
+    else { 지금팝업 = null; 지금지문 = []; } } if(typeof 판길 !== 'undefined' && !판되돌림){ 판길 = []; 판원인 = null; }
   /* 모든 팝업에 ✕ (2026-10-26 대표 「모든 팝업에 x 버튼 추가」) — 「나중에」가 있으면 ✕ = 나중에(쉼을 기억) */
   const 나중 = (String(html).match(/data-act="(tx:[a-z]*later)"/) || [])[1];
   $('#popbox').innerHTML = '<button class="popx" data-act="' + (나중 || 'popclose') + '" title="닫기 (Esc)">✕</button>' + html;
@@ -24021,12 +24031,18 @@ const 팝업줄 = [];
 /* 지금 그 팝업이 뜨면 줄에 서 있던 같은 팝업은 뺀다 — 닫자마자 같은 팝업이 또 떴다(2026-10-26 비품 시험 · 첫 화면에서 줄 선 비품이 「모두 처리했어요 · 닫기」 뒤에 다시) */
 /* 좀비 팝업 막기 (2026-10-27 대표 「꺼도 되살아나는 팝업 · 3번 정도 연속」) — 받기(정시 · 5분 · 30분 · 첫 화면)가 여러 번 부르면서 닫은 창이 줄에 다시 서고 또 떴다.
    사람이 닫은 팝업은 **같은 내용이면** 30분 동안 저절로 다시 안 뜬다 — 새 결제 · 새 비품처럼 내용이 바뀌면 뜬다 · 손으로 여는 것(강제)은 그대로 · 확인할 매출은 자기 규칙(30분 · 다시 보이면)이라 뺌 */
-var 팝업쉼분 = 30, 팝업닫은때 = {}, 팝업지문 = {}, 다음팝업 = null, 다음강제 = false, 지금팝업 = null, 지금지문 = '';      /* var · function — 처음 그릴 때 popOpen 이 먼저 불려도 안 터지게 */
+var 팝업쉼분 = 30, 팝업닫은때 = {}, 팝업지문 = {}, 다음팝업 = null, 다음강제 = false, 지금팝업 = null, 지금지문 = [];      /* var · function — 처음 그릴 때 popOpen 이 먼저 불려도 안 터지게 */
+/* 건 번호 = 팝업 안 data-id · data-k · data-v2 · data-m 값들 — 새 건이 하나라도 있으면 다시 뜬다 · 없으면 30분 동안 저절로는 안 뜬다 (2026-12-22) */
+function 팝업열쇠(h){ return [...new Set(String(h || '').match(/data-(?:id|k|v2|m)="[^"]*"/g) || [])]; }
+function 팝업같음(이름, 열쇠){ const 옛 = 팝업지문[이름]; return Array.isArray(옛) && 열쇠.every(k => 옛.includes(k)); }
+/* 손으로 연 것 = 팝업 밖을 누른 지 1.5초 안 — 홈 칩 · 단추로 연 것은 막지 않는다 · 팝업 안(닫기 포함)을 누른 것은 손으로 연 것이 아니다 */
+var 밖누른때 = 0; document.addEventListener('pointerdown', ev => { const t = ev.target; if(!(t && t.closest && t.closest('#pop'))) 밖누른때 = Date.now(); }, true);
+function 손으로연때(){ return Date.now() - 밖누른때 < 1500; }
 function 팝업막힘(이름){ return !!(팝업닫은때 && 팝업닫은때[이름]) && Date.now() - 팝업닫은때[이름] < 팝업쉼분 * 60000; }
-const 팝업줄빼기 = 이름 => { 다음팝업 = 이름 === '확인할매출' ? null : 이름; for(let i = 팝업줄.length - 1; i >= 0; i--) if(팝업줄[i].이름 === 이름) 팝업줄.splice(i, 1); };
+const 팝업줄빼기 = 이름 => { 다음팝업 = 이름;      /* 확인할매출도 같은 막음 (2026-12-22 · 30분 뒤 남은 건은 다시 = 제 규칙과 같다) */ for(let i = 팝업줄.length - 1; i >= 0; i--) if(팝업줄[i].이름 === 이름) 팝업줄.splice(i, 1); };
 function 팝업차례(이름, f){ if(typeof 진짜ME !== 'undefined' && 진짜ME) return; if(!팝업줄.some(x => x.이름 === 이름)) 팝업줄.push({ 이름, f }); }
 function 팝업다음(){ setTimeout(() => { if(글쓰는중()){ clearTimeout(window.__팝업미룸); window.__팝업미룸 = setTimeout(팝업다음, 20 * 1000); return; } let n = 0; while(팝업줄.length && !$('#pop').classList.contains('on') && n++ < 20){ const x = 팝업줄.shift(); try{ x.f(); }catch(e){ console.warn('팝업 줄 —', x.이름, e && e.message); } } }, 250); }
-function popClose(){ if(typeof 종목픽 !== 'undefined' && 종목픽){ 종목픽 = null; if(S.view === 'rtmake') setTimeout(() => { if(!종목픽) render(); }, 0); } if(지금팝업){ 팝업닫은때[지금팝업] = Date.now(); 팝업지문[지금팝업] = 지금지문; 지금팝업 = null; } if(typeof 쪽지닫기==='function') 쪽지닫기(); if(typeof 판길 !== 'undefined' && !판되돌림){ 판길 = []; 판원인 = null; } setTimeout(팝업다음, 0); if(typeof 매출 !== 'undefined' && 매출.방금) 매출.방금.clear(); if(typeof 비품 !== 'undefined' && 비품.방금) 비품.방금.clear(); if(typeof S !== 'undefined') S.wnewDate = null;
+function popClose(){ if(typeof 종목픽 !== 'undefined' && 종목픽){ 종목픽 = null; if(S.view === 'rtmake') setTimeout(() => { if(!종목픽) render(); }, 0); } if(지금팝업){ const 옛 = 팝업막힘(지금팝업) && Array.isArray(팝업지문[지금팝업]) ? 팝업지문[지금팝업] : []; 팝업닫은때[지금팝업] = Date.now(); 팝업지문[지금팝업] = [...new Set(옛.concat(지금지문 || []))]; 지금팝업 = null; } if(typeof 쪽지닫기==='function') 쪽지닫기(); if(typeof 판길 !== 'undefined' && !판되돌림){ 판길 = []; 판원인 = null; } setTimeout(팝업다음, 0); if(typeof 매출 !== 'undefined' && 매출.방금) 매출.방금.clear(); if(typeof 비품 !== 'undefined' && 비품.방금) 비품.방금.clear(); if(typeof S !== 'undefined') S.wnewDate = null;
   if(typeof 회원판 !== 'undefined') 회원판 = null;
   if(typeof 지정판 !== 'undefined') 지정판 = null;
   if(typeof 회원고르기 !== 'undefined') 회원고르기 = null;
