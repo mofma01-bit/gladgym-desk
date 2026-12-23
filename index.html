@@ -2489,7 +2489,7 @@ body{word-break:keep-all}
 .lk2-b.chk::before{content:'';width:15px;height:15px;border:1.5px solid #8d8474;border-radius:4px;box-sizing:border-box}
 .lk2-b.chk.on{border-color:#c9a86c;background:#f0efec;color:#6f4a2f}
 .lk2-b.chk.on::before{content:'✓';border-color:#d9b87a;background:#d9b87a;color:#1a1510;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.lk2 .lk-memo{margin-top:10px}.lk2-ms{display:flex;flex-direction:column;gap:4px;margin-top:8px}.lk2-mm{font-size:13.5px;line-height:1.45;color:#1f1813;background:#f0efee;border-radius:8px;padding:6px 10px}.lk2-mm span{color:#837666;font-size:13px;margin-right:6px}.lk2-mm.more{background:none;padding:0 2px;color:#837666;font-size:13px}
+.lk2-mm.dl{display:flex;align-items:center;gap:8px;padding-right:6px}.lk2-mm.dl .g{flex:1;min-width:0}.lk2-del{flex:none;height:30px;padding:0 10px;border-radius:8px;border:1px solid #c9bba8;background:#fff;color:#5d5249;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.lk2-del:hover{border-color:#6f4a2f;color:#6f4a2f}.lk2 .lk-memo{margin-top:10px}.lk2-ms{display:flex;flex-direction:column;gap:4px;margin-top:8px}.lk2-mm{font-size:13.5px;line-height:1.45;color:#1f1813;background:#f0efee;border-radius:8px;padding:6px 10px}.lk2-mm span{color:#837666;font-size:13px;margin-right:6px}.lk2-mm.more{background:none;padding:0 2px;color:#837666;font-size:13px}
 .lk-r{margin-left:auto;text-align:right;font-size:13.5px}.lk-r small{display:block;color:var(--sub);font-size:12.5px}
 .as-att-l{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.as-att-l span{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--dark-2);border:1px solid var(--line);color:#1f1813}.as-att-l span.we{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
 .sc-misu-l{margin:6px 0 2px;font-size:13px;color:var(--sub);line-height:1.6}.sc-misu{display:inline-flex;align-items:center;height:22px;padding:0 8px;margin-right:6px;border-radius:6px;font-size:13px;font-weight:800;color:#f6b26b;background:color-mix(in srgb,#f28c28 16%,transparent);border:1px solid color-mix(in srgb,#f28c28 45%,transparent)}
@@ -5277,6 +5277,33 @@ html.kx-bigon body{overflow:hidden}
 .lx-st{font-size:13px;font-weight:800;color:#837666;white-space:nowrap}.lx-st.ok{color:#2e4f59}
 .lx-ap{display:flex;gap:6px;flex:none}
 .lx-note{background:#e5eef0;color:#2e4f59;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;margin-top:10px}
+/* ══ 휴무 · 당직 넣기 7판 (2026-12-23 대표 확정 · 휴무넣기_시안.html) — 한 화면에 질문 하나 · 지나온 길 ══ */
+.hv{display:flex;flex-direction:column;color:#1f1813;font-size:14px;min-width:0}.hv button{font-family:inherit}
+.hv-h{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 46px 12px 0;border-bottom:1px solid #eee6da;margin-bottom:12px}.hv-h b{font-size:17px;font-weight:900}
+.hv-bk{all:unset;box-sizing:border-box;cursor:pointer;flex:none;border:1px solid #c9bba8;background:#fff;color:#5d5249;border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px}
+.hv-path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.hv-path button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;border:1.5px solid #e2d8ca;background:#faf6f0;border-radius:999px;padding:5px 11px 5px 5px;font-size:13px;font-weight:800;color:#837666}
+.hv-path i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e2d8ca;color:#5d5249;font-size:13px}
+.hv-path .done{background:#447382;border-color:#447382;color:#fff}.hv-path .done i{background:#fff;color:#2e4f59}
+.hv-path .now{background:#fff;border-color:#6f4a2f;color:#1f1813}.hv-path .now i{background:#6f4a2f;color:#fff}.hv-path button:disabled{cursor:default}
+.hv-q{font-size:16px;font-weight:900;margin:2px 0 8px}.hv-qs{color:#5d5249;font-size:13px;margin:-4px 0 10px}
+.hv-ops{display:flex;flex-direction:column;gap:6px}.hv-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.hv-op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid #e2d8ca;background:#fff;border-radius:14px;padding:11px 12px;color:#1f1813}
+.hv-op:hover:not(:disabled),.hv-op.on{border-color:#6f4a2f}.hv-op:focus-visible,.hv-path button:focus-visible,.hv-bk:focus-visible{outline:2px solid #6f4a2f;outline-offset:2px}
+.hv-op .ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#faf6f0}.hv-op.cen .ic{background:#1f1813}
+.hv-op .t{display:flex;flex-direction:column;min-width:0;flex:1}.hv-op .t b{font-size:14px;font-weight:800}.hv-op .t small{color:#837666;font-size:13px}
+.hv-op .n{font-size:13px;color:#5d5249;white-space:nowrap}.hv-op .n b{font-size:20px;color:#1f1813;margin-right:2px}.hv-op .ar{color:#6f4a2f;font-weight:900}
+.hv-op:disabled{background:#faf6f0;color:#837666;cursor:not-allowed}.hv-op:disabled .n b,.hv-op .n.z b{color:#837666}
+.hv-og{font-size:13px;font-weight:800;color:#837666;margin:10px 0 2px}
+.hv-lb{font-size:13px;font-weight:800;color:#5d5249;margin:10px 0 5px}.hv-lb span{color:#837666;font-weight:700}
+.hv-in{width:100%;box-sizing:border-box;border:1.5px solid #e2d8ca;border-radius:12px;padding:0 12px;height:44px;font:inherit;font-size:14px;font-weight:800;color:#1f1813;background:#fff;min-width:0;color-scheme:light}
+.hv-chips{display:flex;flex-wrap:wrap;gap:6px}.hv-chips button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #e2d8ca;background:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;color:#5d5249}
+.hv-chips button.on{border-color:#447382;background:#447382;color:#fff}.hv-chips button:disabled{background:#faf6f0;color:#837666;cursor:default}
+.hv-pv{margin-top:12px;background:#faf6f0;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:5px}.hv-pv .a{font-weight:900;font-size:14px}.hv-pv .b{color:#5d5249;font-size:13px}.hv-pv .x{color:#1f1813;font-size:13px;font-weight:800}
+.hv-pv .rw{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}.hv-pv .rw .n{font-weight:800;min-width:104px}.hv-pv .rw em{font-style:normal;padding:1px 7px;border-radius:6px;background:#1f1813;color:#fff;font-weight:800}.hv-pv .rw s{color:#837666}
+.hv-ft{display:flex;gap:8px;margin-top:14px}.hv-ft button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:12px;padding:11px 16px;font-size:14px}
+.hv-ft .cl{border:1.5px solid #c9bba8;background:#fff;color:#5d5249;font-weight:800}.hv-ft .go{flex:1;background:#447382;color:#fff;font-weight:900}.hv-ft .go:disabled{background:#f3ede4;color:#837666;cursor:not-allowed}
+html.mob .hv-path button,html.mob .hv-bk,html.mob .hv-chips button{min-height:40px}html.mob .hv-bk{display:flex;align-items:center}html.mob .hv-ft button{min-height:46px}
 .lx-none{color:#837666;font-size:13px;padding:4px 2px}
 /* 선생님 휴무(옛 칸) — 흰 카드 안으로 */
 /* 선생님 휴무 칸 단추 — 금색 · 점선 빼기 (금색은 「지금」 하나만 · 점선 금지) */
@@ -6542,6 +6569,107 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 .exw .exsv[disabled]{background:#e2d8ca;border-color:#e2d8ca;color:#fff;cursor:default}
 .cvt .expt{width:70%}
 </style>
+<style id="mobcss">
+/* ══ 모바일 데스크 ══ 2026-12-23 (시안 v59) — 전부 html.mob 아래에만 · PC 는 한 줄도 안 걸림 · 켜고 끄기 = 스크립트 「모바일켬」 */
+#mhead,#mtabs,#mdim,#mdrawer{display:none}
+#mbback{width:100%;min-height:44px;margin-bottom:8px;border-radius:12px;border:1px solid #cdb9a5;background:#fff;color:#6f4a2f;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+html.mob,html.mob body{overflow-x:hidden;background:#efe8df}
+html.mob .gnb,html.mob .side,html.mob .sideveil,html.mob #gchat .gc-fab:not(.x),html.mob #asmore{display:none !important}
+html.mob .app{min-width:0;padding:0 !important;margin:0 !important;gap:0}html.mob .wrap{background:#efe8df}html.mob .wrap{padding-top:60px}html.mob .app > .main{min-width:0;background:#efe8df;margin:0 !important;padding:0 !important;border-radius:0 !important;border:0 !important;box-shadow:none !important}
+html.mob #body{border-radius:0;box-shadow:none;border:0;margin:0;padding:6px 14px calc(96px + env(safe-area-inset-bottom,0px));background:#efe8df;min-width:0}
+html.mob #body.lite{background:#efe8df}
+html.mob #toast{bottom:90px;max-width:calc(100vw - 32px)}
+html.mob #txselbar{bottom:78px}
+html.mob #mhead{display:flex;position:fixed;top:0;left:0;right:0;height:60px;z-index:44;align-items:center;gap:10px;padding:0 16px;background:#efe8df;box-sizing:border-box}
+html.mob #mhead h1{flex:1;min-width:0;margin:0;font-size:16px;font-weight:600;color:#5d5249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.mob #mhead h1.mb-in{font-size:18px;font-weight:900;color:#1f1813}
+.mb-hb{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;margin-left:-10px;flex:none;display:grid;place-items:center;border-radius:12px}.mb-hb:active{background:#e6ded2}
+.mb-hb svg{width:24px;height:24px;fill:none;stroke:#1f1813;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mb-bk svg{stroke:#6f4a2f;stroke-width:2.4}
+.mb-brand{font-size:18px;font-weight:900;letter-spacing:.02em;color:#6f4a2f}
+.mb-rt{flex:none;display:flex;align-items:center;gap:6px}
+.mb-sale{position:relative;height:40px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#5d5249;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mb-pp{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.mb-pp svg{width:20px;height:20px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-sale i,.mb-pp i{position:absolute;top:1px;right:3px;width:9px;height:9px;border-radius:50%;background:#6f4a2f;border:2px solid #efe8df;box-sizing:content-box}
+/* 아래 탭 */
+html.mob #mtabs{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:44;height:calc(70px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid #e6ded2;box-sizing:border-box}
+html.mob.mb-kb #mtabs,html.mob:has(#gchat .gc-fab.x) #mtabs{display:none}
+.mb-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:#837666;-webkit-tap-highlight-color:transparent}
+.mb-tab > span{position:relative;display:grid;place-items:center;width:56px;height:30px;border-radius:999px}.mb-tab svg{width:22px;height:22px;fill:none;stroke:#837666;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-tab i{position:absolute;top:-6px;left:32px;font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#6f4a2f;border-radius:999px;padding:0 6px;line-height:18px}
+.mb-tab.on{color:#6f4a2f;font-weight:800}.mb-tab.on > span{background:#efe6da}.mb-tab.on svg{stroke:#6f4a2f;stroke-width:2.2}
+/* 서랍 */
+html.mob #mdim{display:block;position:fixed;inset:0;z-index:46;background:rgba(31,24,19,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .18s}html.mob #mdim.on{opacity:1;pointer-events:auto}
+html.mob #mdrawer{display:flex;position:fixed;top:0;bottom:0;left:0;z-index:47;width:78%;max-width:320px;background:#fff;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}html.mob #mdrawer.on{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.mb-drh{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:18px 16px 12px;border-bottom:1px solid #f1eae0}.mb-drh b{flex:1;min-width:0;font-size:17px;font-weight:900;color:#1f1813}.mb-drh small{display:block;font-size:13px;font-weight:600;color:#837666}.mb-drh > span:last-child{flex:none;font-size:13px;font-weight:700;color:#6f4a2f}
+.mb-me{width:40px;height:40px;flex:none;border-radius:50%;background:#f4efe8;display:grid;place-items:center}.mb-me svg{width:20px;height:20px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round}
+.mb-dra{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px;border-bottom:1px solid #f1eae0}.mb-dra.n1{grid-template-columns:1fr}
+.mb-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #cdb9a5;background:#fff;font-size:13px;font-weight:700;color:#6f4a2f}.mb-btn.dk{background:#6f4a2f;border-color:#6f4a2f;color:#fff;font-size:14px;padding:0 16px}
+.mb-drl{flex:1;overflow-y:auto;padding:6px 0;overscroll-behavior:contain}
+.mb-dri{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;padding:0 18px;min-height:52px;font-size:16px;font-weight:700;color:#1f1813}.mb-dri:active{background:#faf6f0}.mb-dri.on{color:#6f4a2f}
+.mb-dri > i{margin-left:auto;font-style:normal;font-size:18px;color:#6f4a2f}.mb-dri em{font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#6f4a2f;border-radius:999px;padding:0 7px;line-height:20px}
+.mb-drln{height:1px;background:#f1eae0;margin:6px 0}.mb-drs{background:#faf6f0;margin:0 12px 6px;border-radius:14px;padding:4px 0}.mb-drs .mb-dri{min-height:46px;padding:0 14px 0 16px;font-size:15px;font-weight:600;color:#3d342c}
+.mb-drf{border-top:1px solid #f1eae0;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto;gap:6px}
+.mb-fd{flex:none;margin-left:auto;font-size:13px;font-weight:600;color:#5d5249;white-space:nowrap;padding-right:19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%236f4a2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") right center/14px 14px no-repeat}
+.mb-fd.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%236f4a2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l4-4 4 4'/%3E%3C/svg%3E")}
+/* 카드 · 줄 */
+.mb-w{display:flex;flex-direction:column;gap:14px}.mb-w > *{min-width:0}
+.mb-card{all:unset;box-sizing:border-box;display:block;width:100%;background:#fff;border-radius:18px;padding:8px 16px 4px;border:1px solid #e6ded2}button.mb-card{cursor:pointer}
+.mb-card.gl{position:relative;overflow:hidden;border-color:#cdb9a5;background:linear-gradient(165deg,#fff 0%,#fff 46%,#f6ede2 100%);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(60,40,20,.06),0 14px 30px -14px rgba(111,74,47,.42)}
+.mb-card.gl::before,.mb-cd.gl::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-18deg);animation:mbshine 4.2s ease-in-out infinite;animation-delay:calc(var(--d,0) * .35s)}
+.mb-card.gl > *,.mb-cd > *{position:relative}@keyframes mbshine{0%{left:-60%}38%{left:130%}100%{left:130%}}
+.mb-hd{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:48px}button.mb-hd{cursor:pointer}.mb-hd > b{flex:none;font-size:16px;font-weight:800;color:#1f1813}.mb-hd > small{flex:1;font-size:13px;font-weight:500;color:#837666}
+.mb-ic{flex:none;width:32px;height:32px;border-radius:10px;background:#f4efe8;display:grid;place-items:center}.mb-ic svg{width:18px;height:18px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-lk{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#837666;white-space:nowrap}.mb-lk em{font-style:normal;font-weight:800;color:#1f1813}
+.mb-ar{flex:none;font-style:normal;font-size:20px;line-height:1;color:#6f4a2f}
+.mb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}.mb-t b{font-size:15px;font-weight:800;color:#1f1813;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mb-t small{font-size:13px;font-weight:500;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-t u{text-decoration:none;display:inline-block;margin-left:6px;font-size:13px;font-weight:700;border-radius:7px;padding:0 7px;background:#6f4a2f;color:#fff;vertical-align:1px}.mb-t u.ok{background:#e3edf0;color:#2e4f59}
+.mb-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 0;border-top:1px solid #f1eae0}section.mb-card > .mb-row:first-child{border-top:0}.mb-row:active{background:#faf6f0}
+.mb-row > em{flex:none;font-style:normal;font-size:18px;font-weight:900;color:#1f1813}.mb-row > em i{font-style:normal;font-size:13px;font-weight:700;color:#837666;margin-left:1px}
+.mb-all{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;font-size:14px;font-weight:700;color:#6f4a2f;border-top:1px solid #f1eae0}
+.mb-emp{padding:18px 0;text-align:center}.mb-emp b{font-size:14px;font-weight:700;color:#837666}
+.mb-lbl{font-size:14px;font-weight:800;color:#5d5249;margin:4px 4px -6px}.mb-lbl b{color:#1f1813}
+.mb-chips{display:flex;flex-wrap:wrap;gap:6px}.mb-chips button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid #e6ded2;font-size:13px;font-weight:600;color:#5d5249;display:inline-flex;align-items:center}
+.mb-nt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-radius:14px;background:#447382;box-shadow:0 10px 22px -16px rgba(46,79,89,.6)}.mb-nt span{flex:none;font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.2);border-radius:7px;padding:3px 8px}.mb-nt b{flex:1;min-width:0;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mb-nt .mb-ar{color:#fff}.mb-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#fff}
+.mb-ics{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px}.mb-ics button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:80px;padding-top:4px;border-radius:14px}.mb-ics button:active{background:#e6ded2}
+.mb-ics span{position:relative;width:50px;height:50px;border-radius:16px;background:#fff;border:1px solid #e6ded2;display:grid;place-items:center;box-sizing:border-box}.mb-ics svg{width:26px;height:26px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mb-ics b{font-size:13px;font-weight:700;color:#1f1813;white-space:nowrap}
+.mb-ics i{position:absolute;top:-7px;right:-9px;font-style:normal;min-width:22px;text-align:center;font-size:13px;font-weight:800;color:#fff;background:#6f4a2f;border-radius:999px;padding:0 6px;line-height:20px;border:2px solid #efe8df;box-sizing:border-box}
+@media (max-width:374px){.mb-ics b{letter-spacing:-.04em}.mb-w{gap:12px}}
+/* 깜빡이는 매출 = 데스크 .pshome 그대로 · 한 줄 가득 · 볼 것이 없으면(0건) 숨김 (시안 12/23 17:22) */
+html.mob #mbalert:not(:has(.pshome:not(.sc0))){display:none}
+html.mob #mbalert .talerts{display:flex;flex-direction:column;gap:8px;width:100%;max-width:none;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}html.mob #mbalert .talerts > span{display:flex;flex-direction:column;gap:8px;width:100%}html.mob #mbalert .talerts > span:empty,html.mob #mbalert .pshome.sc0{display:none}
+html.mob #mbalert .pshome{box-sizing:border-box;width:100%;margin:0;height:auto;min-height:48px;padding:0 16px 0 20px;gap:18px;font-size:14px}html.mob #mbalert .pshome span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 예약률 · 오늘 수업 */
+.mb-bkr{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;align-items:center;padding:0 0 12px}.mb-bkr strong{font-size:34px;font-weight:900;color:#6f4a2f;min-width:78px}.mb-bkr strong.ok{color:#447382}.mb-bkr strong small{font-size:18px}.mb-bkr > span{display:flex;flex-direction:column;align-items:center;background:#faf6f0;border-radius:12px;padding:8px 2px}.mb-bkr b{font-size:17px;font-weight:900;color:#1f1813}.mb-bkr b small{font-size:13px;font-weight:700;margin-left:1px;color:#1f1813}.mb-bkr small{font-size:13px;color:#837666;white-space:nowrap}
+.mb-cls{padding:6px 16px}.mb-cls .mb-hd{min-height:56px}.mb-cls .mb-t b{font-size:16px}.mb-line{display:flex;align-items:center;gap:10px;min-height:68px}.mb-sum{font-size:14px;font-weight:600;color:#5d5249;padding:4px 0 10px}.mb-sum b{font-weight:800;color:#1f1813}
+.mb-cl{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 0;border-top:1px solid #f1eae0;cursor:pointer}.mb-cl.nx{background:#faf6f0;margin:0 -10px;padding:6px 10px;border-radius:12px;border-top-color:transparent}.mb-tm{flex:none;font-size:15px;font-weight:800;color:#1f1813;min-width:44px}.mb-st{flex:none;font-size:13px;font-weight:700;color:#837666}.mb-go{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:#6f4a2f;color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center}
+/* 수업 기록 */
+.mb-hero{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;min-height:170px;padding:18px;border-radius:20px;background-color:#1f1813;background-size:cover;background-position:center;box-shadow:0 10px 22px -16px rgba(30,20,10,.8)}.mb-hero span{font-size:13px;font-weight:800;color:#f3e9de;border:1px solid rgba(243,233,222,.7);border-radius:999px;padding:2px 10px}.mb-hero b{font-size:21px;font-weight:900;color:#fff;line-height:1.3}.mb-hero em{margin-top:auto;font-style:normal;font-size:14px;font-weight:800;color:#1f1813;background:#f3e9de;border-radius:999px;padding:9px 16px}
+/* TG · 체험 */
+.mb-ttl{display:flex;align-items:center;gap:8px;padding:0 4px;min-height:44px}.mb-ttl span{font-size:14px;font-weight:700;color:#5d5249}.mb-ttl b{flex:1;font-size:26px;font-weight:900;color:#1f1813}.mb-ttl b small{font-size:14px;font-weight:700;margin-left:2px}
+.mb-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mb-cd{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;min-width:0;min-height:104px;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #e6ded2}.mb-cd strong{font-size:30px;font-weight:900;color:#1f1813;line-height:1.1}.mb-cd b{font-size:15px;font-weight:800;color:#1f1813;margin-top:4px}.mb-cd small{font-size:13px;font-weight:500;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-cd.gl{border-color:#cdb9a5;background:linear-gradient(165deg,#fff 0%,#fff 46%,#f6ede2 100%);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(60,40,20,.06),0 14px 30px -14px rgba(111,74,47,.42)}.mb-cd.g2{background:#efe8de;border-color:#e3d9cb}.mb-cd.zero strong{color:#837666}
+@media (prefers-reduced-motion:reduce){.mb-card.gl::before,.mb-cd.gl::before{animation:none;display:none}html.mob #mdrawer,html.mob #mdim{transition:none}}
+/* 안쪽 화면 — 데스크 모양 그대로 · 머리만 ‹ + 제목 */
+html.mob #top{padding:4px 14px 8px;background:#efe8df !important;border:0;min-height:0;flex-wrap:wrap;gap:8px}html.mob #top h1,html.mob #top .vnav,html.mob #top > .cnt,html.mob #top .crumb,html.mob #top .applink{display:none}html.mob #top.mb-emp0,html.mob:not(.mb-in) #top{display:none}
+html.mob .topline:empty{display:none}html.mob #pwabar{margin:0 14px 10px !important}
+html.mob .nwh,html.mob .nwh.nh-sz,html.mob #body .sx-cols,html.mob #body .kk-lr,html.mob #body .sx-fbw,html.mob #body .hk-two{grid-template-columns:minmax(0,1fr) !important;row-gap:14px}html.mob .nh-szbar{display:none !important}
+html.mob #body .ust-cards,html.mob #body .hz-grid,html.mob #body .hz-grid.sm,html.mob #body .ae-grid,html.mob #body .sumbar.mm-todo,html.mob #body .gz-tis,html.mob #body .hm-set.four,html.mob #body .kx-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+html.mob #body .sumbar > *{flex:1 1 calc(50% - 9px);min-width:0}html.mob #body .gz-tabs,html.mob #body .rtpick,html.mob #body .tx-tools{flex-wrap:wrap !important}html.mob #body .rtpick{flex:1 1 100% !important;width:100%;box-sizing:border-box}html.mob #body .rtpick > *{flex:1 1 calc(50% - 8px);min-width:0}html.mob #body .gz-tabs > *{flex:0 1 auto;min-width:0}
+html.mob #body .sx-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}html.mob #body .sx-tbl > :not(.sx-emp){min-width:660px;box-sizing:border-box}html.mob #body .sx-hero{flex-wrap:wrap}html.mob #body .sx-hero .sx-fw{flex:1 1 100%;min-width:0;max-width:none}html.mob #body .sx-res .sx-fr{display:flex;flex-wrap:wrap;gap:8px;height:auto;padding:10px 8px;align-items:center}html.mob #body .sx-res .sx-fr > span:empty{display:none}html.mob #body .sx-res .sx-t{flex:1 1 100%}html.mob #body .sx-res .sx-fb{display:flex;flex:1 1 100%;gap:6px}html.mob #body .sx-res .sx-fb button{flex:1;min-height:40px;justify-content:center}
+html.mob #body .mq{flex-wrap:wrap;height:auto;min-height:0}html.mob #body .mq .mqs{flex:1 1 60%;width:auto;min-width:0}html.mob #body .mq .g{flex:1 1 100%;flex-wrap:wrap;overflow:visible;margin:0;padding:0;border:0;height:auto}html.mob #body .lx{grid-template-columns:minmax(0,1fr) !important}html.mob #body .sp-gd{overflow-x:auto;grid-auto-columns:96px;grid-template-columns:repeat(6,96px) !important}html.mob #body table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}html.mob #body .lx-cal{overflow-x:auto;max-width:100%}
+html.mob #body .tx-tools{justify-content:flex-start;row-gap:8px}html.mob #body .tx-tools input{flex:1 1 100%;min-width:0;order:-1}
+html.mob #body .sx-vw{overflow-x:auto;scrollbar-width:none}html.mob #body .sx-vw .sx-bk{display:none}
+html.mob .as-drawer{margin:0;border-radius:18px}html.mob .as-drawer .dw-x,html.mob .as-drawer .dw-t > b{display:none}
+/* 옆 판 = 폰 꽉 찬 화면 · 머리 = ‹ + 제목 */
+html.mob .pop.tx-side .popbox{width:100vw;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+html.mob .pop.tx-side .tx-head{min-height:60px;padding:0 12px;gap:8px;background:#efe8df;border-bottom:0;box-sizing:border-box}html.mob .pop.tx-side .tx-head .who2{flex:1;min-width:0;font-size:18px;font-weight:900;color:#1f1813;overflow:hidden;text-overflow:ellipsis}
+html.mob .pop.tx-side .tx-head .tx-tuck,html.mob .pop.tx-side .tx-head .tx-back{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:none;box-shadow:none;font-size:0;padding:0;order:-1}html.mob .pop.tx-side .tx-head .tx-tuck::before,html.mob .pop.tx-side .tx-head .tx-back::before{content:'‹';font-size:30px;line-height:1;font-weight:700;color:#6f4a2f}
+html.mob .pop.tx-side .tx-head:has(.tx-back) .tx-tuck,html.mob .pop.tx-side .tx-head [data-act="tx:wide"],html.mob .pop.tx-side .tx-head [data-act="popclose"]:not(.tx-tuck){display:none}
+html.mob .pop.tx-side.tx-wide .mpane,html.mob .pop.tx-side.tx-wide .mvstrip.pn,html.mob .pop.tx-side.tx-wide .mtabs{min-width:0}html.mob .pop .tx-scroll{padding:14px 14px 28px}
+html.mob .pop:not(.tx-side) .popbox{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);box-sizing:border-box}
+/* 앱 창 = 꽉 찬 화면 */
+html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;border:0;border-radius:0}html.mob #apprec .ar-h small,html.mob #apprecp .ar-h small{display:none}html.mob #apprec .ar-h b,html.mob #apprecp .ar-h b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style><!--/mobcss-->
 </head><body>
 
 <div class="tx-login" id="txlogin">
@@ -6684,7 +6812,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 
 <script>
 "use strict";
-const BUILD = '764';
+const BUILD = '765';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -9107,7 +9235,7 @@ function 입력할것(mid){
   if(!pl.wgoal) o.push(['목표', '운동 목표', '<b>정하기 전</b> · 지금은 기본값', '「목표 정하기」']);
   if(!bl) o.push(['인바디', '인바디', '<b>0회</b>', '체형 탭 「＋ 기록 추가」']);
   if(!br) o.push(['체형', '체형 검사', '<b>없음</b>', '체형 탭 「이 상태로 회차 남기기」']);
-  if(!pl.mp) o.push(['식단', '식단 계획', '<b>없음</b>', '칼로리 계산기 → ④ 보내기']);
+  if(!pl.mp) o.push(['식단', '식단 계획', '<b>없음</b>', '칼로리 계산기 → 「보내기」']);
   if(!루) o.push(['루틴', '루틴', '<b>0개</b>', '오른쪽 위 「날짜 지정 · 예약」']);
   return o; }
 /* 회원의 들어온 설문 — TG · 체험 배정 표에서 전화 뒷 8자리로 · 보는 범위는 「들어온 설문」과 같음(배정범위) */
@@ -11870,7 +11998,7 @@ async function 식단요청받기(){ if(식단요청.없음 || !ME) return; try{
   catch(e){ if(/→ 404|42P01|does not exist/.test(String(e.message || ''))) 식단요청.없음 = true; return; } if(S.view === 'kcal') 식단요청줄그리기(); }
 function 식단요청줄그리기(){ let el = document.getElementById('dreqbar'); const 줄 = 식단요청.줄 || []; if(S.view !== 'kcal'){ if(el) el.remove(); return; }
   const fr = document.getElementById('kcalfr'); if(!fr) return; if(!el){ el = document.createElement('div'); el.id = 'dreqbar'; fr.parentNode.insertBefore(el, fr); }
-  el.innerHTML = 줄.length ? '<b>요청 온 회원 ' + 줄.length + '</b>' + 줄.map(r => { const m = memOf(r.member_id) || {}; return '<button class="dqp' + (식단요청.고름 === r.member_id ? ' on' : '') + '" data-act="tx:kcalpick" data-k="' + esc(r.member_id) + '">' + esc(m.name || '회원') + ' <small>' + esc(서울날(r.created_at).slice(5, 10).replace('-', '/')) + '</small></button>'; }).join('') + '<small class="h">이름을 누르면 보낼 회원으로 선택돼요 · 계산하고 「④ 보내기」 하면 회원 앱에 들어가고 요청이 끝나요</small>' : ''; el.hidden = !줄.length; }
+  el.innerHTML = 줄.length ? '<b>요청 온 회원 ' + 줄.length + '</b>' + 줄.map(r => { const m = memOf(r.member_id) || {}; return '<button class="dqp' + (식단요청.고름 === r.member_id ? ' on' : '') + '" data-act="tx:kcalpick" data-k="' + esc(r.member_id) + '">' + esc(m.name || '회원') + ' <small>' + esc(서울날(r.created_at).slice(5, 10).replace('-', '/')) + '</small></button>'; }).join('') + '<small class="h">이름을 누르면 보낼 회원으로 선택돼요 · 계산하고 「보내기」를 누르면 회원 앱에 들어가고 요청이 끝나요</small>' : ''; el.hidden = !줄.length; }
 /* 요청 온 회원 고르기 — 계산기(iframe) 「누구에게 보낼까요」를 그 회원으로 미리 채움 (같은 출처 srcdoc · 계산기 안 보일('보골') 그대로) */
 function 계산기회원고름(mid){ const m = memOf(mid) || {}, fr = document.getElementById('kcalfr'), w = fr && fr.contentWindow; if(!w || !m.name){ toast('계산기를 열 수 없어요'); return; }
   try{ w.eval('(() => { SD.q = ' + JSON.stringify(m.name) + '; SD.목 = 창구.회원(SD.q); const i = (SD.목 || []).findIndex(x => x.id === ' + JSON.stringify(mid) + '); if(i >= 0) 보일("보골", i); return i; })()'); 식단요청.고름 = mid; 식단요청줄그리기(); toast(m.name + ' 회원을 보낼 회원으로 선택했어요'); }
@@ -11901,7 +12029,7 @@ window.계산기창구 = {
     return true; } };
 function 계획그림(pl){
   const w = mvn(pl.now && pl.now.w), gw = mvn(pl.to && pl.to.w);
-  if(!w || !gw) return '<div class="mvemp"><b>아직 운동계획이 없습니다</b>아래 단추 또는 왼쪽 메뉴 「칼로리 계산기 → ④ 보내기」에서 정해 주세요<br><button class="btn main sm" data-edit="plan" style="margin-top:12px">운동계획 정하기</button></div>';
+  if(!w || !gw) return '<div class="mvemp"><b>아직 운동계획이 없습니다</b>아래 단추 또는 왼쪽 메뉴 「칼로리 계산기」의 「보내기」로 정해 주세요<br><button class="btn main sm" data-edit="plan" style="margin-top:12px">운동계획 정하기</button></div>';
   const r = 계획셈(pl), logs = (M.bl||[]).filter(x => +x.w).slice().sort((a, b) => String(a.on_date) < String(b.on_date) ? -1 : 1), 시작 = logs.length ? +logs[0].w : w;
   const 진 = 시작 !== gw ? Math.max(0, Math.min(100, (시작 - w) / (시작 - gw) * 100)) : 0, 차 = Math.abs(w - gw), 날글 = mv날(pl.to && pl.to.date);
   let h = '<div class="mvgoal"><div class="gt"><b>' + kgfmt(w) + 'kg<i>→</i>' + kgfmt(gw) + 'kg</b><span>' + (차 < .05 ? '목표에 닿았어요' : mv수(차) + 'kg 남음' + (r.남 != null && r.남 >= 0 ? ' · D-' + r.남 : ''))
@@ -13566,8 +13694,8 @@ let 순서편 = null;      /* 고치는 중인 순서 */
 function 당직순서판(){ const 관 = 할수('leaveok'), ord = 순서편 || 당직순서(), c = W.duty || {}, 올해 = TODAY.slice(0, 4);
   const 이름 = id => 보임이름((사람(id) || {}).name || '');
   const 남 = (W.staff || []).filter(p => p.active !== false && p.name && !퇴사명().has(String(p.name).trim()) && !ord.includes(p.id));
-  const 다가올 = Object.keys(공휴일기본).filter(k => k >= TODAY && k.slice(0, 4) <= String(+올해 + 1)).map(k => ({ d:k, n:공휴일기본[k], 갈:'공휴일' }))
-    .concat((c.hol || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'더한 공휴일' }, x)), (c.off || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'센터 휴무' }, x))).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 10);
+  const 다가올 = Object.keys(공휴일기본).filter(k => k >= TODAY && k.slice(0, 4) <= String(+올해 + 1) && !(c.off || []).some(x => x.d === k)).sort().slice(0, 10).map(k => ({ d:k, n:공휴일기본[k], 갈:'공휴일' }))
+    .concat((c.hol || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'더한 공휴일' }, x)), (c.off || []).filter(x => x.d >= TODAY).map(x => Object.assign({ 갈:'센터 휴무' }, x))).sort((a, b) => a.d < b.d ? -1 : 1);
   const t = new Date(TODAY); t.setDate(1); t.setMonth(t.getMonth() + 달력달); const y = t.getFullYear(), m = t.getMonth(), 빈 = 당직채울것(y, m).length;
   판열기('당직 순서표', '<div class="sub3" style="margin-bottom:8px">토 · 일 · 공휴일 하루 한 명 · 둘째 · 넷째 일요일 · 센터 휴무일은 쉼<br>두 달 치가 미리 들어가 있어요 · 바꾸거나 빼면 사유가 남아요</div>' + '<div class="dt-ordh"><b>당직 순서</b>' + (관 && !순서편 ? '<button class="dt-edit" data-act="tx:dtedit">순서 수정</button>' : '') + '</div>'
     + '<ol class="dt-ord">' + ord.map((id, i) => '<li><b>' + (i + 1) + '</b>' + 이름딱지(id) + (관 && 순서편 ? '<span class="sp"></span>' + (i ? '<button class="x" data-act="tx:dtup" data-k="' + i + '" title="위로">▲</button>' : '') + '<button class="x" data-act="tx:dtrm" data-k="' + i + '" title="순서에서 삭제">✕</button>' : '') + '</li>').join('') + '</ol>'
@@ -13576,7 +13704,7 @@ function 당직순서판(){ const 관 = 할수('leaveok'), ord = 순서편 || �
         + '' : '') + 당직달줄(관)
     + '<div class="lbl" style="margin-top:14px">다가오는 공휴일 · 휴무일</div><div class="dt-hol">' + 다가올.map(x => '<div><b>' + esc(날짜한글(x.d)) + '</b> ' + esc(x.n || '') + ' <span class="sub3">' + x.갈 + '</span>'
         + (관 && x.갈 !== '공휴일' ? '<button class="x" data-act="tx:dthrm" data-k="' + esc(x.d) + '" data-v2="' + (x.갈 === '센터 휴무' ? 'off' : 'hol') + '" title="삭제">✕</button>' : '') + '</div>').join('') + '</div>'
-    + (관 ? '<div class="dt-new"><input type="date" id="dtd" class="inp"><input id="dtn" class="inp" maxlength="20" placeholder="이름 — 예) 추석 휴무 · 임시 공휴일"><button class="btn ghost sm" data-act="tx:dthadd" data-v2="off">센터 휴무일 추가</button><button class="btn ghost sm" data-act="tx:dthadd" data-v2="hol">공휴일 추가</button></div>' : '')); }
+    + (관 ? '<div class="dt-new"><input type="date" id="dtd" class="inp"><input id="dtn" class="inp" maxlength="20" placeholder="이름 — 예) 임시 공휴일"><button class="btn ghost sm" data-act="tx:dthadd" data-v2="hol">공휴일 추가</button></div><div class="sub3" style="margin-top:8px">센터 휴무일은 「휴무 · 당직 넣기」에서 정해요</div>' : '')); }
 /* 당직 교체 — 누구나 신청(tr_leave 「당직 교체」 req) · 관리자 승인하면 그 날 당직 사람이 바뀌고 이력이 남음 (결정 swap admin · 메모 「신청은 자유롭게 · 승인은 관리자」) */
 /* 2026-11-26 14:36 대표 「장승훈 · 조민철도 당직 승인 기능이 가능하게」 — 당직 교체 승인 = 연월차 승인 권한(leaveok) + 이 두 사람
    (둘은 평소 화면이 트레이너 꼴이라 등급 권한이 안 잡힘 → 이름으로 · 선생님 계정으로 보기 중엔 안 됨) */
@@ -13599,13 +13727,14 @@ function 당직교체칸(r){ const 나 = ME && ME.id, 관 = 당직승인가능()
         + '<div class="dt-add">' + 남.map(p => '<button class="tx-pchip' + (편 && 편.상대 === p.id ? ' on' : '') + '" data-act="tx:dswapt" data-id="' + esc(r.id) + '" data-v2="' + esc(p.id) + '">' + 이름딱지(p.id) + '</button>').join('') + '</div>'
         + (편 ? '<div class="dt-add">' + (상대날.length ? 상대날.map(z => '<button class="chip" data-act="tx:dswap" data-id="' + esc(r.id) + '" data-v2="' + esc(z.id) + '">' + esc(날짜한글(z.day)) + '</button>').join('') : '<span class="sub3">' + esc(당직이름(편.상대)) + ' 선생님은 앞으로 당직이 없어요</span>') + '</div>' : '') : '')
     + '</div>'; }
+async function 당직사람바꿈(줄, 새, 맞, 답, 신청){ const ex = Object.assign({}, 줄.extra || {}); if(!ex.순번) ex.순번 = 줄.staff_id;
+  ex.이력 = (ex.이력 || []).concat([{ from:당직이름(줄.staff_id), to:당직이름(새), 맞, 사유:(답 || {}).사유 || '', 글:(답 || {}).글 || '', 신청, 승인:나이름(), at:new Date().toISOString() }]);
+  await usend('tr_leave?id=eq.' + encodeURIComponent(줄.id), 'PATCH', { staff_id:새, extra:ex }); Object.assign(줄, { staff_id:새, extra:ex }); }
 async function 당직교체승인(x, 승인){ const 교 = (x.extra || {}).교체 || {}, 당 = (W.leave || []).find(r => r.id === 교.duty), 둘 = 교.duty2 ? (W.leave || []).find(r => r.id === 교.duty2) : null;
   if(승인 && (!당 || (교.duty2 && !둘))){ toast('교체할 당직을 찾지 못했어요'); return; }
   const 말 = 교.duty2 ? 날짜한글(당 ? 당.day : x.day) + ' ' + 당직이름(교.a) + ' ↔ ' + 날짜한글(둘 ? 둘.day : '') + ' ' + 당직이름(교.b) : 날짜한글(x.day) + ' 당직을 ' + 당직이름(교.to) + ' 선생님으로';
   let 답 = null; if(승인){ 답 = await 사유묻기(말 + ' 교체할까요?', '사유를 남겨야 바뀌어요', '교체'); if(!답) return; } else if(!await 묻기('이 교체 신청을 반려할까요?' + String.fromCharCode(10) + 말)) return;      /* 12/11 바꾸면 사유 꼭 */
-  const 바꿈 = async (줄, 새, 맞) => { const ex = Object.assign({}, 줄.extra || {}); if(!ex.순번) ex.순번 = 줄.staff_id;
-    ex.이력 = (ex.이력 || []).concat([{ from:당직이름(줄.staff_id), to:당직이름(새), 맞, 사유:(답 || {}).사유 || '', 글:(답 || {}).글 || '', 신청:당직이름(x.staff_id), 승인:나이름(), at:new Date().toISOString() }]);
-    await usend('tr_leave?id=eq.' + encodeURIComponent(줄.id), 'PATCH', { staff_id:새, extra:ex }); Object.assign(줄, { staff_id:새, extra:ex }); };
+  const 바꿈 = (줄, 새, 맞) => 당직사람바꿈(줄, 새, 맞, 답, 당직이름(x.staff_id));
   try{ if(승인){ if(둘){ const a = 당.staff_id, b = 둘.staff_id; await 바꿈(당, b, 날짜한글(둘.day) + '과 맞바꿈'); await 바꿈(둘, a, 날짜한글(당.day) + '과 맞바꿈'); } else await 바꿈(당, 교.to, ''); }
     await usend('tr_leave?id=eq.' + encodeURIComponent(x.id), 'PATCH', { status: 승인 ? 'ok' : 'no' }); x.status = 승인 ? 'ok' : 'no';
     기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:교.duty || x.id, detail:'당직 교체 ' + (승인 ? '승인' : '반려') + ' — ' + 말 });
@@ -13771,11 +13900,12 @@ function 휴총잔(p){ const c = 휴잔여(p); return Math.max(0, c.잔) + 휴�
 const 휴받은 = (p, 제외) => 휴설().준.filter(g => (g.누구 || []).includes(p.id) && (!g.까지 || g.까지 >= TODAY)).map(g => { const 씀 = 휴내줄(p.id, 제외).filter(r => ((r.extra || {}).sp || {}).id === g.id).reduce((a, r) => a + 휴일수(r), 0); return Object.assign({}, g, { 씀, 잔:(+g.수 || 0) - 씀 }); });
 const 휴스스로 = p => [['결혼', 휴일년됨(p) ? 3 : 2], ['가족 상', 3], ['조부모 상', 2]];      /* 결혼 = 1년 미만 2 · 이상 3 (11/20 17:18 대표) */
 function 휴막힌날(d){ const 대 = 대청소걸림(d, d); if(대) return '대청소 날'; const b = 휴설().막.find(x => x.a <= d && d <= (x.b || x.a)); return b ? (b.why || '신청 막는 날') : ''; }
+const 휴겹침 = (id, o) => (W.leave || []).some(r => r.staff_id === id && r.status !== 'no' && r.id !== o.id && r.kind !== '당직' && r.kind !== '당직 교체' && r.day <= (o.b || o.a) && (r.day_end || r.day) >= o.a);
 function 휴막힘(p, o){      /* o = { 갈:'기본' | '여름' | '특별', gid, 스스로, 반, a, b, id } → 못 하는 이유 · 되면 '' */
   if(!o.a) return ' ';
   const b = o.b || o.a, 날 = 휴날수(o.a, b), 수 = o.반 ? 0.5 : 날, 규 = 휴설().규칙, 내 = 휴내줄(p.id, o.id);
   if(o.a < TODAY) return '지난 날은 신청할 수 없어요';
-  if((W.leave || []).some(r => r.staff_id === p.id && r.status !== 'no' && r.id !== o.id && r.kind !== '당직' && r.kind !== '당직 교체' && r.day <= b && (r.day_end || r.day) >= o.a)) return '그날 이미 신청한 것이 있어요';
+  if(휴겹침(p.id, o)) return '그날 이미 신청한 것이 있어요';
   if(o.스스로) return '';      /* 결혼 · 가족 상 = 막는 날 · 기한에 걸려도 신청된다 (11/20 17:17 대표) */
   for(let d = o.a; d <= b; d = 날더함(d, 1)){ const w = 휴막힌날(d); if(w) return 휴글(d) + '은 신청할 수 없어요 · ' + w; }
   if(내.some(r => 휴갈래(r) !== o.갈 && (날더함(r.day_end || r.day, 1) === o.a || 날더함(b, 1) === r.day))) return '다른 휴무와 붙여 쓸 수 없어요';
@@ -13816,49 +13946,142 @@ function 휴내칸(){ const p = 휴나(), c = 휴잔여(p), 받 = 휴받은(p);
     + (줄.length ? '<div class="hm-my">' + 줄.map(r => { const t = 딱(r), 앞 = r.status !== 'no' && r.day >= TODAY; return '<div class="hm-rq"><span class="tg' + t[0] + '">' + t[1] + '</span><div><b>' + 휴기간글(r.day, r.day_end) + '</b><small>' + esc(휴줄이름(r)) + ' ' + 휴수(휴일수(r)) + '일</small></div>'
         + (앞 ? '<button class="btn ed sm" data-act="tx:hmedit" data-id="' + esc(r.id) + '">수정</button><button class="btn ghost sm" data-act="tx:hmcancel" data-id="' + esc(r.id) + '">취소</button>' : '') + '</div>'; }).join('') + '</div>' : '')
     + 휴쓴날(p, true) + '</div>'; }
-/* 신청 판 — 달력에서 시작 날 · 끝 날 */
-let 휴신청 = null;
-function 휴신청열기(갈, gid, 수정id){ const r = 수정id ? (W.leave || []).find(x => x.id === 수정id) : null;
-  if(r){ const sp = (r.extra || {}).sp || null; 휴신청 = { id:r.id, 갈:휴갈래(r), gid:(sp && sp.id) || '', 스스로:sp && !sp.id ? (sp.n || '') : '', 반:r.kind === '반차', a:r.day, b:r.day_end || r.day, 달:r.day.slice(0, 7), 사유:r.reason || '' }; }
-  else 휴신청 = { id:null, 갈:갈 === '기본' ? '기본' : 갈 === '스스로' ? '특별' : (((휴설().준.find(g => g.id === gid) || {}).n) === '여름휴무' ? '여름' : '특별'), gid:gid || '', 스스로:갈 === '스스로' ? '가족 상' : '', 반:false, a:'', b:'', 달:TODAY.slice(0, 7), 사유:'' };
-  휴신청판(); }
-function 휴신청판(){ const o = 휴신청; if(!o) return; const p = 휴나(), y = +o.달.slice(0, 4), m = +o.달.slice(5, 7), 끝 = new Date(y, m, 0).getDate();
-  const g = o.gid ? 휴받은(p, o.id).find(x => x.id === o.gid) : null, 스 = o.스스로 ? 휴스스로(p).find(x => x[0] === o.스스로) : null;
-  if(스 && o.a) o.b = 날더함(o.a, 스[1] - 1); if(o.반 && o.a) o.b = o.a;
-  const b = o.b || o.a, 내 = 휴내줄(p.id, o.id); let 칸 = '';
-  for(let i = 0; i < new Date(y, m - 1, 1).getDay(); i++) 칸 += '<span></span>';
-  for(let n = 1; n <= 끝; n++){ const d = o.달 + '-' + String(n).padStart(2, '0'), 고름 = !!o.a && d >= o.a && d <= b, 남 = 내.some(r => r.day <= d && (r.day_end || r.day) >= d);
-    const 못 = !o.스스로 && (!!휴막힌날(d) || 내.some(r => 휴갈래(r) !== o.갈 && (날더함(r.day_end || r.day, 1) === d || 날더함(d, 1) === r.day)));
-    칸 += '<button class="hm-d' + (고름 ? ' on' + (d === o.a ? ' a' : '') + (d === b ? ' b' : '') : 남 ? ' mine' : 못 ? ' no' : '') + (d === TODAY ? ' td' : '') + '" data-act="tx:hmday" data-k="' + d + '"' + (d < TODAY || 남 ? ' disabled' : '') + '>' + n + '</button>'; }
-  const 왜 = o.a ? 휴막힘(p, { 갈:o.갈, gid:o.gid, 스스로:o.스스로, 반:o.반, a:o.a, b, id:o.id }) : ' ', 수 = o.a ? (o.반 ? 0.5 : 휴날수(o.a, b)) : 0;
-  const 잔 = o.스스로 ? null : o.갈 === '기본' ? 휴잔여(p, o.a || TODAY, o.id).잔 : g ? g.잔 : null;
-  const 제목 = (o.스스로 ? '결혼 · 가족 상' : o.갈 === '기본' ? '휴무' : esc((g || {}).n || '특별 휴무')) + (o.id ? ' 수정' : ' 신청');
-  판열기(제목, '<div class="hm-req">'
-    + (o.스스로 ? '<div class="hm-g3">' + 휴스스로(p).map(x => '<button class="hm-gc' + (x[0] === o.스스로 ? ' on' : '') + '" data-act="tx:hmsp" data-k="' + x[0] + '">' + x[0] + '<b>' + x[1] + '일</b></button>').join('') + '</div>'
-       : o.갈 === '기본' ? '<div class="chips"><button class="chip' + (o.반 ? '' : ' on') + '" data-act="tx:hmhalf" data-k="0">종일</button><button class="chip' + (o.반 ? ' on' : '') + '" data-act="tx:hmhalf" data-k="1">반일</button></div>' : '')
-    + '<div class="hm-mon"><button data-act="tx:hmmon" data-k="-1" title="지난달">‹</button><b>' + y + '년 ' + m + '월</b><button data-act="tx:hmmon" data-k="1" title="다음 달">›</button></div>'
-    + '<div class="hm-cal">' + ['일', '월', '화', '수', '목', '금', '토'].map(w => '<span class="w">' + w + '</span>').join('') + 칸 + '</div>'
-    + '<div class="hm-lg"><span><i class="on"></i>선택한 날</span><span><i class="mine"></i>이미 신청한 날</span><span><i class="no"></i>신청할 수 없는 날</span></div>'
-    + '<div class="hm-pick">' + (o.a ? '<b>' + 휴기간글(o.a, b) + '</b><span class="dd">' + 휴수(수) + '일</span>' + (잔 != null ? '<span class="aft">잔여 <b>' + 휴수(Math.max(0, 잔)) + '</b> → <b>' + 휴수(Math.max(0, 잔 - 수)) + '</b>일</span>' : '') : '<b class="dim">' + (o.스스로 ? '시작 날을 눌러 주세요' : o.반 ? '날을 눌러 주세요' : '시작 날 · 끝 날을 눌러 주세요') + '</b>') + '</div>'
-    + (o.a && 왜.trim() ? '<div class="hm-stop">' + esc(왜) + '</div>' : '')
-    + '<input class="inp" id="hmwhy" placeholder="사유" maxlength="200" value="' + esc(o.사유 || '') + '">'
-    + '<button class="btn gold hm-go" data-act="tx:hmsend"' + (!o.a || 왜.trim() ? ' disabled' : '') + '>' + (o.id ? '수정 신청' : '신청') + '</button></div>'); }
-document.addEventListener('input', ev => { const t = ev.target; if(!t || !t.id) return; if(t.id === 'hmwhy' && 휴신청) 휴신청.사유 = t.value;
+document.addEventListener('input', ev => { const t = ev.target; if(!t || !t.id) return; 
   if(t.id === 'hma_in' && 휴추){ 휴추.입사 = t.value; const e = document.getElementById('hma_pre'); if(e) e.innerHTML = 휴미리글(t.value); } });
-async function 휴신청보내기(){ const o = 휴신청, p = 휴나(); if(!o || !o.a) return; const b = o.b || o.a, 왜 = 휴막힘(p, { 갈:o.갈, gid:o.gid, 스스로:o.스스로, 반:o.반, a:o.a, b, id:o.id }); if(왜) return toast(왜);
-  const g = o.gid ? 휴받은(p, o.id).find(x => x.id === o.gid) : null, kind = o.갈 === '기본' ? (o.반 ? '반차' : '연차') : o.갈 === '여름' ? '여름휴가' : '기타사유', 옛 = o.id ? (W.leave || []).find(r => r.id === o.id) : null;
-  const 몸 = { kind, day:o.a, day_end:b !== o.a ? b : null, reason:String(o.사유 || '').trim(), status:'req' };
-  if(o.갈 !== '기본') 몸.extra = Object.assign({}, (옛 && 옛.extra) || {}, { sp:g ? { id:g.id, n:g.n } : { n:o.스스로 } });
-  const 이름 = o.스스로 || (o.갈 === '기본' ? (o.반 ? '반일 휴무' : '휴무') : (g || {}).n || '특별 휴무');
-  if(!await 묻기(휴기간글(o.a, b) + ' · ' + 이름 + ' ' + 휴수(o.반 ? 0.5 : 휴날수(o.a, b)) + '일' + String.fromCharCode(10) + (o.id ? '이대로 다시 신청할까요? 대표가 다시 승인해요' : '신청할까요? 대표가 승인하면 확정돼요'))) return;
-  try{
-    if(o.id){ let r; try{ r = await usend('tr_leave?id=eq.' + encodeURIComponent(o.id), 'PATCH', 몸, 'return=representation'); }
-        catch(e){ const 몸2 = Object.assign({}, 몸); delete 몸2.status; r = await usend('tr_leave?id=eq.' + encodeURIComponent(o.id), 'PATCH', 몸2, 'return=representation'); }      /* 상태를 못 바꾸는 계정이면 날짜만 */
-      const i = W.leave.findIndex(x => x.id === o.id); if(i >= 0) W.leave[i] = Object.assign({}, W.leave[i], (r && r[0]) || 몸); }
-    else { const r = await usend('tr_leave', 'POST', Object.assign({ staff_id:p.id, vis:'all', viewers:[] }, 몸), 'return=representation'); W.leave.unshift((r && r[0]) || Object.assign({ id:'tmp' + Date.now(), staff_id:p.id }, 몸)); }
-    기록남기기({ area:'휴무', action:o.id ? '수정' : '생성', tbl:'tr_leave', row_id:o.id || (W.leave[0] || {}).id, detail:이름 + ' ' + (o.id ? '수정 신청' : '신청') + ' — ' + 휴기간글(o.a, b) });
-    휴신청 = null; popClose(); toast('신청했어요 · 대표가 승인하면 확정돼요'); render(); }
-  catch(e){ toast('신청하지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
+/* ══ 휴무 · 당직 넣기 — 한 창 (2026-12-23 대표 확정 7판 · 휴무넣기_시안.html) ══
+   대표 · 관리자 = 휴무 / 당직 / 센터 휴무일 · 선생님 = 휴무 길만(승인 대기로) · 줄 고치기도 같은 창
+   남은 날 · 막는 날 · 붙여 쓰기는 위 셈(휴잔여 · 휴받은 · 휴스스로 · 휴막힘) 그대로 · 센터 휴무일은 당직설정저장 그대로 */
+let 휴넣 = null;      /* { 역할:'관' | '쌤', 길, at, id, who, tk:'기본' | '받:id' | '경조' | '밖', 반, 종, a, b, 사유, 당, 상대, 휴a, 휴b, 휴n, 날(달력에서 누른 날) } */
+const 휴밖줄 = r => !!r && !휴갈래(r) && r.kind !== '당직' && r.kind !== '당직 교체';      /* OFF · 예비군 · 민방위 · 옛 기타 = 남은 휴무에서 안 빠짐 */
+const 휴밖들 = p => [['OFF', '정기 쉼 · FC만'], ['예비군', '훈련 · 하루'], ['민방위', '훈련 · 하루']].filter(x => x[0] !== 'OFF' || 등급of(p) === 'FC').concat(휴넣 && 휴넣.종 === '기타사유' ? [['기타사유', '전에 넣은 그대로']] : []);
+const 휴넣사람 = () => 휴넣.역할 === '쌤' ? 휴나() : (W.staff || []).find(p => p.id === 휴넣.who) || null;
+const 휴넣사람들 = () => { const s = 휴설().사람, 재 = (W.staff || []).filter(p => p.active !== false && p.name && !퇴사명().has(String(p.name).trim())); return 재.sort((a, b) => (s[b.id] ? 1 : 0) - (s[a.id] ? 1 : 0) || 선생순(a.name, b.name)); };
+const 휴넣당 = d => (W.leave || []).find(r => r.kind === '당직' && r.day === d && r.status !== 'no') || null;
+const 휴넣하루 = () => !!휴넣.반 || 휴넣.tk === '경조' || (휴넣.tk === '밖' && !휴넣.긴);
+const 휴넣날들 = (a, b) => { const L = []; for(let d = a; d && d <= (b || a) && L.length < 31; d = 날더함(d, 1)) L.push(d); return L; };
+function 휴넣열기(역할, o){ o = o || {}; const r = o.id ? (W.leave || []).find(x => x.id === o.id) : null;
+  휴넣 = { 역할, 길:역할 === '쌤' ? '휴무' : '', at:0, id:null, who:'', tk:'', 반:null, 종:'', a:o.날 || '', b:'', 사유:'', 당:'', 상대:'', 휴a:o.날 || '', 휴b:o.날 || '', 휴n:'', 날:o.날 || '' };
+  if(r && r.kind === '당직'){ 휴넣.길 = '당직'; 휴넣.당 = r.day; 휴넣.at = 1; }
+  else if(r){ const g = 휴갈래(r), sp = (r.extra || {}).sp || null;
+    Object.assign(휴넣, { 길:'휴무', id:r.id, who:r.staff_id, a:r.day, b:r.day_end || '', 긴:!!r.day_end, 사유:r.reason || '', tk:g === '기본' ? '기본' : !g ? '밖' : sp && !sp.id && sp.n ? '경조' : '받:' + ((sp && sp.id) || (휴받은({ id:r.staff_id }, r.id).find(x => x.n === '여름휴무') || {}).id || '') });
+    if(휴넣.tk === '기본') 휴넣.반 = r.kind === '반차'; if(휴넣.tk === '밖') 휴넣.종 = r.kind; if(휴넣.tk === '경조') 휴넣.종 = sp.n;
+    휴넣.at = 휴넣단계들().length - 1; }
+  else if(o.tk){ 휴넣.tk = o.tk; 휴넣.at = 1; }
+  휴넣판(); }
+function 휴신청열기(갈, gid, 수정id){ 휴넣열기('쌤', 수정id ? { id:수정id } : 갈 === '스스로' ? { tk:'경조' } : 갈 === '받은' ? { tk:'받:' + gid } : {}); }      /* 선생님 「휴무 신청 · 신청 · 수정」 단추 */
+/* 줄 고치기 — 신청인 · 유형 · 날짜 · 사유는 칸에서 바로 안 바꾸고 이 창으로 (표 칸 · 페이지 속성 줄 · 「수정」) */
+function 휴넣고침(id, k){ if(k && !['staff_id', 'kind', 'day', 'day_end', 'reason'].includes(k)) return false; const r = (W.leave || []).find(x => x.id === id); if(!r) return false; 쪽지닫기();
+  if(!r.staff_id){ toast('퇴사한 선생님 줄은 바꿀 수 없어요'); return true; }
+  if(r.kind === '당직 교체'){ toast('당직 교체 신청은 승인 · 반려로만 바꿔요'); return true; }
+  if(할수('leaveok')){ 휴넣열기('관', { id }); return true; }
+  if(r.kind === '당직'){ toast('당직은 「교체 요청」으로 바꿔요'); return true; }
+  if(r.staff_id !== ME.id || r.day < TODAY){ toast('지난 휴무는 바꿀 수 없어요'); return true; }
+  휴넣열기('쌤', { id }); return true; }
+const 휴넣이름 = () => { const s = 휴넣; if(s.tk === '기본') return '휴무'; if(s.tk === '밖') return '그 밖 쉼'; if(s.tk === '경조') return '결혼 · 가족 상'; const p = 휴넣사람(), g = p && 휴받은(p, s.id).find(x => '받:' + x.id === s.tk); return g ? g.n : s.tk ? '받은 휴무' : ''; };
+function 휴넣단계들(){ const s = 휴넣;      /* [열쇠, 이름, 고른 값] */
+  if(s.길 === '휴무'){ const L = s.역할 === '쌤' ? [] : [['who', '선생님', s.who ? 보임이름(당직이름(s.who)) : '']]; L.push(['tk', '쓸 휴무', 휴넣이름()]);
+    if(s.tk === '기본') L.push(['반', '종일 · 반일', s.반 == null ? '' : s.반 ? '반일' : '종일']); else if(s.tk === '밖' || s.tk === '경조') L.push(['종', '종류', s.종 === '기타사유' ? '기타' : s.종]); L.push(['날', '날짜', '']); return L; }
+  if(s.길 === '당직'){ const 맞 = s.종 === '맞바꾸기'; return [['당', '날짜', s.당 ? 청소짧은날(s.당) : ''], ['종', '넣기 · 바꾸기', 맞 ? '맞바꾸기' : s.종 ? (휴넣당(s.당) ? '다른 선생님' : '새로 넣기') : ''], ['who', 맞 ? '상대 선생님' : '선생님', s.who ? 보임이름(당직이름(s.who)) : '']].concat(맞 ? [['상대', '상대 날', s.상대 ? 청소짧은날(s.상대) : '']] : []); }
+  return s.길 === '센터' ? [['센', '날짜 · 이름', '']] : []; }
+const 휴넣비움 = 처음 => { const s = 휴넣; if(처음 && s.역할 !== '쌤') Object.assign(s, { 길:'', who:'', 당:'' }); s.at = 0; Object.assign(s, { tk:'', 반:null, 종:'', 상대:'' }); };
+const 휴넣길이름 = { 휴무:'휴무 넣기', 당직:'당직', 센터:'센터 휴무일' };
+const 휴넣단추 = (칸, 값, 이름, 밑, o) => { o = o || {}; return '<button class="hv-op' + (o.cls ? ' ' + o.cls : '') + '" data-act="tx:hvpick" data-k="' + 칸 + '" data-v2="' + esc(값) + '"' + (o.못 ? ' disabled' : '') + '>' + (o.ic ? '<span class="ic">' + o.ic + '</span>' : '') + '<span class="t"><b>' + esc(이름) + '</b>' + (밑 ? '<small>' + esc(밑) + '</small>' : '') + '</span>' + (o.남 != null ? '<span class="n' + (o.남 > 0 ? '' : ' z') + '"><b>' + 휴수(o.남) + '</b>일 남음</span>' : '<span class="ar">›</span>') + '</button>'; };
+/* 고른 휴무 한 덩어리 — 막힘 검사 · 미리 보기 · 저장이 같이 쓴다 */
+function 휴넣값(){ const s = 휴넣, p = 휴넣사람(), g = s.tk.startsWith('받:') ? 휴받은(p, s.id).find(x => '받:' + x.id === s.tk) : null, 경 = s.tk === '경조' ? 휴스스로(p).find(x => x[0] === s.종) : null, 옛 = s.id ? (W.leave || []).find(x => x.id === s.id) : null;
+  const 끝 = 경 && s.a ? 날더함(s.a, 경[1] - 1) : !휴넣하루() && s.b ? s.b : '', b = 끝 > s.a ? 끝 : '', 일 = !s.a ? 0 : s.반 ? 0.5 : 휴날수(s.a, b || s.a), 여름 = !!g && g.n === '여름휴무';
+  const kind = s.tk === '기본' ? (s.반 ? '반차' : 옛 && 옛.kind === '월차' ? '월차' : '연차') : s.tk === '밖' ? s.종 : 여름 ? '여름휴가' : '기타사유', sp = 경 ? { n:s.종 } : g ? { id:g.id, n:g.n } : null;
+  return { p, g, 옛, b, 끝, 일, kind, sp, 이름:s.tk === '기본' ? (s.반 ? '반일 휴무' : '휴무') : s.tk === '밖' || 경 ? (s.종 === '기타사유' ? '기타' : s.종) : 휴넣이름(), 검:{ 갈:s.tk === '기본' ? '기본' : 여름 ? '여름' : '특별', gid:g ? g.id : '', 스스로:s.tk === '밖' || s.tk === '경조' ? s.종 : '', 반:!!s.반, a:s.a, b:b || s.a, id:s.id } }; }
+/* 막 = 넣을 수 없음 · 말 = 대표는 넣을 수 있지만 알려 줌(신청 규칙) */
+function 휴넣살핌(v){ const s = 휴넣; if(!s.a) return { 막:'날짜를 골라 주세요', 빈:true }; if(v.끝 && v.끝 < s.a) return { 막:'끝나는 날이 시작 날보다 빨라요' }; if(s.tk.startsWith('받:') && !v.g) return { 막:'받은 휴무가 없어요' };
+  if(s.역할 === '쌤') return { 막:휴막힘(v.p, v.검) };
+  if(휴겹침(v.p.id, v.검)) return { 막:'그날 이미 넣은 휴무가 있어요' }; const 대 = 대청소연차막힘({ kind:v.kind, day:s.a, day_end:v.b }); if(대) return { 막:청소짧은날(대) + '은 대청소 날이라 넣을 수 없어요' };
+  return { 막:'', 말:s.a < TODAY ? '지난 날이에요' : s.tk === '기본' && !휴설().사람[v.p.id] ? '' : 휴막힘(v.p, v.검).trim() }; }
+function 휴넣미리(){ const s = 휴넣;
+  if(s.길 === '휴무'){ const v = 휴넣값(), 봄 = 휴넣살핌(v); if(봄.빈) return '<div class="b">' + 봄.막 + '</div>';
+    const 셈 = s.tk === '기본' ? (휴설().사람[v.p.id] ? 휴잔여(v.p, s.a, s.id).잔 : null) : v.g ? v.g.잔 : null;
+    return '<div class="a">' + esc(보임이름(v.p.name)) + ' · ' + esc(v.이름) + ' ' + 휴수(v.일) + '일 · ' + 휴기간글(s.a, v.b) + '</div><div class="b">' + (셈 != null ? '남은 ' + esc(휴넣이름()) + ' <b>' + 휴수(Math.max(0, 셈)) + '</b> → <b>' + 휴수(Math.max(0, 셈 - v.일)) + '</b>일 · ' : s.tk === '기본' ? '' : '남은 휴무에서 안 빠져요 · ') + (s.역할 === '쌤' ? '대표가 승인하면 확정' : '바로 승인') + '</div>'
+      + (봄.막 ? '<div class="x hv-no">' + esc(봄.막) + '</div>' : 봄.말 ? '<div class="x">신청 규칙과 달라요 · ' + esc(봄.말) + '</div>' : ''); }
+  if(s.길 === '당직'){ const 지 = 휴넣당(s.당), 맞 = s.종 === '맞바꾸기', 줄 = (d, 옛, 새, em) => '<div class="rw"><span class="n">' + 휴글(d) + '</span><s>' + esc(옛) + '</s> → ' + esc(새) + (em ? ' <em>' + em + '</em>' : '') + '</div>', 이 = id => 보임이름(당직이름(id));
+    return '<div class="a">' + (맞 ? 휴글(s.당) + ' ↔ ' + 휴글(s.상대) : 휴글(s.당) + ' 당직') + '</div>' + (맞 ? 줄(s.당, 이(지.staff_id), 이(s.who)) + 줄(s.상대, 이(s.who), 이(지.staff_id)) : 줄(s.당, 지 ? 이(지.staff_id) : '없음', 이(s.who), 지 ? '바뀜' : '새로')) + '<div class="b">바로 확정 · 이력이 한 줄 남아요</div>'; }
+  if(!s.휴a) return '<div class="b">명절을 누르거나 날짜를 골라 주세요</div>'; const 틀림 = 휴넣센막(); if(틀림) return '<div class="x hv-no">' + 틀림 + '</div>';
+  const L = 휴넣날들(s.휴a, s.휴b), 빠 = L.map(휴넣당).filter(Boolean);
+  return '<div class="a">' + 휴기간글(L[0], L[L.length - 1]) + (L.length > 1 ? ' · ' + L.length + '일' : '') + ' · ' + esc(s.휴n.trim() || '센터 휴무') + '</div>' + (빠.length ? 빠.map(r => '<div class="rw"><span class="n">' + 휴글(r.day) + ' 당직</span><s>' + esc(보임이름(당직이름(r.staff_id))) + '</s><em>빠짐</em></div>').join('') + '<div class="b">빠진 당직 ' + 빠.length + '개 · 내일부터 순서대로 다시 맞춰요</div>' : '<div class="b">이 날 잡힌 당직이 없어요</div>'); }
+const 휴넣센막 = () => { const s = 휴넣; return !s.휴a ? '날짜를 골라 주세요' : s.휴a < TODAY ? '지난 날은 정할 수 없어요' : s.휴b && s.휴b < s.휴a ? '끝나는 날이 시작 날보다 빨라요' : s.휴b && 휴날수(s.휴a, s.휴b) > 31 ? '한 번에 31일까지 정할 수 있어요' : ''; };
+/* 다가오는 명절 — 공휴일 표에서(설날 · 추석 하루 / 붙은 연휴) */
+function 휴넣명절(){ const L = []; ['설날', '추석'].forEach(n => { const d = Object.keys(공휴일기본).filter(k => 공휴일기본[k] === n && k >= TODAY).sort()[0]; if(!d) return; let a = d, b = d; while(공휴일기본[날더함(a, -1)]) a = 날더함(a, -1); while(공휴일기본[날더함(b, 1)]) b = 날더함(b, 1); L.push([n + ' 당일', d, d], [n + ' 연휴', a < TODAY ? TODAY : a, b]); }); return L; }
+function 휴넣속(){ const s = 휴넣, k = 휴넣단계들()[s.at][0], p = 휴넣사람(), 날 = (칸, 값) => '<input class="hv-in" type="date" data-hv="' + 칸 + '" value="' + esc(값 || '') + '">', 미 = '<div class="hv-pv">';
+  if(s.길 === '휴무'){
+    if(k === 'who') return '<div class="hv-q">누구 휴무인가요?</div><div class="hv-g2">' + 휴넣사람들().map(x => 휴넣단추('who', x.id, 보임이름(x.name), 등급of(x) === 'FC' ? 'FC' : '', { cls:x.id === s.who ? 'on' : '' })).join('') + '</div>';
+    if(k === 'tk'){ const 셈함 = !!휴설().사람[p.id], c = 휴잔여(p, TODAY, s.id), 다음 = 셈함 && c.잔 <= 0 ? (c.까지 ? 휴주기(p, c.까지) : (휴설().사람[p.id].입사 ? 휴주기(p, 휴달더(휴설().사람[p.id].입사, 3)) : { 수:0 })) : { 수:0 }, 뒤 = 다음.수 > 0 && 다음.부터;
+      return '<div class="hv-q">어떤 휴무를 쓸까요?</div><div class="hv-qs">' + esc(보임이름(p.name)) + ' 선생님이 쓸 수 있는 것만 · 남은 날은 지금 셈</div><div class="hv-ops">'
+        + 휴넣단추('tk', '기본', '휴무', !셈함 ? '남은 날을 세지 않는 분' : 뒤 ? 휴날글(다음.부터 > TODAY ? 다음.부터 : TODAY) + '부터 ' + 휴수(다음.수) + '일 생겨요' : 휴지금글(p), 셈함 ? { 남:Math.max(0, c.잔), 못:c.잔 <= 0 && !뒤 } : {})
+        + 휴받은(p, s.id).map(g => 휴넣단추('tk', '받:' + g.id, g.n, g.까지 ? 휴날글(g.까지) + '까지' : '', { 남:Math.max(0, g.잔), 못:g.잔 <= 0 })).join('') + 휴넣단추('tk', '경조', '결혼 · 가족 상', '일이 생기면')
+        + '<div class="hv-og">남은 휴무에서 안 빠지는 쉼</div>' + 휴넣단추('tk', '밖', '그 밖 쉼', 휴밖들(p).map(x => x[0] === '기타사유' ? '기타' : x[0]).join(' · ')) + '</div>'; }
+    if(k === '반') return '<div class="hv-q">하루 · 반나절?</div><div class="hv-g2">' + 휴넣단추('반', '0', '종일', '1일', { cls:s.반 === false ? 'on' : '' }) + 휴넣단추('반', '1', '반일', '0.5일', { cls:s.반 ? 'on' : '' }) + '</div>';
+    if(k === '종') return '<div class="hv-q">' + (s.tk === '밖' ? '어떤 쉼인가요?' : '어떤 일인가요?') + '</div><div class="hv-ops">' + (s.tk === '밖' ? 휴밖들(p).map(x => 휴넣단추('종', x[0], x[0] === '기타사유' ? '기타' : x[0], x[1], { cls:s.종 === x[0] ? 'on' : '' })) : 휴스스로(p).map(x => 휴넣단추('종', x[0], x[0], x[1] + '일 · 시작 날만 고르면 저절로', { cls:s.종 === x[0] ? 'on' : '' }))).join('') + '</div>';
+    const 하루 = 휴넣하루();
+    return '<div class="hv-q">언제인가요?</div><div class="hv-g2"><div><div class="hv-lb">' + (하루 && s.tk !== '경조' ? '날짜' : '시작 날') + '</div>' + 날('a', s.a) + '</div>' + (하루 ? '' : '<div><div class="hv-lb">끝나는 날 <span>하루면 비움</span></div>' + 날('b', s.b) + '</div>') + '</div>'
+      + '<div class="hv-lb">사유 <span>선택</span></div><input class="hv-in" data-hv="사유" maxlength="200" value="' + esc(s.사유) + '" placeholder="예) 가족 행사">' + 미 + 휴넣미리() + '</div>'; }
+  if(s.길 === '당직'){ const 지 = s.당 ? 휴넣당(s.당) : null, 앞 = (W.leave || []).filter(r => r.kind === '당직' && r.status !== 'no' && r.day >= TODAY).sort((a, b) => a.day < b.day ? -1 : 1);
+    if(k === '당') return '<div class="hv-q">어느 날 당직인가요?</div><div class="hv-ops">' + 앞.slice(0, 4).map(r => 휴넣단추('당', r.day, 휴글(r.day), '지금 당직 ' + 보임이름(당직이름(r.staff_id)))).join('') + '</div><div class="hv-lb">다른 날</div>' + 날('당', s.당) + '<div class="hv-ops hv-dx" style="margin-top:6px">' + 휴넣다른날() + '</div>';
+    if(k === '종') return '<div class="hv-q">' + 휴글(s.당) + ' 당직을 어떻게 할까요?</div><div class="hv-qs">지금 당직 ' + esc(지 ? 보임이름(당직이름(지.staff_id)) : '없음') + '</div><div class="hv-ops">' + 휴넣단추('종', '다른', 지 ? '다른 선생님으로' : '당직 새로 넣기', '이 날만 바뀜 · 순서표는 그대로') + 휴넣단추('종', '맞바꾸기', '두 선생님 맞바꾸기', 지 ? '상대 선생님의 다른 당직 날과 서로 바꿈' : '지금 당직이 있는 날만 돼요', { 못:!지 }) + '</div>';
+    if(k === 'who'){ const 맞 = s.종 === '맞바꾸기', 쉼 = id => (W.leave || []).some(r => r.staff_id === id && r.status !== 'no' && r.kind !== '당직' && r.kind !== '당직 교체' && r.day <= s.당 && (r.day_end || r.day) >= s.당);
+      return '<div class="hv-q">' + (맞 ? '누구와 바꿀까요?' : '누가 나오나요?') + '</div><div class="hv-g2">' + 휴넣사람들().filter(x => !지 || x.id !== 지.staff_id).map(x => { const 없 = 맞 && !앞.some(r => r.staff_id === x.id && r.day !== s.당), 휴 = 쉼(x.id); return 휴넣단추('who', x.id, 보임이름(x.name), 휴 ? '그날 휴무' : 없 ? '앞으로 당직 없음' : '', { 못:휴 || 없, cls:x.id === s.who ? 'on' : '' }); }).join('') + '</div>' + (s.who && !맞 ? 미 + 휴넣미리() + '</div>' : ''); }
+    return '<div class="hv-q">' + esc(보임이름(당직이름(s.who))) + ' 선생님의 어느 날과 바꿀까요?</div><div class="hv-ops">' + 앞.filter(r => r.staff_id === s.who && r.day !== s.당).map(r => 휴넣단추('상대', r.day, 휴글(r.day), 보임이름(당직이름(s.who)) + ' 당직', { cls:r.day === s.상대 ? 'on' : '' })).join('') + '</div>' + (s.상대 ? 미 + 휴넣미리() + '</div>' : ''); }
+  return '<div class="hv-q">언제 센터가 쉬나요?</div><div class="hv-lb">다가오는 명절 <span>누르면 날짜가 들어가요</span></div><div class="hv-chips">' + 휴넣명절().map(x => { const 정 = 휴넣날들(x[1], x[2]).every(d => ((W.duty || {}).off || []).some(z => z.d === d)); return '<button data-act="tx:hvhol" data-k="' + x[0] + '"' + (정 ? ' disabled' : '') + ' class="' + (휴넣.휴n === x[0] ? 'on' : '') + '">' + x[0] + (정 ? ' · 정함' : '') + '</button>'; }).join('') + '</div>'
+    + '<div class="hv-g2"><div><div class="hv-lb">시작 날</div>' + 날('휴a', s.휴a) + '</div><div><div class="hv-lb">끝나는 날 <span>하루면 비움</span></div>' + 날('휴b', s.휴b) + '</div></div><div class="hv-lb">이름</div><input class="hv-in" data-hv="휴n" maxlength="20" value="' + esc(s.휴n) + '" placeholder="예) 설날 당일">' + 미 + 휴넣미리() + '</div>'; }
+const 휴넣다른날 = () => { const d = 휴넣.당, 쉼 = d ? 당직쉼(d) : '', 지 = d ? 휴넣당(d) : null; return !d ? '' : 휴넣단추('당', d, 휴글(d), 쉼 ? 쉼 + ' · 센터가 쉬는 날이에요' : 지 ? '지금 당직 ' + 보임이름(당직이름(지.staff_id)) : '지금 당직 없음', { 못:!!쉼 && !지 }); };
+const 휴넣됨 = () => { const s = 휴넣; return s.길 === '휴무' ? !휴넣살핌(휴넣값()).막 : s.길 === '당직' ? !!s.who && (s.종 !== '맞바꾸기' || !!s.상대) : !휴넣센막(); };
+function 휴넣판(){ const s = 휴넣; if(!s) return; const L = 휴넣단계들(), 끝 = !!s.길 && s.at === L.length - 1 && !(s.길 === '당직' && !휴넣됨()) && !(s.길 === '센터' && !s.휴a), 쌤 = s.역할 === '쌤';
+  const 제목 = !s.길 ? (s.날 ? 휴글(s.날) + ' · ' : '') + '무엇을 넣을까요?' : 쌤 ? (s.id ? '휴무 수정' : '휴무 신청') : s.id ? '휴무 수정' : 휴넣길이름[s.길];
+  const 길 = !s.길 ? '' : '<div class="hv-path">' + (쌤 || s.id ? '' : '<button class="done" data-act="tx:hvgo" data-k="-1"><i>✓</i>' + 휴넣길이름[s.길] + '</button>') + L.map((x, i) => '<button class="' + (i < s.at ? 'done' : i === s.at ? 'now' : '') + '" data-act="tx:hvgo" data-k="' + i + '"' + (i > s.at ? ' disabled' : '') + '><i>' + (i < s.at ? '✓' : i + 1) + '</i>' + esc(i < s.at && x[2] ? x[2] : x[1]) + '</button>').join('') + '</div>';
+  popOpen('<div class="hv"><div class="hv-h">' + (s.길 && (s.at > 0 || !(쌤 || s.id)) ? '<button class="hv-bk" data-act="tx:hvback">‹ 뒤로</button>' : '') + '<b>' + 제목 + '</b></div>' + 길
+    + (s.길 ? 휴넣속() : '<div class="hv-ops">' + 휴넣단추('길', '휴무', '휴무', '한 선생님이 쉬는 날 — 휴무 · 반일 · 여름 · 예비군 · OFF(FC)', { ic:'🏖️' }) + 휴넣단추('길', '당직', '당직', '토 · 일 · 공휴일 당직 넣기 · 두 선생님 맞바꾸기', { ic:'📋' }) + 휴넣단추('길', '센터', '센터 휴무일', '설날 · 추석처럼 센터가 쉬는 날 — 그날 당직 없음', { ic:'🔒', cls:'cen' }) + '</div>')
+    + '<div class="hv-ft"><button class="cl" data-act="popclose">닫기</button>' + (끝 ? '<button class="go" data-act="tx:hvsend"' + (휴넣됨() ? '' : ' disabled') + '>' + (쌤 ? (s.id ? '수정 신청' : '신청') : s.길 === '센터' ? '센터 휴무로 정하기' : s.id ? '수정' : '넣기') + '</button>' : '') + '</div></div>'); }
+function 휴넣뒤로(){ const s = 휴넣; if(!s) return; if(s.at > 0) s.at--; else 휴넣비움(true); 휴넣판(); }
+async function 휴넣누름(a, k, v){ const s = 휴넣; if(!s) return;
+  if(a === 'hvback') return 휴넣뒤로();
+  if(a === 'hvgo'){ if(+k < 0) 휴넣비움(true); else s.at = Math.min(s.at, +k); return 휴넣판(); }
+  if(a === 'hvhol'){ const x = 휴넣명절().find(z => z[0] === k); if(!x) return; Object.assign(s, s.휴n === k ? { 휴n:'', 휴a:'', 휴b:'' } : { 휴n:k, 휴a:x[1], 휴b:x[2] }); return 휴넣판(); }      /* 다시 누르면 해제 */
+  if(a === 'hvsend'){ if(!휴넣됨()) return; return s.길 === '휴무' ? 휴넣저장() : s.길 === '당직' ? 휴넣당직저장() : 휴넣센터저장(); }
+  if(a !== 'hvpick') return;
+  if(k === '길'){ s.길 = v; s.at = 0; if(v === '당직' && s.날 && !(당직쉼(s.날) && !휴넣당(s.날))){ s.당 = s.날; s.at = 1; } return 휴넣판(); }
+  if(k === 'who'){ if(s.길 === '휴무' && s.who !== v) Object.assign(s, { tk:'', 반:null, 종:'' }); s.who = v; s.상대 = ''; }
+  else if(k === 'tk'){ if(s.tk !== v) Object.assign(s, { 반:null, 종:'' }); s.tk = v; s.긴 = false; }
+  else if(k === '반') s.반 = v === '1';
+  else if(k === '종'){ s.종 = v; if(s.길 === '당직') Object.assign(s, { who:'', 상대:'' }); }
+  else if(k === '당') Object.assign(s, { 당:v, 종:'', who:'', 상대:'' });
+  else if(k === '상대') s.상대 = v;
+  if(s.at < 휴넣단계들().length - 1) s.at++; 휴넣판(); }
+document.addEventListener('input', ev => { const t = ev.target, k = t && t.dataset && t.dataset.hv, s = 휴넣; if(!k || !s) return; s[k] = t.value;      /* 치는 동안 칸은 그대로 두고 미리 보기 · 단추만 */
+  if(k === '당'){ const d = document.querySelector('#popbox .hv-dx'); if(d) d.innerHTML = 휴넣다른날(); return; }
+  if(k.startsWith('휴')) document.querySelectorAll('#popbox .hv-chips button').forEach(b => { const x = 휴넣명절().find(z => z[0] === b.dataset.k); b.classList.toggle('on', !!x && s.휴n === x[0] && s.휴a === x[1]); });
+  const p = document.querySelector('#popbox .hv-pv'); if(p) p.innerHTML = 휴넣미리(); const f = document.querySelector('#popbox .hv-ft'); let g = f && f.querySelector('.go');
+  if(f && !g && s.길 === '센터' && s.휴a){ f.insertAdjacentHTML('beforeend', '<button class="go" data-act="tx:hvsend">센터 휴무로 정하기</button>'); g = f.querySelector('.go'); } if(g){ if(s.길 === '센터' && !s.휴a) g.remove(); else g.disabled = !휴넣됨(); } });
+const 휴넣끝 = 말 => { 휴넣 = null; popClose(); toast(말); render(); };
+async function 휴넣저장(){ const s = 휴넣, 쌤 = s.역할 === '쌤', v = 휴넣값(), 봄 = 휴넣살핌(v); if(봄.막) return toast(봄.막); const NL = String.fromCharCode(10), 이 = 보임이름(v.p.name);
+  if(!await 묻기((쌤 ? '' : 이 + ' · ') + 휴기간글(s.a, v.b) + ' · ' + v.이름 + ' ' + 휴수(v.일) + '일' + NL + (쌤 ? (s.id ? '이대로 다시 신청할까요? 대표가 다시 승인해요' : '신청할까요? 대표가 승인하면 확정돼요') : (봄.말 ? '신청 규칙과 달라요 · ' + 봄.말 + NL : '') + (s.id ? '이대로 수정할까요? 바로 승인돼요' : '넣을까요? 바로 승인되고 달력에 보여요')))) return;
+  const 몸 = { kind:v.kind, day:s.a, day_end:v.b || null, reason:String(s.사유 || '').trim(), status:쌤 ? 'req' : 'ok' }, ex = Object.assign({}, (v.옛 && v.옛.extra) || {}); if(v.sp) ex.sp = v.sp; else if(s.tk !== '밖' || s.종 !== '기타사유') delete ex.sp;
+  if(v.sp || (v.옛 && v.옛.extra)) 몸.extra = ex; if(!쌤) 몸.staff_id = v.p.id;
+  try{ let r, 줄 = v.옛, 주 = 'tr_leave?id=eq.' + encodeURIComponent(s.id || '');
+    if(줄){ try{ r = await usend(주, 'PATCH', 몸, 'return=representation'); }catch(e){ if(!쌤) throw e; const 몸2 = Object.assign({}, 몸); delete 몸2.status; r = await usend(주, 'PATCH', 몸2, 'return=representation'); }      /* 상태를 못 바꾸는 계정이면 날짜만 */
+      Object.assign(줄, (r && r[0]) || 몸); }
+    else { r = await usend('tr_leave', 'POST', Object.assign({ staff_id:v.p.id, vis:'all', viewers:[] }, 몸), 'return=representation'); 줄 = (r && r[0]) || Object.assign({ id:'tmp' + Date.now(), staff_id:v.p.id }, 몸); W.leave.unshift(줄); }
+    기록남기기({ area:'휴무', action:s.id ? '수정' : '생성', tbl:'tr_leave', row_id:줄.id, detail:(쌤 ? '' : v.p.name + ' ') + v.이름 + ' ' + (s.id ? '수정' : 쌤 ? '신청' : '넣음') + ' — ' + 휴기간글(s.a, v.b) });
+    휴넣끝(쌤 ? '신청했어요 · 대표가 승인하면 확정돼요' : s.id ? '수정했어요' : '넣었어요'); }
+  catch(e){ toast((쌤 ? '신청하지' : '저장하지') + ' 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
+async function 휴넣당직저장(){ const s = 휴넣, 지 = 휴넣당(s.당), 맞 = s.종 === '맞바꾸기' ? 휴넣당(s.상대) : null, 새 = 보임이름(당직이름(s.who)); if(s.종 === '맞바꾸기' && (!지 || !맞)) return toast('바꿀 당직을 찾지 못했어요');
+  const 말 = 맞 ? 휴글(s.당) + ' ' + 보임이름(당직이름(지.staff_id)) + ' ↔ ' + 휴글(s.상대) + ' ' + 새 : 휴글(s.당) + ' 당직 ' + (지 ? 보임이름(당직이름(지.staff_id)) + ' → ' : '') + 새; let 답 = null;
+  if(지){ 답 = await 사유묻기(말 + (맞 ? ' 맞바꿀까요?' : ' 바꿀까요?'), '바로 확정돼요 · 사유를 남겨야 바뀌어요', 맞 ? '맞바꾸기' : '바꾸기'); if(!답) return; } else if(!await 묻기(말 + String.fromCharCode(10) + '넣을까요? 바로 확정되고 달력에 보여요')) return;      /* 12/11 당직을 바꾸면 사유 꼭 */
+  try{ if(맞){ const a = 지.staff_id, b = 맞.staff_id; await 당직사람바꿈(지, b, 날짜한글(맞.day) + '과 맞바꿈', 답, 나이름()); await 당직사람바꿈(맞, a, 날짜한글(지.day) + '과 맞바꿈', 답, 나이름()); }
+    else if(지) await 당직사람바꿈(지, s.who, '', 답, 나이름());
+    else { const 이력 = [{ from:'', to:당직이름(s.who), 사유:'직접 넣음', 글:'', 신청:나이름(), 승인:나이름(), at:new Date().toISOString() }], 뺀 = (W.leave || []).find(r => r.kind === '당직' && r.day === s.당);      /* 뺐던 날이면 그 줄을 되살린다 — 하루 한 줄 */
+      if(뺀){ const 바꿈 = { staff_id:s.who, status:'ok', extra:Object.assign({}, 뺀.extra || {}, { 이력:((뺀.extra || {}).이력 || []).concat(이력) }) }; await usend('tr_leave?id=eq.' + encodeURIComponent(뺀.id), 'PATCH', 바꿈); Object.assign(뺀, 바꿈); }
+      else await 당직넣기([{ kind:'당직', staff_id:s.who, day:s.당, status:'ok', vis:'all', reason:'', extra:{ 순번:s.who, 이력 } }]); }
+    if(지) 기록남기기({ area:'연월차', action:'수정', tbl:'tr_leave', row_id:지.id, detail:'당직 ' + (맞 ? '맞바꿈' : '바꿈') + ' — ' + 말 + ' · ' + 답.사유 + ' · ' + 답.글 }); 휴넣끝(지 ? '당직을 바꿨어요' : '당직을 넣었어요'); }
+  catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); render(); } }
+async function 휴넣센터저장(){ const s = 휴넣, 틀림 = 휴넣센막(); if(틀림) return toast(틀림); const L = 휴넣날들(s.휴a, s.휴b), n = s.휴n.trim() || '센터 휴무', off = ((W.duty || {}).off || []).filter(x => !L.includes(x.d)).concat(L.map(d => ({ d, n }))).sort((a, b) => a.d < b.d ? -1 : 1);
+  if(await 당직설정저장({ off }, 휴기간글(L[0], L[L.length - 1]) + ' ' + n + ' — 센터 휴무로 정할까요?' + String.fromCharCode(10) + '그날은 당직이 없어요', '정하기')){ 휴넣 = null; popClose(); render(); } }
 async function 휴취소(id){ const r = (W.leave || []).find(x => x.id === id); if(!r || r.staff_id !== ME.id) return;
   if(!await 묻기(휴기간글(r.day, r.day_end) + ' · ' + 휴줄이름(r) + String.fromCharCode(10) + '신청을 취소할까요? 잔여가 돌아와요')) return;
   try{ await 휴지통으로('tr_leave', r, 휴줄이름(r) + ' ' + r.day); W.leave = (W.leave || []).filter(x => x.id !== id); 기록남기기({ area:'휴무', action:'삭제', tbl:'tr_leave', row_id:id, detail:휴줄이름(r) + ' 취소 — ' + 휴기간글(r.day, r.day_end) }); toast('취소했어요'); render(); }
@@ -15683,19 +15906,35 @@ async function 락커메모남기기(key){ const t = 락커메모대상[key], el
   if(!await 묻기(락커누구(t.이름, t.전화) + ' 님 CRM 메모에 넣습니다' + String.fromCharCode(10) + '[락커] ' + 글)) return;
   try{ const r = await crm('locker_memo', { 출처: t.출처, 이름: t.이름, 전화: t.전화, 글 });
     if(r && r.ok !== false && r.된){ if(el) el.value = ''; toast(r.why ? String(r.why) : 'CRM 메모에 남겼어요');
-      const 줄 = { at:new Date().toISOString(), area:'락커', action:'메모', tbl:'locker', row_id:key, customer:t.이름, phone:t.전화, detail:글, by_name:(ME && ME.name) || '' };
-      기록남기기({ area:'락커', action:'메모', tbl:'locker', row_id:key, customer:t.이름, phone:t.전화, detail:글, extra:{ 출처:t.출처 } });      /* 데스크에서도 다시 보게 — 작업 기록(tr_log)에 같이 (2026-11-24 22:24 대표 「메모 남기면 데스크에도 남긴 걸 볼 수 있게」) */
+      const 줄 = { at:new Date().toISOString(), area:'락커', action:'메모', tbl:'locker', row_id:key, customer:t.이름, phone:String(t.전화 || '').replace(/\D/g, '') || null, detail:글, by_name:(ME && ME.name) || '', extra:{ 출처:t.출처, memo_id:(r.memo_id == null ? null : r.memo_id) } };
+      기록남기기({ at:줄.at, area:'락커', action:'메모', tbl:'locker', row_id:key, customer:t.이름, phone:t.전화, detail:글, extra:줄.extra });      /* CRM 메모 번호 — 나중에 지울 때 그 메모만 (2026-12-23 중앙 locker_memo 답) */      /* 데스크에서도 다시 보게 — 작업 기록(tr_log)에 같이 (2026-11-24 22:24 대표 「메모 남기면 데스크에도 남긴 걸 볼 수 있게」) */
       (락커메모들.줄 = 락커메모들.줄 || []).unshift(줄); if(document.getElementById('popbox') && 락커펼.k) 락커판('만료'); }
     else toast(String((r && (r.why || r.왜)) || '남기지 못했어요')); }
   catch(e){ toast('남기지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
 /* 남긴 락커 메모 — 작업 기록(tr_log · area 락커 · action 메모)에서 읽는다 · 사람 = 전화 숫자(없으면 이름)로 맞춤 (2026-11-24) */
 const 락커메모들 = { 줄:null, 중:false, 때:0 };
 async function 락커메모받기(힘){ if(락커메모들.중 || (!힘 && 락커메모들.줄 && Date.now() - 락커메모들.때 < 60000)) return; 락커메모들.중 = true;
-  try{ 락커메모들.줄 = await uget('tr_log?select=at,by_name,detail,customer,phone&area=eq.' + encodeURIComponent('락커') + '&action=eq.' + encodeURIComponent('메모') + '&order=at.desc&limit=500') || []; 락커메모들.때 = Date.now(); }
+  try{ const L = await uget('tr_log?select=at,by_name,detail,customer,phone,action,extra&area=eq.' + encodeURIComponent('락커') + '&action=in.(' + encodeURIComponent('메모') + ',' + encodeURIComponent('메모삭제') + ')&order=at.desc&limit=600') || [];
+    const 지운 = new Set(L.filter(m => m.action === '메모삭제').map(m => 락커메모열쇠({ at:(m.extra || {}).원at, phone:m.phone, detail:m.detail })));      /* 지운 메모 = 「메모삭제」 줄의 원at · 전화 · 글 (2026-12-23) */
+    락커메모들.줄 = L.filter(m => m.action !== '메모삭제' && !지운.has(락커메모열쇠(m))).slice(0, 500); 락커메모들.때 = Date.now(); }
   catch(e){ 락커메모들.줄 = 락커메모들.줄 || []; }
   finally{ 락커메모들.중 = false; } }
 const 락커사람메모 = (이름, 전화) => { const d = String(전화 || '').replace(/\D/g, ''); return (락커메모들.줄 || []).filter(m => d ? String(m.phone || '').replace(/\D/g, '') === d : (!m.phone && (m.customer || '') === (이름 || ''))); };
-const 락커메모한줄 = m => '<div class="lk2-mm"><span>' + esc(락커때(m.at)) + (m.by_name ? ' · ' + esc(m.by_name) : '') + '</span>' + esc(m.detail || '') + '</div>';
+/* 락커 메모 삭제 — 남긴 사람 · 관리자만 「삭제」 → 확인 창 → 중앙 locker_memo_delete (CRM 메모까지) → 작업 기록 「메모삭제」 (2026-12-23 대표 「브로제이에도 남으니 둘 다 지우는 게」 · 시안 락커메모삭제_시안 확정) */
+const 락커메모열쇠 = m => String(m.phone || '').replace(/\D/g, '') + '|' + String(m.detail || '') + '|' + String(m.at || '');
+const 락커메모지울수 = m => !!ME && (관리자() || !!ME.super || (!!m.by_name && m.by_name === ME.name));
+const 락커메모한줄 = m => { const 단 = 락커메모지울수(m) ? '<button class="lk2-del" data-act="tx:lkmdel" data-k="' + esc(락커메모열쇠(m)) + '">삭제</button>' : '';
+  return '<div class="lk2-mm' + (단 ? ' dl' : '') + '"><div class="g"><span>' + esc(락커때(m.at)) + (m.by_name ? ' · ' + esc(m.by_name) : '') + '</span>' + esc(m.detail || '') + '</div>' + 단 + '</div>'; };
+async function 락커메모지우기(열쇠){ const m = (락커메모들.줄 || []).find(x => 락커메모열쇠(x) === 열쇠); if(!m) return toast('메모를 찾지 못했어요 — 새로고침해 주세요');
+  if(!락커메모지울수(m)) return toast('남긴 사람과 관리자만 지울 수 있어요');
+  if(!await 묻기(락커누구(m.customer, m.phone) + ' 님 락커 메모를 지울까요?' + String.fromCharCode(10) + '[락커] ' + (m.detail || '') + String.fromCharCode(10) + 'CRM 메모도 같이 지워져요 · 되돌릴 수 없어요')) return;
+  const 번 = (m.extra || {}).memo_id; let r;
+  try{ r = await crm('locker_memo_delete', Object.assign({ 이름: m.customer || '', 전화: m.phone || '', 글: m.detail || '' }, 번 != null ? { memo_id: 번 } : {})); }
+  catch(e){ return toast('지우지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
+  if(!r || r.ok === false) return toast(String((r && (r.why || r.왜)) || '지우지 못했어요'));      /* 못 지움 = 줄은 그대로 */
+  기록남기기({ area:'락커', action:'메모삭제', tbl:'locker', row_id:열쇠, customer:m.customer, phone:m.phone, detail:m.detail, extra:{ 원at:m.at, memo_id:번 == null ? null : 번, 이미:!!r.이미, 남긴:m.by_name || '' } });
+  락커메모들.줄 = (락커메모들.줄 || []).filter(x => x !== m); toast(r.이미 ? 'CRM 에는 이미 없어요 — 데스크에서만 뺐어요' + (r.why ? ' · ' + String(r.why) : '') : 'CRM 메모에서 지웠어요');
+  if(document.getElementById('popbox')) 락커판('만료'); }
 /* 락커 만료 명단 — 한 사람 = 두 줄(이름 / 설명) · 단추는 오른쪽 끝(메모 · TM 은 연락함)만 · 줄마다 상자 대신 가는 선 (2026-11-16 22:18 대표 「버튼이 여기저기 정신없다 · 눈과 뇌가 피로하지 않게」 · 시안 락커연락_1116 2) */
 const 락커키 = o => String(o['번호'] == null ? '' : o['번호']) + '|' + String(o['이름'] || '');
 const 락커펼 = { k:'' };      /* 메모를 연 줄 하나 */
@@ -15860,7 +16099,7 @@ const 표정의 = {
       {k:'month', 이름:'이번 달',  필터:r=>이달인가(r.day)},
       {k:'all',   이름:'전체'},
     ],
-    템플릿:[ {이름:'연차', 값:{kind:'연차'}}, {이름:'반차', 값:{kind:'반차'}}, {이름:'OFF', 값:{kind:'OFF'}}, {이름:'당직', 값:{kind:'당직', status:'ok'}, 관리자만:'leaveok'} ],      /* 당직 = 관리자가 넣으면 바로 확정 (2026-10-26) */
+    템플릿:[],      /* 새로 넣기 = 휴넣열기 한 창 (2026-12-23) */
     기본vis:'all',                                   /* 팀 캘린더에 서로 보이게 */
     달력:true,
     정렬: (a,b) => (a.day||'') > (b.day||'') ? -1 : 1,
@@ -17268,7 +17507,7 @@ window.addEventListener('focus', () => { const f = 칸돌아오기; 칸돌아오
 const 글쓰는중 = () => { if(칸편집) return true; const a = document.activeElement; if(!a) return false;      /* 쓰는 중이면 저절로 뜨는 팝업을 미룬다 — 표 칸 편집 · 글자를 친 글 칸만(커서만 있는 검색 칸은 아님) */
   if(a.isContentEditable) return true;
   return (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|file|range|color|search)$/.test(a.type || ''))) && String(a.value || '') !== String(a.defaultValue || ''); };
-function 칸안편집(key, id, k, td){
+function 칸안편집(key, id, k, td){ if(key === 'leave' && 휴넣고침(id, k)) return true;
   const c = 열들(key).find(z => z.k === k); if(!c || !바로칠수있나(c.타입)) return false;
   const r = W[key].find(z => z.id === id); if(!r) return false;
   쪽지닫기();
@@ -18442,7 +18681,7 @@ async function 속성저장하기(key, id, k, v){
   const tt = document.querySelector('.tx-page .tx-ttl');
   if(tt && nr && document.activeElement !== tt) tt.innerHTML = esc(표정의[key].행(nr).제목);
 }
-function 속성편집(key, id, k, el){
+function 속성편집(key, id, k, el){ if(key === 'leave' && 휴넣고침(id, k)) return;
   const r = W[key].find(x => x.id === id); if(!r) return;
   const 씨 = (f, v, extra) => '<button data-act="tx:pset" data-k="'+key+'" data-id="'+id+'" data-f="'+esc(f)+'"'
     + (v == null ? '' : ' data-v2="'+esc(v)+'"') + (extra||'') + '>';
@@ -18640,7 +18879,7 @@ async function txView(key, id){
     + '<div class="tx-meta">만든 사람 '+esc(사람(r.created_by).name)+' · '+시각한글(r.created_at)+(r.updated_at&&r.updated_at!==r.created_at?' · 고침 '+시각한글(r.updated_at):'')+'</div>'
     + '</div>',
     '<div class="tx-fbtns"><span class="tx-stat" id="txstat">'+(편집?'':'읽기 전용')+'</span>'
-    + (편집 ? '<button class="btn ghost del" data-act="tx:pgdel">' + (key === 'leads' ? '숨기기' : '삭제') + '</button>' : '')      /* 페이지에서 바로 삭제 (2026-10-27 대표 「삭제나 수정은 어떻게 해」 — 전엔 속성 편집 판에만 있었다) */
+    + (편집 ? '<button class="btn ghost del" data-act="tx:pgdel">' + (key === 'leads' ? '숨기기' : '삭제') + '</button>' : '') + (편집 && key === 'leave' && r.kind !== '당직 교체' && (할수('leaveok') || (r.kind !== '당직' && r.day >= TODAY)) ? '<button class="btn ghost" data-act="tx:hvedit" data-id="' + esc(r.id) + '">수정</button>' : '')      /* 페이지에서 바로 삭제 (2026-10-27 대표 「삭제나 수정은 어떻게 해」 — 전엔 속성 편집 판에만 있었다) */
     + '<button class="btn gold" data-act="tx:pgclose">닫기</button>'      /* 완료는 목록 체크 · 속성으로 (2026-10-27 대표) */
     + '</div>', ['tasks', 'leads'].includes(key));      /* 흰 바탕 (2026-10-26) */
   if(BL) document.querySelectorAll('#txblocks .tx-x[data-bi]').forEach(el => { const b = 블록가져(el.dataset.bi); if(b) el.innerText = b.x||''; });
@@ -19450,8 +19689,8 @@ document.addEventListener('mouseup', async function(){
 /* 새로 만들기 — 빈 페이지 + 템플릿(코드 기본 + 내가 만든 것 tr_meta.tpls) + 「＋ 새 템플릿」 (2026-10-26 대표 a1 「노션처럼 페이지 템플릿 양식을 미리」) */
 const 내템플릿 = key => (Array.isArray(표설정(key).tpls) ? 표설정(key).tpls : []).filter(x => x && x.id);
 const 본문미리 = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 2).join(' · ');
-function txNewMenu(key){
-  const T = 표정의[key], 본키 = 본문열쇠(key), 고칠 = 할수('table') && key !== 'leave';
+function txNewMenu(key){ if(key === 'leave') return 휴넣열기('관');
+  const T = 표정의[key], 본키 = 본문열쇠(key), 고칠 = 할수('table');
   popOpen('<h2>새 '+T.제목+'</h2><div class="tx-menu">'
     + '<button data-act="tx:rownew" data-k="'+key+'">빈 페이지<small>아무것도 채우지 않고</small></button>'      /* 2026-10-26 대표 「빈 페이지도 추가」 */
     + T.템플릿.map((t,i)=>[t,i]).filter(([t])=>관리칸됨(t)).map(([t,i])=>'<button data-act="tx:tpl" data-k="'+key+'" data-i="'+i+'">'+esc(t.이름)      /* i = 원래 번호 (걸러진 뒤 번호로 매겨 다른 템플릿이 만들어졌다 · 2026-10-26) */
@@ -19501,6 +19740,7 @@ async function 템플릿저장(지움){
 /* 홈 — 오늘 한눈에 */
 /* 새 홈 (2026-12-03 GPT 정리안) — 두 단을 가로질러 맨 위에 그리는 블록 · 트레이너는 지표 먼저 · 대표는 할 일 먼저 */
 const 맨위블록 = () => 대표인가() ? ['notice', 'nums', 'booking'] : ['notice', 'booking', 'nums'];
+var 홈조각 = null, 현황끝 = null, 배정끝 = null;      /* 모바일 데스크가 같은 셈을 그대로 쓰게 남기는 자리 (2026-12-23) — PC 는 안 씀 */
 function vHome(){
   /* ⛔ 홈은 사람마다 다르다 — 차례·켜짐·줄수는 `staff.home` 에서 읽는다 (2026-09-17) */
   const H = 내홈();
@@ -19568,6 +19808,7 @@ function vHome(){
         + 그릴것[k]() + '</div>').join('')
     + '</div>';
 
+  홈조각 = { 그릴것, 공지, 켜: k => !!그릴것[k] && 홈켜짐(k) };
   { const 켜 = k => 그릴것[k] && 홈켜짐(k), 칸 = k => 켜(k) ? '<div class="hblk" data-k="' + k + '">' + 그릴것[k]() + '</div>' : '';
     return '<div class="nwh"><div class="nh-main">' + 칸('nums') + 칸('booking') + '</div><div class="nh-rcol">' + 이번주카드() + '<div class="nh-rail"><div class="rc-hd">그 밖의 것</div>' + 새레일(그릴것, 켜, 공지, 나공) + '</div></div></div>'; }
   const 위줄 = 맨위블록().filter(k => 그릴것[k] && (!홈블록허용[k] || 홈블록허용[k]())).map(k => '<div class="hblk" data-k="' + k + '">' + 그릴것[k]() + '</div>').join('');
@@ -19883,6 +20124,7 @@ function 숫자줄(){
   const 접힘 = 죽.length ? '<div class="nrow zline"><button class="zbtn" data-act="tx:zopen">나머지 <b>' + 죽.length + '가지</b>는 지금 0건입니다<i>' + (S.zOpen ? '접기 ⌃' : '펼치기 ⌄') + '</i></button></div>'
         + (S.zOpen ? '<div class="nrow zgrid">' + 죽.map(없는칸).join('') + '</div>' : '') : '';
   const 급 = x => FC락커(x) || 급한칸.includes(x.c.k) || (x.c.k === '예상' && 예상남은날() <= 3);
+  현황끝 = { 산, 죽, 급 };
   const 말 = x => (지금할말[x.c.k] || '처리하기') + ' ›';
   const 큰카드 = x => '<div class="nowcard"><div class="nw-l"><div class="nw-t"><b>' + (지금제목[x.c.k] || x.c.이름) + '</b><span class="nw-n">' + x.v + '건</span>' + (급(x) ? '<span class="nw-ur">급함</span>' : '') + '</div>'
     + '<div class="nw-s">' + (지금설명[x.c.k] || '누르면 명단이 옆 판으로 열려요') + '</div></div>'
@@ -20476,6 +20718,7 @@ function v배정(){
   const 셈 = g => g.수 != null ? g.수 : g.L.length;
   if(!['할일', '전체'].includes(배정.탭) && !묶.some(g => g.k === 배정.탭)) 배정.탭 = '할일';
   const 할묶0 = 묶0.filter(g => !g.대기 && 묶.includes(g)), 보묶 = 묶.filter(g => g.대기), 탭칸 = ([k, l, n]) => '<button class="as-tab' + (배정.탭 === k ? ' on' : '') + '" data-act="tx:astab" data-k="' + k + '">' + l + '<b>' + n.toLocaleString() + '</b></button>';      /* [할 일] ┃ [보기] 두 묶음 (2026-10-29 대표 시안) */
+  배정끝 = { 묶, 할: 할묶0, 보: 보묶, 셈 };
   let h = 배정정지띠() + '<div class="as-tabs' + (배정.탭 === '할일' ? ' home' : '') + '"><span class="as-tg"><button class="as-gl' + (배정.탭 === '할일' ? ' on' : '') + '" data-act="tx:astab" data-k="할일">할 일<b>' + 할묶0.reduce((a, g) => a + 셈(g), 0) + '</b></button>' + 할묶0.map(g => 탭칸([g.k, g.이름, g.탭수 != null ? g.탭수 : 셈(g)])).join('') + '</span><span class="as-tbar"></span>'
     + '<span class="as-tg v"><span class="as-gl">보기</span>' + 보묶.map(g => 탭칸([g.k, g.이름, 셈(g)])).join('') + 탭칸(['전체', '전체', D.length]) + '</span>'
     + '<span class="as-big">' + 들설단추() + '<button class="as-bigbtn" data-act="tx:astradd">＋ 체험 예약자</button>' + (배정정본 === '표' ? '<button class="as-bigbtn" data-act="tx:asdirect">TG 설문보내기</button>' : '') + '</span></div>';      /* 크게 · 탭 줄 오른쪽 빈자리 (2026-10-25 대표 「체험예약, 설문발송 크게 눈에 띄게 버튼으로」) */
@@ -20857,7 +21100,7 @@ function 들설응답판(k){ const 열 = 들어온설문().find(o => o.키 === k
   들설한칸(k); }
 function 들설한칸(k){ if(!판되돌림){ try{ history.pushState(Object.assign({}, history.state || {}, { svd: k }), ''); }catch(e){} } }      /* 설문 목록에서 넘어간 판마다 history 한 칸 — 폰 뒤로가기 한 번 = 판 하나 뒤로 */
 const 들설안 = () => $('#pop').classList.contains('on') && 판길.some(e => e.머리 === '들어온 설문');
-window.addEventListener('popstate', e => { if(들설안()){ e.stopImmediatePropagation(); 판뒤로(); } });      /* 폰 뒤로가기 = 목록으로 (화면 뒤로가기보다 먼저 받음) */
+window.addEventListener('popstate', e => { if(typeof 모바일뒤로 === 'function' && 모바일뒤로(e)){ e.stopImmediatePropagation(); return; } if(들설안()){ e.stopImmediatePropagation(); 판뒤로(); } });      /* 폰 뒤로가기 = 목록으로 (화면 뒤로가기보다 먼저 받음) */
 document.addEventListener('input', ev => { const t = ev.target; if(!t || t.id !== 'svq' || ev.isComposing) return; 들설.q = t.value; 들설.열 = ''; 들어온설문판(); });
 document.addEventListener('compositionend', ev => { const t = ev.target; if(!t || t.id !== 'svq') return; 들설.q = t.value; 들설.열 = ''; 들어온설문판(); });
 async function 배정링크보내기(id){ const x = (배정.줄 || []).find(r => String(r.id) === String(id)); if(!x) return;
@@ -21269,8 +21512,8 @@ const 배정TG창 = { k:'', id:'', 고침:false };
 /* TG & PT 메모 — 고객 앞에서 화면을 띄울 때 보이지 않게 늘 가린 채로 열고 「필요한 정보 열어보기」 · 트레이너는 읽기 전용(수정은 관리자)
    (2026-11-11 13:33 대표 「고객이 원하는 것 → TG & PT 메모 · 필요한 정보 열어보기 / 트레이너 읽기 전용」 · 트레이너 의견 「고객과 얘기하며 화면 띄우다 공개될 우려」) */
 function 메모블(x, 원, 숨, 수, 블){ const 열 = 배정.메모열림 === String(x.id), 관 = 할수('assignset');      /* 2026-11-12 대표 : 희망시간 · 운동목적은 늘 · 추가 메모만 「추가 정보 열어보기」 */
-  const 덧 = (관 ? 배정TG단추(x, 수) : '<span class="as-tag">트레이너 읽기 전용</span>') + (열 && 숨 ? '<button class="btn ghost sm" data-act="tx:asmemo" data-k="' + esc(x.id) + '">가리기</button>' : '');
-  const 속 = (원 || (숨 ? '' : '<div class="sub3">—</div>')) + (숨 ? (열 ? 숨 : '<button class="asp-open" data-act="tx:asmemo" data-k="' + esc(x.id) + '">추가 정보 열어보기</button>') : '');
+  const 덧 = 관 ? 배정TG단추(x, 수) : '<span class="as-tag">트레이너 읽기 전용</span>';      /* 2026-12-23 대표 「추가 정보 열기 잠그기 없애 · 항상 정보 오픈」 — 가리기 · 열어보기 없음 */
+  const 속 = (원 || (숨 ? '' : '<div class="sub3">—</div>')) + (숨 || '');
   return 블('TG & PT 메모', 속, 덧); }
 const 배정TG단추 = (x, 있음) => 배정쓰기(x) ? '<button class="as-btn sm" data-act="tx:astgm" data-k="' + esc(x.id) + '">' + (있음 ? '수정' : x.kind === '가이드' ? 'TG 메모 남기기' : '메모 남기기') + '</button>' : '';
 function 배정TG창열기(id){ const x = (배정.줄 || []).find(r => String(r.id) === String(id)); if(!x) return;
@@ -22270,6 +22513,7 @@ async function txAct(a, el){
   if(a==='jbgo'){ 종목만들기실행(); return; }
   if(a==='trfold'){ try{ localStorage.setItem('gg_trfold', 선생접힘() ? '0' : '1'); }catch(e){} render(); return; }
   if(a==='lkmemo'){ await 락커메모남기기(k); return; }
+  if(a==='lkmdel'){ await 락커메모지우기(k); return; }      /* 락커 메모 삭제 (2026-12-23) */
   if(a==='lkmfold'){ 락커펼.k = 락커펼.k === k ? '' : k; 락커판('만료'); if(락커펼.k){ const i = [...document.querySelectorAll('.lk2 [data-lkm]')][0]; if(i) i.focus(); } return; }      /* 락커 줄 메모 펼침 · 접기 (2026-11-16) */
   if(a==='lktm'){ await 락커연락(k); return; }      /* 락커 TM 연락함 체크 (2026-11-16) */      /* 락커 메모 → CRM (2026-11-05) */
   if(a==='scedit'){ const o = 매확찾(v2); if(o && o['고름']){ 매확.고침[v2] = { 금액: Object.assign({}, o['고름']['금액'] || {}) }; const ks = Object.keys(매확.고침[v2]['금액']); if(ks.length === 1) 매확.고침[v2]['금액'][ks[0]] = +o['합'] || 0; if(o.TG) 매확.TG열림['p' + v2] = '열림'; if(매확메모잠김(o)) toast('결제메모는 전산(CRM)에서 직접 수정해주세요'); } 매확다시(); return; }      /* 수정 = 수단 · 결제메모 · TG메모 한꺼번에 (2026-10-22) · CRM 에 들어간 메모는 안내 (대표 17:39) */
@@ -22350,14 +22594,10 @@ async function txAct(a, el){
   if(a==='fboffgo'){ 쪽지닫기(); const b = document.createElement('button'); b.dataset.act = v2 === 'now' ? 'cmoffnow' : 'cmofflink'; b.style.display = 'none'; document.body.appendChild(b); b.click(); b.remove(); return; }      /* 청소 체크 (2026-10-21) */
   if(a==='cllog'){ 청소기록판(); return; }
   /* 휴무 (11/20) */
+  if(/^hv/.test(a)){ if(a === 'hvedit') 휴넣고침(id); else await 휴넣누름(a, k, v2); return; }
   if(a==='hmreq'){ 휴신청열기(k, id || ''); return; }
   if(a==='hmedit'){ 휴신청열기('', '', id); return; }
   if(a==='hmcancel'){ await 휴취소(id); return; }
-  if(a==='hmday'){ const o = 휴신청; if(!o) return; if(o.스스로 || o.반 || !o.a || k < o.a || (o.b && o.b !== o.a)){ o.a = k; o.b = ''; } else o.b = k; 휴신청판(); return; }
-  if(a==='hmhalf'){ if(휴신청){ 휴신청.반 = k === '1'; if(휴신청.반) 휴신청.b = 휴신청.a; 휴신청판(); } return; }
-  if(a==='hmsp'){ if(휴신청){ 휴신청.스스로 = k; 휴신청판(); } return; }
-  if(a==='hmmon'){ if(휴신청){ 휴신청.달 = 휴달더(휴신청.달 + '-01', +k).slice(0, 7); 휴신청판(); } return; }
-  if(a==='hmsend'){ await 휴신청보내기(); return; }
   if(a==='hmwho'){ 휴사람판(id); return; }
   if(a==='hmfold'){ 휴목록펼 = !휴목록펼; render(); return; }
   if(a==='hmwed'){ 휴사람판(id, 휴판.id === id && 휴판.편 === k ? '' : k); return; }
@@ -22451,7 +22691,6 @@ async function txAct(a, el){
   if(a==='astgm'){ 배정TG창.돌아감 = ''; 배정TG창열기(k); return; }
   if(a==='sctgm'){ 배정TG창.돌아감 = '매확'; 배정TG창열기(k); return; }      /* 확인할 매출 팝업 PT · 체험 줄 「메모 남기기」 (2026-11-12) */
   if(a==='astgmx'){ delete 매확.TGF[배정TG창.k]; 배정TG창.k = ''; 배정TG창.돌아감 = ''; 쪽지닫기(); return; }
-  if(a==='asmemo'){ 배정.메모열림 = 배정.메모열림 === String(k) ? '' : String(k); 배정판(k); return; }      /* TG & PT 메모 열기 · 가리기 — 다른 고객 판을 열면 다시 가려진다 */
   if(a==='astgmsave'){ await 배정TG저장(); return; }
   if(a==='mypart'){ S.myPart = k; S.myQ = ''; render(); return; }
   if(a==='mysort'){ 내보기.순 = k; 내보기저장(); render(); if($('#rspkg')) 종목픽판(); return; }
@@ -22664,7 +22903,7 @@ async function txAct(a, el){
     catch(e){ toast(e.message); }
     return; }
   if(a==='new'){ txNewMenu(k); return; }
-  if(a==='rownew'){ popClose(); await 새줄만들기(k, {}); return; }
+  if(a==='rownew'){ popClose(); if(k === 'leave'){ 휴넣열기('관'); return; } await 새줄만들기(k, {}); return; }
   /* ── 필터 · 정렬 ── */
   if(a==='fnew'){ 새규칙 = { k:null, cmp:null, v:null }; 조건판(k); return; }
   if(a==='fpick'){ 새규칙 = { k:v2, cmp:null, v:null };
@@ -22861,23 +23100,15 @@ async function txAct(a, el){
   if(a==='tplsave'){ await 템플릿저장(false); return; }
   if(a==='tpldel'){ await 템플릿저장(true); return; }
   if(a==='tplback'){ const k2 = 템편 && 템편.key; 템편 = null; if(k2) txNewMenu(k2); else popClose(); return; }
-  if(a==='tpl' && k !== 'leave'){ const t = 표정의[k].템플릿[+el.dataset.i]; popClose();      /* 만들면 표 맨 위 새 줄 · 이름 칸 바로 입력 — 옆 판은 「열기」를 눌러야 (2026-10-26 대표 「사이드 페이지에 뜨는 게 아니라 열기를 눌러야 · 새로 생긴 행을 인식할 수 있게」) */
+  if(a==='tpl'){ const t = 표정의[k].템플릿[+el.dataset.i]; popClose();      /* 만들면 표 맨 위 새 줄 · 이름 칸 바로 입력 — 옆 판은 「열기」를 눌러야 (2026-10-26 대표 「사이드 페이지에 뜨는 게 아니라 열기를 눌러야 · 새로 생긴 행을 인식할 수 있게」) */
     const 본키 = 본문열쇠(k); await 새줄만들기(k, Object.assign(k === 'tasks' ? { template:t.이름 } : {}, t.값, 본키 && t.본 ? { [본키]: t.본 } : {})); return; }      /* template 칸은 업무 표에만 있다 — 상담에 보내 400 (2026-10-26 09:05 대표 화면) */
   /* 2026-11-26 14:36 대표 「연차/당직 탭 캘린더 날짜 칸을 누르면 거기에 바로 연차든 당직이든 넣을 수 있게」 — 빈 곳을 누르면 그 날짜로
-     승인 권한(대표 · 관리자) = 무엇을 넣을지(연차 · 반차 · OFF · 당직 …) → 그 날짜가 채워진 입력 창(「새로 만들기」와 같은 창 · 같은 표)
+     승인 권한(대표 · 관리자) = 「무엇을 넣을까요?」(휴무 · 당직 · 센터 휴무일) → 그 날짜가 채워진 채로 (2026-12-23 휴넣열기)
      선생님 = 「휴무 신청」 창이 그 날짜로 열림(규칙 · 잔여를 거치는 같은 길) · 이미 있는 칸(이름 딱지)을 누르면 지금처럼 그 줄이 열림 */
   if(a==='calday'){ const d = v2; if(!d) return;
     if(!할수('leaveok')){ const p = 휴나 && 휴나(); if(!p || 대표인가() || !휴설().사람[ME.id]){ toast('휴무 신청은 「내 휴무」에서 할 수 있어요'); return; }
-      휴신청열기('기본'); if(휴신청){ 휴신청.a = d; 휴신청.b = d; 휴신청.달 = d.slice(0, 7); 휴신청판(); } return; }
-    const T = 표정의.leave;
-    popOpen('<h2>' + esc(날짜한글(d)) + ' <small style="font-size:13px;color:var(--sub);font-weight:500">무엇을 추가할까요?</small></h2><div class="tx-menu">'
-      + T.템플릿.map((t, i) => [t, i]).filter(([t]) => 관리칸됨(t)).map(([t, i]) => '<button data-act="tx:caltpl" data-k="leave" data-i="' + i + '" data-v2="' + esc(d) + '">' + esc(t.이름) + '</button>').join('')
-      + '</div><button class="btn ghost" data-act="popclose">닫기</button>'); return; }
-  if(a==='caltpl'){ const t = 표정의.leave.템플릿[+el.dataset.i]; if(!t || !v2) return; popClose(); txSheet('leave', null, Object.assign({ template:t.이름 }, t.값, { day:v2 })); return; }
-  if(a==='tpl'){ const t = 표정의[k].템플릿[+el.dataset.i];
-    txSheet(k, null, Object.assign({template:t.이름}, t.값));     /* 기본값을 채우고 */
-    if(k!=='leave'){ await txSave(); if(시트 && 시트.id) txSheet(k, 시트.id); }   /* 바로 페이지를 만든다 (연월차는 날짜 고르면) */
-    return; }
+      휴넣열기('쌤', { 날:d }); return; }
+    휴넣열기('관', { 날:d }); return; }
   if(a==='open'){ txView(k, id); return; }
   if(a==='retdel'){ const r = (W.tasks || []).find(x => x.id === el.dataset.id); if(!r) return; const n = v2;
     if(!await 묻기('담당에서 「(퇴사) ' + n + '」을 삭제할까요?')) return;
@@ -22903,9 +23134,9 @@ async function txAct(a, el){
     try{ await 당직넣기(계획); toast('채웠어요'); 당직순서판(); render(); }catch(e){ toast('채우지 못했어요 — ' + String(e.message || '').slice(0, 60)); } return; }
   if(a==='dtfit'){ const 계 = 당직맞춤계획(); if(!계.length){ toast('다시 맞출 당직이 없어요'); render(); return; } if(!await 당직맞춤묻기('당직을 설정대로 다시 맞출까요?', 계, '다시 맞추기')) return;
     try{ await 당직맞춤적용(계, '설정대로 다시 맞춤'); toast('당직 ' + 계.length + '개 다시 맞췄어요'); }catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); } render(); return; }
-  if(a==='dthadd'){ const dd = ($('#dtd') || {}).value, nn = (($('#dtn') || {}).value || '').trim(); if(!dd){ toast('날짜를 선택해 주세요'); return; } const f = v2 === 'off' ? 'off' : 'hol', c = W.duty || {};
-    const 새 = (c[f] || []).filter(x => x.d !== dd).concat([{ d:dd, n:nn || (f === 'off' ? '센터 휴무' : '공휴일') }]).sort((a, b) => a.d < b.d ? -1 : 1);
-    if(await 당직설정저장({ [f]:새 }, 날짜한글(dd) + '을 ' + (f === 'off' ? '센터 휴무일(당직 없음)' : '공휴일(당직 있음)') + '로 추가할까요?', '추가')) render(); 당직순서판(); return; }
+  if(a==='dthadd'){ const dd = ($('#dtd') || {}).value, nn = (($('#dtn') || {}).value || '').trim(); if(!dd){ toast('날짜를 선택해 주세요'); return; } const c = W.duty || {};
+    const 새 = (c.hol || []).filter(x => x.d !== dd).concat([{ d:dd, n:nn || '공휴일' }]).sort((a, b) => a.d < b.d ? -1 : 1);
+    if(await 당직설정저장({ hol:새 }, 날짜한글(dd) + '을 ' + '공휴일(당직 있음)으로 추가할까요?', '추가')) render(); 당직순서판(); return; }
   if(a==='dthrm'){ const f = v2 === 'off' ? 'off' : 'hol', c = W.duty || {}; if(await 당직설정저장({ [f]:(c[f] || []).filter(x => x.d !== k) }, 날짜한글(k) + ' ' + (f === 'off' ? '센터 휴무일' : '공휴일') + '을 삭제할까요?', '삭제')) render(); 당직순서판(); return; }
   if(a==='dswapt'){ 교체편 = { duty:id, 상대:v2 }; txView('leave', id); return; }      /* 서로 교체 (2026-10-28) */
   if(a==='dswap'){ const r = (W.leave || []).find(x => x.id === id), z = (W.leave || []).find(x => x.id === v2); if(!r || !z) return;
@@ -23390,7 +23621,7 @@ async function boot(){
     }
     S.who = 회원범위() === 'a' ? '전체' : ME.name;      /* 등급 권한 「회원 보기 범위」 (2026-10-19) */
     $('#txlogin').classList.remove('on');
-    S.view = 폰화면() && 할수('leads') ? 'leads' : 'home';      /* 폰은 첫 화면 = 상담 (2026-10-28 결정함 mobile=a) */
+    S.view = 폰화면() && !(typeof 모바일 === 'function' && 모바일()) && 할수('leads') ? 'leads' : 'home';      /* 폰은 첫 화면 = 상담 (2026-10-28 결정함 mobile=a) */
     document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on', x.dataset.v===S.view));
     setTimeout(팝업받기, 1200);          /* 들어오면 공지 팝업을 한 번 본다 */
     setTimeout(매출시작, 2500);          /* PT 매출 담당 지정 팝업 — 공지 팝업 뒤에 (2026-10-16) */
@@ -27132,15 +27363,15 @@ function 시안휴내카드(){ const p = 휴나(), c = 휴잔여(p), 받 = 휴�
   const 내당 = (W.leave || []).filter(r => r.kind === '당직' && r.staff_id === p.id && r.day >= TODAY && r.status !== 'no').sort((a, b) => a.day < b.day ? -1 : 1);
   return '<div class="lx-card"><div class="lx-h">내 휴무 <small>' + esc(휴지금글(p)) + '</small><button class="lx-more-b" onclick="시안휴내역()">사용 내역 · 받은 휴무 ›</button></div>'
     + '<button class="lx-rmb" onclick="시안휴내역()"><div class="lx-rm"><b>' + 휴수(Math.max(0, c.잔)) + '</b><span>일 남음</span></div><div class="lx-nx">' + 휴다음글(p).replace(/<br>/g, ' · ') + '</div></button>'
-    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:hmreq" data-k="기본">휴무 신청<small>날짜 선택</small></button>'
-    + (내당.length ? '<button class="lx-bt sub" data-act="tx:open" data-k="leave" data-id="' + esc(내당[0].id) + '">당직 수정<small>내 당직 ' + 내당.length + '번</small></button>' : '<span class="lx-bt off">당직 수정<small>앞으로 내 당직 없음</small></span>') + '</div>'
+    + '<div class="lx-big one"><button class="lx-bt main" data-act="tx:hmreq" data-k="기본">휴무 신청<small>대표가 승인하면 확정</small></button></div>'
+    + (내당.length ? '<div class="lx-list" style="margin-top:10px"><div class="lx-it"><span class="lx-tg du">당직</span><button class="t" data-act="tx:open" data-k="leave" data-id="' + esc(내당[0].id) + '"><b>' + esc(휴글(내당[0].day)) + '</b>' + (내당.length > 1 ? '<small>앞으로 ' + 내당.length + '번</small>' : '') + '</button><button class="lx-btn" data-act="tx:open" data-k="leave" data-id="' + esc(내당[0].id) + '">교체 요청</button></div></div>' : '')
     + '<div class="lx-sp">' + 받.map(g => '<div class="r"><b>' + esc(g.n) + '</b><span>' + 휴수(Math.max(0, g.잔)) + '일 남음' + (g.까지 ? ' · ' + esc(휴달글(g.까지)) : '') + '</span><button class="lx-btn" data-act="tx:hmreq" data-k="받은" data-id="' + esc(g.id) + '">신청</button></div>').join('')
     + '<div class="r"><b>결혼 · 가족 상</b><span>일이 생기면</span><button class="lx-btn" data-act="tx:hmreq" data-k="스스로">신청</button></div></div></div>'; }
-function 시안휴일정(나칸){ const 줄 = (W.leave || []).filter(r => r.staff_id === ME.id && r.status !== 'no' && (r.kind === '당직' || r.kind === '당직 교체' || 휴갈래(r)) && (r.day_end || r.day) >= TODAY).sort((a, b) => a.day < b.day ? -1 : 1).slice(0, 10);
+function 시안휴일정(나칸){ const 줄 = (W.leave || []).filter(r => r.staff_id === ME.id && r.status !== 'no' && (r.kind === '당직' || r.kind === '당직 교체' || 휴갈래(r) || 휴밖줄(r)) && (r.day_end || r.day) >= TODAY).sort((a, b) => a.day < b.day ? -1 : 1).slice(0, 10);
   if(!나칸 && !줄.length) return '';
   return '<div class="lx-card"><div class="lx-h">내 일정 <small>앞으로</small></div><div class="lx-list">' + (줄.length ? 줄.map(r => { const 당 = r.kind === '당직', 교 = r.kind === '당직 교체';
       return '<div class="lx-it"><span class="lx-tg ' + (당 ? 'du' : 교 ? 'ex' : 'lv') + '">' + esc(당 ? '당직' : 교 ? '교체' : 휴줄이름(r)) + '</span><button class="t" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '"><b>' + esc(휴기간글(r.day, r.day_end)) + '</b><small>' + esc(당 ? '당직' : 교 ? '당직 교체 신청' : 휴줄이름(r) + ' ' + 휴수(휴일수(r)) + '일' + (r.reason ? ' · ' + r.reason : '')) + '</small>' + (r.status === 'req' ? '<span class="lx-st">승인 기다림</span>' : !당 && !교 ? '<span class="lx-st ok">승인됨</span>' : '') + '</button>'
-        + (당 ? '<button class="lx-btn" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '">수정</button>' : 교 ? '' : '<button class="lx-btn g" data-act="tx:hmedit" data-id="' + esc(r.id) + '">수정</button><button class="lx-btn g" data-act="tx:hmcancel" data-id="' + esc(r.id) + '">취소</button>') + '</div>'; }).join('')
+        + (당 ? '<button class="lx-btn" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '">교체 요청</button>' : 교 ? '' : '<button class="lx-btn g" data-act="tx:hmedit" data-id="' + esc(r.id) + '">수정</button><button class="lx-btn g" data-act="tx:hmcancel" data-id="' + esc(r.id) + '">취소</button>') + '</div>'; }).join('')
       : '<div class="lx-none">앞으로 잡힌 휴무 · 당직이 없어요</div>') + '</div>'
     + (나칸 ? '<div class="lx-note">취소하면 바로 지워지고 잔여가 돌아와요 · 수정하면 대표가 다시 승인해요</div>' : '') + '</div>'; }
 function 시안휴내역(){ const p = 휴나(), 받 = 휴받은(p), c = 휴잔여(p);
@@ -27149,7 +27380,7 @@ function 시안휴내역(){ const p = 휴나(), 받 = 휴받은(p), c = 휴잔�
     + '<div class="hm-bx"><div class="k">다음</div><div class="v s">' + 휴다음글(p) + '</div></div>' + 휴쓴날(p) + '</div>'); }
 function 시안휴관리(){
   return '<div class="lx-card">' + 당직맞춤띠() + '<div class="lx-h">관리자 <small>휴무 승인 · 추가</small></div>'
-    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:new" data-k="leave">휴무 · 당직 추가<small>아무 날 · 아무 선생님</small></button><button class="lx-bt sub" data-act="tx:dutyord">당직 순서표<small>누가 언제</small></button></div>'
+    + '<div class="lx-big"><button class="lx-bt main" data-act="tx:new" data-k="leave">휴무 · 당직 넣기<small>센터 휴무일도 여기서</small></button><button class="lx-bt sub" data-act="tx:dutyord">당직 순서표<small>누가 언제</small></button></div>'
     + '<div class="lx-note">관리자가 추가하면 바로 승인 · 달력 날짜를 눌러도 그날로 추가해요</div></div>'; }
 function 시안휴대기(){ const W2 = (W.leave || []).filter(r => r.status === 'req').sort((a, b) => a.day < b.day ? -1 : 1);
   return '<div class="lx-card"><div class="lx-h">승인 기다림 <small>' + W2.length + '건</small></div><div class="lx-list">' + (W2.length ? W2.map(r => { const 교 = r.kind === '당직 교체', 당 = r.kind === '당직';
@@ -27168,7 +27399,7 @@ function 시안휴달력(){
   for(let i = 0; i < 첫; i++) h += '<div class="lx-e"></div>';
   for(let n = 1; n <= 끝; n++){ const k = y + '-' + p2(m + 1) + '-' + p2(n), 쉬 = 공휴일명(k) || 당직쉼(k), 것 = 전체.filter(r => r.day <= k && (r.day_end || r.day) >= k);
     const 내당 = !관 && 것.find(r => r.kind === '당직' && r.staff_id === ME.id && r.status !== 'no');
-    h += '<div class="lx-d' + (쉬 ? ' off' : '') + (k === TODAY ? ' now' : '') + '" ' + (내당 ? 'data-act="tx:open" data-k="leave" data-id="' + esc(내당.id) + '" title="내 당직 — 수정"' : 'data-act="tx:calday" data-k="leave" data-v2="' + k + '" title="' + (관 ? '눌러서 이 날짜로 추가' : '눌러서 휴무 신청') + '"') + '><span class="n">' + n + '</span>'
+    h += '<div class="lx-d' + (쉬 ? ' off' : '') + (k === TODAY ? ' now' : '') + '" ' + (내당 ? 'data-act="tx:open" data-k="leave" data-id="' + esc(내당.id) + '" title="내 당직 — 교체 요청"' : 'data-act="tx:calday" data-k="leave" data-v2="' + k + '" title="' + (관 ? '눌러서 이 날짜로 추가' : '눌러서 휴무 신청') + '"') + '><span class="n">' + n + '</span>'
       + (쉬 ? '<span class="ofs">' + esc(쉬) + '</span>' : '') + (대청.includes(k) ? '<span class="lx-ch big2">대청소 14시</span>' : '')
       + 것.map(r => { const 당 = r.kind === '당직', 이 = 시안휴이름(r);
           return '<span class="lx-ch ' + (당 ? 'du' : 'lv') + (!관 && r.staff_id === ME.id ? ' mine' : '') + (r.status === 'req' ? ' wait' : r.status === 'no' ? ' no' : '') + '" data-act="tx:open" data-k="leave" data-id="' + esc(r.id) + '" title="' + esc(시안휴종(r) + ' · ' + 이 + (r.status === 'req' ? ' · 승인 기다림' : r.status === 'no' ? ' · 반려' : '')) + '">' + (r.status === 'req' ? '' : esc(당 ? '당직' : /반/.test(r.kind || '') ? '반차' : '휴무') + ' · ') + esc(이) + '</span>'; }).join('') + '</div>'; }
@@ -27176,7 +27407,7 @@ function 시안휴달력(){
   return '<div class="lx-cal"><div class="lx-calh"><button class="lx-ar" data-act="tx:calm" data-k="-1" title="지난달">‹</button><b>' + y + '년 ' + (m + 1) + '월</b><button class="lx-ar" data-act="tx:calm" data-k="1" title="다음 달">›</button>'
     + (달력달 ? '<button class="lx-chip" data-act="tx:calm" data-k="0">이번 달로</button>' : '')
     + '<span class="lx-lg"><span><i class="du"></i>당직</span><span><i class="lv"></i>휴무</span><span><em>대기</em>승인 기다림</span><span><i class="of"></i>센터 쉼</span><button class="lx-chip" data-act="tx:dutyord">당직 순서표</button></span></div>'
-    + '<div class="lx-g">' + h + '</div><div class="lx-rule">' + (관 ? '날짜를 누르면 그날로 「추가」 · 딱지를 누르면 그 일정 (승인 · 수정 · 삭제)' : '날짜를 누르면 그날 휴무 신청 · 내 당직 날 · 딱지를 누르면 당직 수정 · 일정 보기') + '</div></div>'; }
+    + '<div class="lx-g">' + h + '</div><div class="lx-rule">' + (관 ? '날짜를 누르면 그날로 「추가」 · 딱지를 누르면 그 일정 (승인 · 수정 · 삭제)' : '날짜를 누르면 그날 휴무 신청 · 내 당직을 누르면 교체 요청') + '</div></div>'; }
 /* 시연 — 가짜 자료엔 휴무 · 당직이 거의 없다 (주소가 /시안_/ 일 때만 · 가짜 이름 · 저장 없음) */
 function 시연휴무(){ if(시연휴무.됨 || !/시안_/.test(decodeURIComponent(location.pathname)) || !ME || !W.staff || !W.meta) return; 시연휴무.됨 = true;
   const 나 = ME.id, 남 = (W.staff || []).filter(p => p.id !== 나 && p.active !== false && p.name).map(p => p.id), d = n => 날더함(TODAY, n);
@@ -28696,4 +28927,226 @@ document.addEventListener('change', async ev => { const f = ev.target; if(!f || 
     await 대표저장D(id, { cover_ups:(행.cover_ups || []).concat([{ id:uid, path }]) }); toast('추가했어요 · 눌러서 대표로 선택하세요'); 세트창(); }
   catch(e){ toast('그림을 못 올렸어요 — ' + (e.message || '').slice(0, 60)); } }, true);
 </script>
+<script id="mobjs">
+/* ══ 모바일 데스크 ══ 2026-12-23 대표 18:55 「이대로 실제 데스크에」 (시안 v59 · 계획 설계서\모바일데스크_넣기계획_1223.md)
+   폰에서만 html.mob — 머리줄 · 아래 탭 넷 · 옆 메뉴 · 홈 · 수업 기록 · TG 입구만 새 겉모습. 숫자 · 명단 · 저장 · 확인 창은 전부 지금 데스크 함수 그대로 부른다
+   끄기 : 모바일켬 = false (모두) · 옆 메뉴 「PC 화면으로 보기」 (그 기기만 · localStorage gg_mob = '0') → 옛 폰 화면
+   뒤로 : 폰 뒤로 = 화면의 ‹ = 한 칸. 겹판(팝업 · 확인 창 · 서랍 · 앱 창)이 열리면 history 에 「보초」 한 칸 → 뒤로 = 맨 위 겹만 닫힘. PC 는 옛 push · popstate 그대로 */
+const 모바일켬 = true;
+const 모폭 = matchMedia('(max-width: 600px) and (any-pointer: coarse)');
+const 모바일끔 = () => { try{ return localStorage.getItem('gg_mob') === '0'; }catch(e){ return false; } };
+const 모바일 = () => 모바일켬 && 모폭.matches && !모바일끔();
+const 모 = { 서랍:false, 묶음:'', 수펼:false, 할펼:false, 선펼:false, 레펼:'', 보초:false, 걷기:null, 길:[], 예약:0 };
+const 모선 = {
+  home:'<path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>', today:'<rect x="5" y="6" width="3" height="12" rx="1"/><rect x="16" y="6" width="3" height="12" rx="1"/><path d="M2.5 10v4M21.5 10v4M8 12h8"/>',
+  assign:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  leads:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', back:'<path d="M15 5l-7 7 7 7"/>', work:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>', clean:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  leave:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3"/>', supply:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>', doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  board:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>', report:'<path d="M5 20V11M12 20V5M19 20v-6"/><path d="M3 20h18"/>', phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>', person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  notice:'<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>', more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>' };
+const 모그 = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (모선[k] || 모선.list) + '</svg>';
+const 모펼 = (열, 접) => '<span class="mb-fd' + (열 ? ' on' : '') + '">' + (열 ? '접기' : (접 || '펼쳐보기')) + '</span>';
+const 모수 = id => +(((document.getElementById(id) || {}).textContent || '').replace(/\D/g, '') || 0);
+/* ── 탭 · 권한 ── 볼 수 있는 것만 (메뉴가림 과 같은 할수) */
+const 모탭들 = () => [['home', 'home', '오늘', true], ['lesson', 'today', '수업 기록', 수업판칸.some(([v]) => 할수(v))], ['assign', 'assign', 'TG · 체험', 할수('assign')], ['leads', 'leads', '상담', 할수('leads')]].filter(x => x[3]);
+const 모탭배지 = { lesson:'lsbdg', assign:'asbdg', leads:'' };
+const 모탭인가 = () => ['home', 'lesson', 'assign', 'leads'].includes(S.view) && !(S.view === 'home' && S.mp) && !(S.view === 'lesson' && S.mp) && !(S.view === 'assign' && 모배안());
+const 모배안 = () => 배정.펼 || (배정.탭 !== '할일' ? 배정.탭 : '');      /* 배정 명단은 늘 「펼침」(12/07 4차) — 폰은 그 펼침이 한 화면 */
+const 모상담수 = () => { try{ const c = 현황칸.find(x => x.k === '상담'); return c ? 현황셈하기('상담') || 0 : 0; }catch(e){ return 0; } };
+
+/* ── 틀 (머리줄 · 아래 탭 · 서랍) ── */
+function 모틀(){
+  if(document.getElementById('mhead')) return;
+  const h = document.createElement('header'); h.id = 'mhead'; const n = document.createElement('nav'); n.id = 'mtabs'; n.setAttribute('aria-label', '아래 메뉴');
+  const d = document.createElement('div'); d.id = 'mdim'; d.dataset.mb = 'dim'; const w = document.createElement('aside'); w.id = 'mdrawer'; w.setAttribute('aria-label', '전체 메뉴');
+  document.body.append(h, n, d, w); }
+function 모제목(){ if(S.view === 'home' && S.mp) return ({ clean:'내 청소', supply:'비품', notice:'공지 · 필수자료', booking:'PT 예약률', today: 전체봄() && !진짜ME ? '처리할 것' : '오늘 수업', todo:'내가 할 일' })[S.mp] || '홈';
+  if(S.view === 'lesson' && S.mp) return S.mp === 'find' ? '회원 검색' : '오늘 수업 예약';
+  if(S.view === 'assign' && 모배안()){ const g = 배정끝 && 배정끝.묶.find(z => z.k === 모배안()); return g ? g.이름 + ' ' + 배정끝.셈(g) : '전체 명단'; }
+  const 고정 = ({ cmall:'피드백', today:'오늘 운동', reports:'리포트', rtmake:'루틴표' })[S.view]; if(고정 && !(S.view === 'cmall' && S.cmChat)) return 고정;
+  const t = document.getElementById('top'), h1 = t && t.querySelector('h1'); if(h1) return h1.textContent.trim();
+  return ((document.querySelector('.nav[data-v="' + S.view + '"]') || {}).textContent || '').trim(); }
+function 모날짜(){ const t = new Date(TODAY + 'T12:00:00'); return (t.getMonth() + 1) + '월 ' + t.getDate() + '일 (' + '일월화수목금토'[t.getDay()] + ')'; }
+function 모머리(){ const h = document.getElementById('mhead'); if(!h) return; const 탭 = 모탭인가();
+  const 매 = document.getElementById('gsale'), 에 = document.getElementById('gfc'), 매보 = 매 && !매.hidden, 에보 = 에 && !에.hidden, 매단 = !!document.querySelector('#talerts [data-act="tx:scopen"], #talerts [data-act="tx:scdone"]') || 매확단추봄();
+  const 매남 = 시안PT수() + 시안FC수() + (매확단추봄() && 매확.답 ? 매확남은수() : 0);
+  const 팝 = (할수('popup') || !!ME), 팝남 = 팝답장().length;
+  h.innerHTML = (탭 ? '<button type="button" class="mb-hb" data-mb="menu" aria-label="메뉴">' + 모그('menu') + '</button><b class="mb-brand">GLAD</b><h1>' + (S.view === 'home' ? 모날짜() : esc((모탭들().find(x => x[0] === S.view) || [])[2] || '')) + '</h1>'
+      : '<button type="button" class="mb-hb mb-bk" data-mb="back" aria-label="뒤로">' + 모그('back') + '</button><h1 class="mb-in">' + esc(모제목()) + '</h1>')
+    + (탭 ? '<span class="mb-rt">' + (매보 || 에보 || 매단 ? '<button type="button" class="mb-sale" data-mb="sale">매출' + (매남 ? '<i aria-label="확인할 매출 ' + 매남 + '건"></i>' : '') + '</button>' : '')
+      + (팝 ? '<button type="button" class="mb-pp" data-mb="popup" aria-label="팝업 보내기">' + 모그('notice') + (팝남 ? '<i></i>' : '') + '</button>' : '') + '</span>' : ''); }
+function 모탭그(){ const n = document.getElementById('mtabs'); if(!n) return; const L = 모탭들(), 지금 = ({ cmall:'lesson', today:'lesson', reports:'lesson', rtmake:'lesson' })[S.view] || S.view;
+  n.style.gridTemplateColumns = 'repeat(' + L.length + ',1fr)';
+  n.innerHTML = L.map(([k, ic, 이]) => { const 수 = k === 'leads' ? 모상담수() : k === 'home' ? 0 : 모수(모탭배지[k]); return '<button type="button" class="mb-tab' + (지금 === k ? ' on' : '') + '" data-mb="tab" data-v="' + k + '"' + (지금 === k ? ' aria-current="page"' : '') + '><span>' + 모그(ic) + (수 ? '<i>' + 수 + '</i>' : '') + '</span>' + 이 + '</button>'; }).join(''); }
+const 모재무켬 = false;      /* 재무 · 서명 = 실제 데스크에 아직 없음 — 재무가 들어간 뒤 true (자리만 둠 · 계획서) */
+function 모서랍그(){ const w = document.getElementById('mdrawer'); if(!w || !ME) return; const 대 = 대표인가();
+  const 줄 = ([v, 이]) => { const n = v === 'exreq' ? 모수('xrbdg') : v === 'kits' ? 모수('ktbdg') : v === 'cmall' ? 모수('cmbdg') : v === 'reports' ? 모수('rsbdg') : 0;
+    return '<button type="button" class="mb-dri' + (S.view === v ? ' on' : '') + '" data-mb="go" data-v="' + v + '">' + 이 + (n ? '<em>' + n + '</em>' : '') + '<i>›</i></button>'; };
+  const 볼 = ([v]) => v === 'lesson' ? 수업판칸.some(([k]) => 할수(k)) : v === 'members' ? 할수('members') && 회원범위() !== 'x' : 할수(v);
+  const 하나 = [...(모재무켬 ? [대 ? ['fin', '재무'] : ['sig', '서명']] : []), ['check', '점검'], ['members', '회원'], ['voc', 'VOC'], ...(대 ? [] : [['kcal', '칼로리']]), ['exreq', '요청함'], ['kits', '홍보'], ...(대 ? [] : [['trash', '휴지통']])].filter(볼);
+  const 묶 = [['수업', [['lesson', '수업 기록'], ['cmall', '피드백'], ['reports', '리포트'], ['rtmake', '루틴표'], ['today', '오늘 운동'], ...(대 ? [['kcal', '칼로리']] : [])]], ['관리', [['rules', '규칙'], ['log', '작업기록'], ['security', '보안'], ['health', '건강검진'], ['botqa', '챗봇'], ...(대 ? [['trash', '휴지통']] : [])]]].map(([이, L]) => [이, L.filter(볼)]).filter(x => x[1].length);
+  const 관 = [진짜ME || 할수('asview') ? '<button type="button" class="mb-btn" data-mb="asview">' + (진짜ME ? '내 화면으로' : '선생님 계정으로 보기') + '</button>' : '', 할수('perm') && !진짜ME ? '<button type="button" class="mb-btn" data-mb="perm">직원 · 권한</button>' : '',
+    내화면중() ? '<button type="button" class="mb-btn" data-act="admode">관리자로 보기</button>' : '', 관리모드대상(진짜ME || ME) && 관리모드 ? '<button type="button" class="mb-btn" data-act="admodeoff">내 화면으로</button>' : ''].filter(Boolean);
+  w.innerHTML = '<button type="button" class="mb-drh" data-mb="me"><span class="mb-me">' + 모그('person') + '</span><b>' + esc(ME.name || '') + '<small>' + esc(보임직함(ME) || '') + '</small></b><span>내 프로필 ›</span></button>'
+    + (관.length ? '<div class="mb-dra' + (관.length === 1 ? ' n1' : '') + '">' + 관.join('') + '</div>' : '')
+    + '<div class="mb-drl">' + 하나.map(줄).join('') + (묶.length ? '<div class="mb-drln"></div>' : '')
+    + 묶.map(([이, L]) => '<button type="button" class="mb-dri mb-drg' + (모.묶음 === 이 ? ' on' : '') + '" data-mb="grp" data-v="' + 이 + '" aria-expanded="' + (모.묶음 === 이) + '">' + 이 + 모펼(모.묶음 === 이) + '</button>' + (모.묶음 === 이 ? '<div class="mb-drs">' + L.map(줄).join('') + '</div>' : '')).join('') + '</div>'
+    + '<div class="mb-drf"><button type="button" class="mb-btn" data-mb="chat" style="grid-column:1/-1">도우미에게 묻기' + (((document.querySelector('#gchat .gc-fab i') || {}).textContent) ? ' <em>' + esc(document.querySelector('#gchat .gc-fab i').textContent) + '</em>' : '') + '</button><button type="button" class="mb-btn" data-mb="pc">PC 화면으로 보기</button><button type="button" class="mb-btn" data-act="tx:out">로그아웃</button></div>'; }
+function 모서랍열기(켬){ 모.서랍 = !!켬; if(켬){ 모.묶음 = ''; 모서랍그(); } const w = document.getElementById('mdrawer'), d = document.getElementById('mdim'); if(w) w.classList.toggle('on', !!켬); if(d) d.classList.toggle('on', !!켬); 모맞춤예약(); }
+
+/* ── 홈 ── 자료는 vHome · 숫자줄 이 방금 셈한 것(홈조각 · 현황끝)을 그대로 */
+const 모할줄 = x => { const 급 = 현황끝.급(x), k = x.c.k; return '<button type="button" class="mb-row' + (급 ? ' ur' : '') + '" data-act="tx:numopen" data-v2="' + esc(k) + '"><span class="mb-t"><b>' + (지금제목[k] || x.c.이름) + (급 ? '<u>급함</u>' : '') + '</b><small>' + (지금설명[k] || 지금할말[k] || '누르면 명단이 열려요') + '</small></span><em>' + x.v + '<i>건</i></em><i class="mb-ar">›</i></button>'; };
+function 모할것(){ const 끝 = 현황끝; if(!끝) return { 내:[], 선:[], 죽:[] };
+  const 순 = L => L.slice().sort((a, b) => 끝.급(b) - 끝.급(a)); return 대표인가() ? { 내: 순(끝.산.filter(x => !선생님칸.has(x.c.k))), 선: 순(끝.산.filter(x => 선생님칸.has(x.c.k))), 죽: 끝.죽 } : { 내: 순(끝.산), 선: [], 죽: 끝.죽 }; }
+const 모합 = L => L.reduce((a, x) => a + (+x.v || 0), 0);
+function 모예약카드(){ if(!홈조각 || !홈조각.켜('booking')) return ''; const d = 예약률.답; if(!d || !d['선생님']) return '';
+  const 선 = d['선생님'], 센 = 전체봄() && !진짜ME && !d['나'], 이름 = 센 ? Object.keys(선) : [(ME || {}).name], 합 = { n:0, d:0, 수:0, 수있:false, 진:0, 진있:false };
+  이름.forEach(t => { const o = (선[t] || {})['이번'] || {}; 합.n += +o.n || 0; 합.d += +o.d || 0; const 있 = ((d['예약있음'] || {})[t]) || []; if(있.some(x => Array.isArray(x['이번주']))){ 합.수있 = true; 합.수 += 있.reduce((a, x) => a + (x['이번주'] || []).length, 0); } const 진 = 예약이달진행(t); if(진 != null){ 합.진있 = true; 합.진 += 진; } });
+  const v = 센 ? (합.d ? Math.round(합.n * 100 / 합.d) : null) : 예약퍼((선[이름[0]] || {})['이번']), 기 = +d['기준'] || 70, 칸 = (n, 단, 이) => '<span><b>' + (n == null ? '—' : n + '<small>' + 단 + '</small>') + '</b><small>' + 이 + '</small></span>';
+  return '<button type="button" class="mb-card mb-bk0" data-mb="page" data-v="booking"><span class="mb-hd"><b>PT 예약률</b><small>이번 주' + (센 ? ' · 센터' : '') + '</small><i class="mb-ar">›</i></span><span class="mb-bkr"><strong class="' + (v != null && v >= 기 ? 'ok' : '') + '">' + (v == null ? '—' : v + '<small>%</small>') + '</strong>'
+    + 칸(합.d ? 합.n : null, '명', '예약자') + 칸(합.수있 ? 합.수 : null, '회', '예약 수') + 칸(합.진있 ? 합.진 : null, '회', '총 진행') + '</span></button>'; }
+function 모수업줄(x, 다음){ const m = x.m, 기록 = m && (D.w || []).some(w => w.on_date === TODAY && w.member_id === m.id), 지남 = String(x['시각'] || '') < 시안지금(), 노쇼 = x['상태'] === '노쇼', 딱 = 시안갈래(m, x['종목']);
+  return '<div class="mb-cl' + (x === 다음 ? ' nx' : '') + '"' + (m ? ' role="button" tabindex="0" data-sx="app" data-id="' + esc(m.id) + '"' : '') + '><span class="mb-tm">' + esc(x['시각'] || '') + '</span>' + 시안딱(딱) + '<span class="mb-t"><b>' + esc(x.name || '') + (x['상태'] === '완료' ? '<u class="ok">출석</u>' : '') + '</b><small>' + esc((m ? 시안남은(m) : '') || x['종목'] || '수업') + '</small></span>'
+    + (기록 ? '<span class="mb-st">기록함</span>' : 노쇼 ? '<span class="mb-st">노쇼</span>' : !m ? '<span class="mb-st">회원 없음</span>' : (지남 || x['상태'] === '완료') ? '<button type="button" class="mb-go" data-sx="app" data-id="' + esc(m.id) + '">기록하기</button>' : x === 다음 ? '<button type="button" class="mb-go" data-sx="app" data-id="' + esc(m.id) + '">수업하기</button>' : '<span class="mb-st">수업 전</span>') + '</div>'; }
+function 모오늘수업(제){ const L = 오늘예약목록(true), 지금 = 시안지금(), 다음 = L && L.find(x => String(x['시각'] || '') >= 지금 && x['상태'] !== '노쇼'), 열 = 모.수펼;
+  const 밑 = L == null ? '예약을 불러오는 중이에요' : !L.length ? '오늘 예약이 없어요' : 다음 ? '다음 ' + 다음['시각'] + ' · ' + 다음.name : '오늘 수업 ' + L.length + '건 · 모두 지남';
+  return '<section class="mb-card mb-cls"><button type="button" class="mb-hd" data-mb="cls" aria-expanded="' + 열 + '"><span class="mb-ic">' + 모그('today') + '</span><span class="mb-t"><b>' + 제 + '</b><small>' + esc(밑) + '</small></span>' + 모펼(열) + '</button>'
+    + (열 && L && L.length ? '<div class="mb-sum">모두 <b>' + L.length + '</b> · 출석 <b>' + L.filter(x => x['상태'] === '완료').length + '</b> · 남은 수업 <b>' + L.filter(x => String(x['시각'] || '') >= 지금).length + '</b></div>' + (다음 && L.length > 5 ? L.slice(Math.max(0, Math.min(L.indexOf(다음), L.length - 5))).slice(0, 5) : L.slice(0, 5)).map(x => 모수업줄(x, 다음)).join('') : '')
+    + (열 ? '<button type="button" class="mb-all" data-mb="page" data-v="today">전체 보기' + (L && L.length ? ' <b>' + L.length + '</b>' : '') + ' ›</button>' : '') + '</section>'; }
+function 모홈(){ const 조 = 홈조각; if(!조) return null; const 나공 = (ME && ME.name) || '';
+  if(S.mp === 'todo'){ const o = 모할것(); return '<div class="mb-w"><section class="mb-card">' + (o.내.map(모할줄).join('') || '<div class="mb-emp"><b>지금 할 일이 없어요</b></div>') + '</section>'
+      + (o.선.length ? '<div class="mb-lbl">선생님 현황 <b>' + 모합(o.선) + '</b></div><section class="mb-card">' + o.선.map(모할줄).join('') + '</section>' : '')
+      + (o.죽.length ? '<div class="mb-lbl">지금 0건 <b>' + o.죽.length + '가지</b></div><div class="mb-chips">' + o.죽.map(x => '<button type="button" data-act="tx:numopen" data-v2="' + esc(x.c.k) + '">' + x.c.이름 + '</button>').join('') + '</div>' : '') + '</div>'; }
+  if(S.mp && 조.그릴것[S.mp]) return '<div class="mb-w mb-page">' + (조.그릴것[S.mp]() || '<div class="mb-emp"><b>아직 없어요</b></div>') + '</div>';
+  const 공 = 조.공지 || [], 안 = 공.filter(r => !공지읽음(r, 나공)).length, o = 모할것(), 합 = 모합(o.내);
+  const 배너 = '<button type="button" class="mb-nt" ' + (공.length === 1 ? 'data-act="tx:open" data-k="tasks" data-id="' + esc(공[0].id) + '"' : 'data-mb="page" data-v="notice"') + '><span>공지</span><b>' + (공.length ? esc(공[0].title || '') + (공.length > 1 ? ' 외 ' + (공.length - 1) : '') : '새 공지 없음') + '</b>' + (안 ? '<i class="mb-dot" aria-label="안 읽은 공지 ' + 안 + '건"></i>' : '') + '<i class="mb-ar">›</i></button>';
+  let 청 = 0, 비 = 0; try{ if(청소.목 && !청소.없음){ const 배 = 청소배정(TODAY); 청 = 배.목.filter(x => 배.결과[x.id].p && ME && 배.결과[x.id].p.id === ME.id && !청소체크of(x.id, TODAY)).length; } }catch(e){}
+  try{ 비 = (요청.줄 || []).filter(r => ME && r.staff_id === ME.id && r.status !== 'req' && Date.now() - new Date(r.done_at || r.created_at) < 3 * 864e5).length; }catch(e){}
+  const 휴 = 할수('leaveok') ? W.leave.filter(승인대기).length : 0;
+  const 단 = [['go', 'tasks', 'work', '업무', W.tasks.filter(r => !r.done && 내것(r.owners)).length, 할수('tasks')], ['page', 'clean', 'clean', '내 청소', 청, 조.켜('clean')], ['go', 'leave', 'leave', '휴무 · 당직', 휴, 할수('leave')], ['page', 'supply', 'supply', '비품', 비, 조.켜('supply')], ['go', 'manual', 'doc', '자료', 0, 할수('manual')]].filter(x => x[5]);
+  return '<div class="mb-w">' + 배너 + '<nav class="mb-ics" style="--n:' + 단.length + '" aria-label="바로 가기">' + 단.map(([a, v, ic, 이, n]) => '<button type="button" data-mb="' + a + '" data-v="' + v + '"><span>' + 모그(ic) + (n ? '<i>' + n + '</i>' : '') + '</span><b>' + 이 + '</b></button>').join('') + '</nav>'
+    + '<div id="mbalert"></div>'
+    + '<section class="mb-card' + (o.내.length ? ' gl' : '') + '"><button type="button" class="mb-hd" data-mb="page" data-v="todo"><span class="mb-ic">' + 모그('board') + '</span><b>확인할 것</b><span class="mb-lk">내가 할 일 <em>' + 합 + '</em> <i class="mb-ar">›</i></span></button>'
+      + (o.내.slice(0, 5).map(모할줄).join('') || '<div class="mb-emp"><b>지금 할 일이 없어요</b></div>') + (o.내.length > 5 || o.선.length || o.죽.length ? '<button type="button" class="mb-all" data-mb="page" data-v="todo">전체 보기' + (o.내.length > 5 ? ' <b>' + o.내.length + '</b>' : '') + ' ›</button>' : '') + '</section>'
+    + 모예약카드() + (조.켜('today') ? (전체봄() && !진짜ME ? '<button type="button" class="mb-card mb-line" data-mb="page" data-v="today"><span class="mb-ic">' + 모그('today') + '</span><span class="mb-t"><b>처리할 것</b><small>센터 전체 수업 · 기록</small></span><i class="mb-ar">›</i></button>' : 모오늘수업('오늘 수업')) : '') + '</div>'; }
+
+/* ── 수업 기록 ── */
+function 모수업(){
+  if(S.mp === 'find') return '<div class="mb-w mb-page">' + 시안검색칸() + '</div>';
+  if(S.mp === 'all') return '<div class="mb-w mb-page"><div class="sx-card">' + 시안오늘수업() + '</div></div>';
+  const 단 = [['go', 'cmall', 'pen', '피드백', 모수('cmbdg'), 할수('cmall')], ['go', 'members', 'person', '회원 자료', 0, 할수('members') && 회원범위() !== 'x'], ['go', 'reports', 'report', '리포트', 모수('rsbdg'), 할수('reports')], ['go', 'rtmake', 'list', '루틴표', 0, 할수('rtmake')], ['app', '', 'phone', '앱 열기', 0, 할수('today')]].filter(x => x[5]);
+  const 오 = 시안오른쪽(), L = 오늘예약목록(true);
+  return '<div class="mb-w">' + (할수('today') ? '<button type="button" class="mb-hero" data-mb="page" data-v="find" style="background-image:linear-gradient(100deg,rgba(20,19,17,.92) 35%,rgba(20,19,17,.4)),url(' + 앱터 + 'img/hero-rack.jpg)"><span>수업</span><b>회원을 검색해 기록합니다</b><em>회원 검색</em></button>' : '')
+    + '<nav class="mb-ics" style="--n:' + 단.length + '" aria-label="수업 바로 가기">' + 단.map(([a, v, ic, 이, n]) => '<button type="button" data-mb="' + a + '" data-v="' + v + '"><span>' + 모그(ic) + (n ? '<i>' + n + '</i>' : '') + '</span><b>' + 이 + '</b></button>').join('') + '</nav>'
+    + (할수('today') ? 모오늘수업('오늘 수업 예약').replace('data-v="today">전체', 'data-v="all">전체') : '')
+    + '<section class="mb-card mb-cls"><button type="button" class="mb-hd" data-mb="fold" data-v="루틴" aria-expanded="' + (모.레펼 === '루틴') + '"><span class="mb-ic">' + 모그('list') + '</span><span class="mb-t"><b>루틴 · 개인운동 지정</b><small>루틴표 주기 · 오늘 지정한 회원</small></span>' + 모펼(모.레펼 === '루틴') + '</button>' + (모.레펼 === '루틴' ? 오 : '') + '</section></div>'; }
+
+/* ── TG · 체험 ── 카드 = v배정 이 방금 묶은 것(배정끝) */
+function 모배정(){ const 끝 = 배정끝, b = document.getElementById('body'); if(!끝 || 배정.탭 !== '할일' || !b) return null; if(배정.펼){ const d = b.querySelector('.as-drawer'); if(d) return '<div class="mb-w mb-page">' + d.outerHTML + '</div>'; }
+  const 셈 = 끝.셈, 할 = 끝.할.slice().sort((p, q) => ((셈(q) > 0) - (셈(p) > 0)) || (끝.묶.indexOf(p) - 끝.묶.indexOf(q))), 합 = 할.reduce((a, g) => a + 셈(g), 0);
+  const 정지 = 배정정지띠();
+  const 단 = [['svd', 'mail', '들어온 설문', 들설안읽은(), 할수('assign') && !!들설단추()], ['tx:astradd', 'today', '체험 예약자', 0, true], ['tx:asdirect', 'notice', '설문 보내기', 0, 배정정본 === '표'], ['ref', 'doc', '전체 명단', 0, true]].filter(x => x[4]);
+  return 정지 + '<div class="mb-w"><div class="mb-ttl"><span>지금 할 일</span><b>' + 합 + '<small>명</small></b>' + (배정쓰기() ? '<button type="button" class="mb-btn dk" data-act="tx:agnew">＋ 추가</button>' : '') + '</div>'
+    + '<div class="mb-gr">' + 할.map((g, i) => { const n = 셈(g), 급 = 배정급[g.k]; return '<button type="button" class="mb-cd' + (n ? (급 === 1 ? ' gl' : ' g2') : ' zero') + '" style="--d:' + i + '" data-act="tx:astab" data-k="' + g.k + '"' + (n ? '' : ' disabled') + '><strong>' + n + '</strong><b>' + g.이름 + '</b><small>' + esc(g.설.split(' · ')[0]) + '</small></button>'; }).join('') + '</div>'
+    + '<nav class="mb-ics" style="--n:' + 단.length + '" aria-label="TG 바로 가기">' + 단.map(([a, ic, 이, n]) => '<button type="button" ' + (a === 'svd' ? 들설누름() : a === 'ref' ? 'data-act="tx:astab" data-k="전체"' : 'data-act="' + a + '"') + '><span>' + 모그(ic) + (n ? '<i>' + n + '</i>' : '') + '</span><b>' + 이 + '</b></button>').join('') + '</nav>'
+    + (끝.보.length ? '<section class="mb-card mb-cls"><button type="button" class="mb-hd" data-mb="fold" data-v="참고" aria-expanded="' + (모.레펼 === '참고') + '"><span class="mb-ic">' + 모그('board') + '</span><span class="mb-t"><b>참고 데이터</b><small>지금 할 일은 없는 고객</small></span>' + 모펼(모.레펼 === '참고') + '</button>'
+      + (모.레펼 === '참고' ? 끝.보.map(g => '<button type="button" class="mb-row" data-act="tx:astab" data-k="' + g.k + '"><span class="mb-t"><b>' + g.이름 + '</b><small>' + esc(g.설.split(' · ')[0]) + '</small></span><em>' + 셈(g).toLocaleString() + '<i>명</i></em><i class="mb-ar">›</i></button>').join('') : '') + '</section>' : '') + '</div>'; }
+/* 들어온 설문 단추 = 데스크 단추의 손잡이 · 숫자를 그대로 */
+function 들설누름(){ const d = document.createElement('div'); d.innerHTML = 들설단추(); const b = d.querySelector('button'); if(!b) return ''; return Object.keys(b.dataset).map(k => 'data-' + k.replace(/[A-Z]/g, z => '-' + z.toLowerCase()) + '="' + esc(b.dataset[k]) + '"').join(' '); }
+function 들설안읽은(){ const d = document.createElement('div'); d.innerHTML = 들설단추(); const n = (d.textContent.match(/\d+/) || [0])[0]; return +n || 0; }
+
+/* ── 그리기 — render0 뒤에 입구만 바꿔 그림 ── */
+function 모그리기(){ 모틀(); const b = document.getElementById('body'), t = document.getElementById('top'); if(!b || !t || !ME) return; let h = null, 앞 = null;
+  if(S.view === 'home') h = 모홈(); else if(S.view === 'lesson') h = 모수업(); else if(S.view === 'assign') h = 모배정();
+  if(h != null){ 앞 = t.querySelector('#talerts'); b.innerHTML = h; const 칸 = document.getElementById('mbalert'); if(칸 && 앞) 칸.appendChild(앞); }
+  document.documentElement.classList.toggle('mb-in', !모탭인가()); document.documentElement.dataset.mv = S.view;
+  t.classList.toggle('mb-emp0', ![...t.children].some(e => !e.matches('h1, .vnav, .cnt, .crumb, .applink, .talerts') && e.textContent.trim()));
+  모머리(); 모탭그(); if(S.view === 'kcal'){ 모칼넣기(); 계산기높이(); } }
+{ const 옛 = render0; render0 = function(){ if(!모바일()){ if(S.mp) S.mp = ''; return 옛.apply(this, arguments); } if(!['home', 'lesson'].includes(S.view)) S.mp = ''; const r = 옛.apply(this, arguments); try{ 모그리기(); }catch(e){ console.error('모바일', e); } return r; }; }
+{ const 옛 = render; render = function(){ const r = 옛.apply(this, arguments); if(모바일()) try{ 모머리(); 모탭그(); if(모.서랍) 모서랍그(); }catch(e){ console.warn('모바일', e); } return r; }; }
+{ const 옛 = 가기; 가기 = function(){ S.mp = ''; return 옛.apply(this, arguments); }; }
+
+/* 칼로리 계산기 = 끼운 화면이라 겉 CSS 가 안 닿는다 — 폰일 때만 한 칸 꼴을 안에 넣음 · 아래 탭 자리만큼 짧게 */
+const 모칼 = '.k-w{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:6px 14px 24px!important}.k-k2{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.k-k2>*{max-width:100%;min-width:0}.k-tp{flex-wrap:wrap}.k-stp{flex:1 1 100%;min-width:0}.k-stp>*{white-space:nowrap;flex:1 1 auto;min-width:0}.k-ft,.k-pn .k-hd{flex-wrap:wrap;row-gap:8px}';
+function 모칼넣기(){ const f = document.getElementById('kcalfr'); if(!f) return; const 넣 = () => { try{ const d = f.contentDocument, 옛 = d.getElementById('mobk'); if(!모바일()){ if(옛) 옛.remove(); return; } if(!옛 && d.head){ const s = d.createElement('style'); s.id = 'mobk'; s.textContent = 모칼; d.head.appendChild(s); } }catch(e){} }; if(!f.dataset.mb1){ f.dataset.mb1 = '1'; f.addEventListener('load', 넣); } 넣(); }
+{ const 옛 = 계산기높이; 계산기높이 = function(){ 옛.apply(this, arguments); const f = document.getElementById('kcalfr'); if(f && 모바일()) f.style.height = Math.max(420, innerHeight - 60 - 70) + 'px'; }; removeEventListener('resize', 옛); addEventListener('resize', () => 계산기높이()); }
+
+/* ── 뒤로 한 칸 ── */
+const 모자리 = () => Object.assign(stamp(), { mp: S.mp || '', as: S.view === 'assign' ? 모배안() : '', mk: 화면키(), kit: S.kit || '', cc: S.cmChat || '' });
+const 모같 = (a, b) => !!a && !!b && ['view', 'mid', 'rid', 'mp', 'as', 'mk', 'kit', 'cc'].every(k => String(a[k] == null ? '' : a[k]) === String(b[k] == null ? '' : b[k]));
+const 모뿌리 = () => Object.assign(모자리(), { view:'home', mid:null, rid:null, mp:'', as:'', mk:'home', kit:'', cc:'', 깊:0 });
+/* 여러 칸 거꾸로 — 끼운 앱이 쌓은 칸이 섞여 있어도 목표 깊이에 닿을 때까지 */
+function 모걷기(목표, 뒤){ const 지 = history.state || {}, n = (지.깊 || 0) + (지.mob ? 1 : 0) - 목표; if(n <= 0){ if(뒤) 뒤(); return; }
+  모.걷기 = { 목표, 뒤, 번:0, 때:null }; const 더 = () => { if(!모.걷기) return; if(++모.걷기.번 > 25){ const f = 모.걷기.뒤; 모.걷기 = null; if(f) f(); return; } 모.걷기.때 = setTimeout(더, 350); history.back(); };
+  모.걷기.더 = 더; 모.걷기.때 = setTimeout(더, 350); history.go(-n); }
+function 모걸음(s){ const w = 모.걷기; clearTimeout(w.때); if(s && ((s.깊 || 0) > w.목표 || s.mob)){ w.더(); return; } 모.걷기 = null; if(w.뒤) w.뒤(); push(); 모맞춤예약(); }
+{ const 옛 = push; push = function(){ if(!모바일() || !ME) return 옛.apply(this, arguments); if(모.걷기) return;
+  const st = 모자리(), 지 = history.state;
+  if(첫칸 || !지 || 지.깊 == null){ 첫칸 = false; 모.보초 = false; const 뿌 = 모뿌리(); 모.길 = [뿌]; history.replaceState(뿌, ''); if(!모같(뿌, st)){ st.깊 = 1; 모.길[1] = st; history.pushState(st, ''); } return; }
+  const 깊 = 지.깊, 보 = !!지.mob, 밑 = 모.길[깊] || 지; if(모같(밑, st)) return;
+  const 놓기 = d => { const z = 모자리(); z.깊 = d; 모.길 = 모.길.slice(0, d); 모.길[d] = z; 모.보초 = false; history.replaceState(z, ''); };
+  if(st.view === 'home' && !st.mp) return 모걷기(0, () => 놓기(0));
+  if(모.길[깊 - 1] && 모같(모.길[깊 - 1], st)) return 모걷기(깊 - 1, null);
+  if(모탭인가() && 깊 >= 1) return 모걷기(1, () => 놓기(1));
+  if(보) return 놓기(깊 + 1);
+  st.깊 = 깊 + 1; 모.길 = 모.길.slice(0, 깊 + 1); 모.길[깊 + 1] = st; history.pushState(st, ''); }; }
+{ const 옛 = 되돌리기; 되돌리기 = function(st){ if(모바일() && st){ S.mp = st.mp || ''; if(st.view === 'assign'){ 배정.탭 = '할일'; 배정.펼 = st.as || ''; 배정.페 = 0; } if(st.mk && String(st.mk).includes('|')) 화면키로(st.mk); S.kit = st.kit || null; S.cmChat = st.cc || null; } return 옛.apply(this, arguments); }; }
+{ const 옛 = 들설한칸; 들설한칸 = function(){ if(모바일()) return; return 옛.apply(this, arguments); }; }      /* 폰은 보초가 맡는다 — 겹쳐 쌓으면 한 번에 두 칸 */
+/* 겹판 찾기 — body 바로 아래 떠 있는 것 가운데 맨 위 */
+const 모겹아님 = new Set(['mhead', 'mtabs', 'mdim', 'mdrawer', 'toast', 'gchat', 'idlewall', 'txlogin', 'ggconn', 'txselbar', 'txself', 'asmore', 'side', 'sideveil']);
+function 모겹들(){ if(!ME) return []; const 목 = [], 잠 = document.querySelector('#idlewall, #txlogin.on'); if(잠) return 목;
+  if(모.서랍) 목.push([40, 'drawer', null]); if(typeof 챗 !== 'undefined' && 챗.열림) 목.push([60, 'chat', null]);
+  [...document.body.children].forEach(e => { if(모겹아님.has(e.id) || /^(SCRIPT|STYLE|INPUT)$/.test(e.tagName) || e.classList.contains('wrap') || e.classList.contains('hid')) return; if(e.id === 'pop' && !e.classList.contains('on')) return;
+    const c = getComputedStyle(e); if(c.position !== 'fixed' && !e.matches('.tx-pop, .tx-slash, #txpop, .kx-pop')) return; if(c.display === 'none' || c.visibility === 'hidden' || c.pointerEvents === 'none') return; const r = e.getBoundingClientRect(); if(!r.width || !r.height) return;
+    if(!e.matches('.tx-pop, .tx-slash, #txmask, #txpop, .kx-pop') && (r.width < innerWidth * .6 || r.height < innerHeight * .4)) return; 목.push([+c.zIndex || 1, e.id || e.className, e]); });
+  return 목.sort((a, b) => a[0] - b[0]); }
+function 모겹닫기(){ const 목 = 모겹들(), 끝 = 목[목.length - 1]; if(!끝) return; const [, 이, e] = 끝, 에 = () => (document.activeElement && document.activeElement !== document.body && document.activeElement.blur(), document.body.dispatchEvent(new KeyboardEvent('keydown', { key:'Escape', bubbles:true, cancelable:true })));
+  if(이 === 'drawer') return 모서랍열기(false); if(이 === 'chat'){ 챗.열림 = false; 챗그리기(); return; }
+  if(이 === 'gcfm'){ const b = e.querySelector('[data-g="no"]'); if(b) b.click(); return; }
+  if(e.matches('.tx-pop, .tx-slash, #txmask, #txpop')){ 쪽지닫기(); if(e.isConnected) e.remove(); const m = document.getElementById('txmask'); if(m) m.remove(); return; }
+  if(이 === 'apprec' || 이 === 'apprecp') return 앱기록닫기();
+  if(이 === 'pop'){ if(document.querySelector('#popbox .asp-pg')) return 에(); if(document.querySelector('#popbox .hv-bk')) return 휴넣뒤로(); if(판길.length) return 판뒤로(); const x = document.querySelector('#popbox > .popx'); if(x) x.click(); else popClose(); return; }
+  에(); if(!e.isConnected || getComputedStyle(e).display === 'none') return; const b = [...e.querySelectorAll('button')].find(z => /^(✕|×|닫기|취소|나중에|아니요)/.test(z.textContent.trim()) || /닫기|취소/.test(z.getAttribute('aria-label') || '')); if(b) b.click(); }
+function 모맞춤(){ 모.예약 = 0; if(!모바일() || !ME || 모.걷기 || 첫칸) return; const n = 모겹들().length, 지 = history.state || {};
+  if(n && !지.mob){ history.pushState(Object.assign({}, 지, { mob:1 }), ''); 모.보초 = true; } else if(!n && 지.mob){ 모.보초 = false; 모걷기(지.깊 || 0, null); } }
+function 모맞춤예약(){ if(!모.예약) 모.예약 = setTimeout(모맞춤, 60); }
+new MutationObserver(() => { if(모바일()) 모맞춤예약(); }).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
+/* popstate 는 맨 처음 등록된 손잡이가 이것부터 묻는다 (들설안 앞) */
+function 모바일뒤로(e){ if(!모바일() || !ME) return false; const s = e.state;
+  if(모.걷기){ 모걸음(s); return true; }
+  if(모.보초){ 모.보초 = false; 모겹닫기(); 모맞춤예약(); setTimeout(모맞춤예약, 250); return true; }
+  if(s && s.mob){ 모맞춤예약(); return true; }
+  if(모겹들().length){ const 지 = 모.길[((s || {}).깊 || 0) + 1] || 모자리(); history.pushState(지, ''); 모겹닫기(); 모맞춤예약(); return true; }
+  return false; }
+function 모뒤로단추(){ if(((history.state || {}).깊 || 0) > 0) history.back(); else 가기('home'); }
+
+/* ── 누름 ── */
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-mb]');
+  if(!b){ if(모.서랍 && ev.target.closest && ev.target.closest('#mdrawer [data-act]')) setTimeout(() => 모서랍열기(false), 0); return; }
+  ev.preventDefault(); ev.stopPropagation(); const a = b.dataset.mb, v = b.dataset.v;
+  if(a === 'menu') return 모서랍열기(true); if(a === 'dim') return 모서랍열기(false); if(a === 'back') return 모뒤로단추();
+  if(a === 'grp'){ 모.묶음 = 모.묶음 === v ? '' : v; 모서랍그(); const s = document.querySelector('#mdrawer .mb-drs'); if(s) s.scrollIntoView({ block:'nearest' }); return; }
+  if(a === 'tab' || a === 'go'){ 모서랍열기(false); if(v === 'assign'){ 배정.탭 = '할일'; 배정.펼 = ''; 배정.페 = 0; 배정.길 = []; } if(v === 'manual'){ 강의.표편집 = false; 강의.탭 = '홈'; } if(v === 'cmall'){ S.cmChat = null; } return 가기(v); }
+  if(a === 'page'){ S.mp = v; render(); scrollTo(0, 0); if(v === 'find') setTimeout(() => { const q = document.getElementById('sxq'); if(q) q.focus(); }, 30); return; }
+  if(a === 'cls'){ 모.수펼 = !모.수펼; return render(); } if(a === 'fold'){ 모.레펼 = 모.레펼 === v ? '' : v; return render(); }
+  if(a === 'app') return 앱오늘창(); if(a === 'me'){ 모서랍열기(false); return txMe(); } if(a === 'popup') return 팝보내기열기();
+  if(a === 'asview'){ 모서랍열기(false); return 보기고르기(); } if(a === 'perm'){ 모서랍열기(false); return 가기('perm'); }
+  if(a === 'chat'){ 모서랍열기(false); 챗.열림 = true; 챗그리기(); return 챗받기(); }
+  if(a === 'pc'){ 모서랍열기(false); return 모바일바꾸기(false); } if(a === 'mobile') return 모바일바꾸기(true);
+  if(a === 'sale'){ const 매 = document.getElementById('gsale'), 에 = document.getElementById('gfc'); if(매 && !매.hidden) return 매.click(); if(에 && !에.hidden) return 에.click(); return 매확단추봄() ? txAct('tx:scdone', b) : null; }
+}, true);
+/* 글을 쓰는 동안은 아래 탭을 내린다 — 자판 위로 떠올라 입력 칸을 가리지 않게 */
+const 모글칸 = e => !!e && e.matches && e.matches('textarea, [contenteditable="true"], input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=date]):not([type=file])');
+document.addEventListener('focusin', e => document.documentElement.classList.toggle('mb-kb', 모바일() && 모글칸(e.target)));
+document.addEventListener('focusout', () => setTimeout(() => { if(!모글칸(document.activeElement)) document.documentElement.classList.remove('mb-kb'); }, 80));
+/* ── 켜고 끔 ── */
+function 모바일바꾸기(켬){ try{ if(켬) localStorage.removeItem('gg_mob'); else localStorage.setItem('gg_mob', '0'); }catch(e){} S.mp = ''; 모바일맞춤(); scrollTo(0, 0); }
+function 모바일맞춤(){ const 켬 = 모바일(), 되 = document.getElementById('mbback'); document.documentElement.classList.toggle('mob', 켬);
+  if(켬) 모틀(); else { 모.서랍 = false; ['mdrawer', 'mdim'].forEach(i => { const e = document.getElementById(i); if(e) e.classList.remove('on'); }); }
+  if(모바일켬 && 모폭.matches && 모바일끔()){ if(!되){ const x = document.createElement('button'); x.id = 'mbback'; x.type = 'button'; x.dataset.mb = 'mobile'; x.textContent = '모바일 화면으로'; const f = document.querySelector('#side .foot'); if(f) f.prepend(x); } } else if(되) 되.remove();
+  if(ME) render(); 모칼넣기(); }
+모폭.addEventListener('change', 모바일맞춤); 모바일맞춤();
+</script><!--/mobjs-->
 </body></html>
