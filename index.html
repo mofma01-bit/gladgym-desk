@@ -6678,6 +6678,7 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 .fz-pw{flex:1;min-width:0;height:44px;border:1.5px solid #e3d6c6;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;letter-spacing:.2em;background:#fff;color:#1f1813;outline:none}
 .fz-pw:focus{border-color:#6f4a2f}
 .fz-pwgo{flex:none;border:0;border-radius:12px;padding:0 20px;height:44px;font-weight:800;background:#447382;color:#fff}
+.fz-lock form.col{flex-direction:column}.fz-lock form.col .fz-pw{flex:none;width:100%;letter-spacing:.06em}.fz-pwfull{flex:1!important}.fz-pwlk{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}.fz-pwl{min-height:40px;padding:0 14px;border:1.5px solid #e3d6c6;border-radius:10px;background:#fff;color:#5d5249;font-size:13px;font-weight:800}
 .fz-pwerr{min-height:20px;font-size:13px;font-weight:700;color:#1f1813}
 .fz-lk{display:flex;align-items:center;gap:8px;font-size:13px;color:#837666}
 .fz-lkb{border:1.5px solid #c9bba8;background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;color:#5d5249}
@@ -7076,7 +7077,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '766';
+const BUILD = '767';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -29271,7 +29272,8 @@ const 재무 = (() => {
   async function 열쇠로(이름, 몸){ const k = R.key; if(!k) throw new Error('잠김'); const r = await 부르기(이름, Object.assign({ p_key:k }, 몸)); if(R.key !== k) throw new Error('잠김');
     if(r && r.why === '잠김'){ 잠금('시간이 지나 다시 잠갔어요'); throw new Error('잠김'); } R.닿 = Date.now(); return 확(r); }
   const 길주소 = p => SB_URL + '/storage/v1/object/' + p.split('/').map(encodeURIComponent).join('/');
-  async function 실물(path){ const t = await 토큰(), r = await fetch(길주소('authenticated/fin/' + path), { headers:{ apikey:SB_KEY, Authorization:'Bearer ' + t }, cache:'no-store' }); if(!r.ok) throw new Error('파일 → ' + r.status); return r.blob(); }
+  /* 꼬리표 = 매번 새 주소 — 같은 주소면 수파베이스 중간 저장소가 60초 표가 끝난 뒤에도 같은 로그인에게 사본을 준다 (2026-12-24 실제 보관함 시험) */
+  async function 실물(path){ const t = await 토큰(), r = await fetch(길주소('authenticated/fin/' + path) + '?cacheNonce=' + crypto.randomUUID(), { headers:{ apikey:SB_KEY, Authorization:'Bearer ' + t }, cache:'no-store' }); if(!r.ok) throw new Error('파일 → ' + r.status); return r.blob(); }
   async function 올림(path, blob, type){ const t = await 토큰(), r = await fetch(길주소('fin/' + path), { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + t, 'Content-Type':type || 'application/octet-stream', 'cache-control':'max-age=0' }, body:blob }); if(!r.ok) throw new Error('올리기 → ' + r.status); }
   const 맞는형 = { pdf:'application/pdf', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', txt:'text/plain' };
 
@@ -29303,6 +29305,18 @@ const 재무 = (() => {
       if(r && r.why === '막힘' && r.until) return 말('여러 번 틀려서 ' + 때글(r.until).split(' ')[1] + '까지 막혔어요');
       말(r && r.why === '비밀번호없음' ? '아직 비밀번호가 없어요 · 대표님이 먼저 정해 주세요' : r && r.why === '틀림' ? '비밀번호가 달라요' : '볼 수 있는 분만 열려요'); }
     catch(e){ console.warn('재무 열기 —', e.message); 말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } finally{ R.바쁨 = false; } }
+  /* 잊었을 때 — 문자 6자리 → 새 비밀번호 (로그인 「비밀번호를 잊었어요」와 같은 길 · 받는 번호는 서버가 직원 명단에서 고름) 2026-12-24 */
+  const 찾말 = t => { const e = document.getElementById('fzerr'); if(e) e.textContent = t; };
+  async function 찾기받기(){ if(R.바쁨) return; if(!await 묻기('대표님 휴대폰으로 인증번호를 보낼까요?', '보내기')) return; R.바쁨 = true; 찾말('보내는 중이에요');
+    try{ const d = await otp('finsend', { token:AUTH && AUTH.token }); if(!d || !d.ok) return 찾말((d && d.why) || '보내지 못했어요 · 잠시 뒤 다시 눌러 주세요');
+      R.찾 = { 단:2, 곳:d['곳'] || '', 까지:때글(new Date(Date.now() + (d['유효초'] || 300) * 1e3).toISOString()).split(' ')[1] }; render(); toast('인증번호를 보냈어요'); const e = document.getElementById('fzcode'); if(e) e.focus(); }
+    catch(e){ 찾말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } finally{ R.바쁨 = false; } }
+  async function 찾기정하기(){ if(R.바쁨) return; const [c, a, b] = ['fzcode', 'fzpw3', 'fzpw4'].map(i => document.getElementById(i)), 코 = c.value.replace(/\D/g, '');
+    if(코.length !== 6) return 찾말('인증번호 6자리를 입력해 주세요'); if(a.value.length < 6) return 찾말('6자 이상으로 정해 주세요'); if(a.value !== b.value) return 찾말('두 칸이 서로 달라요');
+    R.바쁨 = true; 찾말('바꾸는 중이에요'); const v = a.value;
+    try{ const d = await otp('finreset', { token:AUTH && AUTH.token, code:코, pw:v }); if(!d || !d.ok) return 찾말((d && d.why) || '못 바꿨어요 · 인증번호를 다시 받아 주세요'); [c, a, b].forEach(e => { e.value = ''; }); R.찾 = null; R.상태 = { ok:true, has_pw:true, can_set:true, until:null }; }
+    catch(e){ return 찾말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } finally{ R.바쁨 = false; }
+    toast('비밀번호를 다시 정했어요'); await 열기([{ value:v }]); if(!R.key) render(); }
   async function 받기(){ const 증 = 열쇠로('sign_list', { p_from:'2025-01' }).then(b => { R.증 = b.rows || []; R.증신 = 신선(b.feed); }, () => { R.증 = null; R.증신 = false; });
     try{ const a = await 열쇠로('fin_read'); R.실 = {}; R.덧 = {}; (a.months || []).forEach(x => { if(x.data && x.data['1_손익']) R.실[x.ym] = x.data; R.덧[x.ym] = x.extra || {}; }); R.문서 = (a.docs || []).map(x => Object.assign(x, { ty:끝말(x.name) })); R.받을 = a.needs || []; R.오류 = false; R.받음 = true; }
     catch(e){ if(e.message === '잠김') return; console.warn('재무 받기 —', e.message); R.오류 = true; }
@@ -29330,9 +29344,13 @@ const 재무 = (() => {
     if(h !== R.그린 || !b.querySelector('.fz-main')){ R.그린 = h; b.innerHTML = '<div class="fz-main">' + h + '</div>'; const q = document.getElementById('fzq'); if(q) q.value = R.q; } 셈보이기(); }
   function v잠금(){ const s = R.상태; if(!s || s === '받는중'){ if(!s) setTimeout(상태받기, 0); return 도는중; } if(s.실패) return 못('restate'); const 처음 = !s.has_pw, 막 = s.until && new Date(s.until) > new Date();
     const 자 = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', 칸 = (i, 글) => '<input class="fz-pw" id="fzpw' + i + '" type="password" autocomplete="new-password" placeholder="' + 글 + '" aria-label="' + 글 + '">';
+    if(!처음 && s.can_set && R.찾){ const f = R.찾, 머 = (이, 설) => '<div class="fz-lock">' + 자 + '<b>' + 이 + '</b><small>' + 설 + '</small>', 끝 = '<div class="fz-pwerr" id="fzerr" role="status">' + '</div><div class="fz-pwlk">';
+      if(f.단 === 1) return 머('비밀번호 다시 정하기', '대표님 휴대폰으로 인증번호를 보내요') + '<form>' + 단추('인증번호 받기', 'pwfs', '', 'fz-pwgo fz-pwfull') + '</form>' + 끝 + 단추('‹ 돌아가기', 'pwfx', '', 'fz-pwl') + '</div></div>';
+      return 머('새 비밀번호를 정해 주세요', esc(f.곳 || '휴대폰') + ' 번호로 온 6자리 · ' + esc(f.까지) + '까지') + '<form id="fzfindf" class="col"><input class="fz-pw" id="fzcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="인증번호 6자리" aria-label="인증번호 6자리">' + 칸(3, '새 비밀번호 (6자 이상)') + 칸(4, '한 번 더') + '<button type="submit" class="fz-pwgo">정하고 열기</button></form>' + 끝 + 단추('인증번호 다시 받기', 'pwfs', '', 'fz-pwl') + 단추('‹ 돌아가기', 'pwfx', '', 'fz-pwl') + '</div></div>'; }
     if(처음 && !s.can_set) return '<div class="fz-lock">' + 자 + '<b>아직 비밀번호가 없어요</b><small>대표님이 먼저 정하면 열려요</small></div>';
     return '<div class="fz-lock">' + 자 + '<b>' + (처음 ? '비밀번호를 정해 주세요' : '비밀번호를 입력해 주세요') + '</b><small>' + (처음 ? '6자 이상 · 지점장님께는 직접 알려 주세요' : '대표님이 정한 비밀번호') + ' · 30분 손대지 않으면 다시 잠겨요</small>'
-      + '<form id="fzlockf"' + (처음 ? ' class="two"' : '') + '>' + 칸(1, 처음 ? '새 비밀번호' : '비밀번호') + (처음 ? 칸(2, '한 번 더') : '') + '<button type="submit" class="fz-pwgo">' + (처음 ? '정하고 열기' : '열기') + '</button></form><div class="fz-pwerr" id="fzerr" role="status">' + (막 ? '여러 번 틀려서 ' + 때글(s.until).split(' ')[1] + '까지 막혔어요' : '') + '</div></div>'; }
+      + '<form id="fzlockf"' + (처음 ? ' class="two"' : '') + '>' + 칸(1, 처음 ? '새 비밀번호' : '비밀번호') + (처음 ? 칸(2, '한 번 더') : '') + '<button type="submit" class="fz-pwgo">' + (처음 ? '정하고 열기' : '열기') + '</button></form><div class="fz-pwerr" id="fzerr" role="status">' + (막 ? '여러 번 틀려서 ' + 때글(s.until).split(' ')[1] + '까지 막혔어요' : '') + '</div>'
+      + (처음 ? '' : '<div class="fz-pwlk">' + (s.can_set ? 단추('비밀번호를 잊었어요', 'pwf', '', 'fz-pwl') + 단추('비밀번호 바꾸기', 'pw', '', 'fz-pwl') : '<small>잊었으면 대표님께 물어보세요</small>') + '</div>') + '</div>'; }
   function v입구(){ const m = R.m, i = R.달.indexOf(m), 할 = 확인할(), 급 = 할.map(x => x.due).sort()[0];
     const 주 = R.증 === null ? '<div class="fz-warn tp"><b>서명 누락 증빙을 못 불러왔어요</b> · 0건이라는 뜻이 아니에요 ' + 단추('다시 받기', 'reload', '', 'fz-open w') + '</div>'
       : 할.length ? 단추('<span class="big">' + 할.length + '</span><span class="tx"><b>서명 누락 증빙 확인할 것</b><small>마감 ' + 마감글(급) + ' · ' + (남은날(급) >= 0 ? 남은날(급) + '일 남음' : '지남') + '</small></span><span class="go">확인하기</span><i class="ar">›</i>', 'chk', '', 'fz-hero') : '';
@@ -29459,7 +29477,7 @@ const 재무 = (() => {
   const 열람쪽 = () => { if(!R.로그) setTimeout(async () => { try{ R.로그 = (await 열쇠로('fin_log_read')).rows || []; }catch(e){ if(e.message === '잠김') return; R.로그 = '오류'; } 판다시(); }, 0); return ['열람 기록', '<div class="fz-meta"><span>재무를 연 사람 · 시간 · 파일이 남아요 · 지울 수 없어요</span></div>' + (R.로그 === '오류' ? 못('relog') : !R.로그 ? 도는중 : R.로그.length ? '<div class="fz-dr">' + R.로그.map(x => '<div class="fz-r"><span class="d">' + 때글(x.at) + '</span><span class="m"><b>' + esc(x.who) + ' · ' + esc(x.act) + '</b><small>' + esc(x.what || '') + '</small></span></div>').join('') + '</div>' : '<div class="fz-0">아직 기록이 없어요</div>'), '']; };
   const 비번쪽 = () => ['비밀번호 바꾸기', '<div class="fz-lbl">지금 비밀번호</div><input class="fz-pw" id="fzo" type="password" autocomplete="new-password" aria-label="지금 비밀번호"><div class="fz-lbl">새 비밀번호 (6자 이상)</div><input class="fz-pw" id="fzn1" type="password" autocomplete="new-password" aria-label="새 비밀번호"><div class="fz-lbl">한 번 더</div><input class="fz-pw" id="fzn2" type="password" autocomplete="new-password" aria-label="새 비밀번호 한 번 더"><div class="fz-pwerr" id="fzperr" role="status"></div>', 단추('바꾸기', 'pwgo', '', 'fz-y')];
   async function 비번바꾸기(){ const [o, a, b] = ['fzo', 'fzn1', 'fzn2'].map(i => document.getElementById(i).value), 말 = t => { const e = document.getElementById('fzperr'); if(e) e.textContent = t; }; if(!o) return 말('지금 비밀번호를 입력해 주세요'); if(a.length < 6) return 말('6자 이상으로 정해 주세요'); if(a !== b) return 말('두 칸이 서로 달라요'); if(!await 묻기('비밀번호를 바꿀까요?' + 줄바꿈 + '열려 있던 재무 화면이 모두 잠겨요', '바꾸기')) return;
-    try{ const r = await 부르기('fin_setpw', { p_new:a, p_old:o }); if(r && r.ok) return 잠금('바꿨어요 · 새 비밀번호로 열어 주세요'); 말(r && r.why === '틀림' ? '지금 비밀번호가 달라요' : r && r.why === '막힘' ? '여러 번 틀려서 잠시 막혔어요' : '못 바꿨어요 · 다시 눌러 주세요'); }catch(e){ 말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } }
+    try{ const r = await 부르기('fin_setpw', { p_new:a, p_old:o }); if(r && r.ok){ if(R.key) return 잠금('바꿨어요 · 새 비밀번호로 열어 주세요'); popClose(); return toast('바꿨어요 · 새 비밀번호로 열어 주세요'); } 말(r && r.why === '틀림' ? '지금 비밀번호가 달라요' : r && r.why === '막힘' ? '여러 번 틀려서 잠시 막혔어요' : '못 바꿨어요 · 다시 눌러 주세요'); }catch(e){ 말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } }
 
   /* ── 서명 누락 증빙 (선생님) ── */
   const 카드 = [['up', '올릴 것', '수업마다 사진을 올려 주세요', x => x.st === '요청' && !x.late, 1], ['re', '다시 요청', '확인자가 다시 올려 달래요', x => x.st === '다시' && !x.late, 1], ['wait', '확인 기다림', '올렸어요 · 확인자가 볼 차례', x => x.st === '올림', 2], ['ok', '확인됨', '끝났어요', x => x.st === '확인', 3]];
@@ -29492,10 +29510,10 @@ const 재무 = (() => {
     if(f === 'goto'){ popClose(); return k === 'chk' ? 확인가기() : 가기('sig'); } if(f === 'remine') return 내받기(true); if(f === 'rephoto'){ R.사진.clear(); return 판다시(); } if(f === 'restate'){ R.상태 = null; return render(); }
     if(f === 'ev') return 판(증빙쪽(id)); if(f === 'sk'){ R.sk = k; return render(); } if(f === 'evup') return 증빙올리기(id); if(f === 'zoom'){ const x = 찾(id), o = x && R.사진.get(x.id + x.sent_at); if(o && o.urls) 크게(o.urls[+v]); return; }
     if(f === 'slot') return 고르기('image/*', true, fs => { [...fs].filter(z => /^image\//.test(z.type) || 사진종류.includes(끝말(z.name))).forEach(z => { const i = R.고름.indexOf(null); if(i < 0) return; z.미리 = URL.createObjectURL(z); R.고름[i] = z; }); 판다시(); }); if(f === 'unslot'){ URL.revokeObjectURL((R.고름[+v] || {}).미리); R.고름[+v] = null; return 판다시(); }
-    if(!재무자()) return; if(!R.key){ popClose(); if(S.view === 'fin') render(); return; }
+    if(!재무자()) return; if(!R.key && !['pw', 'pwgo', 'pwf', 'pwfx', 'pwfs'].includes(f)){ popClose(); if(S.view === 'fin') render(); return; }
     if(f === 'lock') return 잠금('잠갔어요'); if(f === 'reload'){ await 받기(); return; } if(f === 'refile' || f === 'relog'){ if(f === 'relog') R.로그 = null; else R.파일.forEach((x, i) => { if(x.오류) R.파일.delete(i); }); return 판다시(); }
     if(f === 'mv'){ const i = R.달.indexOf(R.m) + (+v); if(R.달[i]){ R.m = R.달[i]; render(); } return; } if(f === 'list'){ R.fv = 'list'; render(); return scrollTo(0, 0); } if(f === 'in'){ R.fv = 'in'; return render(); } if(f === 'month'){ R.m = v; R.fv = 'in'; render(); return scrollTo(0, 0); }
-    if(f === 'chk') return 판(확인쪽); if(f === 'money') return 판(돈쪽); if(f === 'mk'){ R.값 = +k; return 판다시(); } if(f === 'ex') return 판(({ m:매출쪽, p:수지쪽, r:등록쪽, d:부채쪽 }[k] || 지출쪽)(v)); if(f === 'kan') return 판(칸쪽(R.m, k)); if(f === 'needs') return 판(받을쪽); if(f === 'log'){ if(판되돌림 == null) R.로그 = null; return 판(열람쪽); } if(f === 'pw') return 판(비번쪽); if(f === 'pwgo') return 비번바꾸기();
+    if(f === 'chk') return 판(확인쪽); if(f === 'money') return 판(돈쪽); if(f === 'mk'){ R.값 = +k; return 판다시(); } if(f === 'ex') return 판(({ m:매출쪽, p:수지쪽, r:등록쪽, d:부채쪽 }[k] || 지출쪽)(v)); if(f === 'kan') return 판(칸쪽(R.m, k)); if(f === 'needs') return 판(받을쪽); if(f === 'log'){ if(판되돌림 == null) R.로그 = null; return 판(열람쪽); } if(f === 'pw') return 판(비번쪽); if(f === 'pwf'){ R.찾 = { 단:1 }; return render(); } if(f === 'pwfx'){ R.찾 = null; return render(); } if(f === 'pwfs') return 찾기받기(); if(f === 'pwgo') return 비번바꾸기();
     if(f === 'fold'){ R.펼[k] = !R.펼[k]; return 판다시(); } if(f === 'file') return 판(파일쪽(id)); if(f === 'sheet'){ R.파일.forEach(o => { if(o.표 && o.url && document.querySelector('.fz-tabs')) o.표.지금 = Math.min(+v, o.표.장.length - 1); }); return 판다시(); }
     if(f === 'open'){ const x = R.문서.find(z => z.id === id), o = R.파일.get(id); if(x.ty === 'pdf') window.open(o.url, '_blank'); else 크게(o.url); return; } if(f === 'down'){ 저장(R.파일.get(id).blob, R.문서.find(z => z.id === id).name); return toast('내려받았어요'); } if(f === 'print') return 인쇄(id);
     if(f === 'del'){ const x = R.문서.find(z => z.id === id); if(!await 묻기('이 파일을 삭제할까요?' + 줄바꿈 + x.name + 줄바꿈 + '목록에서 빠져요 · 원본은 서버에 남아요', '삭제')) return; try{ await 열쇠로('fin_hide', { p_id:id, p_on:true }); if(판길.length) await 판뒤로(); else popClose(); await 받기(); toast('삭제했어요', async () => { try{ await 열쇠로('fin_hide', { p_id:id, p_on:false }); await 받기(); toast('복원했어요'); }catch(e){ 실패(e); } }); }catch(e){ 실패(e); } return; }
@@ -29506,7 +29524,7 @@ const 재무 = (() => {
     if(f === 'back1') return 쪽지열기(el, '<div class="fz-why"><b>다시 요청하는 이유</b>' + ['수업한 날짜가 안 보여요', '회원이 누구인지 안 보여요', '다른 날 사진 같아요', '사진이 흐려요'].map(z => 단추(z, 'back2', ' data-id="' + id + '" data-v="' + z + '"')).join('') + '</div>', 260);
     if(f === 'back2'){ 쪽지닫기(); const x = 찾(id); if(!x || !await 묻기('다시 요청할까요?' + 줄바꿈 + 쌤(x.trainer) + ' · ' + x.member + ' ' + 수업글(x.at) + 줄바꿈 + '「' + v + '」 · 선생님 홈에 다시 떠요', '다시 요청')) return; return 바꾸기(() => 열쇠로('sign_back', { p_id:id, p_why:v }), '다시 요청했어요', true); } }
   function 크게(u){ let z = document.getElementById('tppzoom'); if(z) z.remove(); z = document.createElement('div'); z.id = 'tppzoom'; z.innerHTML = '<img alt="크게 본 사진"><div class="zb"><button data-act="tx:tppzx">✕ 닫기</button></div>'; z.querySelector('img').src = u; z.addEventListener('click', e => { if(e.target === z) z.remove(); }); document.body.appendChild(z); }
-  document.addEventListener('submit', e => { if(e.target.id !== 'fzlockf') return; e.preventDefault(); 열기([...e.target.querySelectorAll('input')]); });
+  document.addEventListener('submit', e => { if(e.target.id === 'fzfindf'){ e.preventDefault(); return 찾기정하기(); } if(e.target.id !== 'fzlockf') return; e.preventDefault(); 열기([...e.target.querySelectorAll('input')]); });
   document.addEventListener('input', e => { if(e.target.id === 'fzq'){ R.q = e.target.value; const l = document.getElementById('fzls'); if(l) l.innerHTML = 목록표(); R.그린 = v목록(); } if(e.target.id === 'fznote') R.메모 = e.target.value; });
   ['dragover', 'drop'].forEach(t => document.addEventListener(t, e => { if(!document.getElementById('fzdrop') || !e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); if(t === 'drop') 담기(e.dataTransfer.files); }));
 
