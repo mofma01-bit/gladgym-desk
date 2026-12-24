@@ -6954,7 +6954,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
   <span class="ev">GLAD</span>
   <span class="msg" id="gnbmsg">트레이너 데스크</span>
   <div class="rt2">
-    <button class="gsale" id="gfc" hidden title="FC 매출 — 결제수단 · 메모 · 관리자 확정 전까지 수정">FC 매출 <b>0</b></button>
+    <button class="gsale" id="gfc" hidden title="FC 매출 — 결제수단 · 메모 · 수정">FC 매출 <b>0</b></button>
     <button class="gsale" id="gsale" hidden title="PT 매출 담당 지정 — 미확인 · 확인 대기">PT 매출 <b>0</b></button>
     <button class="gbtn" id="gnotice" title="공지사항">
       <svg viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
@@ -7077,7 +7077,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '767';
+const BUILD = '768';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -13388,7 +13388,7 @@ async function 팀목표받기(){
   if(팀목표값.받음) return; 팀목표값.받음 = true; if(전산막힘()) return;
   try{ const d = await crm('goal', {}); if(d['PT목표']){ 팀목표값.달 = d['달'] || 이번달(); 팀목표값.금액 = +d['PT목표']; } }
   catch(e){ 팀목표값.받음 = false; console.warn('팀 목표 못 받음 —', e.message); return; }
-  if($('#pop').classList.contains('tx-side') && 판머리 === 'PT 매출') 매출판();
+  if(매출판열림('PT')) 매출판();
   if(S.view === 'check') render();      /* 예상 매출 카드도 같은 값 */
 }
 function 팀게이지(){
@@ -13408,7 +13408,8 @@ function 팀순위(){
     + '<div class="tp-names">' + T.순.map((z, i) => '<div class="' + (ME && z[0] === ME.name ? 'me' : '') + (매출.선생 === z[0] ? ' pick' : '') + '" data-act="tx:tgpick" data-k="' + esc(z[0]) + '">' + esc(z[0]) + '<small>' + (i + 1) + '등 · ' + Math.round(z[1] / 예상목표 * 100) + '%</small></div>').join('') + '</div>'
     + (T.센터 ? '<div class="sub3" style="margin-top:8px">센터 매출(워크인) ' + 예상만원(T.센터) + ' — 팀 합에만</div>' : '') + '</div>';
 }
-const 매출다시 = () => { if($('#pop').classList.contains('tx-side') && 판머리 === 'PT 매출') 매출판(); else if($('#pop').classList.contains('on') && $('#popbox .ps-pop')) 매출팝업(true); 매출칩(); if(S.view === 'check') render(); };
+function 매출판열림(k){ const p = document.getElementById('pop'); return !!p && p.classList.contains('on') && p.classList.contains('tx-side') && !!p.querySelector('[data-mae="' + k + '"]'); }      /* 지금 열린 옆 판이 PT · FC 매출인지 — 제목으로 묻다가 제목이 「매출」로 바뀐 뒤 저장해도 판이 안 바뀌던 것 (2026-12-24) */
+const 매출다시 = () => { if(매출판열림('PT')) 매출판(); else if($('#pop').classList.contains('on') && $('#popbox .ps-pop')) 매출팝업(true); 매출칩(); if(S.view === 'check') render(); };
 async function 매출기록(x, kind, note, 전, 후){
   try{ await ssend('pt_sales_log', 'POST', [{ sale_key:x.sale_key, kind, note, before:전, after:후, by:(ME && ME.name) || '' }], 'return=minimal'); }
   catch(e){ console.warn('매출 기록 못 남김 —', e.message); }
@@ -14815,32 +14816,11 @@ function 매확홈단추그리기(){ const e = document.getElementById('schomesl
    중앙 sales_check_confirm {id, act 확정|풀기} = 대표 · 오너 · 결제수단 고른 카드만(TG만 = 확인 · TG메모 뒤) · 확정 카드는 저장 · 메모 · TG 확인 관리자만
    · 트레이너 · FC 위 줄 「FC 매출 n」(n = 아직 결제수단 안 고른 FC 결제) → 지금 「확인할 매출」 판 그대로
    · 카드 아래 한 줄 — 확정 전 = 관리자에게 「확정」 / 확정 뒤 = 「🔒 관리자 확정 · 누가 · 때」 · 트레이너 · FC 수정 단추 없음 · 관리자만 「확정 풀기」(묻고 풂) */
-const 매확미확정수 = () => 매확결제().filter(o => o['고름'] && !o['확정']).length + 매확TG만().filter(t => (t['확인'] || t['TG메모']) && !t['확정']).length;
 function 매확FC칩(){ const b = document.getElementById('gfc'); if(!b) return;
   b.hidden = true; if(typeof 매출칩 === 'function') 매출칩(); return;
   const n = 매확결제().filter(o => (o['갈래'] || []).indexOf('FC') >= 0 && 매확미확인(o)).length;
   b.classList.toggle('hot', n > 0); b.innerHTML = '<i></i>FC 매출 <b>' + n + '</b>'; }
-function 매확확정줄(x, id){ const f = x['확정'], 권 = 매확확정권한();
-  if(f) return '<div class="fq-row"><span class="fq-lock">관리자 확정 · ' + esc(매확누가(f['누가'])) + ' ' + esc(매확때(f['때'])) + '</span>' + (권 ? '<button class="btn ghost sm" data-act="tx:scunconf" data-v2="' + esc(id) + '">확정 풀기</button>' : '') + '</div>';
-  return 권 ? '<div class="fq-row"><small>확정 전 · 트레이너 · FC 도 수정할 수 있어요</small><button class="fq-ok" data-act="tx:scconf" data-v2="' + esc(id) + '">확정</button></div>' : ''; }
-async function 매확한꺼번에(m){      /* 그 달 「확정 전」(지금 보는 갈래) 전부 — 하나씩 sales_check_confirm · 중간에 막히면 거기서 멈추고 몇 건 했는지 알림 */
-  const ids = ((매확.한꺼번 || {})[m] || []).slice(); if(!ids.length) return toast('확정할 것이 없어요');
-  const 합 = ids.reduce((s, id) => { const o = 매확찾(id); return s + (o ? (매확.chip === 'FC' && (o['갈래'] || []).indexOf('PT') >= 0 ? 매확FC합(o) : (+o['합'] || 0)) : 0); }, 0);
-  if(!await 묻기((+m.slice(5, 7)) + '월 확정 전 ' + ids.length + '건 · ' + 매확원(합) + '원' + String.fromCharCode(10) + '한꺼번에 확정할까요?' + String.fromCharCode(10) + '확정하면 트레이너 · FC 는 수정할 수 없어요 · 하나씩 「확정 풀기」는 돼요')) return;
-  let 됨 = 0; const 지금 = new Date(Date.now() + 9 * 36e5).toISOString().replace('T', ' ').slice(0, 16);
-  for(const id of ids){ try{ const r = await crm('sales_check_confirm', { id, act: '확정' }); if(!r || r.ok === false){ toast(됨 + '건 확정 · 나머지는 못 했어요 — ' + ((r && r.why) || '')); break; }
-      const o = 매확찾(id), x = o || 매확TG만().find(y => String(y['주문']) === id); if(o && r['결제']) Object.assign(o, r['결제']); else if(x) x['확정'] = { 누가: (ME && ME.name) || '', 때: 지금 }; 됨++; }
-    catch(e){ toast(됨 + '건 확정 · 나머지는 못 했어요 — ' + String(e.message || '').slice(0, 60)); break; } }
-  if(됨 === ids.length) toast(됨 + '건 확정했어요'); 매확다시(); }
-async function 매확확정(id, act){
-  const o = 매확찾(id), t = o ? null : 매확TG만().find(x => String(x['주문']) === String(id)), x = o || t; if(!x) return toast('목록을 새로 불러 주세요');
-  if(!await 묻기((x['이름'] || '') + ' · ' + (o ? (매확.chip === 'FC' && (o['갈래'] || []).indexOf('PT') >= 0 ? 'FC 몫 ' + 매확원(매확FC합(o)) + '원 (결제 전체 ' + 매확원(o['합']) + '원)' : 매확원(o['합']) + '원') : 'TG만 따로 발급') + String.fromCharCode(10) + (act === '확정' ? '이 매출을 확정할까요?' + String.fromCharCode(10) + '확정하면 트레이너 · FC 는 수정할 수 없어요' : '확정을 풀까요?' + String.fromCharCode(10) + '트레이너 · FC 도 다시 수정할 수 있어요'))) return;
-  try{ const r = await crm('sales_check_confirm', { id: String(id), act }); if(!r || r.ok === false) return toast((r && r.why) || '하지 못했어요');
-    if(o && r['결제']) Object.assign(o, r['결제']); else if(t && r['TG만']) Object.assign(t, r['TG만']);
-    else x['확정'] = act === '확정' ? { 누가: (ME && ME.name) || '', 때: new Date(Date.now() + 9 * 36e5).toISOString().replace('T', ' ').slice(0, 16) } : null;
-    toast(act === '확정' ? '확정했어요' : '확정을 풀었어요'); 매확다시(); }
-  catch(e){ toast('하지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
-}
+function 매확확정줄(x){ return 매확잠금(x) ? '<div class="fq-row"><span class="fq-lock">관리자 확정 · ' + esc(매확누가(x['확정']['누가'])) + ' ' + esc(매확때(x['확정']['때'])) + '</span></div>' : ''; }      /* 2026-12-24 대표 「매출 확정 불필요 · 수정으로」 → FC 확정 · 풀기 · 한꺼번에 확정 뺌 · 전에 확정한 것 · PT 확정과 같이 잠긴 것만 트레이너 · FC 에게 잠김 표시 */
 /* ══ 확인할 매출 v2 ══ 2026-10-22 대표 15:16 「올려 · 추천안으로(가+)」(중앙 창 · 시안 글래드짐 자동화\시안\매출확인_팝업v2_1022.html) · 6번 15:52 「진행」
    팝업 = 락커 배정 확인 1/2 → 「다음 · 매출 확인」 → 매출 확인 2/2 (대표 「매출알림이랑 락커배정이 같이 있으면 지나칠 것 같아 · 헷갈려」)
    매출 = FC · PT · TG 를 옅은 색 판으로 묶음(속성팔레트 청록 · 살구 · 연두 · 락커 남보라) · 카드 1줄 = 이름 · 금액 / 2줄 = 상품 · 신규/재등록 · 때 · 판매자
@@ -15606,29 +15586,25 @@ function 매확판(){
   const 고를 = 결.filter(o => 매확미확인(o) || 매확.방금.has(String(o.id))), 고른 = 결.filter(o => !매확미확인(o)), TG고를 = TG.filter(x => !매확TG끝(x) || 매확.방금.has('t' + x['주문'])), TG고른 = TG.filter(매확TG끝);
   const 칩수 = c => c === '락커' ? 매확미배정().length : 매확결제().filter(o => (c === '전체' || (o['갈래'] || []).indexOf(c) >= 0) && 매확미확인(o)).length + (c === '전체' || c === 'FC' ? 매확TG만().filter(x => !매확TG끝(x)).length : 0) + (c === '전체' ? 매확미배정().length : 0);
   const 락 = 매확.chip === '락커';
-  if(매확.tab === '락커') 매확.tab = '고를것';
-  /* 탭 셋 — 선택할 것 · 확정 기다림 · 확정됨 (2026-12-18 대표 「확정 기다림 144 작게 · 11월 것도 · 매출 탭에 확정 속성도 · 작게 해 놓으면 어떻게 눌러」) · 기다림 · 확정됨은 달 머리(최근 먼저) */
-  const 기다 = 고른.filter(o => !o['확정']), 확됨 = 고른.filter(o => o['확정']), TG기다 = TG고른.filter(x => !x['확정']), TG확 = TG고른.filter(x => x['확정']);
+  if(매확.tab === '락커') 매확.tab = '고를것'; if(매확.tab === '확정') 매확.tab = '고른것';
+  /* 탭 둘 — 선택 전 · 완료 (2026-12-24 대표 「확정이 불필요 · 수정으로」 — 12/18 확정 전 · 확정 · 한꺼번에 확정을 뺌) · 완료는 달 머리(최근 먼저) */
   const 달묶 = (os, ts) => { const 줄 = os.map(o => [o['때'], 매확줄(o)]).concat(ts.map(x => [x['때'], 매확TG줄(x)])).sort((a, b) => String(b[0] || '').localeCompare(String(a[0] || ''))), 셈 = {};
     줄.forEach(([w]) => { const m = String(w || '').slice(0, 7); 셈[m] = (셈[m] || 0) + 1; }); let 앞 = null;
-    const 묶 = 매확.tab === '고른것' && 매확확정권한(); if(묶){ 매확.한꺼번 = {}; os.filter(o => !(+o['미수'] > 0)).forEach(o => { const m = String(o['때'] || '').slice(0, 7); (매확.한꺼번[m] = 매확.한꺼번[m] || []).push(String(o.id)); }); ts.forEach(x => { const m = String(x['때'] || '').slice(0, 7); (매확.한꺼번[m] = 매확.한꺼번[m] || []).push(String(x['주문'])); }); }
-    return 줄.map(([w, h]) => { const m = String(w || '').slice(0, 7), 머 = m !== 앞 ? '<div class="sc-mon">' + (m ? (+m.slice(5, 7)) + '월' : '날짜 없음') + '<b>' + 셈[m] + '</b></div>' + (묶 && m && (매확.한꺼번[m] || []).length > 1 ? '<div class="fq-row sc-bulk"><small>' + (+m.slice(5, 7)) + '월 확정 전 ' + 매확.한꺼번[m].length + '건' + (셈[m] > 매확.한꺼번[m].length ? ' · 미수 남은 ' + (셈[m] - 매확.한꺼번[m].length) + '건은 빼요' : '') + '</small><button class="fq-ok fq-big" data-act="tx:scbulk" data-v2="' + m + '">' + 매확.한꺼번[m].length + '건 한꺼번에 확정</button></div>' : '') : ''; 앞 = m; return 머 + h; }); };
-  if(매확.tab === '확정' && 락) 매확.tab = '고를것';
-  매확.몫 = 매확.chip === 'FC'; const 볼 = 락 ? 매확미배정().map(매확락커줄) : 매확.tab === '고른것' ? 달묶(기다, TG기다) : 매확.tab === '확정' ? 달묶(확됨, TG확) : 고를.map(매확줄).concat(TG고를.map(매확TG줄)); 매확.몫 = false;      /* FC 매출 탭 = 회원권 · 락커 몫만 (2026-12-17 대표 「PT랑 합쳐진 매출이 섞였어」 · 시안 FC매출_몫만_1217 「이대로 확정」) */
+    return 줄.map(([w, h]) => { const m = String(w || '').slice(0, 7), 머 = m !== 앞 ? '<div class="sc-mon">' + (m ? (+m.slice(5, 7)) + '월' : '날짜 없음') + '<b>' + 셈[m] + '</b></div>' : ''; 앞 = m; return 머 + h; }); };
+  매확.몫 = 매확.chip === 'FC'; const 볼 = 락 ? 매확미배정().map(매확락커줄) : 매확.tab === '고른것' ? 달묶(고른, TG고른) : 고를.map(매확줄).concat(TG고를.map(매확TG줄)); 매확.몫 = false;      /* FC 매출 탭 = 회원권 · 락커 몫만 (2026-12-17 대표 「PT랑 합쳐진 매출이 섞였어」 · 시안 FC매출_몫만_1217 「이대로 확정」) */
   매확.팝 = false;
-  const 기다림 = 매확확정권한() ? 매확미확정수() : 0;
   판열기(매확단추봄() ? '확인할 매출' : '매출', 매출큰탭('FC') + '<div class="sub3">수기 결제 · 결제수단을 고르고 메모를 남겨요 · 키오스크 · 운톡마켓 · 바우처는 자동이라 여기 안 와요' + (매확.답['만든때'] ? ' · ' + esc(매확때(매확.답['만든때'])) + ' 기준' : '') + '</div>'
     + '<div class="nmtabs">' + ['전체', 'FC', 'PT', '락커'].map(c => '<button class="nmtab' + (매확.chip === c ? ' on' : '') + '" data-act="tx:scchip" data-k="' + c + '">' + c + '<b>' + 칩수(c) + '</b></button>').join('')
     + '<button class="btn ghost sm" style="margin-left:auto" data-act="tx:sclk">락커 배정 확인 ›</button></div>'
     + (락 ? '<div class="sub3" style="margin:4px 0 10px">락커 번호가 아직 없는 판매 · CRM 에서 지정하면 다음 정시에 저절로 빠져요</div>'
-      : '<div class="sc-stabs">' + [['고를것', '선택 전', 고를.length + TG고를.length], ['고른것', '확정 전', 기다.length + TG기다.length], ['확정', '확정', 확됨.length + TG확.length]].map(([k, l, n]) => '<button class="sc-stab' + (매확.tab === k ? ' on' : '') + '" data-act="tx:sctab" data-k="' + k + '">' + l + '<b>' + n + '</b></button>').join('') + '</div>'
-        + (매확.tab === '확정' ? '<div class="sub3" style="margin:-4px 0 6px">이번 달 · 지난달 결제만 보여요</div>' : ''))
-    + (볼.length ? 볼.join('') : '<div class="empty why"><b>' + (락 ? '지정 안 된 락커가 없습니다' : 매확.tab === '고른것' ? '확정 전 결제가 없습니다' : 매확.tab === '확정' ? '확정한 결제가 없습니다' : '고를 결제가 없습니다') + '</b>' + (락 ? '전체 판매는 「락커 배정 확인」에서 봐요' : 매확.tab === '고를것' ? '새 결제는 매시 정각에 들어와요' : 매확.tab === '확정' ? '이번 달 · 지난달 결제만 보여요' : '') + '</div>'));
+      : '<div class="sc-stabs">' + [['고를것', '선택 전', 고를.length + TG고를.length], ['고른것', '완료', 고른.length + TG고른.length]].map(([k, l, n]) => '<button class="sc-stab' + (매확.tab === k ? ' on' : '') + '" data-act="tx:sctab" data-k="' + k + '">' + l + '<b>' + n + '</b></button>').join('') + '</div>'
+        + (매확.tab === '고른것' ? '<div class="sub3" style="margin:-4px 0 6px">이번 달 · 지난달 결제만 보여요</div>' : ''))
+    + (볼.length ? 볼.join('') : '<div class="empty why"><b>' + (락 ? '지정 안 된 락커가 없습니다' : 매확.tab === '고른것' ? '완료한 결제가 없습니다' : '고를 결제가 없습니다') + '</b>' + (락 ? '전체 판매는 「락커 배정 확인」에서 봐요' : 매확.tab === '고를것' ? '새 결제는 매시 정각에 들어와요' : '') + '</div>'));
 }
 function 매확락커판(){
   const 목 = 매확락커();
   const 회때 = (매확.답 || {})['회원자료때'];
-  판열기('락커 배정 확인', '<button class="btn ghost sm sc-back" data-act="tx:scback">‹ 확인할 매출</button><div class="sub3" style="margin-bottom:10px">「미배정」만 알림이 가요 · 시작 전 · 방문 전은 회원이 오면 다시 봐요' + (회때 ? ' · 회원 자료 ' + esc(매확때(회때)) + ' 기준' : '') + '</div><div class="lbl">최근 락커 판매 ' + 목.length + '건</div>'
+  판열기('락커 배정 확인', '<button class="btn ghost sm sc-back" data-act="tx:scback">‹ 확인할 매출</button><div class="sub3" style="margin-bottom:10px">「미배정」만 알림이 가요 · 시작 전은 시작 하루 전부터 알려 드려요' + (회때 ? ' · 회원 자료 ' + esc(매확때(회때)) + ' 기준' : '') + '</div><div class="lbl">최근 락커 판매 ' + 목.length + '건</div>'
     + (목.length ? '<div class="tx-scroll" style="overflow-x:auto"><table class="cl-tb sc-lktb"><tr><th>판매</th><th>회원</th><th>상품</th><th>번호</th><th>끝나는 날</th><th>상태</th></tr>'
       + 목.map(x => '<tr><td>' + 매확때(x['때']) + '</td><td>' + esc(x['이름'] || '') + '</td><td>' + esc(x['상품'] || '') + '</td><td>' + (x['번호'] != null ? esc(x['번호']) + '번' : '—') + '</td><td>' + esc(x['끝'] || '—') + '</td><td>'
         + (x['상태'] === '배정됨' ? '<span class="ok">배정됨</span>' : x['알림'] === true ? '<span class="sc-lkh">' + esc(x['상태'] || '미배정') + '</span>' : '<span class="sub3">' + esc(x['상태'] || '') + '</span>')
@@ -15642,7 +15618,7 @@ function 매확다시(){
   if(배정TG창.k && document.getElementById('txpop') && 매확.TGF[배정TG창.k]){ 배정TG창그리기(); return; }      /* 고객 정보 화면 TG 메모 창 */
   const pop = $('#pop');
   if(pop.classList.contains('on') && !pop.classList.contains('tx-side') && 매확.팝) 매확팝업(true);
-  else if(pop.classList.contains('on') && pop.classList.contains('tx-side')){ if(판머리 === '확인할 매출') 매확판(); else if(판머리 === '락커 배정 확인') 매확락커판(); }
+  else if(pop.classList.contains('on') && pop.classList.contains('tx-side')){ if(매출판열림('FC')) 매확판(); else if(판머리 === '락커 배정 확인') 매확락커판(); }
   매확홈단추그리기();
 }
 /* 수단 누르기 · 금액 · 저장 */
@@ -22770,9 +22746,6 @@ async function txAct(a, el){
   if(a==='pqm'){ PT수단누름(v2, k); return; }
   if(a==='scsave'){ await 매확저장(v2); return; }
   if(a==='pspay'){ 결제창열기(k); return; }
-  if(a==='scconf'){ await 매확확정(v2, '확정'); return; }
-  if(a==='scbulk'){ await 매확한꺼번에(v2); return; }      /* 그 달 확정 전 한꺼번에 확정 (2026-12-18 대표 「한꺼번에 확정 단추」) */      /* FC 매출 관리자 확정 · 풀기 (2026-11-17) */
-  if(a==='scunconf'){ await 매확확정(v2, '풀기'); return; }
   if(a==='pspayx'){ 쪽지닫기(); return; }      /* PT 매출 카드 → 결제수단 수정 (2026-11-04 대표) */
   if(a==='jbopen'){ 종목만들기열기(k); return; }
   if(a==='xamerge'){ 합치기열기(k); return; }
@@ -24480,7 +24453,7 @@ const 네모길 = {
   시계:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', 달력:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4', 점검:'M8 4h8v3H8zM6 5H5v16h14V5h-1M9 13l2 2 4-4',
   몸:'M3 12h4l3-7 4 14 3-7h4', 식단:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9', 자물쇠:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
   진행:'M7 4l13 8-13 8z', 더하기:'M12 5v14M5 12h14', 완료:'M4 12l5 5L20 6', 점:'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0' };
-const 네모표 = [[/^\d{1,2}\/\d{1,2}/, '달력'], [/보내는 때|몇 시|시간대/, '시계'], [/당직|공휴일|휴무/, '달력'], [/구역/, '청소'], [/고객|성별/, '사람'], [/^최근/, '시계'], [/직접 추가|새로 추가/, '더하기'], [/입력한|후보/, '할일'], [/청소/, '청소'], [/비품|구매/, '상자'], [/VOC|소리|건의/, '말'], [/휴지통|삭제|사라짐/, '휴지통'], [/못 ?보냄|실패|못 받|오류/, '경고'],
+const 네모표 = [[/^\d{1,2}\/\d{1,2}/, '달력'], [/바뀐 기록/, '시계'], [/보내는 때|몇 시|시간대/, '시계'], [/당직|공휴일|휴무/, '달력'], [/구역/, '청소'], [/고객|성별/, '사람'], [/^최근/, '시계'], [/직접 추가|새로 추가/, '더하기'], [/입력한|후보/, '할일'], [/청소/, '청소'], [/비품|구매/, '상자'], [/VOC|소리|건의/, '말'], [/휴지통|삭제|사라짐/, '휴지통'], [/못 ?보냄|실패|못 받|오류/, '경고'],
   [/재등록|만료|컴백/, '돌기'], [/상담|연락|부름/, '전화'], [/피드백|대화|요청|댓글/, '말'], [/즐겨찾기|★/, '별'], [/발송|보냄|보내/, '보냄'],
   [/자료|초상권|사진|홍보|준비 완료/, '그림'], [/매출|결제|PT 매출|돈/, '돈'], [/리포트|보고/, '문서'], [/공지|필독|숙지|매뉴얼|강의/, '공지'], [/업무|할 일|일정/, '할일'],
   [/점검|확인|돌아보기/, '점검'], [/인바디|체형|몸|체중/, '몸'], [/식단|칼로리/, '식단'], [/락커/, '자물쇠'], [/이번 주|주간|달력|연차|휴가/, '달력'],
@@ -26194,8 +26167,8 @@ setTimeout(바로가기띠, 800);
 function 시안FC수(){ try{ if(!매확.답 || !매확쓸수() || 매확단추봄()) return 0; return 매확결제().filter(o => (o['갈래'] || []).indexOf('FC') >= 0 && 매확미확인(o)).length; }catch(e){ return 0; } }
 function 시안PT수(){ try{ if(!매출.줄) return 0; const gs = 매출묶음들(매출.줄); return gs.filter(g => 묶음상태(g) === '미확인').length + (매출관리자() ? gs.filter(g => 묶음상태(g) === '선택됨').length : 0); }catch(e){ return 0; } }
 function 매출큰탭(k){ const p = 시안PT수(), f = 시안FC수();
-  if(진짜등급() === 'FC') return '';      /* FC = PT 매출 탭 없음 (2026-12-21) */
-  return '<div class="mbig"><button class="' + (k === 'PT' ? 'on' : '') + '" onclick="시안PT()">PT 매출' + (p ? ' <b>' + p + '</b>' : '') + '</button><button class="' + (k === 'FC' ? 'on' : '') + '" onclick="시안FC()">FC 매출' + (f ? ' <b>' + f + '</b>' : '') + '</button></div>'; }
+  if(진짜등급() === 'FC') return '<i hidden data-mae="' + k + '"></i>';      /* FC = PT 매출 탭 없음 (2026-12-21) */
+  return '<div class="mbig" data-mae="' + k + '"><button class="' + (k === 'PT' ? 'on' : '') + '" onclick="시안PT()">PT 매출' + (p ? ' <b>' + p + '</b>' : '') + '</button><button class="' + (k === 'FC' ? 'on' : '') + '" onclick="시안FC()">FC 매출' + (f ? ' <b>' + f + '</b>' : '') + '</button></div>'; }
 function 시안PT(){ 매출.탭 = ''; 매출판(); }
 function 시안FC(){ 매확.방금.clear(); 매확.chip = 'FC'; 매확.tab = 매확결제().some(o => (o['갈래'] || []).indexOf('FC') >= 0 && 매확미확인(o)) ? '고를것' : '고른것'; 매확판(); }
 function 이번주카드(){
