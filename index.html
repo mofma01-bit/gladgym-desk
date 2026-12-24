@@ -904,7 +904,7 @@ body.tx-moving .tx-x{cursor:grabbing}
 .tx-td.sel,.tx-tr:hover>.tx-td.sel{box-shadow:inset 0 0 0 2px var(--gold);
   background:rgba(230,196,135,.07);border-radius:3px}
 .tx-tag.tx-merge{margin-left:6px;background:transparent;border:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:700}
-.navgrp .navfold{display:flex;align-items:center;gap:6px;width:100%;padding:8px 12px 4px;color:var(--sub);font-size:13px;font-weight:800;background:none;border:0;text-align:left}.navgrp .navfold i{font-style:normal;margin-left:auto;transition:transform .15s}.navgrp.shut .navfold i{transform:rotate(-90deg)}.navgrp.shut .navgin{display:none}
+.navgrp .navfold{display:flex;align-items:center;gap:6px;width:100%;padding:8px 12px 4px;color:var(--sub);font-size:13px;font-weight:800;background:none;border:0;text-align:left}.navgrp .navfold i{font-style:normal;margin-left:auto;transition:transform .15s}.navgrp.shut .navfold i{transform:rotate(-90deg)}.navgrp.shut .navgin{display:none}.nt-n{background:#e3eef1;color:#2e4f59;border-radius:7px;padding:0 7px;font-size:13px;font-weight:800}
 .lg-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.lg-bar .srch{min-width:240px}.lgk-f{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.lgk-f b{font-size:13px;color:var(--sub);margin-right:2px}
 .lg-t td{vertical-align:top;font-size:13px}.lg-t td small{display:block;color:var(--sub);font-size:12.5px}.lg-t .nw{white-space:nowrap}.lg-t .n{color:var(--sub);text-align:right}.lg-d{max-width:420px;white-space:normal;word-break:break-word}
 .lg-a{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:800;background:var(--dark-3);border:1px solid var(--line);white-space:nowrap}.lg-a.z{color:var(--teal)}
@@ -3604,7 +3604,7 @@ button.ed:not(.btn){color:var(--cream)!important;border:1.5px solid var(--cream)
 /* 현황판 옆 판 — 이름 · 줄을 누르면 상세로 (2026-12-22) */
 .go-row{cursor:pointer}.go-row:hover b,.go-nm[data-act]:hover,.go-nm[data-mfull]:hover{text-decoration:underline}.go-nm[data-act],.go-nm[data-mfull]{cursor:pointer}.go-nm i,.go-row i{font-style:normal;color:var(--sub,#8a7f72);font-weight:600}
 .l1w-b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.l1w-no{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}.l1w-no input{width:18px;height:18px}
-.l1w-off{margin-top:14px}.l1w-off summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub);padding:6px 0}
+.l1w-d{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:6px;font-size:14px;font-weight:700;color:var(--cream)}.l1w-d i{font-style:normal;font-weight:600;color:var(--sub);margin-right:6px}.l1w-off{margin-top:14px}.l1w-off summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--sub);padding:6px 0}
 .da-tip{margin:6px 0 2px;font-size:13.5px;font-weight:700;color:var(--gold);line-height:1.45}
 #dreqbar .dqp{border:1.5px solid var(--gold);background:none;color:inherit;font:inherit;font-weight:800;border-radius:999px;padding:3px 11px;cursor:pointer}#dreqbar .dqp.on{background:var(--gold);color:#1a1205}
 .sc-chg{background:rgba(233,207,155,.06);border:1px solid #dcdad6;border-radius:12px;padding:10px 12px;margin:0 0 10px}.sc-chg>b{display:block;font-size:14px;margin-bottom:4px}
@@ -6023,6 +6023,17 @@ html body .dx-reply::before,html body .kt-room .kt-re::before{content:'';positio
 .bkp-hd{display:flex;align-items:center;gap:10px;padding:2px 4px 10px}
 .bkp-hd .t{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;background:#447382}
 .bkp-sec.no .bkp-hd .t{background:#6f4a2f}
+.b3{display:flex;flex-direction:column;gap:16px}.b3-cap,.b3-note{margin:0;font-size:13px;font-weight:700;color:#5d5249}
+.b3-ls{background:#fff;border:1px solid #ece4d8;border-radius:14px;overflow:hidden}
+.b3-r{all:unset;box-sizing:border-box;display:grid;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 12px 6px 14px;border-top:1px solid #f3ede4}.b3-r:first-child{border-top:0}
+button.b3-r{cursor:pointer}button.b3-r:hover{background:#faf6f0}button.b3-r:focus-visible{outline:2px solid #447382;outline-offset:-2px}
+.b3-r.g{grid-template-columns:128px minmax(0,1fr) auto 10px}.b3-r.t{grid-template-columns:50px minmax(0,1fr) auto 10px}
+.b3-r .nm{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}.b3-r .nm b{font-size:15px;font-weight:800;color:#1f1813;overflow:hidden;text-overflow:ellipsis}.b3-r .nm small{font-size:13px;font-weight:600;color:#837666}
+.b3-r .bar{height:10px;border-radius:5px;background:#f3ede4;overflow:hidden}.b3-r .bar i{display:block;height:100%;border-radius:5px;background:#6f4a2f}
+.b3-r em{font-style:normal;font-size:18px;font-weight:900;color:#1f1813;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}.b3-r em small{font-size:13px;font-weight:700;color:#837666;margin-left:2px}
+.b3-r .tm{font-size:15px;font-weight:800;color:#6f4a2f;font-variant-numeric:tabular-nums}.b3-k{background:#f3ebe0;color:#6f4a2f;border-radius:7px;padding:1px 8px;font-size:13px;font-weight:800}
+.b3-r .go{font-style:normal;font-size:17px;font-weight:800;color:#b5a99a}
+.b3-day h4{display:flex;align-items:center;gap:7px;margin:0 2px 8px;font-size:14px;font-weight:700;color:#5d5249}.b3-day h4 b{font-size:16px;font-weight:900;color:#1f1813}.b3-day h4 em{margin-left:auto;font-style:normal;font-size:15px;font-weight:900;color:#1f1813}.b3-day h4 u{text-decoration:none;background:#447382;color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800}
 .bkp-hd b{font-size:15px;font-weight:800;color:#1f1813}.bkp-hd small{margin-left:auto;font-size:13px;font-weight:600;color:#5d5249}
 .bkp-ls{display:flex;flex-direction:column;background:#fff;border:1px solid #efe8de;border-radius:12px;overflow:hidden}
 .bkp-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(104px,1fr) auto auto;align-items:center;gap:14px;padding:11px 14px;border-top:1px solid #f3ede4;animation:bkup .4s ease-out both;animation-delay:calc(var(--i,0) * .04s)}
@@ -6569,6 +6580,253 @@ html body .rs-cw .rs-hov button:first-child:hover{background:#faf6f0!important}
 .exw .exsv[disabled]{background:#e2d8ca;border-color:#e2d8ca;color:#fff;cursor:default}
 .cvt .expt{width:70%}
 </style>
+<style id="fincss">
+.fz-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.fz-back{border:1.5px solid #c9bba8;background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;color:#5d5249;align-self:flex-start}
+.fz-ar{width:34px;height:34px;border-radius:50%;border:1px solid #e2d8ca;background:#fff;color:#5d5249;font-weight:900}
+.fz-ar:disabled{opacity:.3;cursor:default}
+.fz-mon{display:flex;align-items:center;gap:8px}
+.fz-mon b{font-size:18px;font-weight:900;color:#1f1813;min-width:104px;text-align:center}
+.fz-tag{display:inline-block;font-size:13px;font-weight:800;border-radius:7px;padding:2px 9px;line-height:1.4;white-space:nowrap}
+.fz-tag.ink{background:#1f1813;color:#fff}
+.fz-tag.g{background:#447382;color:#fff}
+.fz-tag.br{background:#6f4a2f;color:#fff}
+.fz-tag.or{background:#df8f55;color:#1f1813}
+.fz-todo2{margin:12px 0 4px;border:1.5px solid #df8f55;background:color-mix(in srgb,#df8f55 12%,#fff);border-radius:16px;padding:12px}
+.fz-todo2 > b{display:block;font-size:15px;color:#1f1813;font-weight:800}
+.fz-todo2 > small{display:block;font-size:13px;color:#5d5249;margin:2px 0 10px}
+.fz-todo2 .fz-acts{margin:0}
+.fz-acts{display:flex;gap:8px;margin:12px 0 4px}
+.fz-acts button{flex:1;height:48px;border-radius:12px;font-weight:800;font-size:15px}
+.fz-acts .y{border:0;background:#447382;color:#fff}
+.fz-acts .o{border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f}
+.fz-dr{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #eee5d9;flex-wrap:wrap}
+.fz-dh b{font-size:16px;font-weight:900;color:#1f1813}
+.fz-dh small{font-size:13px;color:#837666}
+.fz-dh .fo{margin-left:auto;border:1.5px solid #c9bba8;background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;color:#5d5249}
+.fz-r{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 18px;border-top:1px solid #f1eae0}
+.fz-r:first-child{border-top:0}
+.fz-r.tap{cursor:pointer}
+.fz-r.tap:hover{background:#faf6f0}
+.fz-r .d{flex:none;width:118px;font-size:13px;font-weight:600;color:#5d5249;font-variant-numeric:tabular-nums}
+.fz-r .m{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}
+.fz-r .m b{font-size:15px;font-weight:800;color:#1f1813;overflow:hidden;text-overflow:ellipsis}
+.fz-r .m small{font-size:13px;color:#837666;overflow:hidden;text-overflow:ellipsis}
+.fz-r .st{flex:none;width:96px;text-align:right}
+.fz-r.one .m{flex-direction:column;align-items:flex-start;gap:0;white-space:normal}
+.fz-r .m b.cl,.fz-r.one .m b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fz-r .e{flex:none}
+.fz-foot .fz-o{display:inline-flex;align-items:center;gap:6px}
+.fz-ty{flex:none;width:44px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#f3ede4;color:#5d5249}
+.fz-ty.pdf{color:#6f4a2f}
+.fz-ty.xls{color:#2e4f59}
+.fz-open{border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;border-radius:10px;width:84px;height:30px;font-weight:800;font-size:13px}
+.fz-pp{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#faf6f0;border-top:1px solid #eee5d9;flex-wrap:wrap}
+.fz-pp:first-child{border-top:0}
+.fz-r.sub{padding-left:30px}
+.fz-r.sub .m b{font-weight:600;color:#5d5249;font-size:14px}
+.fz-r.sub .m small{color:#837666}
+.fz-r.sub .e{font-weight:500;color:#5d5249;font-size:14px}
+.fz-pp .nmc{flex:none;width:28px;height:28px;border-radius:9px;background:#f1e7dc;color:#6f4a2f;display:grid;place-items:center;font-weight:900;font-size:14px}
+.fz-pp b{font-size:15px;font-weight:900;color:#1f1813}
+.fz-pp small{font-size:13px;color:#5d5249;font-weight:600}
+.fz-pp .r{margin-left:auto;display:flex;gap:6px}
+.fz-pp .all{width:auto;margin:0;border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px}
+.fz-pp .all.done{border-color:#d9d2c8;background:#f4efe8;color:#837666}
+.fz-pp .fz-tgl{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;flex:1 0 auto}
+.fz-pp .fz-tgl b,.fz-pp .fz-tgl small{white-space:nowrap}
+.fz-pp .fz-tgl em{font-style:normal;color:#6f4a2f;font-weight:900;font-size:13px}
+.fz-r.faded{opacity:.5}
+.fz-pp .fo{border:1.5px solid #c9bba8;background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;color:#5d5249}
+.fz-0{padding:18px;text-align:center;color:#837666;font-size:14px}
+.fz-0 b{display:block;color:#5d5249;font-size:14px}
+.fz-note{padding:10px 18px;font-size:13px;color:#5d5249;background:#faf6f0;border-top:1px solid #eee5d9}
+.fz-note b{color:#1f1813}
+.fz-box{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-qbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eee5d9;flex-wrap:wrap}
+.fz-q{box-sizing:border-box;height:38px;width:260px;max-width:100%;border:1.5px solid #e3d6c6;border-radius:10px;padding:0 12px 0 34px;font:inherit;font-size:13px;color:#1f1813;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23837666' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 11px center}
+.fz-q:focus{border-color:#6f4a2f}
+.fz-tb{width:100%;border-collapse:collapse}
+.fz-tb th{font-size:13px;font-weight:700;color:#837666;text-align:left;padding:10px 16px;border-bottom:1px solid #eee5d9;white-space:nowrap}
+.fz-tb td{padding:0 16px;height:46px;border-bottom:1px solid #f1eae0;font-size:14px;color:#5d5249;white-space:nowrap}
+.fz-tb tr.band td{height:auto;background:#f7f2eb;padding:7px 16px;font-size:13px;font-weight:800;color:#6f4a2f}
+.fz-tb tbody tr:last-child td{border-bottom:0}
+.fz-tb tr.fz-go{cursor:pointer}
+.fz-tb tr.fz-go:hover td{background:#faf6f0}
+.fz-tb .nm{color:#1f1813;font-weight:800}
+.fz-tb .num{text-align:right;font-variant-numeric:tabular-nums}
+.fz-tb th.num{text-align:right}
+.fz-tb .num b{color:#1f1813;font-weight:700}
+.fz-tb .num em{font-style:normal;font-size:13px;color:#837666;margin-left:2px}
+.fz-tb .e{width:1%;text-align:right}
+.fz-tb .wide{width:100%;white-space:normal}
+.fz-lst,.fz-month{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-li{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:0 18px;min-height:52px;border-top:1px solid #f1eae0}
+.fz-li:first-child{border-top:0}
+.fz-li:hover{background:#faf6f0}
+.fz-li b{font-size:15px;font-weight:800;color:#1f1813;white-space:nowrap}
+.fz-li small{font-size:13px;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fz-li i{margin-left:auto;font-style:normal;color:#6f4a2f;font-weight:900;font-size:16px}
+.fz-li.ph{display:none}
+.fz-mh{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #eee5d9;flex-wrap:wrap}
+.fz-lock{background:#fff;border-radius:20px;padding:40px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-lock svg{width:44px;height:44px;fill:none;stroke:#6f4a2f;stroke-width:1.8;margin-bottom:4px}
+.fz-lock b{font-size:18px;font-weight:900;color:#1f1813}
+.fz-lock small{font-size:13px;color:#837666}
+.fz-lock form{display:flex;gap:8px;margin-top:12px;width:min(320px,100%)}
+.fz-pw{flex:1;min-width:0;height:44px;border:1.5px solid #e3d6c6;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;letter-spacing:.2em;background:#fff;color:#1f1813;outline:none}
+.fz-pw:focus{border-color:#6f4a2f}
+.fz-pwgo{flex:none;border:0;border-radius:12px;padding:0 20px;height:44px;font-weight:800;background:#447382;color:#fff}
+.fz-pwerr{min-height:20px;font-size:13px;font-weight:700;color:#1f1813}
+.fz-lk{display:flex;align-items:center;gap:8px;font-size:13px;color:#837666}
+.fz-lkb{border:1.5px solid #c9bba8;background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;color:#5d5249}
+.fz-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:#837666}
+.fz-meta b{color:#5d5249;font-weight:700}
+.fz-foot{position:sticky;bottom:0;background:#f3ede4;padding:12px 18px 16px;border-top:1px solid #e2d8ca;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fz-foot .fz-y{border:0;border-radius:12px;padding:11px 18px;font-weight:800;background:#447382;color:#fff}
+.fz-foot .fz-y:disabled{background:#d9d2c8;color:#837666;cursor:not-allowed}
+.fz-foot .fz-o{border:1.5px solid #6f4a2f;border-radius:12px;padding:10px 16px;font-weight:800;background:#fff;color:#6f4a2f}
+.fz-foot .fz-del{margin-left:auto;border:1.5px solid #c9bba8;background:#fff;border-radius:12px;color:#5d5249;font-weight:800;font-size:13px;padding:9px 14px}
+.fz-drop{border:1.5px solid #c9bba8;border-radius:16px;background:#fff;padding:22px;text-align:center;color:#5d5249;font-size:14px;font-weight:700;cursor:pointer}
+.fz-drop small{display:block;color:#837666;font-weight:500;font-size:13px;margin-top:2px}
+.fz-sel{box-sizing:border-box;height:40px;border:1.5px solid #e3d6c6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;color:#1f1813;background:#fff;width:100%}
+.fz-lbl{font-size:13px;font-weight:800;color:#5d5249;margin-bottom:-6px}
+.fz-f{display:flex;align-items:center;gap:9px;width:100%;border:0;background:#faf6f0;border-radius:11px;padding:7px 10px;text-align:left;font:inherit;color:inherit;min-width:0}
+.fz-f .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.fz-f .t b{font-size:14px;font-weight:700;color:#1f1813;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-f .t small{font-size:13px;color:#837666}
+.fz-warn{margin-top:8px;font-size:13px;font-weight:700;color:#1f1813}
+.fz-warn.tp{margin:0 0 12px;background:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;color:#5d5249}
+.fz-warn.tp b{color:#1f1813;font-weight:800}
+.fz-todo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fz-t{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;border:2px solid transparent;box-shadow:0 1px 2px rgba(60,40,20,.05),0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-t.lv2{background:#f7f2eb;box-shadow:none}
+.fz-t.zero{background:#f3ede4;box-shadow:none}
+.fz-t.on{border-color:#6f4a2f}
+.fz-t b{font-size:40px;font-weight:900;line-height:1.05;color:#1f1813;font-variant-numeric:tabular-nums}
+.fz-t.zero b{color:#837666}
+.fz-t span{font-size:15px;font-weight:800;color:#1f1813}
+.fz-t small{font-size:13px;color:#837666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fz-back2{background:#1f1813;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px}
+.fz-back2 b{display:block;font-size:15px;margin-bottom:2px}
+.fz-info{background:#fff;border-radius:16px;padding:4px 14px}
+.fz-info div{display:flex;gap:12px;padding:9px 0;border-top:1px solid #f1eae0;font-size:14px}
+.fz-info div:first-child{border-top:0}
+.fz-info span{flex:none;width:72px;color:#837666;font-size:13px;font-weight:700;padding-top:1px}
+.fz-info b{color:#1f1813;font-weight:700}
+.fz-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fz-slot{aspect-ratio:3/4;border-radius:14px;border:1.5px solid #c9bba8;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:13px;color:#5d5249;position:relative}
+.fz-slot .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:#fff;color:#5d5249;font-weight:900;font-size:13px}
+.fz-ta{width:100%;min-height:70px;border:1.5px solid #e3d6c6;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;resize:vertical}
+@keyframes fzsh{0%,70%{left:-60%}100%{left:130%}}
+@media (max-width:1180px){.fz-todo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.fz-q{width:100%}.fz-tb .hide-s{display:none}.fz-tb td,.fz-tb th{padding-left:10px;padding-right:10px}.fz-box{overflow-x:auto}.fz-r{flex-wrap:wrap;gap:4px 10px}.fz-r .d{width:auto;flex:1}.fz-r .m{order:3;flex:1 0 100%;flex-wrap:wrap;white-space:normal}.fz-r .m b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fz-r .st{width:auto;text-align:left}.fz-t b{font-size:32px}.fz-r.one .m{order:0;flex:1}.fz-r.fl{flex-wrap:nowrap}.fz-r.fl .m{order:0;flex:1 1 0;flex-direction:column;align-items:flex-start;gap:0}.fz-li small{display:none}.fz-li.ph{display:flex}.fz-mh{gap:4px 12px}.fz-mh .cnt{width:100%}}
+.fz-hero{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 0 0 2px #6f4a2f,0 10px 24px -18px rgba(60,40,20,.35)}
+.fz-hero::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);animation:fzsh 4.2s ease-in-out infinite;pointer-events:none}
+.fz-hero .big{display:block;width:auto;min-width:0;padding:0;font-size:48px;font-weight:900;line-height:1;color:#1f1813;font-variant-numeric:tabular-nums}
+.fz-hero .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fz-hero .tx b{font-size:17px;font-weight:900;color:#1f1813}
+.fz-hero .tx small{font-size:14px;color:#5d5249}
+.fz-hero .go{background:#447382;color:#fff;border-radius:12px;padding:0 18px;height:42px;display:flex;align-items:center;font-weight:800;font-size:15px;white-space:nowrap}
+.fz-hero .ar{display:none;font-style:normal;color:#6f4a2f;font-weight:900;font-size:20px}
+.fz-sch{display:flex;align-items:center;gap:6px;margin-left:auto;border:1px solid #e2d8ca;background:#faf6f0;color:#5d5249;border-radius:12px;padding:0 12px;height:34px;font-weight:700;font-size:13px}
+.fz-sch svg{width:16px;height:16px;fill:none;stroke:#6f4a2f;stroke-width:2;stroke-linecap:round}
+.fz-res{padding:18px 22px 16px;display:flex;align-items:flex-end;gap:10px 34px;flex-wrap:wrap}
+.fz-res .k small{display:block;font-size:13px;font-weight:700;color:#5d5249}
+.fz-res .k b{display:block;font-size:44px;font-weight:900;line-height:1.08;color:#1f1813;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fz-res .k b em,.fz-res .s b em{font-style:normal;font-size:15px;font-weight:600;color:#837666;margin-left:3px;letter-spacing:0}
+.fz-res .s{display:flex;gap:28px;padding-bottom:6px}
+.fz-res .s small{display:block;font-size:13px;color:#837666}
+.fz-res .s b{display:block;font-size:20px;font-weight:800;color:#1f1813;font-variant-numeric:tabular-nums}
+.fz-more{border:1.5px solid #6f4a2f;background:#fff;color:#6f4a2f;border-radius:12px;padding:0 14px;height:36px;font-weight:800;font-size:14px;margin-bottom:6px}
+.fz-cmp{background:#fff;border-radius:14px;padding:10px 14px;margin:0 0 10px;font-size:14px;color:#5d5249}
+.fz-cmp b{color:#1f1813}
+.fz-sec{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:900;color:#1f1813;margin:20px 0 8px}
+.fz-sec small{font-size:13px;font-weight:500;color:#837666}
+.fz-sw{container-type:inline-size;margin-bottom:8px}
+.fz-sw .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fz-sw .g{display:flex;gap:6px;flex-wrap:wrap}
+.fz-sw .g2{border-left:1px solid #d9cdbd;padding-left:10px}
+@container (max-width:600px){.fz-sw .g2{flex-basis:100%;border-left:0;padding:8px 0 0;border-top:1px solid #d9cdbd}}
+.fz-sw button{border:1px solid #e2d8ca;background:#fff;color:#5d5249;border-radius:999px;height:34px;padding:0 12px;font-weight:700;font-size:13px}
+.fz-sw button.on{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
+.fz-bars{background:#fff;border-radius:16px;padding:8px;display:grid;gap:4px}
+.fz-bar{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 96px;align-items:center;gap:10px;width:100%;padding:5px 10px;border-radius:10px;border:1px solid #f1eae0;background:#faf6f0}
+.fz-bar .l{font-size:13px;font-weight:700;color:#5d5249;font-variant-numeric:tabular-nums}
+.fz-bar .t{height:12px;background:#f1eae0;border-radius:6px;overflow:hidden}
+.fz-bar .t i{display:block;height:100%;background:#a89884;border-radius:6px}
+.fz-bar .v{font-size:13px;font-weight:800;color:#1f1813;text-align:right;font-variant-numeric:tabular-nums}
+.fz-bar.on{border-color:#6f4a2f;background:#fff}
+.fz-bar.on .t i{background:#6f4a2f}
+.fz-bar.on .l{color:#1f1813}
+.fz-unit{font-size:13px;color:#837666;text-align:right;padding:2px 6px 0}
+.fz-mt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fz-mt .fz-meta{flex:1;min-width:0}
+.fz-fs{border:0;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:800;background:#447382;color:#fff;cursor:pointer;flex:0 0 auto}
+.fz-bar.w2{grid-template-columns:52px minmax(0,1fr) 132px}
+.fz-bar.w3{grid-template-columns:52px minmax(0,1fr) 172px}
+.fz-bar .v{white-space:nowrap}
+.fz-bar .v2 small b{color:#1f1813;font-weight:800}
+.fz-bar .t2{display:grid;gap:4px}
+.fz-bar .t2 .t{height:9px}
+.fz-bar .v2{display:grid;gap:2px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz-bar .v2 .f{color:#5d5249;font-weight:700}
+.fz-bar .v2 .p{color:#447382;font-weight:800}
+.fz-bar .v2 small{font-size:13px;font-weight:500;color:#837666}
+.fz-bar .t i.fc{background:#a89884}
+.fz-bar.on .t i.fc{background:#6f4a2f}
+.fz-bar .t i.pt{background:#9dbcc3}
+.fz-bar.on .t i.pt{background:#447382}
+.fz-bar .t.st{display:flex}
+.fz-bar .t.st i{border-radius:0}
+.fz-bar .t.st i.fn{background:#d9cdbd}
+.fz-bar .t.st i.fr{background:#a89884}
+.fz-bar.on .t.st i.fn{background:#c9b9a3}
+.fz-bar.on .t.st i.fr{background:#6f4a2f}
+.fz-bar .t.st i.pn{background:#c6d8dc}
+.fz-bar .t.st i.pr{background:#9dbcc3}
+.fz-bar.on .t.st i.pn{background:#a9c3c9}
+.fz-bar.on .t.st i.pr{background:#447382}
+.fz-res.pre .k b{font-size:24px;color:#837666;padding:6px 0}
+.fz-ics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:16px 14px 18px;border-top:1px solid #eee5d9}
+.fz-ic{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 4px;border-radius:16px;min-width:0}
+.fz-ic:hover{background:#faf6f0}
+.fz-ic .c{position:relative;width:58px;height:58px;border-radius:50%;background:#f3ede4;border:1px solid #e2d8ca;display:grid;place-items:center}
+.fz-ic .c svg{width:26px;height:26px;fill:none;stroke:#6f4a2f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fz-ic .c i{position:absolute;top:1px;right:1px;width:14px;height:14px;border-radius:50%;background:#1f1813;border:2px solid #fff}
+.fz-ic b{font-size:14px;font-weight:800;color:#1f1813;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fz-ic.zero .c{background:#fff}
+.fz-ic.zero .c svg{stroke:#837666}
+.fz-ic.zero b{color:#837666}
+.fz-key{display:flex;align-items:center;gap:6px;justify-content:center;font-size:13px;color:#837666;padding:0 0 14px;margin-top:-8px}
+.fz-key i{width:10px;height:10px;border-radius:50%;background:#1f1813}
+@media (prefers-reduced-motion:reduce){.fz-hero::after{display:none}}
+@media (max-width:640px){.fz-hero{padding:16px;gap:14px}.fz-hero .big{font-size:40px}.fz-hero .go{display:none}.fz-hero .ar{display:block}.fz-hero .tx b{font-size:16px}.fz-hero .tx small{font-size:13px}.fz-res{padding:14px 16px;gap:8px}.fz-res .k b{font-size:38px}.fz-res .s{gap:22px}.fz-res .s b{font-size:18px}.fz-ics{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 2px;padding:12px 8px 14px}.fz-sch span{display:none}.fz-sch{padding:0 10px;order:2}.fz-mh .cnt{order:3}}
+.fz-main button,.fz-p button,.fz-foot button,.fz-np button,.fz-why button{font-family:inherit;cursor:pointer}.fz-main button:disabled{cursor:default}
+.fz-p{display:flex;flex-direction:column;gap:12px;flex-shrink:0;min-width:0}.fz-p > *{flex-shrink:0;margin-top:0;margin-bottom:0}
+.tx-scroll:has(> .fz-p){background:#efe8de}
+.fz-svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fz-foot:empty{display:none}
+.fz-hd{color:#6f4a2f !important;border-color:#6f4a2f !important;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.fz-open{white-space:nowrap}.fz-open.w{width:auto;padding:0 12px}.fz-0 .fz-open{margin-top:10px}
+.fz-lock form{flex-wrap:nowrap}.fz-lock form.two{flex-direction:column}.fz-lock form.two .fz-pw,.fz-lock form.two .fz-pwgo{flex:none;width:100%}.fz-pw::placeholder{letter-spacing:0;font-size:14px;color:#837666}
+.fz-p > .fz-pw{flex:none;width:100%;box-sizing:border-box}
+.fz-exp{background:#fff;border-radius:16px;padding:14px 16px;font-size:13px;color:#5d5249;line-height:1.55}.fz-exp b{display:block;font-size:14px;color:#1f1813;margin-bottom:4px}.fz-exp ul{margin:0;padding-left:18px}
+.fz-hint{font-size:13px;color:#5d5249;font-weight:600;padding:0 4px}
+.fz-r .e{font-size:15px;font-weight:700;color:#1f1813;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz-pp .r b{font-variant-numeric:tabular-nums}
+.fz-pv{background:#fff;border-radius:16px;padding:14px;min-height:300px;overflow:auto}.fz-pdf{display:block;width:100%;height:calc(100vh - 270px);min-height:420px;border:0;border-radius:8px}.fz-img{display:block;max-width:100%;margin:0 auto;border-radius:10px}
+.fz-txt{font:13px/1.7 Consolas,"Malgun Gothic",monospace;color:#1f1813;white-space:pre-wrap;margin:0}.fz-gw{overflow:auto;max-height:calc(100vh - 320px)}
+.fz-grid{border-collapse:collapse;font-size:13px}.fz-grid th{background:#f7f2eb;color:#837666;font-weight:700;padding:4px 8px;border:1px solid #eee5d9}.fz-grid td{border:1px solid #eee5d9;padding:4px 10px;color:#1f1813;white-space:nowrap}.fz-grid td.n{text-align:right;font-variant-numeric:tabular-nums}
+.fz-tabs{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.fz-tabs button{font-size:13px;padding:4px 10px;border-radius:7px;background:#faf6f0;color:#837666;font-weight:700}.fz-tabs button.on{background:#6f4a2f;color:#fff}
+.fz-slot.on{border:0;overflow:hidden}.fz-slot img{width:100%;height:100%;object-fit:cover}
+.fz-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.fz-big button{border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:3/4}.fz-big img{width:100%;height:100%;object-fit:contain}
+.fz-np .t{display:block;font-size:17px;font-weight:900;color:#1f1813;margin-bottom:12px}.fz-np .big{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;padding:0;background:none;border:0}.fz-np .big em{font-style:normal;font-size:40px;font-weight:900;color:#1f1813;line-height:1}.fz-np .big span{font-size:15px;font-weight:800;color:#1f1813}.fz-np .big .fz-tag{font-size:13px}.fz-np p{margin:0;font-size:14px;line-height:1.55;color:#5d5249}.fz-np .fz-y{border-radius:12px;padding:11px 18px;font-weight:800;background:#447382;color:#fff}
+.fz-why{display:flex;flex-direction:column;gap:6px;padding:4px}.fz-why b{font-size:14px;color:#1f1813;padding:2px 4px 4px}.fz-why button{border:1px solid #e2d8ca;background:#fff;color:#1f1813;border-radius:10px;padding:10px 12px;text-align:left;font-size:14px;font-weight:700}.fz-why button:hover{background:#faf6f0}
+.fz-lk{margin-left:auto}
+.fz-info .fz-tag{width:auto;padding:2px 9px}
+</style><!--/fincss-->
 <style id="mobcss">
 /* ══ 모바일 데스크 ══ 2026-12-23 (시안 v59) — 전부 html.mob 아래에만 · PC 는 한 줄도 안 걸림 · 켜고 끄기 = 스크립트 「모바일켬」 */
 #mhead,#mtabs,#mdim,#mdrawer{display:none}
@@ -6693,7 +6951,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 <header class="gnb">
   <button class="menubtn" id="menubtn" title="메뉴">☰</button>
   <span class="ev">GLAD</span>
-  <span class="msg" id="gnbmsg">트레이너 데스크 · 시험 단계</span>
+  <span class="msg" id="gnbmsg">트레이너 데스크</span>
   <div class="rt2">
     <button class="gsale" id="gfc" hidden title="FC 매출 — 결제수단 · 메모 · 관리자 확정 전까지 수정">FC 매출 <b>0</b></button>
     <button class="gsale" id="gsale" hidden title="PT 매출 담당 지정 — 미확인 · 확인 대기">PT 매출 <b>0</b></button>
@@ -6741,6 +6999,9 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
       당직/휴무</button>
     <div style="height:1px;background:var(--line);margin:8px 6px"></div>
     <button class="nav navbig" data-v="lesson"><b>수업 기록</b><small>오늘 수업 · 피드백 · 루틴 · 리포트</small><span class="bdg" id="lsbdg" style="display:none"></span></button>
+    <button class="nav" data-v="sig" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M3 20c3-4 5-4 6-2s3 1 5-2"/><path d="M15 4l4 4-7 7H8v-4z"/></svg>
+      서명 누락 증빙<span class="bdg" id="sgbdg" style="display:none"></span></button>
     <button class="nav" data-v="members">
       <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       회원</button>
@@ -6759,13 +7020,16 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
     <button class="nav navin" data-v="rtmake">
       <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/></svg>
       루틴표 · 스트레칭</button>
-    <div class="navgh">관리</div>
+    <div class="navgrp shut" id="navtool" style="display:none"><button class="navfold" id="navtoolbtn" type="button" aria-expanded="false">도구<span class="nt-n" id="navtooln" hidden></span><i>▾</i></button><div class="navgin"></div></div><div class="navgh" id="navgh">관리</div>
     <button class="nav" data-v="exreq">
       <svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M6 8v8M18 8v8M6 12h12"/></svg>
       요청함<span class="bdg" id="xrbdg" style="display:none"></span></button>
     <button class="nav" data-v="kits">
       <svg viewBox="0 0 24 24"><path d="M4 4h7l2 2h7a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 13l2 2 4-4"/></svg>
       홍보 자료<span class="bdg" id="ktbdg" style="display:none"></span></button>
+    <button class="nav" data-v="fin" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 17v-6M12 17V6M17 17v-4"/></svg>
+      재무<span class="bdg" id="fnbdg" style="display:none"></span></button>
     <div class="navgrp" id="navsys"><button class="navfold" id="navsysbtn" type="button">시스템<i>▾</i></button><div class="navgin">      <!-- 2026-10-27 대표(중앙 전달) 「규칙 · 챗봇 답 · 작업기록 한 묶음 · 접었다 펼침」 -->
     <button class="nav" data-v="botqa">
       <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
@@ -6812,7 +7076,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '765';
+const BUILD = '766';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7026,6 +7290,7 @@ const 권한줄 = [
   ['메뉴', 'rtmake', '루틴표 · 스트레칭', '', [1, 1, 1, 0, 0]],
   ['메뉴', 'exreq', '요청함', '요청 · 버그 · 종목 수정 요청', [1, 1, 1, 0, 0]],
   ['메뉴', 'kits', '홍보 자료', '', [1, 1, 1, 0, 1]],
+  ['메뉴', 'fin', '재무', '비밀번호로 한 번 더 잠김 · 대표자 · 최고관리자만 열려요', [1, 0, 0, 0, 0]],
   ['메뉴', 'rules', '규칙', '자동화 규칙 한눈에', [1, 0, 0, 0, 0]],
   ['메뉴', 'botqa', '챗봇 답', '도우미가 꺼내 주는 정해 둔 질문 · 답', [1, 0, 0, 0, 0]],
   ['메뉴', 'log', '작업기록', '데스크 · 자동화에서 바뀐 것 전부(누가 · 언제 · 무엇을)', [1, 0, 0, 0, 0]],      /* 2026-10-27 대표 「작업기록 관리자만 보이게」 */      /* 2026-10-26 챗봇 */      /* 2026-10-26 대표 「관리자만 보이게」 · 중앙 창구도 super · boss 만 */
@@ -7075,7 +7340,8 @@ const 등급of = p => { p = p || ME; if(!p) return ''; if(p === ME && (현황본
 const 보임직함 = p => { const g = 등급of(p); return g === '대표자' ? '대표자' : g === '인턴' ? '인턴' : g === 'FC' ? 'FC' : '트레이너'; };      /* 20:33 대표 「000 트레이너라고만 · 나는 대표자」 */
 function 권한칸(k, g){ const r = 권한줄.find(x => x[1] === k); if(!r) return 0; if(g === '대표자') return k === 'scope' ? 'a' : 1; if(r[5] === 'fix') return 0;
   const v = ((권한값 || {})[k] || {})[g]; if(v !== undefined && v !== null) return v; return r[4][등급들.indexOf(g) - 1]; }
-const 할수 = k => { if(!ME) return false; const v = 권한칸(k, 등급of(ME)); return k === 'scope' ? v : !!v; };
+const 재무켬 = k => typeof 재무 !== 'undefined' && 재무.됨(k);      /* 재무(fin) · 서명 누락 증빙(sig) — 서버 165 가 있을 때만 */
+const 할수 = k => { if(!ME) return false; if(k === 'fin' || k === 'sig') return 재무켬(k); const v = 권한칸(k, 등급of(ME)); return k === 'scope' ? v : !!v; };
 const 회원범위 = () => 할수('scope') || 'm';      /* 'a' 전체 · 'm' 본인 담당 · 'x' 안 보임 */
 const 회원보임 = () => 할수('members') && 회원범위() !== 'x';
 /* 권한에서 꺼진 것은 아예 그리지 않는다 — 홈 블록 · 현황판 칸 (2026-10-19 21:49 대표 「탭은 보이고 누르면 안 된다가 아니라 애초에 안 보이게」) */
@@ -7085,7 +7351,7 @@ let 수업알림시작 = '2026-11-02'; const 수업알림 = () => TODAY >= 수�
 const 현황허용 = { 부름: () => 할수('tasks'), 실패: () => 수업알림() && 할수('reports'), 밀림: () => 수업알림() && 할수('cmall') && 회원보임(), 공백: () => 수업알림() && 할수('cmall') && 회원보임(), 업무: () => 할수('tasks'), 요청: () => 수업알림() && 할수('cmall') && 회원보임(),
   누락: () => 수업알림() && 회원보임(), 오늘없음: () => 수업알림() && 회원보임(), 운동: () => 수업알림() && 할수('today') && 회원보임(), 상담: () => 할수('leads'), 상담내일: () => 할수('leads'), 담당: 회원보임, 빈담당: 회원보임 };
 const 수업판칸 = [['today', '수업 기록하기', '회원 검색해서 바로 기록'], ['cmall', '피드백', '남겨 주세요 · 요청'], ['rtmake', '루틴표 · 스트레칭', '루틴표 만들기 · 회원에게 주기'], ['reports', '리포트 내역', '보낸 수업 리포트']];      /* 2026-10-23 대표 「수업 기록 한곳에」 */
-function 메뉴가림(){ { const b = document.querySelector('.nav[data-v="lesson"]'); if(b) b.style.display = 수업판칸.some(([v]) => 할수(v)) ? '' : 'none'; }
+function 메뉴가림(){ { const b = document.querySelector('.nav[data-v="sig"]'); if(b) b.style.display = 재무켬('sig') ? '' : 'none'; } { const b = document.querySelector('.nav[data-v="lesson"]'); if(b) b.style.display = 수업판칸.some(([v]) => 할수(v)) ? '' : 'none'; }
   document.querySelectorAll('.nav[data-v]').forEach(b => { const v = b.dataset.v; if(!권한메뉴.has(v)) return;
   b.style.display = (v === 'trash' ? !!ME : v === 'members' ? 회원범위() !== 'x' && 할수(v) : 할수(v)) ? '' : 'none'; }); }      /* 휴지통 = 모두(선생님 = 내 것만 · 화면에서 나눔 · 2026-11-04 대표) */
 const 관리자 = () => !!(ME && ME.role==='admin');      /* ⚠ 2026-10-20 부터 화면 판단은 묶음(할수)으로 — 이건 서버 규칙(is_admin)과 같은 뜻으로만 남긴다 */
@@ -19974,20 +20240,22 @@ const 이차연락줄 = () => (W.leads || []).filter(r => (r.extra || {}).s2 && 
 /* ══ 1차 안내 안 나간 새 손님 ══ (2026-11-24 22:1x 대표 「트레이너 데스크 현황판에 1차 발송해야 되는데 안 나간 걸 띄워」 · 중앙 전달)
    판정은 중앙(매시 · 상담설문_발송.일차대기()) → tr_leads.extra.need1 · 데스크는 칸만 읽는다(등록함 crm_reg 와 같은 길)
    보이는 조건 = need1 있음 · s1 이 완료 · 보류 아님 · no1(안 보냄) 없음 · 휴지통 아님 → 보내기 · 안 보냄을 누르면 매시 판정 기다리지 않고 바로 빠짐 */
-const 일차대기줄 = () => (W.leads || []).filter(r => { const x = r.extra || {}; return x.need1 && !['완료', '보류'].includes(x.s1) && !x.no1 && !x.archived; }).sort((a, b) => String(b.at || b.created_at || '').localeCompare(String(a.at || a.created_at || '')));
+const 일차대기줄 = () => (W.leads || []).filter(r => { const x = r.extra || {}; return x.need1 && !['완료', '보류'].includes(x.s1) && !x.no1 && !x.archived && !예약남음(r); }).sort((a, b) => String(b.at || b.created_at || '').localeCompare(String(a.at || a.created_at || '')));
 const 일차안보냄줄 = () => (W.leads || []).filter(r => { const x = r.extra || {}; return x.need1 && x.no1 && !x.archived; });
-const 일차며칠 = r => { const d = (r.at || r.created_at) ? 서울날(r.at || r.created_at) : ''; if(!d) return ''; const n = Math.round((new Date(TODAY + 'T00:00:00') - new Date(d + 'T00:00:00')) / 86400000); return d.slice(5).replace('-', '/') + (n > 0 ? ' · ' + n + '일 전' : ' · 오늘'); };
+/* 예약이 아직 남은 분 = 만나기 전 → 1차 안내 명단에 안 뜸 (2026-12-24 대표) · 0시는 날짜만 적은 것이라 그날이 지나야 뜬다 */
+const 예약남음 = r => { const x = r.at ? new Date(r.at) : null; if(!x || isNaN(x)) return false; return x.getHours() || x.getMinutes() ? x.getTime() > Date.now() : 서울날(r.at) >= TODAY; };
+const 일차날들 = r => '<div class="l1w-d"><span><i>예약날짜</i>' + esc(r.at ? 시각한글(r.at) : '없음') + '</span><span><i>생성일자</i>' + esc(r.created_at ? 날짜한글(r.created_at) : '없음') + '</span></div>';
 const 일차용건 = r => { const t = String(r.content || ''), m = t.match(/용건\s*[:：]\s*([^\n]+)/); return (m ? m[1] : t.replace(/\s+/g, ' ')).trim().slice(0, 60); };
 /* 현황판 옆 판 이름 = 상세로 가는 단추 (2026-12-22 대표 「1차안내 안나갔다고해서 상세 내용 보려는데 이동이 안돼 · 현황판중 이런부분 있으면 다 연결」) — 회원은 이름이 하나뿐일 때만 잇는다(같은 이름 둘이면 엉뚱한 회원) · 여는 길 = data-mfull(PT · FC = 앱 화면 · TG · 체험 = 배정 판) */
 const 이름회원 = n => { const xs = (D.m || []).filter(m => m.name && m.name === n); return xs.length === 1 ? xs[0].id : ''; };
 const 가는이름 = (n, 속) => 속 ? '<b class="go-nm" ' + 속 + '>' + esc(n) + ' <i>›</i></b>' : '<b>' + esc(n) + '</b>';
 const 회원가는이름 = n => { const mid = 이름회원(n); return 가는이름(n, mid ? 'data-mfull="' + esc(mid) + '" role="button"' : ''); };
 function 일차대기판(){ const L = 일차대기줄(), 안 = 일차안보냄줄();
-  const 줄 = (r, 안보냄) => '<div class="bp-row2 l1w"><div class="a go-row" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '" role="button">' + 가는이름(r.name || '이름 없음', ' ') + (r.channels || []).slice(0, 2).map(c => '<span class="as-tag">' + esc(c) + '</span>').join('') + '<span class="sub3" style="margin-left:auto">' + esc(일차며칠(r)) + '</span></div>'
+  const 줄 = (r, 안보냄) => '<div class="bp-row2 l1w"><div class="a go-row" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '" role="button">' + 가는이름(r.name || '이름 없음', ' ') + (r.channels || []).slice(0, 2).map(c => '<span class="as-tag">' + esc(c) + '</span>').join('') + '</div>' + 일차날들(r)
     + '<div class="sub3 l1w-c go-row" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '" role="button">' + esc(일차용건(r) || '용건이 적혀 있지 않아요') + '</div>'
     + (안보냄 ? '<div class="l1w-b"><span class="sub3">' + esc(((r.extra || {}).no1 || {}).누가 || '') + ' · ' + esc(((r.extra || {}).no1 || {}).때 || '') + ' 안 보냄</span><button class="btn ed sm" data-act="tx:no1back" data-id="' + esc(r.id) + '">복원</button></div>'
       : '<div class="l1w-b">' + (r.phone ? '<button class="btn gold sm" data-act="tx:l1wgo" data-id="' + esc(r.id) + '">1차 안내 보내기</button>' : '<span class="sub3">전화번호가 없어요</span>') + '<label class="l1w-no"><input type="checkbox" data-act="tx:no1" data-id="' + esc(r.id) + '"> 안 보냄</label></div>') + '</div>';
-  판열기('1차 안내 안 나간 새 손님 ' + L.length + '명', '<div class="ck-act">최근 14일 새 상담 중 1차 안내가 안 나간 분<small>보낼 분은 「1차 안내 보내기」 · 일부러 안 보낸 분은 「안 보냄」 체크 → 명단에서 빠져요</small></div>'
+  판열기('1차 안내 안 나간 새 손님 ' + L.length + '명', '<div class="ck-act">최근 14일 새 상담 중 1차 안내가 안 나간 분<small>예약이 남은 분은 예약 시간이 지난 뒤에 떠요 · 일부러 안 보낸 분은 「안 보냄」 체크 → 명단에서 빠져요</small></div>'
     + (L.length ? L.map(r => 줄(r, false)).join('') : '<div class="empty why"><b>1차 안내가 안 나간 새 손님이 없습니다</b>중앙이 매시 확인해 여기에 띄웁니다</div>')
     + (안.length ? '<details class="l1w-off"><summary>안 보냄 처리 ' + 안.length + '명</summary>' + 안.map(r => 줄(r, true)).join('') + '</details>' : ''));
   window.__일차판 = true; }
@@ -20084,8 +20352,8 @@ const 현황묶음 = k => k === '상담' || k === '상담내일' ? 0 : 현황수
    ① 빨간불(급한칸) 맨 왼쪽 — 전화 · 연락 먼저, 그다음 기록 입력 ② 오늘 상담(빛남) ③ 누르면 바로 처리하는 것 — 전화 · 연락 → 기록 입력 → 예약 · 회수 → 확인 · 정리 → 목록
    ④ 보기만 하는 「수업 기록 완료」 맨 끝 · 묶음 구분선 없음(차례가 곧 묶음) · 새 칸은 여기 적지 않으면 맨 뒤로 간다 */
 const 현황차례 = ['배정없음', '재연락', '첫연락', '오늘없음', '수강', '요청', '실패', '못감', '상담', '예상', '설문2차', '락커만료', '데스크알림', 'TG정리', '배정없음', '빈담당', '담당', '부름', '첫TG', '누락', '밀림', '공백', '청소', '업무', '설문중지', '종목요청', '가입', '연월차', '다음주연차', '운동'];
-const 현황자리 = x => FC락커(x) ? -3 : x.c.k === '상담' ? -2 : (x.c.k === '식단요청' && x.v) ? -1.95 : x.c.k === '수강' ? -1.8 :      /* 칼로리 계산 요청 = 오늘 상담 바로 다음 (2026-11-25 · 회원이 앱에서 기다리는 중) */ x.c.k === '상담내일' ? -1.5 : ({ 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] != null && x.v) ? { 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] :      /* 일 순서대로 붙여서 (2026-11-19) */      /* 수강할 강좌 = 상담 바로 다음 (2026-11-18 22:11 대표) */ (x.c.k === '예상' || x.c.k === '예상미입력') ? -1 : (x.v && 급한칸.includes(x.c.k) ? 0 : 1000) + (현황차례.includes(x.c.k) ? 현황차례.indexOf(x.c.k) : 900);      /* 상담 = 무조건 1번 · 그다음 예상 매출 · 그다음 빨간불 (2026-11-04 18:34 대표) */
-const 선생님칸 = new Set(['수강', '밀림', '공백', '요청', '누락', '운동', '오늘없음', '청소', '첫연락', '첫TG', '재연락']);      /* 「다음 주 연차」는 대표도 확인할 일 → 「내가 할 일」 (2026-11-09 대표 「연차는 나도 확인을 해야 하니까 내가 할 일에」) */      /* 「2차 설문톡 연락」은 대표 · 관리자 일 → 「내가 할 일」 (2026-11-03 23:11 대표) */
+const 현황자리 = x => (x.c.k === '서명확인' || x.c.k === '서명') ? -4 : FC락커(x) ? -3 : x.c.k === '상담' ? -2 : (x.c.k === '식단요청' && x.v) ? -1.95 : x.c.k === '수강' ? -1.8 :      /* 칼로리 계산 요청 = 오늘 상담 바로 다음 (2026-11-25 · 회원이 앱에서 기다리는 중) */ x.c.k === '상담내일' ? -1.5 : ({ 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] != null && x.v) ? { 배정없음:-0.9, 첫연락:-0.8, 재연락:-0.7, 첫TG:-0.6 }[x.c.k] :      /* 일 순서대로 붙여서 (2026-11-19) */      /* 수강할 강좌 = 상담 바로 다음 (2026-11-18 22:11 대표) */ (x.c.k === '예상' || x.c.k === '예상미입력') ? -1 : (x.v && 급한칸.includes(x.c.k) ? 0 : 1000) + (현황차례.includes(x.c.k) ? 현황차례.indexOf(x.c.k) : 900);      /* 상담 = 무조건 1번 · 그다음 예상 매출 · 그다음 빨간불 (2026-11-04 18:34 대표) */
+const 선생님칸 = new Set(['서명', '수강', '밀림', '공백', '요청', '누락', '운동', '오늘없음', '청소', '첫연락', '첫TG', '재연락']);      /* 「다음 주 연차」는 대표도 확인할 일 → 「내가 할 일」 (2026-11-09 대표 「연차는 나도 확인을 해야 하니까 내가 할 일에」) */      /* 「2차 설문톡 연락」은 대표 · 관리자 일 → 「내가 할 일」 (2026-11-03 23:11 대표) */
 /* 지금 할 일 — 단추 말(글 규칙) · 큰 카드 제목 · 한 줄 설명. 없는 칸은 이름 그대로 · 「처리하기」 · 「누르면 명단이 옆 판으로」 */
 const 지금할말 = { 첫연락:'연락하기', 재연락:'연락하기', 배정없음:'담당 정하기', 첫TG:'첫 수업 잡기', 상담:'상담 보기', 상담내일:'상담 보기', 업무:'업무 보기', 요청:'답하기', 부름:'확인하기', 실패:'다시 보내기', 밀림:'피드백 남기기', 공백:'피드백 남기기', 누락:'기록하기', 오늘없음:'기록하기', 예상미입력:'입력하기', 예상:'입력하기', 청소:'확인하기', 일차대기:'1차 안내 보내기', 못감:'연락하기', 연월차:'승인하기', 가입:'승인하기', 식단요청:'계산하기', 팝업답장:'답장 보기', 락커만료:'회수 보기', TG정리:'정리하기', 설문중지:'확인하기', 종목요청:'확인하기', 수강:'강좌 보기', 데스크알림:'확인하기', 담당:'담당 확인', 빈담당:'담당 정하기', 운동:'기록 보기', 다음주연차:'일정 보기', 설문2차:'내역 보기' };
 const 지금제목 = { 첫연락:'배정 후 첫 연락', 첫TG:'첫 수업을 잡아 주세요', 재연락:'재연락할 날이 된 고객' };
@@ -22193,6 +22461,7 @@ function txMe(갈래){
 async function txAct(a, el){
   const k = el.dataset.k, id = el.dataset.id, v2 = el.dataset.v2;
   if(/^(spstaff|sprow|spfold|spby|spoff|spsave)$/.test(a) && await 직원손(a, k, el)) return;      /* 직원 · 권한 (12/09) */
+  if(a === 'fz'){ await 재무.손(el); return; }      /* 재무 · 서명 누락 증빙 (12/24) */
   if(/^ust/.test(a) && await 상담칸손(a, k, el)) return;      /* 상담 · VOC 칸 (12/09) */
   if(a==='panback'){ if(들설안() && history.state && history.state.svd){ history.back(); return; } await 판뒤로(); return; }      /* 응답 화면은 history 한 칸을 같이 걷음 */
   /* 내 메뉴에서 고른 갈래 하나만 연다 (2026-09-30) */
@@ -22286,6 +22555,7 @@ async function txAct(a, el){
   if(a==='ckfsave'){ await 예상저장(); return; }
   if(a==='ckfedit'){ if(예상입력){ 예상입력.풀림 = true; 예상판그리기(); } return; }      /* 잠긴 예상 매출 풀기 (11/20) */
   if(a==='ckls'){ const [t, g] = String(k || '').split('|'); 점검명단(t, g); return; }      /* 점검 ② — 최근 결과 명단 */
+  if(a==='bk3'){ 예약세판(k, el.dataset.v2); return; }
   if(a==='bkls'){ 예약없음판(k); return; }      /* 홈 PT 예약률 — 이번 주 예약 없는 회원 */
   if(a==='astab'){ 배정.탭 = k; 배정.페 = 0; render(); return; }      /* 가이드 · 체험 배정 */
   if(a==='asfold'){ 배정.펼 = 배정.펼 === k ? '' : k; 배정.g.q = ''; render(); return; }
@@ -23924,6 +24194,8 @@ function render0(){
   메뉴가림();      /* 등급 권한 — 휴지통 포함 (2026-10-19) */
   if(ME && !진짜ME && 회원범위() !== 'a' && S.who !== ME.name && S.who !== '담당없음') S.who = ME.name;      /* 본인 담당 범위면 늘 본인으로 */
   if(권한메뉴.has(S.view) && S.view !== 'home' && S.view !== 'trash' && (!할수(S.view) || (S.view === 'members' && 회원범위() === 'x'))) S.view = 'home';      /* 주소 · 뒤로로 들어와도 막는다 */
+  if(S.view === 'sig' && !재무켬('sig')) S.view = 'home';
+  if(S.view === 'fin' || S.view === 'sig'){ 재무.그림(top, b); gnbDraw(); return; }      /* 재무 · 서명 누락 증빙 (2026-12-24) */
   if(S.view === 'perm'){ if(!할수('perm')){ S.view = 'home'; } else { top.innerHTML = '<h1>권한 설정</h1><span class="cnt">대표자만 볼 수 있어요</span>'; b.innerHTML = 권한화면(); gnbDraw(); return; } }
   if(txRender()){
     const n2 = W.tasks.filter(r=>!r.done && 내것(r.owners)).length, bd2 = $('#txbdg');
@@ -25751,11 +26023,23 @@ window.addEventListener('popstate', function(e){
 
 /* 화면을 그릴 때마다 자리를 남긴다 */
 /* 관리 › 시스템 묶음 — 접고 펼침(이 기기 기억) · 안의 메뉴가 다 숨으면 묶음 머리도 숨김 */
+/* 도구 묶음 — 대표자가 아니면 잘 안 쓰는 셋을 한데 (2026-12-24 대표 시안 3판) · 손으로 접고 펼친 것은 다른 화면으로 갈 때까지 */
+const 도구 = { 칸:['exreq', 'kits', 'trash'], 손:null, 본:'' };
+function 도구묶음(){ const g = document.getElementById('navtool'), 머 = document.getElementById('navgh'), 시 = document.getElementById('navsys'); if(!g || !머 || !시 || !ME) return;
+  const 안 = g.querySelector('.navgin'), [요, 홍, 휴] = 도구.칸.map(v => document.querySelector('.nav[data-v="' + v + '"]')), 재 = document.querySelector('.nav[data-v="fin"]'); if(!요 || !홍 || !휴) return;
+  if(대표인가()){ if(요.parentElement === 안){ 머.after(요); 요.after(홍); 시.after(휴); } g.style.display = 'none'; 머.style.display = ''; return; }
+  if(요.parentElement !== 안) 안.append(요, 홍, 휴);
+  const 보 = [요, 홍, 휴].filter(b => b.style.display !== 'none'); g.style.display = 보.length ? '' : 'none'; 머.style.display = 재 && 재.style.display !== 'none' ? '' : 'none';
+  if(도구.본 !== S.view){ 도구.본 = S.view; 도구.손 = null; }
+  const 하나 = 보.length < 2, 열 = 하나 || (도구.손 === null ? 도구.칸.includes(S.view) : 도구.손), 합 = 보.reduce((a, b) => { const x = b.querySelector('.bdg'); return a + (x && x.style.display !== 'none' ? parseInt(x.textContent, 10) || 0 : 0); }, 0), n = document.getElementById('navtooln');
+  g.classList.toggle('shut', !열); document.getElementById('navtoolbtn').style.display = 하나 ? 'none' : ''; document.getElementById('navtoolbtn').setAttribute('aria-expanded', String(열)); n.hidden = 열 || !합; if(n.textContent !== String(합)) n.textContent = 합; }
+document.addEventListener('click', ev => { if(!(ev.target.closest && ev.target.closest('#navtoolbtn'))) return; 도구.손 = document.getElementById('navtool').classList.contains('shut'); 도구묶음(); });
+['xrbdg', 'ktbdg'].forEach(k => { const b = document.getElementById(k); if(b) new MutationObserver(도구묶음).observe(b, { childList:true, attributes:true, attributeFilter:['style'] }); });
 function 시스템묶음(){ const g = document.getElementById('navsys'); if(!g) return; let 접 = false; try{ 접 = localStorage.getItem('gg_navsys') === '0'; }catch(e){}
   g.classList.toggle('shut', 접); const 보 = [...g.querySelectorAll('.nav')].some(b => b.style.display !== 'none'); g.style.display = 보 ? '' : 'none'; }
 document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#navsysbtn'); if(!b) return; let 접 = false; try{ 접 = localStorage.getItem('gg_navsys') === '0'; localStorage.setItem('gg_navsys', 접 ? '1' : '0'); }catch(e){} 시스템묶음(); });
 const _render = render;
-render = function(){ _render(); push(); 시스템묶음(); };
+render = function(){ _render(); push(); 시스템묶음(); 도구묶음(); };
 
 /* ══ 상담 실시간 ══ 2026-10-26 대표 「노션은 발송 + 체크 누르면 5초 안에 발송완료로 바뀌는데 데스크는 새로고침해야」
    상담 표 · 상담 페이지 · 현황판 「오늘 상담」이 열려 있을 때만 5초마다 updated_at 이 지난 줄만 받아 W.leads 에 덮는다.
@@ -28402,7 +28686,7 @@ function 예약이달진행(t){ try{ const 정 = typeof 정본명단 === 'functi
 function 예약내카드(d, 기){ const 나 = (d['선생님'] || {})[d['나']] || {}, o = 나[예약주] || {}, v = 예약퍼(o), 최 = (d['센터최고'] || {})[예약주];
   const 있 = ((d['예약있음'] || {})[d['나']]) || [], 수 = 예약주 === '이번' && 있.some(x => Array.isArray(x['이번주'])) ? 있.reduce((a, x) => a + (x['이번주'] || []).length, 0) : null, 진 = 예약이달진행(d['나']);
   /* 12/07 22:40 대표 「여기 라인도 맞추고」 — 옆 「내 PT 회원」 카드와 같은 틀 : 머리줄(제목 · 주 캡슐 · 명단 보기 ›) · 큰 숫자 · 12px 막대 · 범례 한 줄 · 아래 칸 셋 */
-  const 칸 = (이름, 물음, 값, 단위) => '<div class="hk-mini" role="button" tabindex="0" data-act="tx:bkls" data-k="' + esc(d['나']) + '"><b>' + (값 == null ? '—' : 값 + '<small>' + 단위 + '</small>') + '</b><span>' + 이름 + 예약물음(물음) + '</span></div>';
+  const 칸 = (이름, 물음, 값, 단위) => '<div class="hk-mini" role="button" tabindex="0" data-act="tx:bk3" data-v2="' + 이름 + '" data-k="' + esc(d['나']) + '"><b>' + (값 == null ? '—' : 값 + '<small>' + 단위 + '</small>') + '</b><span>' + 이름 + 예약물음(물음) + '</span></div>';
   return '<div class="hk-card bkx bkm bkm2" data-bkx="me"><span class="hk-h"><b>PT 예약률</b>' + 예약주단추(d) + '<button type="button" class="hk-more" data-act="tx:bkls" data-k="' + esc(d['나']) + '">명단 보기 ›</button></span>'
     + '<div class="hk-big"><b class="bkm-n pc" data-v="' + (v ?? '') + '">' + (v == null ? '—' : v + '<small>%</small>') + '</b></div>'
     + '<div class="bkm2-tr"><div class="bkm-tk up">' + (최 != null ? '<span class="c" style="left:' + 최 + '%">👑' + 예약물음('센터 최고 ' + 최 + '% · 이 주 가장 높은 선생님') + '</span>' : '') + '</div>'
@@ -28441,6 +28725,20 @@ function 예약남은글(x){ const n = x['남은']; if(!n || typeof n !== 'objec
     + '<div class="bkp-sec"><div class="bkp-hd"><span class="t">예약 있음</span><b>' + 있.length + '명</b></div>' + (있.length ? '<div class="nmx-ls">' + 있줄 + '</div>' : '<div class="bkp-none">아직 없어요</div>') + '</div></div>');
   try{ document.getElementById('popbox').classList.add('nmx-on'); }catch(_){}
   }catch(e){ console.warn('예약 판 시안', e); return 옛판.apply(this, arguments); } }; }
+/* 상자 셋 — 저마다 다른 창 (2026-12-24 대표) : 예약자 = 회원 · 예약 수 = 요일별 시간표 · 총 진행 = 회원별로 모아 많은 순 */
+function 예약세판(t, 무엇){ const d = 예약률.답; if(!d || !d['선생님']) return 예약없음판(t);
+  const 있 = ((d['예약있음'] || {})[t]) || [], 사람 = x => D.m.find(m => (m.name || '').trim() === String(x.name || '').trim() && m.phone4 === x.phone4), 달 = (+TODAY.slice(5, 7)) + '월';
+  const 줄 = (m, 속, 급) => m ? '<button type="button" class="b3-r ' + 급 + '" data-mfull="' + esc(m.id) + '">' + 속 + '<i class="go">›</i></button>' : '<div class="b3-r ' + 급 + '">' + 속 + '<i class="go"></i></div>';
+  const 이름칸 = x => '<span class="nm"><b>' + esc(x.name || '') + '</b><small>···' + esc(x.phone4 || '') + '</small></span>', 딴주 = 예약주 !== '이번' && 무엇 !== '총 진행' ? '<div class="b3-note">명단은 이번 주 것만 볼 수 있어요</div>' : '';
+  let 머, 몸;
+  if(무엇 === '총 진행'){ const L = (정본명단(t) || []).filter(x => +x['이번달서명'] > 0).sort((a, b) => b['이번달서명'] - a['이번달서명'] || String(a.name).localeCompare(b.name)), 큰 = Math.max(1, ...L.map(x => +x['이번달서명']));
+    머 = 달 + ' 총 진행'; 몸 = L.length ? '<p class="b3-cap">서명까지 끝난 수업 · 많은 순 · 회원 ' + L.length + '명</p><div class="b3-ls">' + L.map(x => 줄(사람(x), 이름칸(x) + '<span class="bar"><i style="width:' + Math.round(x['이번달서명'] * 100 / 큰) + '%"></i></span><em>' + (+x['이번달서명']) + '<small>회</small></em>', 'g')).join('') + '</div>' : '<div class="bkp-none">이번 달에 서명까지 끝난 수업이 없어요</div>'; }
+  else { const 다 = 있.flatMap(x => (x['이번주'] || []).map(b => ({ x, 날: b['날'], 시각: b['시각'] || '', 종목: b['종목'] || '' }))).sort((a, b) => (a['날'] + a['시각'].padStart(5, '0')).localeCompare(b['날'] + b['시각'].padStart(5, '0')));
+    const 요 = 날 => '일월화수목금토'[new Date(날 + 'T12:00:00').getDay()], 날글 = 날 => (+날.slice(5, 7)) + '/' + (+날.slice(8, 10));
+    if(무엇 === '예약 수' && 다.length){ 머 = '이번 주 예약 수'; const 날들 = [...new Set(다.map(b => b['날']))];
+      몸 = 날들.map(날 => { const L = 다.filter(b => b['날'] === 날); return '<section class="b3-day' + (날 === TODAY ? ' now' : '') + '"><h4><b>' + 요(날) + '</b>' + 날글(날) + (날 === TODAY ? '<u>오늘</u>' : '') + '<em>' + L.length + '회</em></h4><div class="b3-ls">' + L.map(b => 줄(사람(b.x), '<span class="tm">' + esc(b['시각']) + '</span>' + 이름칸(b.x) + (b['종목'] && b['종목'] !== '수업' ? '<span class="b3-k">' + esc(b['종목'] === '가이드' ? 'TG' : b['종목']) + '</span>' : '<span></span>'), 't')).join('') + '</div></section>'; }).join(''); }
+    else { 머 = '이번 주 예약자'; 몸 = 있.length ? '<div class="nmx-ls">' + 있.map((x, i) => { const 주 = 다.filter(b => b.x === x); return 시안명단줄({ m: 사람(x), name: x.name, phone4: x.phone4, sub: 주.map(b => 요(b['날']) + ' ' + esc(b['시각'])).join(' · ') || ('다음 ' + esc(예약날(x['다음']))), n: 주.length || null, 단위: '회' }, i); }).join('') + '</div>' : '<div class="bkp-none">아직 없어요</div>'; } }
+  판열기((t === '미정' ? '담당 확인' : esc(t) + ' 선생님') + ' · ' + 머, '<div class="b3">' + 딴주 + 몸 + '</div>'); try{ document.getElementById('popbox').classList.add('nmx-on'); }catch(_){} }
 /* 물음표 풍선 — 누르면 켜짐 · 다른 데 누르면 꺼짐 (창 포커스와 상관없이) */
 /* 12/07 22:22 대표 「말풍선이 맨 앞에 · 다른 위치에 떠 있다 나오기도 하고 겹쳐 보여」 — 카드 안 ::after 대신 body 에 풍선 하나(고정 위치 · 맨 앞) · 단추 바로 위 · 화면 밖이면 안으로 · 스크롤 · 다시 그리면 닫힘 */
 const 물음풍선 = { el: null, q: null };
@@ -28927,6 +29225,297 @@ document.addEventListener('change', async ev => { const f = ev.target; if(!f || 
     await 대표저장D(id, { cover_ups:(행.cover_ups || []).concat([{ id:uid, path }]) }); toast('추가했어요 · 눌러서 대표로 선택하세요'); 세트창(); }
   catch(e){ toast('그림을 못 올렸어요 — ' + (e.message || '').slice(0, 60)); } }, true);
 </script>
+<script id="finjs">
+/* ══ 재무 · 서명 누락 증빙 ══ 2026-12-24 (시안 정산자료 35판 「이대로 확정」 · 모바일 같은 화면 · 서버 = 165단계 함수)
+   자료는 모두 서버 함수(rpc fin_* · sign_*)로만 — 표를 바로 읽지 않는다. 열쇠(R.key)는 이 화면 기억에만 · 새로고침하면 다시 잠김.
+   ⛔ 서버가 답을 안 주면 0건이라고 말하지 않는다 → 「자료를 못 불러왔어요」. 서버에 함수가 아직 없으면(165 Run 전) 메뉴 · 칸 · 팝업을 아예 안 그린다.
+   밖에서 쓰는 것 = 재무.됨(메뉴) · 재무.그림() · 재무.손(단추) · 재무.확인가기() */
+const 재무 = (() => {
+  const 칸 = [['fs', '결산 · 재무제표', '결산 요약 · 그 달 탭 PDF · 전체 엑셀'], ['log', '관리자 일지', '날마다 매출 · 지출 기록'], ['bank', '카드 매출 · 통장', '카드 매출 · 통장 입출 · 지출 누락 대조'],
+    ['pay', '급여 · 퇴직금', '급여 계산 · 세무사용 · 세후 · 퇴직금 · 커미션'], ['etc', '기타 증빙', '관리비 · 대표 카드 · 영수증'], ['ns', '서명 누락 증빙', '선생님별 사진']];
+  const 짧은이름 = { fs:'결산', log:'관리자 일지', bank:'카드 · 통장', pay:'급여', etc:'기타 증빙', ns:'서명 누락' };
+  const 아이콘 = { fs:'<path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="6" width="3" height="12"/><rect x="16" y="13" width="3" height="5"/>', log:'<path d="M6 4h10a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3z"/><path d="M6 17a3 3 0 0 1 3-3h10"/><path d="M10 8h5"/>',
+    bank:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>', pay:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 9l1.6 6 1.9-5 1.9 5 1.6-6M8 12h8"/>', etc:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', ns:'<path d="M3 20c3-4 5-4 6-2s3 1 5-2"/><path d="M15 4l4 4-7 7H8v-4z"/>' };
+  const 그림표 = d => '<svg class="fz-svg" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>', 받기표 = 그림표('<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'), 인쇄표 = 그림표('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>');
+  const 쉼분 = 30, 묶음수 = 5, 줄바꿈 = String.fromCharCode(10), 받는종류 = ['pdf', 'xlsx', 'xls', 'csv', 'txt', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'hwp', 'hwpx', 'docx', 'zip'], 사진종류 = ['jpg', 'jpeg', 'png', 'webp', 'heic'];
+  const 빈열림 = () => ({ key:null, 손:0, 닿:0, 실:{}, 덧:{}, 달:[], 문서:[], 받을:[], 증:null, 증신:false, 받음:false, 오류:false, 파일:new Map(), 로그:null, 올릴:[], 상태:null, 말:'', 판들:{} });
+  const R = Object.assign(빈열림(), { 주인:'', m:'', fv:'in', q:'', 뒤:'', 펼:{}, 값:0, 그린:'', 셈:null, 없음:false, 셈때:0, 셈중:false, 내:null, 내신:false, 내오류:false, 내때:0, 내중:false, sk:'', 고름:[null, null, null], 고름id:'', 메모:'', 사진:new Map(), 바쁨:false });
+
+  /* ── 누가 ── 서버(finx_who)와 같은 기준 : 대표자 + 최고관리자(권한 표에서 끄면 닫힘) · 「계정 보기」 중에는 재무 없음. 지점장은 「내 화면」일 때도 뜬다(확인 카드가 홈에 떠야 해서) */
+  const 등 = () => !ME ? '' : ME.super === true ? '대표자' : 등급들.includes(ME.grade) ? ME.grade : ({ admin:'최고관리자', fc:'FC' })[ME.role] || '트레이너';
+  const 대표 = () => !!ME && !진짜ME && 등() === '대표자';
+  const 재무자 = () => !!ME && !진짜ME && (등() === '대표자' || (등() === '최고관리자' && ((권한값 || {}).fin || {})['최고관리자'] !== 0));
+  const 증빙자 = () => !!ME && !['대표자', 'FC'].includes(등());
+  /* 지점장(최고관리자)은 서명 누락에서 빠짐 (12/24 대표) → 새 자료를 제대로 받았고 내 것이 0건일 때만 메뉴를 숨김. 못 불러옴 · 묵은 자료 · 계정 보기는 0건으로 치지 않음 · 1건이라도 있으면 다시 보임 */
+  const 숨길0 = () => 등() === '최고관리자' && !진짜ME && !!R.셈 && !R.셈.실패 && R.셈.신 && !R.셈.mine && !(R.내 || []).length;
+  const 됨 = k => !R.없음 && !!R.셈 && (k === 'fin' ? 재무자() : 증빙자() && !숨길0());
+
+  /* ── 글 ── */
+  const 원 = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('ko-KR'), 만 = v => Math.round((v || 0) / 1e4), 원원 = v => v == null ? '—' : 원(v) + '원';
+  const 퍼 = (a, b) => b ? Math.max(0, Math.round(a / b * 100)) : 0, 월of = m => +String(m).split('-')[1], 달이름 = m => String(m).slice(2, 4) + '년 ' + 월of(m) + '월';
+  const 서울 = t => new Date(new Date(t).getTime() + 9 * 3600000), 둘 = n => String(n).padStart(2, '0');
+  const 날글 = t => { const d = 서울(t); return isNaN(d) ? '' : (d.getUTCMonth() + 1) + '/' + 둘(d.getUTCDate()); }, 때글 = t => { const d = 서울(t); return isNaN(d) ? '' : 날글(t) + ' ' + 둘(d.getUTCHours()) + ':' + 둘(d.getUTCMinutes()); };
+  const 수업글 = t => { const d = 서울(t); return isNaN(d) ? '' : 날글(t) + ' (' + '일월화수목금토'[d.getUTCDay()] + ') ' + 둘(d.getUTCHours()) + ':' + 둘(d.getUTCMinutes()); };
+  const 마감날 = m => { const [y, mm] = String(m).split('-').map(Number); return mm === 12 ? (y + 1) + '-01-05' : y + '-' + 둘(mm + 1) + '-05'; }, 마감글 = d => { const [, a, b] = String(d || '').split('-'); return a ? (+a) + '월 ' + (+b) + '일' : ''; };
+  const 남은날 = d => Math.round((new Date(d + 'T00:00:00') - new Date(TODAY + 'T00:00:00')) / 864e5), 이달 = () => TODAY.slice(0, 7), 앞달 = m => { const [y, mm] = m.split('-').map(Number); return mm === 1 ? (y - 1) + '-12' : y + '-' + 둘(mm - 1); };
+  const 끝말 = n => { const m = String(n || '').match(/\.([A-Za-z0-9]{1,5})$/); return m ? m[1].toLowerCase() : ''; }, 종류 = t => t === 'pdf' ? ['PDF', ' pdf'] : /^(xlsx?|csv)$/.test(t) ? ['엑셀', ' xls'] : t === 'txt' ? ['글', ''] : 사진종류.includes(t) ? ['사진', ''] : ['파일', ''];
+  const 크기 = b => b == null ? '' : b >= 1024 * 1000 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB', 단추 = (글, f, 덧, 클) => '<button type="button" class="' + (클 || '') + '" data-act="tx:fz" data-f="' + f + '"' + (덧 || '') + '>' + 글 + '</button>';
+  const 신선 = t => !!t && Date.now() - new Date(t).getTime() < 2 * 864e5, 못 = f => '<div class="fz-0"><b>자료를 못 불러왔어요</b>0건이라는 뜻이 아니에요 · 잠시 뒤 다시 눌러 주세요<br>' + 단추('다시 받기', f, '', 'fz-open w') + '</div>', 도는중 = '<div class="fz-0">불러오는 중이에요</div>';
+  const 칸이름 = k => (칸.find(c => c[0] === k) || [k, k])[1], 원본달 = x => /^\d{4}-\d{2}/.test(x.copy_of || '') ? x.copy_of.slice(0, 7) : '';
+
+  /* ── 서버 ── 읽기도 POST 라 usend 대신 usend속(저장 표시가 켜지면 다른 표 받기가 버려진다) */
+  const 부르기 = (이름, 몸) => usend속('rpc/' + 이름, 'POST', 몸 || {});
+  const 왜말 = { 권한:'볼 수 있는 분만 열려요', 없음:'이미 바뀐 자료예요 · 새로 받았어요', 개수:'개수를 확인해 주세요', 종류:'올릴 수 없는 파일이에요', 칸:'달 · 칸을 다시 골라 주세요', 안올라옴:'파일이 다 안 올라갔어요 · 다시 올려 주세요', 이유:'이유를 골라 주세요' };
+  const 실패 = e => { const t = String((e && e.message) || ''); if(t === '잠김') return; console.warn('재무 —', t); toast(e && e.왜 ? e.왜 : '못 했어요 · 인터넷을 확인하고 다시 눌러 주세요'); };
+  const 확 = r => { if(r && r.ok) return r; const e = new Error('답 ' + ((r && r.why) || '없음')); e.왜 = 왜말[(r || {}).why] || ''; throw e; };
+  async function 열쇠로(이름, 몸){ const k = R.key; if(!k) throw new Error('잠김'); const r = await 부르기(이름, Object.assign({ p_key:k }, 몸)); if(R.key !== k) throw new Error('잠김');
+    if(r && r.why === '잠김'){ 잠금('시간이 지나 다시 잠갔어요'); throw new Error('잠김'); } R.닿 = Date.now(); return 확(r); }
+  const 길주소 = p => SB_URL + '/storage/v1/object/' + p.split('/').map(encodeURIComponent).join('/');
+  async function 실물(path){ const t = await 토큰(), r = await fetch(길주소('authenticated/fin/' + path), { headers:{ apikey:SB_KEY, Authorization:'Bearer ' + t }, cache:'no-store' }); if(!r.ok) throw new Error('파일 → ' + r.status); return r.blob(); }
+  async function 올림(path, blob, type){ const t = await 토큰(), r = await fetch(길주소('fin/' + path), { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + t, 'Content-Type':type || 'application/octet-stream', 'cache-control':'max-age=0' }, body:blob }); if(!r.ok) throw new Error('올리기 → ' + r.status); }
+  const 맞는형 = { pdf:'application/pdf', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', txt:'text/plain' };
+
+  /* ── 건수 (홈 칸 · 메뉴 숫자 · 팝업) ── */
+  async function 셈받기(꼭){ if(!ME || 진짜ME || R.셈중 || (!꼭 && Date.now() - R.셈때 < (R.없음 ? 30 : 5) * 60000)) return; R.셈중 = true; const 나 = ME.id;
+    try{ const r = 확(await 부르기('sign_count')); if(!ME || ME.id !== 나) return; const 옛 = JSON.stringify([R.셈, R.없음]); R.없음 = false; R.셈 = { mine:+r.mine || 0, mine_due:r.mine_due, check:+r.check || 0, check_due:r.check_due, 신:신선(r.feed) }; if(옛 !== JSON.stringify([R.셈, R.없음])){ 셈보이기(); render(); } 알림(); }
+    catch(e){ const 없 = /PGRST202|→ 404/.test(String(e.message)); if(없 !== R.없음){ R.없음 = 없; if(없) R.셈 = null; 셈보이기(); render(); } if(!없){ console.warn('서명 누락 건수 —', e.message); if(!R.셈){ R.셈 = { mine:0, check:0, 신:false, 실패:true }; render(); } } }
+    finally{ R.셈중 = false; R.셈때 = Date.now(); } }
+  function 셈보이기(){ const s = R.셈 || {}; [['fnbdg', 재무자() ? s.check : 0], ['sgbdg', 증빙자() && !진짜ME ? s.mine : 0]].forEach(([i, n]) => { const e = document.getElementById(i); if(e){ e.textContent = n || ''; e.style.display = n ? '' : 'none'; } });
+    지금설명['서명확인'] = (s.check_due ? 마감글(s.check_due) + (남은날(s.check_due) < 0 ? ' 지남' : '까지') + ' · ' : '') + '관리자 확인 필요'; 지금설명['서명'] = s.mine_due ? 마감글(s.mine_due) + (남은날(s.mine_due) < 0 ? ' 지남 · 올려 주세요' : '까지 올려 주세요') : '카톡 사진을 올려 주세요'; }
+  /* 팝업 — 단순 알림(새로고침마다 · 「오늘 하루 안 보기」). 값 = 1~건수 → 확인해서 줄어든 것은 다시 안 뜨고, 새로 늘면 또 뜸 */
+  function 알림(){ const s = R.셈; if(!s || 진짜ME) return; const 대 = 재무자() && s.check > 0, n = 대 ? s.check : 증빙자() ? s.mine : 0; if(!n) return; const 값들 = Array.from({ length:Math.min(n, 250) }, (_, i) => (대 ? '확' : '올') + (i + 1));
+    if(!알림볼것('서명누락', 값들[값들.length - 1])) return; if($('#pop').classList.contains('on') || 글쓰는중()){ 팝업차례('서명누락', 알림); return; } 팝업줄빼기('서명누락'); 알림봄('서명누락', 값들);
+    const 날 = 대 ? s.check_due : s.mine_due, 마 = 마감글(날), 지남 = 날 && 남은날(날) < 0, 달 = !대 && s.mine_due ? 월of(앞달(s.mine_due.slice(0, 7))) + '월 수업 ' : '';
+    popOpen('<div class="fz-np"><b class="t">' + (대 ? '서명 누락 증빙 · 관리자 확인' : '서명 누락 증빙 · 올릴 것') + '</b><div class="big"><em>' + n + '</em><span>건</span>' + (대 ? '<span class="fz-tag or">확인할 것</span>' : '') + '</div><p>'
+      + (대 ? '선생님들이 올린 증빙이에요' + (!마 ? '' : 지남 ? ' · 마감 ' + 마 + '이 지났어요' : ' · ' + 마 + '까지 확인 안 하면 급여에서 서명누락으로 빠져요') : 달 + '서명이 빠졌어요' + (!마 ? ' ·' : 지남 ? ' · 마감 ' + 마 + '이 지났어요 ·' : ' · ' + 마 + '까지') + ' 카톡 사진을 올려 주세요') + '</p>'
+      + '<div class="ps-foot">' + 알림쉼칸('서명누락', 값들) + 단추('바로 가기', 'goto', ' data-k="' + (대 ? 'chk' : 'sig') + '"', 'fz-y') + '</div></div>'); }
+
+  /* ── 잠금 ── */
+  function 잠금(말){ const k = R.key; if(!k) return; 부르기('fin_close', { p_key:k }).catch(() => {}); R.파일.forEach(x => { if(x.url) URL.revokeObjectURL(x.url); }); R.사진.forEach(x => (x.urls || []).forEach(u => URL.revokeObjectURL(u))); R.사진.clear(); const z = document.getElementById('tppzoom'); if(z) z.remove();
+    Object.assign(R, 빈열림()); R.펼 = {}; R.q = ''; R.fv = 'in'; if(S.view === 'fin'){ 쪽지닫기(); if(판중()) popClose(); render(); } if(말) toast(말); }
+  async function 상태받기(){ if(R.상태 === '받는중') return; R.상태 = '받는중'; try{ R.상태 = 확(await 부르기('fin_state')); }catch(e){ R.상태 = { 실패:true }; } if(S.view === 'fin') render(); }
+  async function 열기(칸들){ if(R.바쁨) return; const 처음 = !R.상태.has_pw, v = 칸들[0].value, 말 = t => { R.말 = t; const e = document.getElementById('fzerr'); if(e) e.textContent = t; };
+    if(처음){ if(v.length < 6) return 말('6자 이상으로 정해 주세요'); if(v !== 칸들[1].value) return 말('두 칸이 서로 달라요'); } else if(!v) return 말('비밀번호를 입력해 주세요');
+    R.바쁨 = true; 말('여는 중이에요');
+    try{ if(처음){ const r = await 부르기('fin_setpw', { p_new:v }); if(!r || !r.ok){ R.상태 = null; return 말(r && r.why === '길이' ? '6자 이상으로 정해 주세요' : '이미 정해졌어요 · 그 비밀번호로 열어 주세요'); } }
+      const r = await 부르기('fin_open', { p_pw:v }); 칸들.forEach(e => { e.value = ''; });
+      if(r && r.ok){ R.key = r.key; R.주인 = ME.id; R.손 = R.닿 = Date.now(); R.말 = ''; render(); await 받기(); if(R.뒤 === 'chk' && R.key && S.view === 'fin'){ R.뒤 = ''; 판(확인쪽); } return; }
+      if(r && r.why === '막힘' && r.until) return 말('여러 번 틀려서 ' + 때글(r.until).split(' ')[1] + '까지 막혔어요');
+      말(r && r.why === '비밀번호없음' ? '아직 비밀번호가 없어요 · 대표님이 먼저 정해 주세요' : r && r.why === '틀림' ? '비밀번호가 달라요' : '볼 수 있는 분만 열려요'); }
+    catch(e){ console.warn('재무 열기 —', e.message); 말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } finally{ R.바쁨 = false; } }
+  async function 받기(){ const 증 = 열쇠로('sign_list', { p_from:'2025-01' }).then(b => { R.증 = b.rows || []; R.증신 = 신선(b.feed); }, () => { R.증 = null; R.증신 = false; });
+    try{ const a = await 열쇠로('fin_read'); R.실 = {}; R.덧 = {}; (a.months || []).forEach(x => { if(x.data && x.data['1_손익']) R.실[x.ym] = x.data; R.덧[x.ym] = x.extra || {}; }); R.문서 = (a.docs || []).map(x => Object.assign(x, { ty:끝말(x.name) })); R.받을 = a.needs || []; R.오류 = false; R.받음 = true; }
+    catch(e){ if(e.message === '잠김') return; console.warn('재무 받기 —', e.message); R.오류 = true; }
+    await 증; if(!R.key) return; R.달 = [...new Set(Object.keys(R.실).concat(R.문서.map(x => x.ym), R.받을.map(x => x.ym), (R.증 || []).map(x => x.ym), [앞달(이달()), 이달()]))].sort().reverse(); if(!R.달.includes(R.m)) R.m = R.달.find(m => R.실[m]) || R.달[0]; if(S.view === 'fin') render(); 판다시(); }
+  async function 내받기(꼭){ if(진짜ME || R.내중 || (!꼭 && R.내 && Date.now() - R.내때 < 60000)) return; R.내중 = true; const 나 = ME.id;
+    try{ const r = 확(await 부르기('sign_mine')); if(ME && ME.id === 나){ R.내 = r.rows || []; R.내신 = 신선(r.feed); R.내오류 = false; } }catch(e){ console.warn('내 증빙 —', e.message); R.내오류 = true; } R.내중 = false; R.내때 = Date.now(); if(S.view === 'sig') render(); 판다시(); }
+  setInterval(() => { if(R.주인 && (!ME || 진짜ME || ME.id !== R.주인)){ 잠금(); R.주인 = ''; R.셈 = null; R.내 = null; R.셈때 = 0; }      /* 사람이 바뀌면 바로 잠금 · 앞 사람 것 지움 */
+    if(!ME) return; if(!R.주인) R.주인 = ME.id; if(document.visibilityState !== 'hidden') 셈받기();
+    if(!R.key) return; const 쉰 = Date.now() - R.손; if(쉰 >= 쉼분 * 60000) return 잠금(쉼분 + '분 지나서 잠갔어요'); if(R.손 > R.닿 && Date.now() - R.닿 > 4 * 60000) 열쇠로('fin_touch').catch(() => {});
+    const e = document.getElementById('fzleft'); if(e) e.textContent = 남은분() + '분 뒤 잠김'; }, 3000);
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(t => document.addEventListener(t, () => { if(R.key && S.view === 'fin') R.손 = Date.now(); }, { capture:true, passive:true }));
+  const 남은분 = () => Math.max(1, Math.ceil(쉼분 - (Date.now() - R.손) / 60000));
+
+  /* ── 셈하는 것 (자료는 매월 정산 json 그대로 · 데스크는 다시 계산하지 않음) ── */
+  const 진행 = m => !R.실[m] && m >= 앞달(이달()), 파일들 = (m, k) => R.문서.filter(x => x.ym === m && (!k || x.kan === k)), 진짜들 = (m, k) => 파일들(m, k).filter(x => !x.copy_of), 받을것 = (m, k) => R.받을.filter(x => x.ym === m && (!k || x.kan === k)), 노쇼 = m => (R.증 || []).filter(x => x.ym === m);
+  const 올린것 = t => (R.증 || []).filter(x => x.trainer === t && x.st === '올림' && x.shots > 0), 확인할 = () => (R.증 || []).filter(x => x.st === '올림'), 오늘확인 = t => (R.증 || []).filter(x => x.trainer === t && x.st === '확인' && x.batch && x.ok_at && 서울날(x.ok_at) === TODAY);
+  const 찾 = id => (S.view === 'fin' ? R.증 : R.내 || []) && (S.view === 'fin' ? R.증 : R.내).find(x => x.id === id);
+  const 특원 = m => ((R.실[m] || {})['3_특별항목'] || []).reduce((a, x) => a + (x.금액 || 0), 0), 총 = m => R.실[m]['1_손익'].총매출, 확정글 = m => { const t = (R.실[m] || {}).결산_확정날; return t ? 마감글(t.slice(0, 10)) + ' 결산 확정' : '결산 확정 (날 기록 없음)'; };
+  const 상태딱 = x => x.st === '요청' ? '<span class="fz-tag ink">안 올림</span>' : x.st === '다시' ? '<span class="fz-tag ink">다시 요청</span>' : x.st === '올림' ? '<span class="fz-tag or">확인할 것</span>' : '<span class="fz-tag br">확인 ✓</span>';
+
+  /* ── 화면 ── 글자가 같으면 다시 안 그린다(뒤에서 자료가 바뀌어 render 가 돌아도 적던 비밀번호 · 찾던 글이 안 지워지게) */
+  function 그림(top, b){ const 재 = S.view === 'fin', 머 = 재 ? '<h1>재무</h1><span class="cnt">대표 · 지점장만</span>' + (R.key ? '<div class="sp fz-lk"><span id="fzleft">' + 남은분() + '분 뒤 잠김</span>' + 단추('잠그기', 'lock', '', 'fz-lkb') + '</div>' : '') : '<h1>서명 누락 증빙</h1><span class="cnt">회원 서명이 빠진 내 수업</span>';
+    if(top.innerHTML !== 머) top.innerHTML = 머;
+    let h; try{ h = 재 ? (!R.key ? v잠금() : R.오류 && !R.받음 ? 못('reload') : !R.받음 ? 도는중 : R.fv === 'list' ? v목록() : v입구()) : v증빙(); }catch(e){ console.error('재무 그리기', e); h = 못(재 ? 'reload' : 'remine'); }
+    if(h !== R.그린 || !b.querySelector('.fz-main')){ R.그린 = h; b.innerHTML = '<div class="fz-main">' + h + '</div>'; const q = document.getElementById('fzq'); if(q) q.value = R.q; } 셈보이기(); }
+  function v잠금(){ const s = R.상태; if(!s || s === '받는중'){ if(!s) setTimeout(상태받기, 0); return 도는중; } if(s.실패) return 못('restate'); const 처음 = !s.has_pw, 막 = s.until && new Date(s.until) > new Date();
+    const 자 = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', 칸 = (i, 글) => '<input class="fz-pw" id="fzpw' + i + '" type="password" autocomplete="new-password" placeholder="' + 글 + '" aria-label="' + 글 + '">';
+    if(처음 && !s.can_set) return '<div class="fz-lock">' + 자 + '<b>아직 비밀번호가 없어요</b><small>대표님이 먼저 정하면 열려요</small></div>';
+    return '<div class="fz-lock">' + 자 + '<b>' + (처음 ? '비밀번호를 정해 주세요' : '비밀번호를 입력해 주세요') + '</b><small>' + (처음 ? '6자 이상 · 지점장님께는 직접 알려 주세요' : '대표님이 정한 비밀번호') + ' · 30분 손대지 않으면 다시 잠겨요</small>'
+      + '<form id="fzlockf"' + (처음 ? ' class="two"' : '') + '>' + 칸(1, 처음 ? '새 비밀번호' : '비밀번호') + (처음 ? 칸(2, '한 번 더') : '') + '<button type="submit" class="fz-pwgo">' + (처음 ? '정하고 열기' : '열기') + '</button></form><div class="fz-pwerr" id="fzerr" role="status">' + (막 ? '여러 번 틀려서 ' + 때글(s.until).split(' ')[1] + '까지 막혔어요' : '') + '</div></div>'; }
+  function v입구(){ const m = R.m, i = R.달.indexOf(m), 할 = 확인할(), 급 = 할.map(x => x.due).sort()[0];
+    const 주 = R.증 === null ? '<div class="fz-warn tp"><b>서명 누락 증빙을 못 불러왔어요</b> · 0건이라는 뜻이 아니에요 ' + 단추('다시 받기', 'reload', '', 'fz-open w') + '</div>'
+      : 할.length ? 단추('<span class="big">' + 할.length + '</span><span class="tx"><b>서명 누락 증빙 확인할 것</b><small>마감 ' + 마감글(급) + ' · ' + (남은날(급) >= 0 ? 남은날(급) + '일 남음' : '지남') + '</small></span><span class="go">확인하기</span><i class="ar">›</i>', 'chk', '', 'fz-hero') : '';
+    const 결 = R.실[m] ? '<div class="fz-res"><div class="k"><small>총매출</small><b>' + 원(만(총(m))) + '<em>만 원</em></b></div>' + 단추('자세히 ›', 'money', '', 'fz-more') + '</div>' : 진행(m) ? '<div class="fz-res pre"><div class="k"><small>총매출</small><b>결산 전</b></div><div class="s"><span><small>' + 월of(마감날(m).slice(0, 7)) + '월 초에 나와요</small></span></div></div>' : '<div class="fz-res pre"><div class="k"><small>총매출</small><b>결산 자료 없음</b></div></div>';
+    let 점 = 0; const 아이 = 칸.map(([k, 이]) => { const 없 = !파일들(m, k).length && !(k === 'ns' && 노쇼(m).length), 받 = 받을것(m, k).length; if(받) 점++; return 단추('<span class="c"><svg viewBox="0 0 24 24">' + 아이콘[k] + '</svg>' + (받 ? '<i></i>' : '') + '</span><b>' + 짧은이름[k] + '</b>', 'kan', ' data-k="' + k + '" title="' + 이 + (받 ? ' · 받을 것 있음' : '') + '"', 'fz-ic' + (없 && !받 ? ' zero' : '')); }).join('');
+    const 화 = (글, d, 막, 말) => '<button type="button" class="fz-ar" data-act="tx:fz" data-f="mv" data-v="' + d + '" aria-label="' + 말 + '"' + (막 ? ' disabled' : '') + '>' + 글 + '</button>';
+    return 주 + '<div class="fz-month"><div class="fz-mh"><div class="fz-mon">' + 화('‹', 1, i >= R.달.length - 1, '앞 달') + '<b>' + 달이름(m) + '</b>' + 화('›', -1, i <= 0, '다음 달') + '</div><span class="cnt">' + (R.실[m] ? 확정글(m) : 진행(m) ? '결산 전' : '') + '</span>'
+      + 단추('<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>검색 · 달 목록</span>', 'list', ' aria-label="검색 · 달 목록"', 'fz-sch') + '</div>' + 결 + '<div class="fz-ics">' + 아이 + '</div>' + (점 ? '<div class="fz-key"><i></i>받을 자료가 있어요</div>' : '') + '</div>'; }
+  function 목록표(){ const q = R.q.trim().toLowerCase(); if(q){ const 찾음 = R.문서.filter(x => !x.copy_of && (x.name + ' ' + 칸이름(x.kan) + ' ' + (x.sub || '')).toLowerCase().includes(q)); if(!찾음.length) return '<div class="fz-0">「' + esc(R.q.trim()) + '」 들어간 파일이 없어요</div>';
+      return '<table class="fz-tb"><thead><tr><th>달</th><th class="hide-s">칸</th><th class="wide">파일</th><th class="hide-s">크기</th><th></th></tr></thead><tbody>' + 찾음.slice(0, 40).map(x => '<tr class="fz-go" data-act="tx:fz" data-f="file" data-id="' + x.id + '"><td class="nm">' + 달이름(x.ym) + '</td><td class="hide-s">' + 칸이름(x.kan) + '</td><td class="wide">' + esc(x.name) + '</td><td class="hide-s">' + 크기(x.bytes) + '</td><td class="e">' + 단추('열기 ›', 'file', ' data-id="' + x.id + '"', 'fz-open') + '</td></tr>').join('') + '</tbody></table>' + (찾음.length > 40 ? '<div class="fz-0">40개까지 보여요 · 더 좁혀 찾아 주세요</div>' : ''); }
+    let 해 = ''; return '<table class="fz-tb"><thead><tr><th>달</th><th class="num">총매출</th><th class="num hide-s">수입−지출</th><th class="hide-s">파일</th><th></th><th></th></tr></thead><tbody>' + R.달.map(m => { const d = R.실[m], y = m.slice(0, 4), 띠 = y !== 해 ? '<tr class="band"><td colspan="6">' + y + '년</td></tr>' : '', 빈 = 받을것(m).length, 누 = 노쇼(m).length; 해 = y;
+      return 띠 + '<tr class="fz-go" data-act="tx:fz" data-f="month" data-v="' + m + '"><td class="nm">' + 월of(m) + '월</td>' + (d ? '<td class="num"><b>' + 원(만(총(m))) + '</b><em>만 원</em></td><td class="num hide-s"><b>' + 원(만(d['1_손익'].수입_지출)) + '</b><em>만 원</em></td>' : '<td class="num">' + (진행(m) ? '결산 전' : '없음') + '</td><td class="num hide-s"></td>')
+        + '<td class="hide-s">' + 진짜들(m).length + '개' + (누 ? ' · 서명 누락 ' + 누 + '건' : '') + '</td><td>' + (빈 ? '<span class="fz-tag ink">받을 것 ' + 빈 + '</span>' : '') + '</td><td class="e">' + 단추('열기 ›', 'month', ' data-v="' + m + '"', 'fz-open') + '</td></tr>'; }).join('') + '</tbody></table>'; }
+  const 길줄 = (글, 딱, 설, f) => 단추('<b>' + 글 + '</b>' + 딱 + '<small>' + 설 + '</small><i>›</i>', f, '', 'fz-li');
+  const v목록 = () => 단추('‹ 재무', 'in', '', 'fz-back') + '<div class="fz-lst">' + 길줄('대표님께 받을 자료', R.받을.length ? '<span class="fz-tag ink">' + R.받을.length + '개</span>' : '', '빈 칸 · 복사본만 있는 칸', 'needs') + (대표() ? 길줄('열람 기록', '', '누가 언제 무엇을 열었는지', 'log') + 길줄('비밀번호 바꾸기', '', '바꾸면 열려 있던 화면이 모두 잠겨요', 'pw') : '') + '</div>'
+    + '<div class="fz-box"><div class="fz-qbar"><input class="fz-q" id="fzq" placeholder="파일 이름 검색 (예: 급여)" aria-label="파일 이름 검색"></div><div id="fzls">' + 목록표() + '</div></div>';
+
+  /* ── 옆 판 ── */
+  const 판중 = () => $('#pop').classList.contains('on') && !!document.querySelector('#popbox .fz-p');
+  function 판(만들기){ let r; try{ r = 만들기(); }catch(e){ console.error('재무 판', e); r = ['자료', 못('reload'), '']; } R.판들[r[0]] = 만들기; 판열기(r[0], '<div class="fz-p">' + r[1] + '</div>', r[2] ? '<div class="fz-foot">' + r[2] + '</div>' : ''); if(r[3]){ const w = document.querySelector('#popbox .tx-head .who2'); if(w) w.insertAdjacentHTML('afterend', r[3]); } }
+  function 판다시(){ const f = 판중() && R.판들[판머리]; if(f) 판(f); }      /* 지금 보이는 판을 새 자료로 — 제목으로 찾는다(‹ 뒤로로 돌아온 판도 · 12/24 다시 요청 뒤 목록이 옛것으로 남던 것) */
+  const 줄 = (a, 작, v, 옅) => '<div class="fz-r one' + (옅 ? ' sub' : '') + '"><span class="m"><b>' + a + '</b>' + (작 ? '<small>' + 작 + '</small>' : '') + '</span><span class="e">' + v + '</span></div>';
+  const 내판 = (제, 합, 줄들, 꼬, 옅) => '<div class="fz-dr"><div class="fz-pp"><b>' + 제 + '</b>' + (꼬 || '') + '<span class="r"><b>' + 합 + '</b></span></div>' + 줄들.map(([a, 작, v]) => 줄(a, 작, v, 옅)).join('') + '</div>';
+  /* 파일 줄 · 칸 */
+  const 파일줄 = x => { const [t, c] = 종류(x.ty), 원 = 원본달(x); return '<div class="fz-r tap fl" data-act="tx:fz" data-f="file" data-id="' + x.id + '"><span class="fz-ty' + c + '">' + t + '</span><span class="m"><b>' + esc(x.name) + '</b><small>' + (x.copy_of ? (원 ? 월of(원) + '월 자료 복사본 · 원래 자리는 ' + 월of(원) + '월' : '다른 달 복사본') : [x.sub ? esc(x.sub) : '', 크기(x.bytes), 날글(x.at) + ' 올림'].filter(Boolean).join(' · ')) + '</small></span>' + (x.copy_of ? '<span class="st"><span class="fz-tag ink">복사본</span></span>' : '') + '<span class="e">' + 단추('열기 ›', 'file', ' data-id="' + x.id + '"', 'fz-open') + '</span></div>'; };
+  const 칸쪽 = (m, k) => () => { const [, 이, 설] = 칸.find(c => c[0] === k), xs = 파일들(m, k), 받 = 받을것(m, k), 발 = 단추('＋ 올리기', 'up', ' data-k="' + k + '" data-v="' + m + '"', 'fz-y') + (진짜들(m).length || 노쇼(m).some(x => x.shots) ? 단추(받기표 + '이 달 받기', 'dlm', ' data-v="' + m + '"', 'fz-o') : '');
+    if(k === 'ns') return [이 + ' · ' + 달이름(m), 노쇼몸(m, xs), (노쇼(m).some(x => x.st === '올림') ? 단추('확인하기', 'chk', '', 'fz-y') : '') + (진짜들(m).length || 노쇼(m).some(x => x.shots) ? 단추(받기표 + '이 달 받기', 'dlm', ' data-v="' + m + '"', 'fz-o') : '')];
+    return [이 + ' · ' + 달이름(m), '<div class="fz-meta"><b>' + xs.filter(x => !x.copy_of).length + '개</b><span>' + 설 + '</span></div><div class="fz-dr">' + (xs.length ? xs.map(파일줄).join('') : '<div class="fz-0"><b>' + (진행(m) ? '결산이 끝나면 올라와요' : '아직 없어요') + '</b>아래 「＋ 올리기」로도 올릴 수 있어요</div>') + (받.length ? '<div class="fz-note"><b>대표님께 받을 자료</b> · ' + 받.map(x => esc(x.title)).join(' · ') + '</div>' : '') + '</div>', 발]; };
+  const 증줄 = x => '<div class="fz-r tap' + (x.st === '확인' && x.batch ? ' faded' : '') + '" data-act="tx:fz" data-f="ev" data-id="' + x.id + '"><span class="d">' + 수업글(x.at) + '</span><span class="m"><b>' + esc(x.member) + '</b><small>' + [esc(x.no || ''), x.shots ? '사진 ' + x.shots : '', x.st === '다시' ? esc(x.back || '') : '', x.late_sent ? '마감 뒤 올림' : ''].filter(Boolean).join(' · ') + '</small></span><span class="st">' + 상태딱(x) + '</span><span class="e">' + 단추('보기', 'ev', ' data-id="' + x.id + '"', 'fz-open') + '</span></div>';
+  const 쌤목 = xs => [...new Set(xs.map(x => x.trainer))], 쌤 = t => t || '담당 이름 없음';
+  const 모두단추 = t => { const 올 = 올린것(t).length, 묶 = 오늘확인(t).length, 덧 = ' data-t="' + esc(t) + '"'; return (올 ? 단추('모두 확인', 'allok', 덧, 'all') : 묶 ? 단추('✓ 처리 완료', 'undo', 덧, 'all done') : '') + (묶 ? 단추('↺ 되돌리기', 'undo', 덧, 'fo') : ''); };
+  const 쌤머리 = (t, 열쇠, 글, 올) => '<div class="fz-pp">' + 단추('<span class="nmc">' + esc(쌤(t)[0]) + '</span><b>' + esc(쌤(t)) + '</b>' + (글 ? '<small>' + 글 + '</small>' : '') + (올 ? '<span class="fz-tag or">확인할 것 ' + 올 + '</span>' : '') + '<em>' + (R.펼[열쇠] ? '⌃' : '⌄') + '</em>', 'fold', ' data-k="' + esc(열쇠) + '" aria-expanded="' + !!R.펼[열쇠] + '"', 'fz-tgl') + '<span class="r">' + 모두단추(t) + '</span></div>';
+  const 차례 = { 올림:0, 다시:1, 요청:2, 확인:3 };
+  function 노쇼몸(m, 옛){ const xs = 노쇼(m), 마 = 마감날(m); if(R.증 === null) return 못('reload');
+    const 몸 = 쌤목(xs).map(t => { const ys = xs.filter(x => x.trainer === t).sort((a, b) => 차례[a.st] - 차례[b.st] || (a.at > b.at ? 1 : -1)), 올 = ys.filter(x => x.st === '올림').length, 끝 = ys.filter(x => x.st === '확인').length, k = m + t; return 쌤머리(t, k, ys.length + '건 · 확인 ' + 끝 + (ys.length - 끝 - 올 ? ' · 남음 ' + (ys.length - 끝 - 올) : ''), 올) + (R.펼[k] ? ys.map(증줄).join('') : ''); }).join('');
+    const 묵 = !R.증신 && m >= 앞달(이달()) ? '<div class="fz-warn tp"><b>새 자료가 안 들어오고 있어요</b> · 지금 보이는 것이 전부가 아닐 수 있어요</div>' : '';
+    return 묵 + '<div class="fz-meta"><b>' + xs.length + '건' + (옛.length ? ' · 파일 ' + 옛.length + '개' : '') + '</b><span>' + 월of(m) + '월 수업 · 마감 ' + 마감글(마) + '</span></div>' + (몸 ? '<div class="fz-dr">' + 몸 + '<div class="fz-note"><b>확인하면</b> 급여 「서명누락」에서 빠져요 · 마감까지 확인 안 된 수업은 「서명누락」 공제 · 다시 요청하면 그 선생님 홈에 다시 떠요</div></div>' : '')
+      + (옛.length ? '<div class="fz-dr"><div class="fz-dh"><b>옛 자료</b><small>노션에서 옮긴 사진</small></div>' + 옛.map(파일줄).join('') + '</div>' : '') + (!몸 && !옛.length && !묵 ? '<div class="fz-0"><b>서명이 빠진 수업이 없어요</b></div>' : ''); }
+  const 확인쪽 = () => { const xs = 확인할(), 다 = R.증 || [], 급 = xs.map(x => x.due).sort()[0]; if(R.증 === null) return ['서명 누락 증빙 확인', 못('reload'), ''];
+    const 무 = 쌤목(다).map(t => { const ys = 올린것(t), 묶 = 오늘확인(t); if(!ys.length && !묶.length) return ''; const k = 'ev' + t; return 쌤머리(t, k, '', ys.length) + (R.펼[k] ? ys.concat(묶).map(증줄).join('') : ''); }).join('');
+    return ['서명 누락 증빙 확인', '<div class="fz-meta"><b>선생님들이 올린 증빙 ' + xs.length + '건</b>' + (급 ? '<span>마감 ' + 마감글(급) + '</span>' : '') + '<span>아직 안 올림 ' + 다.filter(x => x.st === '요청' && !x.late).length + ' · 다시 요청 ' + 다.filter(x => x.st === '다시').length + '</span></div>'
+      + (무 ? '<div class="fz-dr">' + 무 + '</div>' : R.증신 ? '<div class="fz-0"><b>확인할 것이 없어요</b>선생님들이 올리면 여기에 떠요</div>' : 못('reload')) + '<div class="fz-exp"><b>확인하면</b>급여 「서명누락」에서 빠져요 · 모두 확인은 사진을 올린 것만 · 잘못 눌렀으면 「되돌리기」(오늘 안)</div>', '']; };
+
+  /* 돈 판 — 「자세히」 → 12달 흐름 → 막대를 누르면 그 달 상세 */
+  const 값이름 = ['총매출', '순익', '', '매출', '등록', '지출', '잠재부채'], 상세 = { 0:'m', 3:'m', 1:'p', 4:'r', 5:'x', 6:'d' }, 상세이름 = { m:'매출 내역', p:'순익 내역', r:'등록 내역', x:'지출 내역', d:'잠재부채 내역' };
+  const 기다림 = 무 => '<div class="fz-0">' + 무 + ' · 중앙 자료 기다림</div>', 칩 = k => 단추(값이름[k], 'mk', ' data-k="' + k + '"', k === R.값 ? 'on' : ''), 끝달 = () => R.달.filter(m => R.실[m]);
+  const 차이 = (a, b, 글) => { const d = 만(a) - 만(b); return 글 + '보다 <b>' + (d >= 0 ? '+' : '−') + 원(Math.abs(d)) + '만 원</b>'; };
+  function 흐름막대(열둘, m){ const v = R.값, 순 = x => R.실[x]['2_지분'].지분제외_순익 || 0; if(v === 4) return '<div class="fz-hint">FC · PT 신규 · 재등록 · 리텐션 = 매출정리 판정 (중앙)</div>' + 기다림('등록 인원'); if(v === 6) return '<div class="fz-hint">달말에 남은 돈 · 그 달에 다 환불하면 돌려줄 돈 (CRM · 중앙)</div>' + 기다림('잠재부채');
+    const 막 = (x, 클, 안, 값) => 단추('<span class="l">' + x.slice(2).replace('-', '.') + '</span>' + 안 + 값, 'ex', ' data-k="' + 상세[v] + '" data-v="' + x + '"', 'fz-bar' + 클 + (x === m ? ' on' : '')), 띠 = (클, a, 큰) => '<i class="' + 클 + '" style="width:' + 퍼(a, 큰) + '%"></i>', 꼴 = (글, 줄들, 단) => '<div class="fz-hint">막대를 누르면 그 달 ' + 글 + '</div><div class="fz-bars">' + 줄들 + '<div class="fz-unit">단위 만 원' + (단 || '') + '</div></div>';
+    if(v === 3){ const 나 = x => R.실[x]['6_매출나눔'] || {}, 큰 = Math.max(...열둘.map(x => Math.max(나(x).PT || 0, 나(x).FC || 0))); return 꼴('매출 내역 · % = 총매출 중 몫', 열둘.map(x => { const f = 나(x).FC || 0, p = 나(x).PT || 0, 매 = 총(x); return 막(x, ' w2', '<span class="t2"><span class="t">' + 띠('fc', f, 큰) + '</span><span class="t">' + 띠('pt', p, 큰) + '</span></span>', '<span class="v2"><span class="f">FC ' + 원(만(f)) + ' <small>' + 퍼(f, 매) + '%</small></span><span class="p">PT ' + 원(만(p)) + ' <small>' + 퍼(p, 매) + '%</small></span></span>'); }).join('')); }
+    if(v === 1){ const 큰 = Math.max(...열둘.map(x => 순(x) + 특원(x))); return 꼴('순익 내역 · 옅은 칸 = 특별 항목 (부가세 차액 · 퇴직금 잔여금)', 열둘.map(x => 막(x, '', '<span class="t st">' + 띠('fr', 순(x), 큰) + 띠('fn', 특원(x), 큰) + '</span>', '<span class="v">' + 원(만(순(x) + 특원(x))) + '</span>')).join(''), ' · 특별 항목 포함'); }
+    const 값 = x => v === 5 ? R.실[x]['1_손익'].총지출 : 총(x), 큰 = Math.max(...열둘.map(값)); return 꼴(상세이름[상세[v]], 열둘.map(x => 막(x, '', '<span class="t">' + 띠('', 값(x), 큰) + '</span>', '<span class="v">' + 원(만(값(x))) + '</span>')).join('')); }
+  const 돈쪽 = () => { const m = R.m, y = m.slice(0, 4), 끝 = 끝달(), 열둘 = 끝.slice(0, 12).reverse(), 앞 = 앞달(m), 작 = (+y - 1) + m.slice(4), 비 = [R.실[앞] ? 차이(총(m), 총(앞), 월of(앞) + '월') : '', R.실[작] ? 차이(총(m), 총(작), '작년 ' + 월of(m) + '월') : ''].filter(Boolean);
+    const 올 = 끝.filter(x => x.startsWith(y) && x <= m), 더 = f => 원원(올.reduce((a, x) => a + (f(R.실[x], x) || 0), 0)), 판본 = 진짜들(m, 'fs').filter(x => x.ty === 'pdf' && /재무제표/.test(x.name))[0] || 진짜들(m, 'fs')[0];
+    return [달이름(m) + ' 매출 · 지출', '<div class="fz-mt"><div class="fz-meta"><b>' + 확정글(m) + '</b><span>관리자 일지 · 재무제표 기준</span></div>' + (판본 ? 단추('재무제표 보기', 'file', ' data-id="' + 판본.id + '"', 'fz-fs') : '') + '</div>' + (비.length ? '<div class="fz-cmp">총매출 ' + 비.join(' · ') + '</div>' : '')
+      + '<div class="fz-sec">12달 흐름<small>막대를 누르면 그 달 상세</small></div><div class="fz-sw"><div class="in"><span class="g">' + [0, 1].map(칩).join('') + '</span><span class="g g2">' + [3, 4, 5, 6].map(칩).join('') + '</span></div></div>' + 흐름막대(열둘, m)
+      + '<div class="fz-sec">' + y.slice(2) + '년 누적<small>' + (올.length ? 월of(올[올.length - 1]) + '월 ~ ' + 월of(m) + '월 · ' + 올.length + '달' : '') + '</small></div><div class="fz-dr">' + 줄('총매출', '', 더(d => d['1_손익'].총매출)) + 줄('순익 (특별 항목 포함)', '', 더((d, x) => (d['2_지분'].지분제외_순익 || 0) + 특원(x))) + 줄('그중 특별 항목', '', 더((d, x) => 특원(x))) + '</div>'
+      + '<div class="fz-dr">' + 줄('FC 매출', '', 더(d => (d['6_매출나눔'] || {}).FC)) + 줄('PT 매출', '', 더(d => (d['6_매출나눔'] || {}).PT)) + 줄('FC · PT 등록', '', '중앙 자료 기다림') + 줄('지출', '', 더(d => d['1_손익'].총지출)) + '</div>', '']; };
+  const 매출쪽 = m => () => { const d = R.실[m], 매 = 총(m), n = d['6_매출나눔'] || {}, 나 = [['신규 · 재등록 나눔', '매출정리 판정 (중앙)', '기다림']]; return [달이름(m) + ' 매출 내역', '<div class="fz-meta"><b>합계 ' + 원원(매) + '</b><span>관리자 일지 · 재무제표 기준</span></div>' + 내판('PT', 원원(n.PT), 나, '<small>' + 퍼(n.PT, 매) + '%</small>', true) + 내판('FC (회원권)', 원원(n.FC), 나, '<small>' + 퍼(n.FC, 매) + '%</small>', true)
+      + (n.미수 ? 내판('미수', '− ' + 원원(n.미수), [['아직 안 들어온 돈', '관리자 일지 미수', '− ' + 원원(n.미수)]], '', true) : '') + 내판('그룹 · 기타', '기다림', [['그룹 수업 · 락커 · 기타', '매출정리 판정 (중앙)', '중앙 자료 기다림']], '', true) + ((d.메모 || []).length ? '<div class="fz-exp"><b>메모 (매월 정산)</b>' + [].concat(d.메모).map(esc).join('<br>') + '</div>' : ''), '']; };
+  const 수지쪽 = m => () => { const d = R.실[m], 손 = d['1_손익'], 분 = d['2_지분'], 들 = d['3_특별항목'] || [], 나 = d['4_순익나눔'], 받 = d['5_받는돈'], 특 = 특원(m), 나눌 = 분.지분제외_순익 + 특, 따로 = 받.지점장_특별몫_급여에포함 === false, 부 = 받.지점장_방식 === '부가세'; let n = 0; const 번 = () => '①②③④⑤⑥'[n++] + ' ';
+    const 대끝 = 따로 ? 나.대표_65 : 받.대표_급여, 대그밖 = 따로 ? 0 : 받.대표_급여 - 분.대표_경영지분 - 나.대표_나눔_65, 점급 = 받.지점장_지급액 != null ? 받.지점장_지급액 : 받.지점장_세전 - (받.지점장_원천세 || 0), 점특 = 따로 ? 들.reduce((a, x) => a + (x.지점장_35 || 0), 0) : 0, 점특세 = Math.round(점특 * .033);
+    return [달이름(m) + ' 순익 내역', '<div class="fz-meta"><b>순익 ' + 원원(나눌) + '</b><span>' + (특 ? '특별 항목 포함 · ' : '특별 항목 없음 · ') + 확정글(m) + ' · 재무제표 기준</span></div>' + 내판(번() + '수입 − 지출', 원원(손.수입_지출), [['매출', '', '+ ' + 원원(손.총매출)], ['지출', '', '− ' + 원원(손.총지출)]])
+      + 내판(번() + '순익', 원원(분.지분제외_순익), [['수입 − 지출', '', 원원(손.수입_지출)], ['대표 경영지분', 분.대표_경영지분 ? '수입 − 지출의 10%' : 손.수입_지출 < 0 ? '적자 달은 없음' : '이 달은 경영지분 없는 꼴', '− ' + 원원(분.대표_경영지분)]])
+      + (특 ? 내판(번() + '특별 항목', '+ ' + 원원(특), 들.map(x => [esc(x.이름), '대표 65% ' + 원원(x.대표_65) + ' · 지점장 35% ' + 원원(x.지점장_35), '+ ' + 원원(x.금액)]), '<small>이 달만</small>') : '')
+      + 내판(번() + '순익 나눔', 원원(나.대표_나눔_65 + 나.지점장_35), [['대표', '65% · 경영지분 뺀 몫', 원원(나.대표_나눔_65)], ['지점장', '35%', 원원(나.지점장_35)]], 특 ? '<small>순익 + 특별 항목</small>' : '')
+      + 내판(번() + '대표 받는 돈', 원원(대끝), [['경영지분', 분.대표_경영지분 ? '수입 − 지출의 10%' : '없음', 원원(분.대표_경영지분)], ['순익 나눔 65%', '순익 나눔과 같음', '+ ' + 원원(나.대표_나눔_65)]].concat(대그밖 ? [['그 밖 (대표 급여 줄)', '옛 꼴 달 · 매월 정산 확인 중', '+ ' + 원원(대그밖)]] : []).concat(따로 ? [['그중 특별 몫', '급여 밖에서 따로 줌 · 대표 급여 줄 ' + 원원(받.대표_급여), 원원(들.reduce((a, x) => a + (x.대표_65 || 0), 0))]] : []), '<small>신고 금액</small>', true)
+      + 내판(번() + '지점장 받는 돈', 원원(점급 + (따로 ? 점특 - 점특세 : 0)), [['순익 나눔 35%', '순익 나눔과 같음', 원원(나.지점장_35)], ['수업료', '그 달 수업', '+ ' + 원원(받.지점장_수업료)]].concat(부 ? [['부가세 10%', '(나눔 + 수업료)' + (따로 ? ' · 특별 몫 뺌' : '') + ' · 세금계산서', '+ ' + 원원(받.지점장_부가세)]] : [['3.3% 뗌', '원천세' + (받.지점장_원천세 == null ? ' · 시트 칸 없음' : ''), '− ' + 원원(받.지점장_원천세 || 0)]])
+        .concat(따로 ? [['특별 몫 3.3% 뗌', '특별 몫 ' + 원원(점특) + '은 급여 밖에서 따로 줌', '− ' + 원원(점특세)]] : []).concat(받.지점장_지급액 == null ? [['지급액 줄 없음', '옛 꼴 달 · 세전 ' + 원원(받.지점장_세전) + ' 기준', '']] : []), '<small>신고 금액</small>', true), '']; };
+  const 지출쪽 = m => () => { const d = R.실[m], 출 = d['1_손익'].총지출, 묶 = {}; (d['7_지출줄'] || []).forEach(x => (묶[x.묶음 || '기타'] = 묶[x.묶음 || '기타'] || []).push(x));
+    const 몸 = Object.entries(묶).map(([이, xs]) => [이, xs, xs.reduce((a, x) => a + (x.금액 || 0), 0)]).sort((a, b) => b[2] - a[2]).map(([이, xs, 합]) => 내판(esc(이), 원원(합), xs.slice().sort((a, b) => b.금액 - a.금액).map(x => [esc(x.이름), [x.날짜 ? 날글(x.날짜 + 'T00:00:00+09:00') : '고정', x.세부 ? esc(String(x.세부).replace(/\s+/g, ' ').trim()) : '', x.결제 && x.결제 !== '-' ? esc(x.결제) + (x.결제_추정 ? ' (추정)' : '') : ''].filter(Boolean).join(' · '), 원원(x.금액)]), '<small>' + 퍼(합, 출) + '% · ' + xs.length + '줄</small>', true)).join('');
+    return [달이름(m) + ' 지출 내역', '<div class="fz-meta"><b>합계 ' + 원원(출) + '</b><span>관리자 일지 · 재무제표 · 큰 순서' + (m < '2026-09' ? ' · 통장/카드는 추정 (통장 대조 9월부터)' : '') + '</span></div>' + (몸 || '<div class="fz-0">지출 줄 자료가 없어요</div>'), '']; };
+  const 등록쪽 = m => () => [달이름(m) + ' 등록 내역', 기다림('FC · PT 신규 · 재등록 · 리텐션'), ''], 부채쪽 = m => () => [달이름(m) + ' 잠재부채 내역', 기다림('PT 남은 수업 · FC 남은 기간'), ''];
+
+  /* 파일 하나 — 60초 표를 받아 실물을 화면 기억으로(주소가 밖에 안 나감) */
+  async function 파일가져(id){ const 있 = R.파일.get(id); if(있 && !있.오류) return 있; const o = { 중:true }; R.파일.set(id, o); const x = R.문서.find(z => z.id === id);
+    try{ const r = await 열쇠로('fin_file', { p_ids:[id] }), b = await 실물(r.files.find(f => f.id === id).path); if(!R.key) return; o.blob = 맞는형[x.ty] ? new Blob([b], { type:맞는형[x.ty] }) : b; o.url = URL.createObjectURL(o.blob); if(/^(txt|csv)$/.test(x.ty)) o.글 = await 글읽기(o.blob); if(x.ty === 'xlsx') try{ o.표 = await 엑셀읽기(o.blob); }catch(e){ console.warn('엑셀 미리보기 —', e.message); } }
+    catch(e){ if(e.message === '잠김') return; console.warn('파일 —', e.message); o.오류 = true; } o.중 = false; 판다시(); return o; }
+  async function 글읽기(b){ const a = await b.arrayBuffer(); try{ return new TextDecoder('utf-8', { fatal:true }).decode(a); }catch(e){ return new TextDecoder('euc-kr').decode(a); } }
+  /* 엑셀 미리보기 — xlsx 는 zip 안의 xml. 앞 300줄 · 40칸만 · 셈은 엑셀이 마지막에 저장한 값 그대로 */
+  async function 엑셀읽기(blob){ const a = new Uint8Array(await blob.arrayBuffer()), v = new DataView(a.buffer); let e = a.length - 22; while(e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if(e < 0) throw new Error('zip 아님'); const 목 = {}; let p = v.getUint32(e + 16, true);
+    for(let i = v.getUint16(e + 10, true); i > 0; i--){ const nl = v.getUint16(p + 28, true); 목[new TextDecoder().decode(a.subarray(p + 46, p + 46 + nl))] = [v.getUint16(p + 10, true), v.getUint32(p + 20, true), v.getUint32(p + 42, true)]; p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+    const 풀 = async n => { const z = 목[n]; if(!z) return null; const s = z[2] + 30 + v.getUint16(z[2] + 26, true) + v.getUint16(z[2] + 28, true), d = a.subarray(s, s + z[1]); return new DOMParser().parseFromString(z[0] ? await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : new TextDecoder().decode(d), 'text/xml'); }, 들 = (x, t) => x ? [...x.getElementsByTagNameNS('*', t)] : [];
+    const [책, 줄기, 글, 꼴] = await Promise.all(['xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/sharedStrings.xml', 'xl/styles.xml'].map(풀)), 글들 = 들(글, 'si').map(s => 들(s, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')), 꼴글 = {}; 들(꼴, 'numFmt').forEach(f => { 꼴글[f.getAttribute('numFmtId')] = f.getAttribute('formatCode'); });
+    const 칸꼴 = 들(들(꼴, 'cellXfs')[0], 'xf').map(x => { const n = +x.getAttribute('numFmtId'), c = (꼴글[n] || '').replace(/"[^"]*"|\[[^\]]*\]/g, ''); return n >= 14 && n <= 17 || n === 22 || /[yd]/i.test(c) || /년|월.*일/.test(꼴글[n] || '') && /m/i.test(c) ? '날' : n === 9 || n === 10 || /%/.test(c) ? '퍼' : n >= 18 && n <= 21 || /h/i.test(c) ? '때' : ''; });
+    const 길 = {}; 들(줄기, 'Relationship').forEach(r => { 길[r.getAttribute('Id')] = r.getAttribute('Target'); }); const 장 = 들(책, 'sheet').filter(s => !/hidden/i.test(s.getAttribute('state') || '')).map(s => { const t = 길[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')] || ''; return { 이:s.getAttribute('name'), 길:t[0] === '/' ? t.slice(1) : 'xl/' + t }; });
+    const 값 = c => { const t = c.getAttribute('t'), z = 들(c, 'v')[0], s = z ? z.textContent : ''; if(t === 's') return 글들[+s] || ''; if(t === 'inlineStr') return 들(c, 't').map(x => x.textContent).join(''); if(t === 'str' || t === 'e' || s === '') return s; if(t === 'b') return s === '1' ? '예' : '아니요'; const n = +s, k = 칸꼴[+c.getAttribute('s') || 0]; if(k === '날' && n > 0){ const d = new Date(Date.UTC(1899, 11, 30) + Math.round(n * 864e5)); return d.toISOString().slice(0, 10); } if(k === '때'){ const g = Math.round((n % 1) * 1440); return 둘(Math.floor(g / 60) % 24) + ':' + 둘(g % 60); } return k === '퍼' ? (Math.round(n * 1000) / 10) + '%' : isNaN(n) ? s : { n:n.toLocaleString('ko-KR', { maximumFractionDigits:2 }) }; };
+    const 칸번 = r => [...r.replace(/\d/g, '')].reduce((x, c) => x * 26 + c.charCodeAt(0) - 64, 0) - 1; return { 장, 지금:0, 줄들:{}, 읽: async function(i){ if(this.줄들[i]) return; const x = await 풀(this.장[i].길), 줄 = []; 들(x, 'row').slice(0, 300).forEach(r => { const w = []; 들(r, 'c').forEach((c, j) => { const n = c.getAttribute('r') ? 칸번(c.getAttribute('r')) : j; if(n < 40) w[n] = 값(c); }); 줄.push([+r.getAttribute('r') || 줄.length + 1, w]); }); this.줄들[i] = 줄; } }; }
+  function 엑셀그림(o){ const 표 = o.표, i = 표.지금, xs = 표.줄들[i]; if(!xs){ 표.읽(i).catch(e => { console.warn('엑셀 장 —', e.message); 표.줄들[i] = []; }).then(판다시); return 도는중; } const 폭 = Math.max(1, ...xs.map(([, w]) => w.length)), 글자 = n => n < 26 ? String.fromCharCode(65 + n) : 'A' + String.fromCharCode(65 + n - 26), 있 = xs.filter(([, w]) => w.some(v => v !== '' && v != null));
+    return (있.length ? '' : '<div class="fz-0">이 장은 미리 볼 글이 없어요 · 엑셀로 열어 주세요</div>') + '<div class="fz-gw"' + (있.length ? '' : ' hidden') + '><table class="fz-grid"><tr><th></th>' + Array.from({ length:폭 }, (_, n) => '<th>' + 글자(n) + '</th>').join('') + '</tr>' + 있.map(([n, w]) => '<tr><th>' + n + '</th>' + Array.from({ length:폭 }, (_, j) => { const v = w[j]; return v && v.n !== undefined ? '<td class="n">' + v.n + '</td>' : '<td>' + esc(v || '') + '</td>'; }).join('') + '</tr>').join('') + '</table></div>' + (xs.length >= 300 ? '<div class="fz-hint">앞 300줄만 보여요 · 전체는 엑셀로 열어 주세요</div>' : '')
+      + (표.장.length > 1 ? '<div class="fz-tabs">' + 표.장.map((z, n) => 단추(esc(z.이), 'sheet', ' data-v="' + n + '"', n === i ? 'on' : '')).join('') + '</div>' : ''); }
+  function 미리(x, o){ if(!o || o.중) return 도는중; if(o.오류) return 못('refile'); if(x.ty === 'pdf') return '<iframe class="fz-pdf" id="fzpdf" title="' + esc(x.name) + '" src="' + o.url + '#toolbar=0"></iframe>'; if(/^(jpg|jpeg|png|webp)$/.test(x.ty)) return '<img class="fz-img" src="' + o.url + '" alt="' + esc(x.name) + '">'; if(o.글 != null) return '<pre class="fz-txt">' + esc(o.글.slice(0, 200000)) + '</pre>'; if(o.표) return 엑셀그림(o); return '<div class="fz-0"><b>여기서 미리 볼 수 없는 파일이에요</b>아래 단추로 받아서 열어 주세요</div>'; }
+  const 파일쪽 = id => () => { const x = R.문서.find(z => z.id === id); if(!x) return ['파일', '<div class="fz-0">파일을 찾지 못했어요</div>', '']; const o = R.파일.get(id), 준 = o && o.url, 덧 = ' data-id="' + id + '"', 엑 = /^(xlsx?|csv)$/.test(x.ty), 보 = /^(pdf|jpg|jpeg|png|webp)$/.test(x.ty); if(!o) setTimeout(() => 파일가져(id), 0);
+    return [esc(x.name), '<div class="fz-meta"><b>' + 달이름(x.ym) + ' · ' + 칸이름(x.kan) + '</b><span>' + [종류(x.ty)[0], 크기(x.bytes)].filter(Boolean).join(' · ') + '</span><span>' + 날글(x.at) + ' 올림' + (x.by ? ' · ' + esc(x.by) : '') + '</span></div><div class="fz-pv">' + 미리(x, o) + '</div>',
+      (준 ? 단추(엑 ? '엑셀로 열기' : x.ty === 'pdf' ? 'PDF 열기' : 보 ? '크게 보기' : '내려받기', 보 ? 'open' : 'down', 덧, 'fz-y') : '') + 단추('삭제', 'del', 덧, 'fz-del'), 준 ? 단추(받기표, 'down', 덧 + ' title="내려받기" aria-label="내려받기"', 'tx-hb fz-hd') + (보 || o.표 || o.글 != null ? 단추(인쇄표, 'print', 덧 + ' title="인쇄" aria-label="인쇄"', 'tx-hb fz-hd') : '') : '']; };
+  const 저장 = (blob, 이름) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 이름; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+  function 인쇄(id){ const x = R.문서.find(z => z.id === id), o = R.파일.get(id); if(x.ty === 'pdf'){ try{ const f = document.getElementById('fzpdf'); f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.open(o.url, '_blank'); } return; }
+    const w = window.open('', '_blank', 'width=900,height=1000'); if(!w) return toast('인쇄 창이 막혔어요 · 내려받아 인쇄해 주세요'); const 몸 = o.표 ? (document.querySelector('.fz-pv .fz-gw') || {}).innerHTML || '' : o.글 != null ? '<pre style="white-space:pre-wrap">' + esc(o.글) + '</pre>' : '<img src="' + o.url + '" style="max-width:100%">';
+    w.document.write('<!doctype html><meta charset="utf-8"><title>' + esc(x.name) + '</title><style>body{font:12px sans-serif}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:2px 6px}</style>' + 몸); w.document.close(); setTimeout(() => { try{ w.focus(); w.print(); }catch(e){} }, 400); }
+  /* 이 달 받기 — 표가 60초라 5개씩 나눠 부르고, 앞 묶음을 다 받은 뒤 다음 묶음 (6번 12/24 보완) · 하나라도 못 받으면 묶음을 만들지 않음 */
+  async function 달받기(m){ const 문 = 진짜들(m), 증 = 노쇼(m).filter(x => x.shots > 0), 수 = 문.length + 증.reduce((a, x) => a + x.shots, 0); if(!수 || R.바쁨) return; if(!await 묻기(달이름(m) + ' 파일 ' + 수 + '개를 내려받을까요?' + 줄바꿈 + '압축 파일 하나로 받아요 (세무사에게 보낼 때)' + 줄바꿈 + '열람 기록에 남아요', '내려받기')) return;
+    R.바쁨 = true; const 담 = [], 이름들 = new Set(), 넣 = async (길, b) => { let n = 길, i = 2; while(이름들.has(n)) n = 길.replace(/(\.[^.\/]+)?$/, '(' + i++ + ')$1'); 이름들.add(n); 담.push([n, new Uint8Array(await b.arrayBuffer())]); };
+    const 묶음 = async xs => { const r = await 열쇠로('fin_file', { p_ids:xs.map(x => x.id) }), 답 = await Promise.allSettled(r.files.map(f => 실물(f.path))), 못한 = []; for(const x of xs){ const i = r.files.findIndex(f => f.id === x.id); if(i >= 0 && 답[i].status === 'fulfilled') await 넣(칸이름(x.kan).replace(/ · /g, '_') + '/' + (x.sub ? x.sub + '/' : '') + x.name, 답[i].value); else 못한.push(x); } return 못한; };
+    try{ let 남 = []; for(let i = 0; i < 문.length; i += 묶음수){ toast('받는 중이에요 ' + 담.length + ' / ' + 수); 남 = 남.concat(await 묶음(문.slice(i, i + 묶음수))); } for(let i = 0, 또 = 남.splice(0); i < 또.length; i += 묶음수) 남 = 남.concat(await 묶음(또.slice(i, i + 묶음수)));      /* 못 받은 것만 표를 새로 받아 한 번 더 */
+      const 한장 = async x => { const r = await 열쇠로('sign_photo', { p_id:x.id }); return { r, 들:await Promise.all(r.paths.map(실물)) }; };      /* 증빙도 5건씩 나란히 · 못 받은 것은 한 번 더 (한 달 100건 넘을 때) */
+      for(let i = 0; i < 증.length; i += 묶음수){ toast('받는 중이에요 ' + 담.length + ' / ' + 수); const xs = 증.slice(i, i + 묶음수), 답 = await Promise.allSettled(xs.map(한장)); if(!R.key) return; for(let q = 0; q < xs.length; q++){ const x = xs[q], { r, 들 } = 답[q].status === 'fulfilled' ? 답[q].value : await 한장(x); for(let j = 0; j < 들.length; j++) await 넣('서명 누락/' + 쌤(x.trainer) + '/' + 때글(x.at).replace('/', '-').replace(':', '') + ' ' + x.member + ' ' + (j + 1) + '.' + (끝말(r.paths[j]) || 'jpg'), 들[j]); } }
+      if(남.length) toast('파일 ' + 남.length + '개를 못 받아서 멈췄어요 · 다시 눌러 주세요'); else { 저장(묶기(담), 'GLADGYM_' + m + '.zip'); toast(담.length + '개를 받았어요'); } }
+    catch(e){ if(e.message !== '잠김'){ console.warn('이 달 받기 —', e.message); toast('못 받은 파일이 있어 멈췄어요 · 다시 눌러 주세요'); } } finally{ R.바쁨 = false; } }
+  let 씨표 = null; const 씨 = a => { if(!씨표){ 씨표 = new Uint32Array(256); for(let i = 0; i < 256; i++){ let c = i; for(let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1; 씨표[i] = c >>> 0; } } let c = 0xffffffff; for(let i = 0; i < a.length; i++) c = 씨표[(c ^ a[i]) & 255] ^ c >>> 8; return (c ^ 0xffffffff) >>> 0; };
+  function 묶기(담){ const 앞 = [], 뒤 = []; let 자 = 0, 뒤길 = 0; 담.forEach(([이, a]) => { const n = new TextEncoder().encode(이), c = 씨(a), 머 = new Uint8Array(30 + n.length), v = new DataView(머.buffer); v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint16(6, 0x800, true); v.setUint16(12, 0x5a21, true); v.setUint32(14, c, true); v.setUint32(18, a.length, true); v.setUint32(22, a.length, true); v.setUint16(26, n.length, true); 머.set(n, 30);
+      const 꼬 = new Uint8Array(46 + n.length), w = new DataView(꼬.buffer); w.setUint32(0, 0x02014b50, true); w.setUint16(4, 20, true); 꼬.set(머.subarray(4, 30), 6); w.setUint16(32, 0, true); w.setUint32(42, 자, true); 꼬.set(n, 46); 앞.push(머, a); 뒤.push(꼬); 자 += 머.length + a.length; 뒤길 += 꼬.length; });
+    const 끝 = new Uint8Array(22), z = new DataView(끝.buffer); z.setUint32(0, 0x06054b50, true); z.setUint16(8, 담.length, true); z.setUint16(10, 담.length, true); z.setUint32(12, 뒤길, true); z.setUint32(16, 자, true); return new Blob(앞.concat(뒤, [끝]), { type:'application/zip' }); }
+
+  /* 올리기 · 받을 자료 · 열람 기록 */
+  const 올리기쪽 = (k, m, need) => () => { const xs = R.올릴; return ['파일 올리기 · ' + 달이름(m), '<div class="fz-lbl">어느 칸에</div><select class="fz-sel" id="fzupk" aria-label="어느 칸에">' + 칸.filter(c => c[0] !== 'ns').map(([kk, n]) => '<option value="' + kk + '"' + (kk === (R.올릴칸 || k) ? ' selected' : '') + '>' + n + '</option>').join('') + '</select><div class="fz-lbl">파일</div>' + 단추('여기에 끌어 놓거나 눌러서 선택<small>PDF · 엑셀 · 사진 · 한 번에 여러 개</small>', 'pick', ' id="fzdrop"', 'fz-drop')
+      + xs.map((f, i) => '<div class="fz-f"><span class="fz-ty' + 종류(끝말(f.name))[1] + '">' + 종류(끝말(f.name))[0] + '</span><span class="t"><b>' + esc(f.name) + '</b><small>올릴 준비 · ' + 크기(f.size) + '</small></span>' + 단추('✕', 'unpick', ' data-v="' + i + '" aria-label="빼기"', 'fz-lkb') + '</div>').join('') + '<div class="fz-exp"><b>올리면 이렇게 돼요</b>그 달 · 그 칸에 바로 보여요 · 같은 이름은 덮어쓰지 않고 「(2)」를 붙여요 · 서명 누락 증빙은 선생님이 올려요</div>',
+      '<button type="button" class="fz-y" data-act="tx:fz" data-f="upgo" data-k="' + k + '" data-v="' + m + '" data-id="' + (need || '') + '"' + (xs.length ? '' : ' disabled') + '>' + (xs.length ? xs.length + '개 올리기' : '올리기') + '</button>']; };
+  function 담기(files){ const 좋 = [], 나쁨 = []; [...files].forEach(f => (받는종류.includes(끝말(f.name)) && f.size && f.size <= 50 * 1048576 ? 좋 : 나쁨).push(f)); const 칸고 = document.getElementById('fzupk'); if(칸고) R.올릴칸 = 칸고.value; R.올릴 = R.올릴.concat(좋).slice(0, 20); if(나쁨.length) toast('못 올리는 파일 ' + 나쁨.length + '개는 뺐어요 (종류 · 50MB)'); 판다시(); }
+  function 고르기(받, 여럿, 끝){ const i = document.createElement('input'); i.type = 'file'; i.accept = 받; i.multiple = 여럿; i.onchange = () => 끝(i.files); i.click(); }
+  async function 올리기(m, need){ const k = document.getElementById('fzupk').value, xs = R.올릴.slice(); if(!xs.length || R.바쁨) return; if(!await 묻기('파일 ' + xs.length + '개를 올릴까요?' + 줄바꿈 + 달이름(m) + ' · ' + 칸이름(k) + ' 칸에 올려요', '올리기')) return; R.바쁨 = true; let 됨 = 0; const 있 = new Set(파일들(m, k).map(x => x.name));
+    try{ for(const f of xs){ toast('올리는 중 ' + (됨 + 1) + ' / ' + xs.length); let n = f.name, i = 2; while(있.has(n)) n = f.name.replace(/(\.[^.]+)$/, '(' + i++ + ')$1'); 있.add(n); const r = await 열쇠로('fin_put_start', { p_ym:m, p_kan:k, p_name:n }); await 올림(r.path, f, f.type || 맞는형[끝말(n)]); await 열쇠로('fin_put_done', { p_id:r.id, p_need:need || null }); 됨++; R.올릴.shift(); }
+      toast('올렸어요'); R.올릴칸 = ''; if(판길.length) await 판뒤로(); else popClose(); } catch(e){ if(됨 && e.message !== '잠김') toast(됨 + '개만 올라갔어요 · 남은 것은 다시 눌러 주세요'); else 실패(e); } finally{ R.바쁨 = false; } if(R.key) await 받기(); }
+  const 받을쪽 = () => ['대표님께 받을 자료', '<div class="fz-meta"><b>' + R.받을.length + '개</b><span>「올리기」로 올리면 목록에서 빠져요</span></div>' + (R.받을.length ? '<div class="fz-dr">' + [...new Set(R.받을.map(x => x.ym))].map(m => '<div class="fz-pp"><b>' + 달이름(m) + '</b><small>' + 받을것(m).length + '개</small></div>' + 받을것(m).map(x => 줄(esc(x.title), 칸이름(x.kan) + (x.note ? ' · ' + esc(x.note) : ''), 단추('올리기', 'up', ' data-k="' + x.kan + '" data-v="' + m + '" data-id="' + x.id + '"', 'fz-open'))).join('')).join('') + '</div>' : '<div class="fz-0"><b>받을 자료가 없어요</b>빈 칸이 생기면 여기에 모여요</div>'), ''];
+  const 열람쪽 = () => { if(!R.로그) setTimeout(async () => { try{ R.로그 = (await 열쇠로('fin_log_read')).rows || []; }catch(e){ if(e.message === '잠김') return; R.로그 = '오류'; } 판다시(); }, 0); return ['열람 기록', '<div class="fz-meta"><span>재무를 연 사람 · 시간 · 파일이 남아요 · 지울 수 없어요</span></div>' + (R.로그 === '오류' ? 못('relog') : !R.로그 ? 도는중 : R.로그.length ? '<div class="fz-dr">' + R.로그.map(x => '<div class="fz-r"><span class="d">' + 때글(x.at) + '</span><span class="m"><b>' + esc(x.who) + ' · ' + esc(x.act) + '</b><small>' + esc(x.what || '') + '</small></span></div>').join('') + '</div>' : '<div class="fz-0">아직 기록이 없어요</div>'), '']; };
+  const 비번쪽 = () => ['비밀번호 바꾸기', '<div class="fz-lbl">지금 비밀번호</div><input class="fz-pw" id="fzo" type="password" autocomplete="new-password" aria-label="지금 비밀번호"><div class="fz-lbl">새 비밀번호 (6자 이상)</div><input class="fz-pw" id="fzn1" type="password" autocomplete="new-password" aria-label="새 비밀번호"><div class="fz-lbl">한 번 더</div><input class="fz-pw" id="fzn2" type="password" autocomplete="new-password" aria-label="새 비밀번호 한 번 더"><div class="fz-pwerr" id="fzperr" role="status"></div>', 단추('바꾸기', 'pwgo', '', 'fz-y')];
+  async function 비번바꾸기(){ const [o, a, b] = ['fzo', 'fzn1', 'fzn2'].map(i => document.getElementById(i).value), 말 = t => { const e = document.getElementById('fzperr'); if(e) e.textContent = t; }; if(!o) return 말('지금 비밀번호를 입력해 주세요'); if(a.length < 6) return 말('6자 이상으로 정해 주세요'); if(a !== b) return 말('두 칸이 서로 달라요'); if(!await 묻기('비밀번호를 바꿀까요?' + 줄바꿈 + '열려 있던 재무 화면이 모두 잠겨요', '바꾸기')) return;
+    try{ const r = await 부르기('fin_setpw', { p_new:a, p_old:o }); if(r && r.ok) return 잠금('바꿨어요 · 새 비밀번호로 열어 주세요'); 말(r && r.why === '틀림' ? '지금 비밀번호가 달라요' : r && r.why === '막힘' ? '여러 번 틀려서 잠시 막혔어요' : '못 바꿨어요 · 다시 눌러 주세요'); }catch(e){ 말('서버에 닿지 않아요 · 잠시 뒤 다시 눌러 주세요'); } }
+
+  /* ── 서명 누락 증빙 (선생님) ── */
+  const 카드 = [['up', '올릴 것', '수업마다 사진을 올려 주세요', x => x.st === '요청' && !x.late, 1], ['re', '다시 요청', '확인자가 다시 올려 달래요', x => x.st === '다시' && !x.late, 1], ['wait', '확인 기다림', '올렸어요 · 확인자가 볼 차례', x => x.st === '올림', 2], ['ok', '확인됨', '끝났어요', x => x.st === '확인', 3]];
+  function v증빙(){ if(진짜ME) return '<div class="fz-0"><b>선생님 본인 로그인에서만 열려요</b>올린 증빙은 재무 › 서명 누락에서 볼 수 있어요</div>'; setTimeout(내받기, 0); if(R.내오류 && !R.내) return 못('remine'); if(!R.내) return 도는중; if(!R.내.length && !R.내신) return 못('remine');
+    if(!R.sk) R.sk = R.내.some(카드[0][3]) || !R.내.some(카드[1][3]) ? 'up' : 're'; const [, 이, 설, f] = 카드.find(c => c[0] === R.sk), xs = R.내.filter(f), 늦 = R.내.filter(x => x.late && (x.st === '요청' || x.st === '다시')), 달들 = [...new Set(xs.map(x => x.ym))].sort().reverse();
+    const 줄 = x => { const 할 = x.st === '요청' || x.st === '다시', 딱 = x.st === '요청' ? '<span class="fz-tag ink">올릴 것</span>' : x.st === '다시' ? '<span class="fz-tag ink">다시 요청</span>' : x.st === '올림' ? '<span class="fz-tag g">올림</span>' : '<span class="fz-tag br">확인 ✓</span>'; return '<div class="fz-r tap" data-act="tx:fz" data-f="ev" data-id="' + x.id + '"><span class="d">' + 수업글(x.at) + '</span><span class="m"><b>' + esc(x.member) + '</b><small>' + [esc(x.no || ''), x.shots ? '사진 ' + x.shots : '', x.st === '다시' ? esc(x.back || '') : ''].filter(Boolean).join(' · ') + '</small></span><span class="st">' + 딱 + '</span><span class="e">' + 단추(x.st === '요청' ? '사진 올리기' : x.st === '다시' ? '다시 올리기' : '보기', 'ev', ' data-id="' + x.id + '"', 'fz-open' + (할 ? ' w' : '')) + '</span></div>'; };
+    const 달줄 = m => (달들.length > 1 || m !== 이달() ? '<div class="fz-pp"><b>' + 월of(m) + '월 수업</b><small>마감 ' + 마감글(마감날(m)) + '</small></div>' : '') + xs.filter(x => x.ym === m).map(줄).join('');
+    return (R.내신 ? '' : '<div class="fz-warn tp"><b>새 자료가 안 들어오고 있어요</b> · 지금 보이는 것이 전부가 아닐 수 있어요</div>') + '<div class="fz-warn tp"><b>매월 5일까지</b> 앞 달 증빙을 안 올리면 그 수업은 급여에서 「서명누락」으로 공제돼요</div>'
+      + '<div class="fz-todo">' + 카드.map(([k, 이2, 설2, f2, 급]) => { const n = R.내.filter(f2).length; return 단추('<b>' + n + '</b><span>' + 이2 + '</span><small>' + (n ? 설2 : '없어요') + '</small>', 'sk', ' data-k="' + k + '"', 'fz-t' + (!n ? ' zero' : 급 >= 2 ? ' lv2' : '') + (R.sk === k ? ' on' : '')); }).join('') + '</div>'
+      + '<div class="fz-dr"><div class="fz-dh"><b>' + 이 + '</b><small>' + xs.length + '건 · ' + 설 + '</small></div>' + (xs.length ? 달들.map(달줄).join('') : '<div class="fz-0">없어요</div>') + '</div>' + (늦.length ? '<div class="fz-dr"><div class="fz-dh"><b>마감 지난 것</b><small>' + 늦.length + '건 · 올리면 「마감 뒤」로 표시돼요</small></div>' + 늦.map(줄).join('') + '</div>' : '')
+      + '<div class="fz-exp"><b>어떤 사진을 올리나요</b><ul><li>그날 회원과 나눈 카톡 (날짜 · 시간 보이게)</li><li>회원 앱 운동 기록 화면 · 회원이 수업 확인해 준 메시지</li></ul></div>'; }
+  async function 사진받기(x){ const 열 = x.id + x.sent_at, o = { 중:true }; R.사진.set(열, o); try{ const r = S.view === 'fin' ? await 열쇠로('sign_photo', { p_id:x.id }) : 확(await 부르기('sign_photo', { p_id:x.id })), 들 = await Promise.all(r.paths.map(실물)); o.urls = 들.map(b => URL.createObjectURL(b)); }catch(e){ if(e.message === '잠김' && S.view === 'fin') return; console.warn('증빙 사진 —', e.message); o.오류 = true; } o.중 = false; 판다시(); }
+  const 사진들 = x => { const o = R.사진.get(x.id + x.sent_at); if(!o){ setTimeout(() => 사진받기(x), 0); return 도는중; } return o.중 ? 도는중 : o.오류 ? 못('rephoto') : '<div class="fz-big">' + o.urls.map((u, i) => 단추('<img src="' + u + '" alt="증빙 사진 ' + (i + 1) + '">', 'zoom', ' data-id="' + x.id + '" data-v="' + i + '" aria-label="증빙 사진 ' + (i + 1) + ' 크게 보기"')).join('') + '</div>'; };
+  const 증빙쪽 = id => () => { const x = 찾(id), 대 = S.view === 'fin'; if(!x) return ['증빙', '<div class="fz-0"><b>목록에서 빠진 수업이에요</b>회원이 서명했거나 없어진 수업이에요</div>', '']; const 마 = 마감글(x.due), 줄 = (a, b) => '<div><span>' + a + '</span>' + b + '</div>', 굵 = t => '<b>' + t + '</b>';
+    const 정 = '<div class="fz-info">' + 줄('수업', 굵(수업글(x.at))) + 줄('회원', 굵(esc(x.member) + (x.no ? ' · ' + esc(x.no) : ''))) + 줄('선생님', 굵(esc(쌤(x.trainer)))) + 줄('빠진 것', 굵('회원 서명')) + 줄('상태', 상태딱(x)) + (x.note ? 줄('메모', 굵(esc(x.note))) : '') + (x.ok_by ? 줄('확인', 굵(esc(x.ok_by) + ' · ' + 때글(x.ok_at))) : '') + '</div>', 제 = esc(x.member) + ' · ' + 수업글(x.at), 덧 = ' data-id="' + id + '"', 되 = '<div class="fz-back2"><b>' + (대 ? '다시 요청했어요' : '다시 올려 주세요') + '</b>' + esc(x.back || '') + '</div>';
+    if(대) return [제, 정 + (x.st === '올림' ? '<div class="fz-todo2"><b>관리자 확인 필요 · ' + 마 + (x.late || 남은날(x.due) < 0 ? ' 지남' : '까지') + '</b><small>안 하면 이 수업은 급여에서 서명누락으로 빠져요</small><div class="fz-acts">' + 단추('확인했어요', 'ok1', 덧, 'y') + 단추('다시 요청', 'back1', 덧, 'o') + '</div></div>' : x.st === '다시' ? 되 : '') + (x.shots ? 사진들(x) : '<div class="fz-0">아직 안 올렸어요 · 마감 ' + 마 + '</div>'), ''];
+    if(x.st !== '요청' && x.st !== '다시') return [제, 정 + 사진들(x) + '<div class="fz-meta">' + (x.st === '올림' ? '확인자가 볼 차례예요 · 확인되면 「확인됨」으로 옮겨져요' : '확인됐어요') + '</div>', '']; if(R.고름id !== id){ R.고름id = id; R.고름.forEach(f => f && URL.revokeObjectURL(f.미리)); R.고름 = [null, null, null]; R.메모 = x.note || ''; }
+    return [제, (x.st === '다시' ? 되 : '') + 정 + '<div class="fz-lbl">증빙 사진 (최대 3장)</div><div class="fz-slots">' + R.고름.map((f, i) => f ? '<div class="fz-slot on"><img src="' + f.미리 + '" alt="고른 사진 ' + (i + 1) + '">' + 단추('✕', 'unslot', ' data-v="' + i + '" aria-label="사진 빼기"', 'x') + '</div>' : 단추('＋<br>사진 선택', 'slot', ' data-v="' + i + '"', 'fz-slot')).join('') + '</div><div class="fz-lbl">메모 (선택)</div><textarea class="fz-ta" id="fznote" maxlength="500" placeholder="예: 회원님이 서명을 깜빡하셨어요">' + esc(R.메모) + '</textarea>',
+      '<button type="button" class="fz-y" data-act="tx:fz" data-f="evup"' + 덧 + (R.고름.some(Boolean) ? '' : ' disabled') + '>올리기</button>']; };
+  async function 증빙올리기(id){ const x = 찾(id), fs = R.고름.filter(Boolean); if(!x || !fs.length || R.바쁨) return; if(!await 묻기('증빙 사진 ' + fs.length + '장을 올릴까요?' + 줄바꿈 + x.member + ' · ' + 수업글(x.at) + 줄바꿈 + '올리면 확인자가 보고 「확인」해요', '올리기')) return; R.바쁨 = true;
+    try{ const 길 = []; for(const f of fs){ toast('올리는 중 ' + (길.length + 1) + ' / ' + fs.length); let b = f, n = '사진.jpg'; try{ b = await 줄이기(f, true); }catch(e){ n = f.name; } const r = 확(await 부르기('sign_put_start', { p_id:id, p_name:n })); await 올림(r.path, b, b.type || 'image/jpeg'); 길.push(r.path); } 확(await 부르기('sign_put_done', { p_id:id, p_paths:길, p_note:R.메모 })); R.고름id = ''; toast('올렸어요 · 확인 기다림으로 옮겼어요'); popClose(); }
+    catch(e){ 실패(e); } finally{ R.바쁨 = false; } 셈받기(true); await 내받기(true); }
+  async function 증새로(){ try{ const b = await 열쇠로('sign_list', { p_from:'2025-01' }); R.증 = b.rows || []; R.증신 = 신선(b.feed); }catch(e){ if(e.message === '잠김') return; toast('바뀐 것을 다시 못 받았어요 · 「다시 받기」를 눌러 주세요'); } 셈받기(true); if(S.view === 'fin') render(); }
+  const 목글 = ys => ys.slice(0, 8).map(x => 때글(x.at) + ' ' + x.member).join(' · ') + (ys.length > 8 ? ' 외 ' + (ys.length - 8) + '건' : '');
+  async function 바꾸기(f, 말, 한칸){ if(R.바쁨) return; R.바쁨 = true; try{ const r = await f(); toast(typeof 말 === 'function' ? 말(r) : 말); if(한칸){ if(판길.length) await 판뒤로(); else popClose(); } }catch(e){ 실패(e); } finally{ R.바쁨 = false; } await 증새로(); 판다시(); }
+  function 확인가기(){ R.뒤 = 'chk'; if(S.view !== 'fin') 가기('fin'); if(R.key && R.받음){ R.뒤 = ''; 판(확인쪽); } }
+
+  /* ── 누름 ── data-act="tx:fz" 하나 · 할 일은 data-f (옆 판 「‹ 뒤로」가 같은 단추를 다시 눌러 최신으로 그린다) */
+  async function 손(el){ const { f, k, v, id, t } = el.dataset;
+    if(f === 'goto'){ popClose(); return k === 'chk' ? 확인가기() : 가기('sig'); } if(f === 'remine') return 내받기(true); if(f === 'rephoto'){ R.사진.clear(); return 판다시(); } if(f === 'restate'){ R.상태 = null; return render(); }
+    if(f === 'ev') return 판(증빙쪽(id)); if(f === 'sk'){ R.sk = k; return render(); } if(f === 'evup') return 증빙올리기(id); if(f === 'zoom'){ const x = 찾(id), o = x && R.사진.get(x.id + x.sent_at); if(o && o.urls) 크게(o.urls[+v]); return; }
+    if(f === 'slot') return 고르기('image/*', true, fs => { [...fs].filter(z => /^image\//.test(z.type) || 사진종류.includes(끝말(z.name))).forEach(z => { const i = R.고름.indexOf(null); if(i < 0) return; z.미리 = URL.createObjectURL(z); R.고름[i] = z; }); 판다시(); }); if(f === 'unslot'){ URL.revokeObjectURL((R.고름[+v] || {}).미리); R.고름[+v] = null; return 판다시(); }
+    if(!재무자()) return; if(!R.key){ popClose(); if(S.view === 'fin') render(); return; }
+    if(f === 'lock') return 잠금('잠갔어요'); if(f === 'reload'){ await 받기(); return; } if(f === 'refile' || f === 'relog'){ if(f === 'relog') R.로그 = null; else R.파일.forEach((x, i) => { if(x.오류) R.파일.delete(i); }); return 판다시(); }
+    if(f === 'mv'){ const i = R.달.indexOf(R.m) + (+v); if(R.달[i]){ R.m = R.달[i]; render(); } return; } if(f === 'list'){ R.fv = 'list'; render(); return scrollTo(0, 0); } if(f === 'in'){ R.fv = 'in'; return render(); } if(f === 'month'){ R.m = v; R.fv = 'in'; render(); return scrollTo(0, 0); }
+    if(f === 'chk') return 판(확인쪽); if(f === 'money') return 판(돈쪽); if(f === 'mk'){ R.값 = +k; return 판다시(); } if(f === 'ex') return 판(({ m:매출쪽, p:수지쪽, r:등록쪽, d:부채쪽 }[k] || 지출쪽)(v)); if(f === 'kan') return 판(칸쪽(R.m, k)); if(f === 'needs') return 판(받을쪽); if(f === 'log'){ if(판되돌림 == null) R.로그 = null; return 판(열람쪽); } if(f === 'pw') return 판(비번쪽); if(f === 'pwgo') return 비번바꾸기();
+    if(f === 'fold'){ R.펼[k] = !R.펼[k]; return 판다시(); } if(f === 'file') return 판(파일쪽(id)); if(f === 'sheet'){ R.파일.forEach(o => { if(o.표 && o.url && document.querySelector('.fz-tabs')) o.표.지금 = Math.min(+v, o.표.장.length - 1); }); return 판다시(); }
+    if(f === 'open'){ const x = R.문서.find(z => z.id === id), o = R.파일.get(id); if(x.ty === 'pdf') window.open(o.url, '_blank'); else 크게(o.url); return; } if(f === 'down'){ 저장(R.파일.get(id).blob, R.문서.find(z => z.id === id).name); return toast('내려받았어요'); } if(f === 'print') return 인쇄(id);
+    if(f === 'del'){ const x = R.문서.find(z => z.id === id); if(!await 묻기('이 파일을 삭제할까요?' + 줄바꿈 + x.name + 줄바꿈 + '목록에서 빠져요 · 원본은 서버에 남아요', '삭제')) return; try{ await 열쇠로('fin_hide', { p_id:id, p_on:true }); if(판길.length) await 판뒤로(); else popClose(); await 받기(); toast('삭제했어요', async () => { try{ await 열쇠로('fin_hide', { p_id:id, p_on:false }); await 받기(); toast('복원했어요'); }catch(e){ 실패(e); } }); }catch(e){ 실패(e); } return; }
+    if(f === 'dlm') return 달받기(v); if(f === 'up'){ if(판되돌림 == null){ R.올릴 = []; R.올릴칸 = ''; } return 판(올리기쪽(k, v, id)); } if(f === 'pick') return 고르기(받는종류.map(z => '.' + z).join(','), true, 담기); if(f === 'unpick'){ R.올릴.splice(+v, 1); return 판다시(); } if(f === 'upgo') return 올리기(v, id);
+    if(f === 'allok'){ const ys = 올린것(t); if(!ys.length) return toast('사진을 올린 증빙이 없어요'); const 안 = (R.증 || []).filter(x => x.trainer === t && !x.late && (x.st === '요청' || x.st === '다시')).length; if(!await 묻기(쌤(t) + ' 선생님 ' + ys.length + '건을 모두 확인할까요?' + 줄바꿈 + 목글(ys) + 줄바꿈 + '사진을 올린 것만 확인돼요' + (안 ? ' · 안 올린 ' + 안 + '건은 그대로' : ''), '모두 확인')) return; return 바꾸기(() => 열쇠로('sign_confirm', { p_ids:ys.map(x => x.id) }), r => { const n = (r.ids || []).length; return n + '건 확인했어요' + (n < ys.length ? ' · ' + (ys.length - n) + '건은 그 사이 바뀌었어요' : ''); }); }
+    if(f === 'undo'){ const ys = 오늘확인(t); if(!ys.length || !await 묻기('확인한 것을 되돌릴까요?' + 줄바꿈 + 쌤(t) + ' 선생님 ' + ys.length + '건 · ' + 목글(ys) + 줄바꿈 + '다시 「확인할 것」으로 돌아가요', '되돌리기')) return; return 바꾸기(async () => { for(const b of new Set(ys.map(x => x.batch))) await 열쇠로('sign_undo', { p_batch:b }); }, ys.length + '건 되돌렸어요'); }
+    if(f === 'ok1'){ const x = 찾(id); if(!x || !await 묻기('이 수업 증빙을 확인할까요?' + 줄바꿈 + 쌤(x.trainer) + ' · ' + x.member + ' ' + 수업글(x.at) + 줄바꿈 + '급여 「서명누락」에서 빠져요', '확인했어요')) return; return 바꾸기(() => 열쇠로('sign_confirm', { p_ids:[id] }), '확인했어요', true); }
+    if(f === 'back1') return 쪽지열기(el, '<div class="fz-why"><b>다시 요청하는 이유</b>' + ['수업한 날짜가 안 보여요', '회원이 누구인지 안 보여요', '다른 날 사진 같아요', '사진이 흐려요'].map(z => 단추(z, 'back2', ' data-id="' + id + '" data-v="' + z + '"')).join('') + '</div>', 260);
+    if(f === 'back2'){ 쪽지닫기(); const x = 찾(id); if(!x || !await 묻기('다시 요청할까요?' + 줄바꿈 + 쌤(x.trainer) + ' · ' + x.member + ' ' + 수업글(x.at) + 줄바꿈 + '「' + v + '」 · 선생님 홈에 다시 떠요', '다시 요청')) return; return 바꾸기(() => 열쇠로('sign_back', { p_id:id, p_why:v }), '다시 요청했어요', true); } }
+  function 크게(u){ let z = document.getElementById('tppzoom'); if(z) z.remove(); z = document.createElement('div'); z.id = 'tppzoom'; z.innerHTML = '<img alt="크게 본 사진"><div class="zb"><button data-act="tx:tppzx">✕ 닫기</button></div>'; z.querySelector('img').src = u; z.addEventListener('click', e => { if(e.target === z) z.remove(); }); document.body.appendChild(z); }
+  document.addEventListener('submit', e => { if(e.target.id !== 'fzlockf') return; e.preventDefault(); 열기([...e.target.querySelectorAll('input')]); });
+  document.addEventListener('input', e => { if(e.target.id === 'fzq'){ R.q = e.target.value; const l = document.getElementById('fzls'); if(l) l.innerHTML = 목록표(); R.그린 = v목록(); } if(e.target.id === 'fznote') R.메모 = e.target.value; });
+  ['dragover', 'drop'].forEach(t => document.addEventListener(t, e => { if(!document.getElementById('fzdrop') || !e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); if(t === 'drop') 담기(e.dataTransfer.files); }));
+
+  /* ── 홈 현황판 · 권한 ── */
+  급한칸.push('서명확인', '서명'); 현황칸.unshift({ k:'서명확인', 이름:'서명 누락 증빙 확인', 색:'warn', 셈:() => (R.셈 || {}).check || 0, 직접:확인가기, 보임:() => 됨('fin') && !(R.셈.실패 || (!R.셈.신 && !R.셈.check)) }, { k:'서명', 이름:'서명 누락 증빙', 색:'warn', 셈:() => (R.셈 || {}).mine || 0, 직접:() => 가기('sig'), 보임:() => !진짜ME && 됨('sig') && !(R.셈.실패 || (!R.셈.신 && !R.셈.mine)) });
+  지금할말['서명확인'] = '확인하기'; 지금할말['서명'] = '올리기'; 네모표.unshift([/서명/, '점검']);
+  return { 됨, 그림, 손, 확인가기, 알림, 셈받기, 상태:() => R, 묶기, 엑셀읽기 };
+})();
+</script><!--/finjs-->
 <script id="mobjs">
 /* ══ 모바일 데스크 ══ 2026-12-23 대표 18:55 「이대로 실제 데스크에」 (시안 v59 · 계획 설계서\모바일데스크_넣기계획_1223.md)
    폰에서만 html.mob — 머리줄 · 아래 탭 넷 · 옆 메뉴 · 홈 · 수업 기록 · TG 입구만 새 겉모습. 숫자 · 명단 · 저장 · 확인 창은 전부 지금 데스크 함수 그대로 부른다
@@ -28980,12 +29569,12 @@ function 모머리(){ const h = document.getElementById('mhead'); if(!h) return;
 function 모탭그(){ const n = document.getElementById('mtabs'); if(!n) return; const L = 모탭들(), 지금 = ({ cmall:'lesson', today:'lesson', reports:'lesson', rtmake:'lesson' })[S.view] || S.view;
   n.style.gridTemplateColumns = 'repeat(' + L.length + ',1fr)';
   n.innerHTML = L.map(([k, ic, 이]) => { const 수 = k === 'leads' ? 모상담수() : k === 'home' ? 0 : 모수(모탭배지[k]); return '<button type="button" class="mb-tab' + (지금 === k ? ' on' : '') + '" data-mb="tab" data-v="' + k + '"' + (지금 === k ? ' aria-current="page"' : '') + '><span>' + 모그(ic) + (수 ? '<i>' + 수 + '</i>' : '') + '</span>' + 이 + '</button>'; }).join(''); }
-const 모재무켬 = false;      /* 재무 · 서명 = 실제 데스크에 아직 없음 — 재무가 들어간 뒤 true (자리만 둠 · 계획서) */
+const 모재무켬 = true;      /* 재무 · 서명 누락 증빙 — 2026-12-24 켬 (165 서버 들어감) · 보이는 사람은 아래 볼()이 거름 */
 function 모서랍그(){ const w = document.getElementById('mdrawer'); if(!w || !ME) return; const 대 = 대표인가();
-  const 줄 = ([v, 이]) => { const n = v === 'exreq' ? 모수('xrbdg') : v === 'kits' ? 모수('ktbdg') : v === 'cmall' ? 모수('cmbdg') : v === 'reports' ? 모수('rsbdg') : 0;
+  const 줄 = ([v, 이]) => { const n = v === 'exreq' ? 모수('xrbdg') : v === 'kits' ? 모수('ktbdg') : v === 'cmall' ? 모수('cmbdg') : v === 'reports' ? 모수('rsbdg') : v === 'fin' ? 모수('fnbdg') : v === 'sig' ? 모수('sgbdg') : 0;
     return '<button type="button" class="mb-dri' + (S.view === v ? ' on' : '') + '" data-mb="go" data-v="' + v + '">' + 이 + (n ? '<em>' + n + '</em>' : '') + '<i>›</i></button>'; };
   const 볼 = ([v]) => v === 'lesson' ? 수업판칸.some(([k]) => 할수(k)) : v === 'members' ? 할수('members') && 회원범위() !== 'x' : 할수(v);
-  const 하나 = [...(모재무켬 ? [대 ? ['fin', '재무'] : ['sig', '서명']] : []), ['check', '점검'], ['members', '회원'], ['voc', 'VOC'], ...(대 ? [] : [['kcal', '칼로리']]), ['exreq', '요청함'], ['kits', '홍보'], ...(대 ? [] : [['trash', '휴지통']])].filter(볼);
+  const 하나 = [...(모재무켬 ? [['fin', '재무'], ['sig', '서명 누락 증빙']] : []), ['check', '점검'], ['members', '회원'], ['voc', 'VOC'], ...(대 ? [] : [['kcal', '칼로리']]), ['exreq', '요청함'], ['kits', '홍보'], ...(대 ? [] : [['trash', '휴지통']])].filter(볼);
   const 묶 = [['수업', [['lesson', '수업 기록'], ['cmall', '피드백'], ['reports', '리포트'], ['rtmake', '루틴표'], ['today', '오늘 운동'], ...(대 ? [['kcal', '칼로리']] : [])]], ['관리', [['rules', '규칙'], ['log', '작업기록'], ['security', '보안'], ['health', '건강검진'], ['botqa', '챗봇'], ...(대 ? [['trash', '휴지통']] : [])]]].map(([이, L]) => [이, L.filter(볼)]).filter(x => x[1].length);
   const 관 = [진짜ME || 할수('asview') ? '<button type="button" class="mb-btn" data-mb="asview">' + (진짜ME ? '내 화면으로' : '선생님 계정으로 보기') + '</button>' : '', 할수('perm') && !진짜ME ? '<button type="button" class="mb-btn" data-mb="perm">직원 · 권한</button>' : '',
     내화면중() ? '<button type="button" class="mb-btn" data-act="admode">관리자로 보기</button>' : '', 관리모드대상(진짜ME || ME) && 관리모드 ? '<button type="button" class="mb-btn" data-act="admodeoff">내 화면으로</button>' : ''].filter(Boolean);
