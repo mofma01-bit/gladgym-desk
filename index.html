@@ -7112,7 +7112,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '777';
+const BUILD = '778';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -15086,14 +15086,14 @@ async function 매확락커미룸(id, 동작){
 }
 /* 락커 「배정했어요」 — 데스크 안에서만 기억(이 기기) · 그 뒤 받은 정시 회원 자료에도 번호가 없으면 다시 뜬다 */
 const 매확락눌 = () => { try{ return JSON.parse(localStorage.getItem('gg_lk_done') || '{}') || {}; }catch(e){ return {}; } };
-const 매확락눌림 = x => { const t = 매확락눌()[x.id]; if(!t) return false; const 회 = Date.parse(String((매확.답 || {})['회원자료때'] || '').replace(' ', 'T')); return !(회 > t); };
+const 매확락눌림 = x => { const t = +매확락눌()[x.id]; if(!t) return false; const 회 = Date.parse(String((매확.답 || {})['회원자료때'] || '').replace(' ', 'T')); return 회 ? !(회 > t) : Date.now() - t < 90 * 60000; };      /* 서버 답에 회원 자료 받은 때가 없으면 누른 뒤 90분까지만 숨김 — 전엔 한 번 누르면 그 기기에서 영영 안 떴다 (2026-12-29 대표 「고O애도 내일부터 시작인데 알림이 안 뜨는거고」) */
 const 매확락할일 = () => 매확미배정().filter(x => !매확락눌림(x));
 function 매확락커알림칸(x){      /* 다시 알림 = 고르기 (2026-12-16 팝업틀2 시안 · 쉼 = 서버 「n일」 그대로) */
   if(!매확미룸가능() || x['상태'] === '배정됨' || (매확락커쉼(x) && !x['미룸'])) return '';
   const 끔 = x['미룸'] && x['미룸']['끔'], 까지 = x['미룸'] && x['미룸']['까지'];
   const 글 = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00'); return (t.getMonth() + 1) + '월 ' + t.getDate() + '일 (' + '일월화수목금토'[t.getDay()] + ')에 다시 알림'; };
   if(끔 || 까지) return '<span class="sc-alt">' + (끔 ? '알림 꺼짐' : 글(까지)) + '</span><button class="btn ghost sm" data-act="tx:sclock" data-k="켜기" data-v2="' + esc(x.id) + '">지금 켜기</button>';
-  return '<select class="inp sc-lksnz" data-v2="' + esc(x.id) + '" aria-label="다시 알림"><option value="">안 함</option><option value="1일">1일 뒤</option><option value="3일">3일 뒤</option><option value="7일">7일 뒤</option><option value="14일">14일 뒤</option></select>'; }
+  return '<select class="inp sc-lksnz" data-v2="' + esc(x.id) + '" aria-label="다시 알림"><option value="">안 함</option><option value="1일">1일 뒤</option><option value="3일">3일 뒤</option><option value="7일">7일 뒤</option><option value="14일">14일 뒤</option><option value="끄기">알림 끄기</option></select>'; }
 /* 락커 시작일 — 크게 (2026-12-29 대표 「락커 이용 내일부터 시작 이라고 눈에 잘 보이게 · 작고 옅으면 안 봄」 · 시안 1안 갈색 띠)
    펼친 카드 = 갈색 띠 · 접힌 카드 = 이름 옆 딱지 · 시작일이 없거나 「배정했어요」 를 누른 줄은 예전 그대로 · 날짜는 그릴 때마다 센다(밤새 켜 둬도 맞게) */
 function 매확락커시작(x){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x['시작일'] || '')); if(!m) return null;
