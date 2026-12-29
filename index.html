@@ -7112,7 +7112,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '776';
+const BUILD = '777';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -16352,7 +16352,7 @@ const 표정의 = {
       칩: (r.at ? '<span class="tx-tag '+(오늘인가(r.at)?'gold':'')+'">'+시각한글(r.at)+'</span>' : '')
         + (r.channels||[]).map(c => 값칩('leads', 'channels', c)).join('')
         + (r.reg ? 값칩('leads', 'reg', r.reg, '등록 ' + esc(r.reg)) : '') + 합침칩('leads', r)
-        + (r.note ? '<span>'+esc(r.note)+'</span>' : ''),
+        + (r.note ? '<span>'+esc(블록글자(r.note))+'</span>' : ''),
       오른쪽: 아바타들(r.counselors), 체크:'done' }),
   },
   leave: {
@@ -17037,7 +17037,7 @@ function 상담폰카드(줄){
     return '<div class="lmc"><button class="lmc-b" data-act="tx:open" data-k="leads" data-id="' + esc(r.id) + '">'
       + '<span class="lmc-1"><b>' + esc(r.name || '(이름 없음)') + '</b>' + (r.reg ? '<span class="tx-tag">' + esc(r.reg) + '</span>' : '') + '<span class="tx-tag' + (끝 ? ' teal' : '') + '">1차 ' + esc(s1) + '</span></span>'
       + '<span class="lmc-2">' + esc([유형, r.at ? '예약 ' + 날(r.at) : '', '생성 ' + 날(r.created_at)].filter(Boolean).join(' · ')) + '</span>'
-      + (r.content ? '<span class="lmc-3">' + esc(String(r.content).replace(/\s+/g, ' ').slice(0, 60)) + '</span>' : '') + '</button>'
+      + (r.content ? '<span class="lmc-3">' + esc(블록글자(r.content).replace(/\s+/g, ' ').slice(0, 60)) + '</span>' : '') + '</button>'
       + '<div class="lmc-a">' + (r.phone ? '<a class="btn ghost sm" href="tel:' + esc(String(r.phone).replace(/[^0-9+]/g, '')) + '">전화</a>' : '')
       + (!끝 && r.phone ? '<button class="btn gold sm" data-act="tx:lr1" data-id="' + esc(r.id) + '">1차 안내 보내기</button>' : '') + '</div></div>'; }).join('') + '</div>'; }
 function 카드보기(key, 줄){
@@ -17683,15 +17683,26 @@ function 표칸값(key, c, r){
   return 속성값보기(c, r);
 }
 /* 본문 블록(JSON {"v":1,"b":[…]})을 글로 — 표 칸에 JSON 이 그대로 찍혔다 (2026-10-26 대표 그림 윤O정) · 태그는 DOMParser 로 벗김(그림 · 글 실행 안 됨) */
-const 블록JSON인가 = v => typeof v === 'string' && /^\s*\{\s*"v"\s*:\s*1\s*,\s*"b"\s*:/.test(v);
+/* 묶음에 글이 붙어 깨진 칸(자동으로 잇는 글 · 2026-12-29 대표 「첫 줄에 이상한 특수문자 · 이렇게 되지 않게해줘」) — 묶음마다 블록을 꺼내고 사이 글은 문단으로 · 끝이 잘린 묶음은 읽히는 글만. 묶음이 없으면 null */
+function 묶음조각(v){ const s = String(v == null ? '' : v), re = /\{\s*"v"\s*:\s*1\s*,\s*"b"\s*:\s*\[/g, 다 = []; let m, i = 0, 있 = false;
+  const 글 = t => t.split('\n').forEach(ln => { const x = ln.replace(/^\s*\/\s+|\s+\/\s*$/g, '').trim(); if(x) 다.push(새블록('p', esc(x))); });
+  while((m = re.exec(s))){ if(m.index < i) continue; let 깊 = 0, 안 = false, 끝 = -1;
+    for(let j = m.index; j < s.length; j++){ const c = s[j]; if(안){ if(c === '\\') j++; else if(c === '"') 안 = false; } else if(c === '"') 안 = true; else if(c === '{' || c === '[') 깊++; else if((c === '}' || c === ']') && !--깊){ 끝 = j + 1; break; } }
+    let b = null; if(끝 > 0) try{ b = JSON.parse(s.slice(m.index, 끝)).b; }catch(e){}
+    있 = true; 글(s.slice(i, m.index));
+    if(b) 다.push(...b); else { 끝 = s.length; for(const x of s.slice(m.index).matchAll(/"x"\s*:\s*("(?:[^"\\]|\\[^])*")/g)) try{ const t = JSON.parse(x[1]); if(t) 다.push(새블록('p', t)); }catch(e){} }
+    i = 끝; re.lastIndex = 끝; }
+  if(!있) return null; 글(s.slice(i)); return 다.length ? 다 : [새블록('p')]; }
+const 묶음든글 = v => typeof v === 'string' && /\{\s*"v"\s*:\s*1\s*,\s*"b"\s*:\s*\[/.test(v);
+const 묶음블록 = v => { try{ const j = JSON.parse(v); if(j && Array.isArray(j.b)) return j.b; }catch(e){} return 묶음조각(v) || []; };      /* 온전하면 그대로 · 깨졌으면 조각 */
 /* 글만 든 본문(문단 · 꾸밈 없음)은 칸에서 바로 고친다 — 사진 · 목록 · 토글 · 굵게 같은 게 있을 때만 페이지로 (2026-10-27 대표 「입력칸 누르면 사이드페이지 열림 · 윤현정 칸만」) */
-const 꾸민본문인가 = v => { if(!블록JSON인가(v)) return false; try{ const j = JSON.parse(v); return (j.b || []).some(b => b.t !== 'p' || /<[^>]+>/.test(String(b.x || '')) || (b.c && b.c.length)); }catch(e){ return true; } };
+const 꾸민본문인가 = v => { if(!묶음든글(v)) return false; try{ return 묶음블록(v).some(b => b.t !== 'p' || /<[^>]+>/.test(String(b.x || '')) || (b.c && b.c.length)); }catch(e){ return true; } };
 function 블록글자(v){
-  if(!블록JSON인가(v)) return v == null ? '' : String(v);
-  try{ const j = JSON.parse(v), 줄 = [], dp = new DOMParser();
+  if(!묶음든글(v)) return v == null ? '' : String(v);
+  try{ const 줄 = [], dp = new DOMParser();
     const 걷기 = bs => (bs || []).forEach(b => { const x = (dp.parseFromString(String(b.x || ''), 'text/html').body.textContent || '').trim();
       if(x) 줄.push(x); else if(b.name) 줄.push('' + b.name); 걷기(b.c); });
-    걷기(j.b); return 줄.join(String.fromCharCode(10)); }catch(e){ return String(v); }
+    걷기(묶음블록(v)); return 줄.join(String.fromCharCode(10)); }catch(e){ return String(v); }
 }
 /* 새 줄 — 표 맨 위에 넣고 잠깐 금테 + 이름 칸 바로 입력 (노션처럼) */
 const 새줄 = {};
@@ -18755,7 +18766,7 @@ function 속성값보기(c, r){
   if(c.타입 === 'datetime') return esc(시각한글(v));
   if(c.타입 === 'url' || c.타입 === 'phone' || c.타입 === 'email')
     return '<span class="tx-plink">'+esc(String(v))+'</span>';
-  return esc(String(v));
+  return esc(블록글자(v));
 }
 /* 노션처럼 값이 빈 속성은 접어 둘 수 있다 */
 let 빈속성숨김 = false;
@@ -19051,11 +19062,11 @@ function 속성편집(key, id, k, el){ if(key === 'leave' && 휴넣고침(id, k)
       + '</div>', 250);
     return; }
   if(c.타입 === 'datetime'){ 날시창열기(el, v, nv => 넣기(nv)); return; }      /* 날짜+시간 = 고르기 창 (2026-11-17) */
-  if(c.타입 === 'long'){ 쪽지입력(el, v||'', 'long', nv => 넣기(nv === '' ? null : nv)); return; }
+  if(c.타입 === 'long'){ 쪽지입력(el, 블록글자(v), 'long', nv => 넣기(nv === '' ? null : nv)); return; }
   const 종류 = c.타입==='number' ? 'number' : c.타입==='date' ? 'date'
     : c.타입==='datetime' ? 'datetime-local' : c.타입==='url' ? 'url'
     : c.타입==='email' ? 'email' : c.타입==='phone' ? 'tel' : 'text';
-  const 보일 = c.타입==='datetime' ? (v ? 로컬ISO(v) : '') : v;
+  const 보일 = c.타입==='datetime' ? (v ? 로컬ISO(v) : '') : 블록글자(v);
   쪽지입력(el, 보일, 종류, nv => 넣기(
       c.타입==='number'   ? (nv === '' ? null : Number(nv))
     : c.타입==='datetime' ? (nv ? new Date(nv).toISOString() : null)
@@ -19174,7 +19185,7 @@ async function txView(key, id){
     + (key === 'tasks' && r.kind === '대표공지' ? 공지칸(r) : '')
     + 속성줄들(key, r, 편집)
     + (본문키 ? '<div class="tx-sec" id="txbwrap">'+블록들(bs, 편집, urlmap)+'</div>' : '')
-    + 긴열.slice(1).map(c => '<div class="tx-sec"><div class="lbl">'+c.이름+'</div><div class="tx-body">'+링크살리기((값읽기(r, c.k))||'')+'</div></div>').join('')
+    + 긴열.slice(1).map(c => '<div class="tx-sec"><div class="lbl">'+c.이름+'</div><div class="tx-body">'+링크살리기(블록글자(값읽기(r, c.k)))+'</div></div>').join('')
     + (key === 'leads' && !열들('leads').some(c => c.k === 'extra.s1') ? 상담1차칸(r, 편집) : '') + (key === 'manual' ? 매뉴얼읽음칸(r) : '') + (key === 'tasks' && r.kind === '대표공지' ? 매뉴얼읽음칸(r, 'tasks', 공지대상(r)) : '') + (key === 'leave' && r.kind === '당직' ? 당직교체칸(r) : '')
     + ((r.files||[]).length ? '<div class="tx-sec"><div class="lbl">파일과 미디어</div>'+첨부칸(key, r, 편집, urls)+'</div>' : '')
     + (key === 'leads' && (r.extra || {}).transcript ? '<details class="tx-sec tx-tr"><summary class="lbl">통화 원문</summary><div class="tx-body">' + esc(String(r.extra.transcript)).replace(/\n/g, '<br>') + '</div></details>' : '')
@@ -19302,6 +19313,7 @@ function 블록읽기(v){
   if(typeof v === 'string' && v.trim().startsWith('{')){
     try{ const j = JSON.parse(v); if(j && Array.isArray(j.b) && j.b.length) return j.b; }catch(e){}
   }
+  if(묶음든글(v)) return 묶음조각(v);      /* 글이 붙어 깨진 묶음 — 날것 대신 풀어서 · 저장하면 온전한 묶음으로 담김 (2026-12-29) */
   /* 옛 본문 — 줄마다 블록으로 */
   return String(v).split('\n').map(ln => {
     const ck = ln.match(/^\s*[-*]?\s*\[( |x|X)\]\s?(.*)$/);
@@ -20285,7 +20297,7 @@ const 일차안보냄줄 = () => (W.leads || []).filter(r => { const x = r.extra
 /* 예약이 아직 남은 분 = 만나기 전 → 1차 안내 명단에 안 뜸 (2026-12-24 대표) · 0시는 날짜만 적은 것이라 그날이 지나야 뜬다 */
 const 예약남음 = r => { const x = r.at ? new Date(r.at) : null; if(!x || isNaN(x)) return false; return x.getHours() || x.getMinutes() ? x.getTime() > Date.now() : 서울날(r.at) >= TODAY; };
 const 일차날들 = r => '<div class="l1w-d"><span><i>예약날짜</i>' + esc(r.at ? 시각한글(r.at) : '없음') + '</span><span><i>생성일자</i>' + esc(r.created_at ? 날짜한글(r.created_at) : '없음') + '</span></div>';
-const 일차용건 = r => { const t = String(r.content || ''), m = t.match(/용건\s*[:：]\s*([^\n]+)/); return (m ? m[1] : t.replace(/\s+/g, ' ')).trim().slice(0, 60); };
+const 일차용건 = r => { const t = 블록글자(r.content || ''), m = t.match(/용건\s*[:：]\s*([^\n]+)/); return (m ? m[1] : t.replace(/\s+/g, ' ')).trim().slice(0, 60); };
 /* 현황판 옆 판 이름 = 상세로 가는 단추 (2026-12-22 대표 「1차안내 안나갔다고해서 상세 내용 보려는데 이동이 안돼 · 현황판중 이런부분 있으면 다 연결」) — 회원은 이름이 하나뿐일 때만 잇는다(같은 이름 둘이면 엉뚱한 회원) · 여는 길 = data-mfull(PT · FC = 앱 화면 · TG · 체험 = 배정 판) */
 const 이름회원 = n => { const xs = (D.m || []).filter(m => m.name && m.name === n); return xs.length === 1 ? xs[0].id : ''; };
 const 가는이름 = (n, 속) => 속 ? '<b class="go-nm" ' + 속 + '>' + esc(n) + ' <i>›</i></b>' : '<b>' + esc(n) + '</b>';
@@ -29359,9 +29371,10 @@ const 재무 = (() => {
   const 맞는형 = { pdf:'application/pdf', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', txt:'text/plain' };
 
   /* ── 건수 (홈 칸 · 메뉴 숫자 · 팝업) ── */
+  const 다시그림 = () => { if(글쓰는중()) setTimeout(다시그림, 3000); else render(); };      /* 글을 쓰는 중이면 다 쓴 뒤에 그린다 — 쓰던 칸이 닫혔다 (11/07 대표 「쓰는 도중 꺼지지 않게」 · 2026-12-29 다시 잡음) */
   async function 셈받기(꼭){ if(!ME || 진짜ME || R.셈중 || (!꼭 && Date.now() - R.셈때 < (R.없음 ? 30 : 5) * 60000)) return; R.셈중 = true; const 나 = ME.id;
-    try{ const r = 확(await 부르기('sign_count')); if(!ME || ME.id !== 나) return; const 옛 = JSON.stringify([R.셈, R.없음]); R.없음 = false; R.셈 = { mine:+r.mine || 0, mine_due:r.mine_due, check:+r.check || 0, check_due:r.check_due, 신:신선(r.feed) }; if(옛 !== JSON.stringify([R.셈, R.없음])){ 셈보이기(); render(); } 알림(); }
-    catch(e){ const 없 = /PGRST202|→ 404/.test(String(e.message)); if(없 !== R.없음){ R.없음 = 없; if(없) R.셈 = null; 셈보이기(); render(); } if(!없){ console.warn('서명 누락 건수 —', e.message); if(!R.셈){ R.셈 = { mine:0, check:0, 신:false, 실패:true }; render(); } } }
+    try{ const r = 확(await 부르기('sign_count')); if(!ME || ME.id !== 나) return; const 옛 = JSON.stringify([R.셈, R.없음]); R.없음 = false; R.셈 = { mine:+r.mine || 0, mine_due:r.mine_due, check:+r.check || 0, check_due:r.check_due, 신:신선(r.feed) }; if(옛 !== JSON.stringify([R.셈, R.없음])){ 셈보이기(); 다시그림(); } 알림(); }
+    catch(e){ const 없 = /PGRST202|→ 404/.test(String(e.message)); if(없 !== R.없음){ R.없음 = 없; if(없) R.셈 = null; 셈보이기(); 다시그림(); } if(!없){ console.warn('서명 누락 건수 —', e.message); if(!R.셈){ R.셈 = { mine:0, check:0, 신:false, 실패:true }; 다시그림(); } } }
     finally{ R.셈중 = false; R.셈때 = Date.now(); } }
   function 셈보이기(){ const s = R.셈 || {}; [['fnbdg', 재무자() ? s.check : 0], ['sgbdg', 증빙자() && !진짜ME ? s.mine : 0]].forEach(([i, n]) => { const e = document.getElementById(i); if(e){ e.textContent = n || ''; e.style.display = n ? '' : 'none'; } });
     지금설명['서명확인'] = (s.check_due ? 마감글(s.check_due) + (남은날(s.check_due) < 0 ? ' 지남' : '까지') + ' · ' : '') + '관리자 확인 필요'; 지금설명['서명'] = s.mine_due ? 마감글(s.mine_due) + (남은날(s.mine_due) < 0 ? ' 지남 · 올려 주세요' : '까지 올려 주세요') : '카톡 사진을 올려 주세요'; }
