@@ -4875,8 +4875,7 @@ html.kx-bigon body{overflow:hidden}
 .rqx-e{font-size:15px;font-weight:800;color:#1f1813;margin:12px 0 6px}.rqx-e small{font-weight:600;color:#837666;font-size:13px;margin-left:6px}
 .rqx-s{background:#f7f2eb;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.55;color:#1f1813;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.rqx-s.no{color:#5d5249}
 .rqx-q{font-size:14px;font-weight:800;color:#1f1813;margin:14px 0 8px}
-.rqx-c{display:flex;gap:8px;flex-wrap:wrap}.rqx-c button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #c9bba8;background:#fff;color:#5d5249;border-radius:12px;padding:0 13px;font-weight:700;font-size:14px;min-height:42px;display:inline-flex;align-items:center}
-.rqx-c button.on{border-color:#6f4a2f;background:#6f4a2f;color:#fff}
+.rqx-d{font-size:14px;color:#6b5f54;margin:4px 0 10px}.rqx-d b{color:#1f1813;font-weight:800}
 .rqx textarea{display:block;box-sizing:border-box;width:100%;min-height:92px;margin:12px 0 8px;border:1.5px solid #c9bba8;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.55;color:#1f1813;background:#fff;resize:vertical}
 .rqx textarea:focus{outline:none;border-color:#447382}
 .rqx-f{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.rqx-f button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:12px;padding:0 16px;height:46px;font-weight:800;font-size:14px;border:1.5px solid #c9bba8;background:#fff;color:#5d5249}
@@ -7095,7 +7094,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '772';
+const BUILD = '773';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7483,6 +7482,7 @@ async function 휴지통청소(){
     return 옛것.length;
   }catch(e){ return 0; }
 }
+const 자동칸 = { tr_leave: ['days'] };      /* 서버가 스스로 셈하는 칸 — 되살릴 때 같이 보내면 통째로 거절된다 (2026-12-29) */
 async function 되살리기(t){
   if(t.tbl === 'assign_leads설문'){ const d = t.data || {}, 칸 = d.칸 || {}; await ssend('assign_leads?id=eq.' + encodeURIComponent(d.lead_id), 'PATCH', 칸, 'return=minimal');
     const x = (배정.줄 || []).find(r => String(r.id) === String(d.lead_id)); if(x) Object.assign(x, 칸); await usend('tr_trash?id=eq.' + t.id, 'DELETE'); return; }
@@ -7500,8 +7500,10 @@ async function 되살리기(t){
     if(Array.isArray(D.wi)) its.forEach(i => { if(!D.wi.some(x => String(x.id) === String(i.id))) D.wi.push(i); });
     if(S.mid === 줄.member_id && typeof loadMember === 'function') loadMember(줄.member_id).then(() => render()).catch(() => {});
     await usend('tr_trash?id=eq.' + t.id, 'DELETE'); return; }
-  await 보내기(t.tbl, 'POST', [줄], 'resolution=merge-duplicates');
+  (자동칸[t.tbl] || []).forEach(k => { delete 줄[k]; });
+  await 보내기(t.tbl, 'POST', [줄], 'resolution=merge-duplicates');      /* 그날 당직이 이미 있으면 usend 가 까닭을 말한다(tr_leave_duty_day) */
   await usend('tr_trash?id=eq.' + t.id, 'DELETE');
+  if(t.tbl === 'tr_leave' && W.leave) try{ const 온 = await uget('tr_leave?select=*&id=eq.' + encodeURIComponent(줄.id)) || []; W.leave = W.leave.filter(x => x.id !== 줄.id).concat(온); }catch(e){}      /* 새로고침 없이 달력에 바로 */
 }
 
 /* ══ 로그인 보관 ══ 2026-10-19 대표 「데스크를 끄고 켤 때마다 아이디 비밀번호 · 비밀번호 저장 · 자동 로그인은 꺼」
@@ -22217,8 +22219,8 @@ async function 지난손(a, k){ const o = 지난.보[+k], 나 = 나이름();
 /* 피드백에 붙일 사진 · 영상 — 종목(vid)마다 · 보내면 비움 (2026-10-27 대표 「데스크 피드백에 사진, 영상 업로드 버튼이 없음」) */
 const 피드백붙임 = {};      /* 키 = 회원#종목 (12/11 봉투 — 종목으로만 두면 다른 회원 같은 종목 창에 섞인다) */
 function 붙임키(mid, vid){ return (mid && vid) ? mid + '#' + vid : ''; }
-function 받는회원확인(mid, wid, 파일){ const 흠 = [];      /* 보내기 직전 마지막 대조 — 어긋나면 보내지 않는다 */
-  if(wid == null || wid === '') throw new Error('어느 수업 피드백인지 선택해 주세요');      /* g157 피드백 주인 (12/12) — 피드백은 수업 기록 하나에 붙는다 · 받는 회원 = 그 기록의 주인(서버 157단계) */
+function 받는회원확인(mid, wid, 파일, 요청줄){ const 흠 = [];      /* 보내기 직전 마지막 대조 — 어긋나면 보내지 않는다 */
+  if((wid == null || wid === '') && !(요청줄 && 요청줄.member_id === mid)) throw new Error('어느 수업 피드백인지 선택해 주세요');      /* g157 피드백 주인 (12/12) — 피드백은 수업 기록 하나에 붙는다 · 받는 회원 = 그 기록의 주인(서버 157단계) */
   if(!mid || !(D.m || []).some(x => x.id === mid)) 흠.push('받는 회원 없음');
   if((파일 || []).some(f => f.mid !== mid)) 흠.push('붙인 파일 주인과 다름');
   const w = wid ? (D.w || D.workouts || []).find(x => x.id === wid) : null; if(w && w.member_id && w.member_id !== mid) 흠.push('수업 주인과 다름');
@@ -22234,8 +22236,8 @@ async function 피드백파일올리기(mid, cid, 파일){      /* 앱 sendcm �
       const r = await fetch(SB_URL + '/storage/v1/object/media/' + path, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + 열쇠(), 'Content-Type':'image/jpeg' }, body: blob });
       if(!r.ok) throw new Error('사진을 못 올렸어요 (' + r.status + ')'); 올린것.push({ kind:'photo', path }); } }
   return 올린것; }
-async function 피드백쓰기(mid, vid, wid, 글, who, 파일){
-  받는회원확인(mid, wid, 파일);
+async function 피드백쓰기(mid, vid, wid, 글, who, 파일, 요청줄){      /* 요청줄 = 답장할 요청 — 수업이 없어도 받는 회원 = 요청한 회원 (12/29) */
+  받는회원확인(mid, wid, 파일, 요청줄);
   const cid = 'c' + Date.now();
   const 이제 = new Date().toISOString();
   const 올린것 = (파일 && 파일.length) ? await 피드백파일올리기(mid, cid, 파일) : [];      /* ⛔ 파일부터 — 피드백을 먼저 넣으면 회원이 첨부 없는 피드백을 먼저 받아 간다(앱과 같은 차례) */
@@ -23616,7 +23618,7 @@ async function txAct(a, el){
   if(a==='dmsend'){ const m = (M.meals || []).find(x => x.id === k), el = document.getElementById('dmn_' + k), v = el ? el.value.trim() : ''; if(!m) return;
     if(!await 묻기((v ? '식단 피드백을 보낼까요?' : '피드백을 비울까요?') + String.fromCharCode(10) + '회원 앱 한 끼 창에 바로 보여요')) return;
     try{ await ssend('meals?id=eq.' + k, 'PATCH', { trainer_note: v }); m.trainer_note = v; S.dmOpen = null; toast('보냈어요'); render(); }catch(e){ toast('못 보냈어요 — ' + String(e.message || '').slice(0, 60)); } return; }
-  if(a==='rqw' || a==='rqx' || a==='rqs'){ await 요청손(a, k, v2); return; }      /* 답장할 요청 카드 (2026-12-29) */
+  if(a==='rqx' || a==='rqs'){ await 요청손(a, k); return; }      /* 답장할 요청 카드 (2026-12-29) */
   if(a==='rqtab'){ S.cmTab = k; render(); return; }
   if(a==='ktclose'){ S.ktOpen = null; S.ktTxt = ''; S.ktRe = null; S.ktV = null; S.ktW = null; S.ktQ = ''; render(); return; }
   if(a==='ktre'){ const q = (D.asks || []).find(x => x.id === v2); if(!q) return; S.ktOpen = k; S.ktTxt = ''; S.ktV = q.variant_id; S.ktW = q.workout_id || null; S.ktRe = q.id; render(); setTimeout(() => { const t = document.getElementById('ktx'); if(t){ t.focus(); t.scrollIntoView({ block:'center' }); } }, 40); return; }      /* 요청 말풍선 「↩ 답장」 (2026-11-04) */
@@ -24795,7 +24797,7 @@ document.addEventListener('click', async function(ev){
     if(!휴지통전체권() && !휴지통내것(it)) return toast('내가 삭제한 것이나 내 담당 회원 것만 복원할 수 있어요');      /* 화면에서 나눔 (2026-11-04) */
     (async ()=>{ if(!await 묻기('「' + (it.label || '이 항목') + '」을 복원할까요?')) return; try{ await 되살리기(it);
         휴지통 = 휴지통.filter(x=>x.id!==it.id);
-        toast(it.tbl === 'workouts' ? '복원했어요 · 회원 지난 기록에 다시 보여요' : '복원했어요. 새로고침하면 보여요');
+        toast(it.tbl === 'workouts' ? '복원했어요 · 회원 지난 기록에 다시 보여요' : it.tbl === 'tr_leave' ? '복원했어요 · 달력에 다시 보여요' : '복원했어요. 새로고침하면 보여요');
         await 휴지통읽기(); render(); }
       catch(e){ toast('복원하지 못했어요 — ' + e.message); } })();
     return; }
@@ -26867,24 +26869,21 @@ function 시안오늘운동(){
 
 /* ══ 답장할 요청 ══ 2026-12-28 대표 「피드백 요청들어온것만 바로 딱 떠서 답장을 남기면 좋겠는데」 → 12/29 「넣어」
    카드 하나 = 회원 + 종목(같은 종목에 여러 번 요청했으면 말만 쌓임 — 답장 하나가 다 닫는다). 피드백 메뉴 · 현황판이 이 함수 하나를 쓴다.
-   수업이 안 붙은 요청은 선생님이 수업을 고른다(대신 고르지 않음 · 12/12) — 앞서는 「답하기」가 아예 없어 49일 묵었다. */
-const 요청답 = { 글:{}, 수업:{}, 끝:[], 중:'' };
+   답장은 회원이 요청한 그 자리에 붙는다 — 수업에서 보낸 요청 = 그 수업 · 한 적 없는 운동에서 보낸 요청(수업 없음) = 그 운동. 선생님이 수업을 고르지 않는다
+   (12/29 11:37 대표 「아무거나 선택해서 남기면 되는 건가」 — 772 는 하지도 않은 수업을 고르게 해 회원 앱에 틀린 날짜가 붙었다) */
+const 요청답 = { 글:{}, 끝:[], 중:'' };
 function 요청답비움(){ 요청답.끝 = []; }
 const 요청키 = a => a.member_id + '|' + (a.variant_id || '');
 function 요청묶음(목){ const m = new Map(); 목.slice().sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || ''))).forEach(a => { const k = 요청키(a); if(!m.has(k)) m.set(k, { k, mid:a.member_id, vid:a.variant_id, L:[] }); m.get(k).L.push(a); });
   return [...m.values()]; }
 const 요청붙은수업 = o => (o.L.slice().reverse().find(a => a.workout_id) || {}).workout_id || null;
-const 요청보낼수업 = o => 요청붙은수업(o) || 요청답.수업[o.k] || null;
-function 요청수업들(o){ const 내 = (D.w || []).filter(w => w.member_id === o.mid && w.on_date <= TODAY).sort((a, b) => a.on_date < b.on_date ? 1 : -1), 한 = new Set((D.wi || []).filter(i => i.variant_id === o.vid).map(i => i.workout_id));
-  const 그종목 = 내.filter(w => 한.has(w.id)); return (그종목.length ? 그종목 : 내.filter(w => w.done)).slice(0, 4); }      /* 그 종목을 한 수업(하는 중인 수업도) 먼저 · 없으면 최근 끝난 수업 */
 const 요청날글 = w => 시안날(w.on_date) + ' ' + (w.kind || '수업') + (w.done ? '' : ' · 하는 중');
 function 요청카드(o){ const m = memOf(o.mid) || {}, 끝 = o.L[o.L.length - 1], d = Math.round((new Date(TODAY) - new Date(서울날(끝.created_at))) / 864e5), 때 = d <= 0 ? '오늘 ' + 톡때(끝.created_at) : d === 1 ? '어제' : d + '일 전';
-  const wid = 요청붙은수업(o), w = wid && (D.w || []).find(x => x.id === wid), 고 = wid ? [] : 요청수업들(o), 못 = !wid && !고.length, 속 = ' data-k="' + esc(o.k) + '"';
+  const wid = 요청붙은수업(o), w = wid && (D.w || []).find(x => x.id === wid), 못 = !o.vid, 속 = ' data-k="' + esc(o.k) + '"';
   return '<article class="rqx"' + 속 + '><div class="rqx-h"><b>' + esc(m.name || '회원') + '</b><span>담당 ' + esc(m.trainer || '없음') + '</span><em>' + 때 + '</em></div>'
-    + '<div class="rqx-e">' + esc(o.vid ? vaName(o.vid) : '종목 없이 보낸 요청') + (w ? '<small>' + esc(요청날글(w)) + '</small>' : '') + '</div>'
+    + '<div class="rqx-e">' + esc(o.vid ? vaName(o.vid) : '종목 없이 보낸 요청') + '</div><div class="rqx-d"><b>' + esc(시안날(서울날(끝.created_at))) + ' 요청</b>' + (w ? ' · ' + esc(요청날글(w)) : wid ? '' : ' · 수업 기록 없이 보낸 요청') + '</div>'
     + o.L.map(a => '<div class="rqx-s' + (a.note ? '' : ' no') + '">' + esc(a.note || '따로 적은 말은 없어요. 이 운동을 봐 달라고 했어요') + '</div>').join('')
-    + (고.length ? '<div class="rqx-q">어느 수업에 답장할까요?</div><div class="rqx-c">' + 고.map(x => '<button type="button" class="' + (요청답.수업[o.k] === x.id ? 'on' : '') + '" data-act="tx:rqw"' + 속 + ' data-v2="' + esc(x.id) + '">' + esc(요청날글(x)) + '</button>').join('') + '</div>' : '')
-    + (못 ? '<div class="rqx-q">끝난 수업 기록이 없어 답장을 붙일 곳이 없어요</div>'
+    + (못 ? '<div class="rqx-q">운동이 정해지지 않아 답장할 수 없어요</div>'
       : '<textarea class="rqx-t"' + 속 + ' placeholder="' + esc(m.name || '회원') + '님에게 답장을 써 주세요">' + esc(요청답.글[o.k] || '') + '</textarea>' + (o.vid ? 올리기단추(o.vid, o.mid) : ''))
     + '<div class="rqx-f"><button type="button" data-act="tx:rqx"' + 속 + '>답장 없이 닫기</button>' + (못 ? '' : '<button type="button" class="go" data-act="tx:rqs"' + 속 + '>답장 보내기</button>') + '</div></article>'; }
 function 피드요청판(목){ const e = document.activeElement;      /* 다시 그려도 쓰던 칸 · 커서 그대로 */
@@ -26893,22 +26892,20 @@ function 피드요청판(목){ const e = document.activeElement;      /* 다시 
   return (목.length ? 요청묶음(목).map(요청카드).join('') : '<div class="sx-emp"><b>답장할 요청이 없어요</b><small>회원이 요청하면 여기에 바로 떠요</small></div>')
     + 요청답.끝.map(x => '<div class="rqx dn"><b>' + esc(x.n) + '</b><span>' + esc(x.글) + '</span></div>').join(''); }
 document.addEventListener('input', e => { const x = e.target; if(x && x.classList && x.classList.contains('rqx-t')) 요청답.글[x.dataset.k] = x.value; });
-async function 요청손(a, k, v2){ const o = 요청묶음((D.asks || []).filter(x => !x.done_at)).find(x => x.k === k); if(!o){ toast('이미 처리된 요청이에요'); render(); return; }
+async function 요청손(a, k){ const o = 요청묶음((D.asks || []).filter(x => !x.done_at)).find(x => x.k === k); if(!o){ toast('이미 처리된 요청이에요'); render(); return; }
   const n = (memOf(o.mid) || {}).name || '회원', 줄 = String.fromCharCode(10), 붙 = 붙임키(o.mid, o.vid);
-  if(a === 'rqw'){ 요청답.수업[k] = v2; render(); return; }
   if(요청답.중) return;
-  const 다씀 = 글 => { delete 요청답.글[k]; delete 요청답.수업[k]; delete 피드백붙임[붙]; 요청답.끝.unshift({ n, 글 }); if(S.view === 'cmall') S.cmTab = 'ask'; };
+  const 다씀 = 글 => { delete 요청답.글[k]; delete 피드백붙임[붙]; 요청답.끝.unshift({ n, 글 }); if(S.view === 'cmall') S.cmTab = 'ask'; };
   if(a === 'rqx'){ if(!await 묻기('답장 없이 닫을까요?' + 줄 + n + '님 요청이 목록에서 빠져요', '닫기로 처리')) return; 요청답.중 = k;
     try{ const 이제 = new Date().toISOString(); await ssend('asks?id=in.(' + o.L.map(x => x.id).join(',') + ')', 'PATCH', { done_at:이제 }); o.L.forEach(x => x.done_at = 이제); 다씀('답장 없이 닫았어요');
       기록남기기({ area:'피드백', action:'수정', tbl:'asks', row_id:o.L[0].id, customer:n, detail:'피드백 요청을 답장 없이 닫음 — ' + (o.vid ? vaName(o.vid) : '종목 없음') }); toast('닫았어요'); }
     catch(e){ toast('닫지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
     요청답.중 = ''; render(); return; }
-  const 파일 = 피드백붙임[붙] || [], wid = 요청보낼수업(o); let 글 = String(요청답.글[k] || '').trim();
-  if(!wid) return toast('어느 수업에 답장할지 먼저 골라 주세요');
+  const 파일 = 피드백붙임[붙] || [], wid = 요청붙은수업(o); let 글 = String(요청답.글[k] || '').trim();
   if(!글 && !파일.length) return toast('답장을 써 주세요');
   if(!글) 글 = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
   if(!await 묻기(n + '님에게 보낼까요?' + 줄 + '회원 앱에 바로 보여요', '답장 보내기')) return; if(요청답.중) return; 요청답.중 = k;
-  try{ await 피드백쓰기(o.mid, o.vid, wid, 글, (ME && ME.name) || '트레이너', 파일); 다씀('답장했어요'); toast(o.L.every(x => x.done_at) ? '답장을 보냈어요' : '답장은 보냈는데 요청이 안 닫혔어요 · 「답장 없이 닫기」를 눌러 주세요'); }
+  try{ await 피드백쓰기(o.mid, o.vid, wid, 글, (ME && ME.name) || '트레이너', 파일, o.L[o.L.length - 1]); 다씀('답장했어요'); toast(o.L.every(x => x.done_at) ? '답장을 보냈어요' : '답장은 보냈는데 요청이 안 닫혔어요 · 「답장 없이 닫기」를 눌러 주세요'); }
   catch(e){ toast('보내지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
   요청답.중 = ''; render(); }
 
