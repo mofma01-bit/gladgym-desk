@@ -7094,7 +7094,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '773';
+const BUILD = '774';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -23625,7 +23625,7 @@ async function txAct(a, el){
   if(a==='ktsend'){ const t = document.getElementById('ktx'); let tx = t ? t.value.trim() : '';
     const o = S.ktV ? { vid:S.ktV, wid:S.ktW || (톡종목(k).find(x => x.vid === S.ktV) || {}).wid || null } : null; if(!o) return toast('종목을 선택해 주세요');      /* 검색으로 고른 종목도 (2026-11-07) */
     const 파일 = 피드백붙임[붙임키(k, o.vid)] || []; if(!tx && !파일.length) return toast('내용을 입력하거나 사진 · 영상을 붙여 주세요'); if(!tx) tx = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
-    try{ await 피드백쓰기(k, o.vid, o.wid, tx, (ME && ME.name) || '트레이너', 파일); delete 피드백붙임[붙임키(k, o.vid)]; S.ktOpen = null; S.ktTxt = ''; S.ktV = null; S.ktW = null; S.ktRe = null; toast('피드백을 남겼어요'); if(현황판) 현황판그리기(); render(); }
+    try{ await 피드백쓰기(k, o.vid, o.wid, tx, (ME && ME.name) || '트레이너', 파일, (D.asks || []).find(a => a.id === S.ktRe && a.member_id === k && a.variant_id === o.vid && !a.done_at)); /* 수업이 안 붙은 요청 답장 = 「답장할 요청」 카드와 같은 길 (12/29) */ delete 피드백붙임[붙임키(k, o.vid)]; S.ktOpen = null; S.ktTxt = ''; S.ktV = null; S.ktW = null; S.ktRe = null; toast('피드백을 남겼어요'); if(현황판) 현황판그리기(); render(); }
     catch(e){ toast('못 남겼어요 — ' + e.message); } return; }
   if(a==='fbatt'){ if(!id){ toast('받는 회원이 정해지지 않아 붙일 수 없어요'); return; } if(!건강동의함(id)){ 동의관문('video'); return; } const 키 = 붙임키(id, k); if(matchMedia('(any-pointer: coarse)').matches) 올리기고르기창(키, v2); else 파일고르기(키, v2, false); return; }      /* 폰 = 촬영하기 / 갤러리 · PC = 파일 (2026-11-03) */
   if(a==='fbdz'){ const x = (피드백붙임[k] || [])[+v2]; if(x && x.kind === 'photo') 꾸미기열기(x, () => 피드백창다시()); return; }      /* 사진 꾸미기 (2026-11-11) */
