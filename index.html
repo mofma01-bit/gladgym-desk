@@ -7112,7 +7112,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '779';
+const BUILD = '780';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7301,7 +7301,8 @@ const 보기읽기길 = /\/auth\/v1\/(token|user)|\/storage\/v1\/object\/sign\/|
         /* 알림은 사람이 방금 누른 것일 때만 — 화면이 뒤에서 저절로 쓰려던 것(자동 저장 등)은 조용히 막는다 */
         if(Date.now() - 보기누름 < 2500){ try{ toast('선생님 화면으로 보는 중이라 저장할 수 없어요'); }catch(e){} }
         return Promise.reject(new Error('보기만 하는 중')); } }
-    return 원fetch(u, o); }; }              /* staff 행 {id,name,role,color,goal} */
+    const 답 = 원fetch(u, o); if(o && o.method && !/^(GET|HEAD)$/i.test(o.method)) 답.then(() => 홈숫자곧(400), () => {});      /* 저장 · 받기 뒤 = 홈 숫자 맞춤 (2026-12-29) */
+    return 답; }; }              /* staff 행 {id,name,role,color,goal} */
 const W = { staff:[], tasks:[], leads:[], leave:[], voc:[], manual:[], mread:[], cm:[], ack:[], cols:[], views:[], meta:[] };
 /* ══ 등급 · 권한 표 ══ 2026-10-19 대표 「관리자 권한 마케팅 대시보드처럼 세분화 — 대표 / 최고 관리자 / 중간 관리자 / 트레이너 / 인턴 / FC」
    등급 = staff.grade(42단계 SQL) · 없으면 옛 role 로(admin → 최고관리자 · fc → FC · 그 밖 → 트레이너) · super = 대표자(늘 전부 · 잠김)
@@ -17745,7 +17746,7 @@ document.addEventListener('pointerdown', e => { const h = e.target.closest && e.
       if(잠겼나(key) && 할수('table')) 넓이공유(key).catch(() => toast('칸 넓이를 모두에게 저장하지 못했어요')); } };      /* 잠긴 표에서 대표가 끌면 모두에게 */
   document.addEventListener('pointermove', 움); document.addEventListener('pointerup', 끝); }, true);
 function txTable(key, rows){
-  const cs = 표칸들(key), 제 = 표정의[key].제목열;
+  const cs = 표칸들(key), 제 = 표정의[key].제목열, 댓칸 = 댓풍칸(key);
   const 편집 = r => 고칠수있나(key, r);
   const 넓 = 칸넓이(key);
   const 폭 = '34px ' + cs.map(c => 넓[c.k] ? 넓[c.k] + 'px' : 'minmax(' + (칸너비[c.타입] || 140) + 'px, max-content)').join(' ');      /* 끌어서 정한 넓이 (2026-10-26) */
@@ -17768,12 +17769,12 @@ function txTable(key, rows){
           if(c.k === 제) return '<span class="tx-td tx-t1'+(고침?' ed':'')+'" data-c="'+esc(c.k)+'" data-rid="'+r.id+'"'
             + (고침 ? ' data-act="tx:tedit" data-k="'+key+'" data-v2="'+esc(c.k)+'" data-id="'+r.id+'"' : '')
             + '>' + 표칸값(key, c, r) + (key === 'tasks' && (r.extra || {}).src === '반복업무' ? '<span class="tx-auto" title="중앙이 정해진 날 저절로 만든 업무">자동</span>' : '')      /* 반복 업무 딱지 (2026-10-26 중앙 task_repeat) */
-            + (key === 'leads' ? 댓풍단추(r.id) : '')
+            + (댓칸 === c.k ? 댓풍단추(r.id) : '')
             + '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button></span>';
           const 고침2 = (고침 || 모두쓰는칸(key, c)) && !잠 && !(key === 'leads' && c.k === 'extra.s1');      /* 1차 안내 = 단추 칸 · 수정 칸 아님 (11/09 대표) */
           return '<span class="tx-td'+(고침2?' ed':'')+'" data-c="'+esc(c.k)+'" data-rid="'+r.id+'"'
             + (고침2 ? ' data-act="tx:tedit" data-k="'+key+'" data-id="'+r.id+'" data-v2="'+esc(c.k)+'"' : '')
-            + '>' + 표칸값(key, c, r) + '</span>';
+            + '>' + 표칸값(key, c, r) + (댓칸 === c.k ? 댓풍단추(r.id) : '') + '</span>';
         }).join('')
       + '</div>';
   };
@@ -18070,9 +18071,9 @@ function 표칸다시(key, id, k){
   if(!el || !r) return false;
   const c = 열들(key).find(z => z.k === k);
   if(!c) return false;
-  el.innerHTML = 표칸값(key, c, r)
+  el.innerHTML = 표칸값(key, c, r) + (댓풍칸(key) === c.k ? 댓풍단추(r.id) : '')
     + (c.k === 표정의[key].제목열
-       ? (key === 'leads' ? 댓풍단추(r.id) : '') + '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button>' : '');
+       ? '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button>' : '');
   return true;
 }
 
@@ -18631,6 +18632,8 @@ const 댓풍초안 = {};      /* 밖을 잘못 눌러 닫혀도 쓰던 글은 �
 function 댓풍단추(id, 글){ const n = 댓글수('leads', id);
   return '<button type="button" class="cmq' + (n ? ' has' : '') + '" data-act="tx:cmq" data-id="' + esc(id) + '" data-cmq="' + esc(id) + '"' + (글 ? ' data-cmt="1"' : '') + ' title="댓글' + (n ? ' ' + n + '개' : ' 쓰기') + '">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>' + (글 ? '댓글' : '') + (n ? '<b>' + n + '</b>' : '') + '</button>'; }
+/* 말풍선 자리 = 「상담내용」 칸 (2026-12-29 21:53 대표 「상담 내용에 있어야 하는데 이름에 들어가 있어」) · 그 칸을 숨긴 보기에서만 이름 칸 */
+const 댓풍칸 = key => { if(key !== 'leads') return null; const 본 = 본문열쇠(key); return 표칸들(key).some(c => c.k === 본) ? 본 : 표정의[key].제목열; };
 const 댓풍찾기 = id => document.querySelector('#body [data-cmq="' + CSS.escape(String(id)) + '"]');
 function 댓풍새로(id){ document.querySelectorAll('#body [data-cmq="' + CSS.escape(String(id)) + '"]').forEach(b => { b.outerHTML = 댓풍단추(id, !!b.dataset.cmt); }); }
 function 댓풍열기(id){ const r = (W.leads || []).find(x => x.id === id); if(!r) return;
@@ -20449,6 +20452,16 @@ const 선생님칸 = new Set(['서명', '수강', '밀림', '공백', '요청', 
 const 지금할말 = { 첫연락:'연락하기', 재연락:'연락하기', 배정없음:'담당 정하기', 첫TG:'첫 수업 잡기', 상담:'상담 보기', 상담내일:'상담 보기', 업무:'업무 보기', 요청:'답하기', 부름:'확인하기', 실패:'다시 보내기', 밀림:'피드백 남기기', 공백:'피드백 남기기', 누락:'기록하기', 오늘없음:'기록하기', 예상미입력:'입력하기', 예상:'입력하기', 청소:'확인하기', 일차대기:'1차 안내 보내기', 못감:'연락하기', 연월차:'승인하기', 가입:'승인하기', 식단요청:'계산하기', 팝업답장:'답장 보기', 락커만료:'회수 보기', TG정리:'정리하기', 설문중지:'확인하기', 종목요청:'확인하기', 수강:'강좌 보기', 데스크알림:'확인하기', 담당:'담당 확인', 빈담당:'담당 정하기', 운동:'기록 보기', 다음주연차:'일정 보기', 설문2차:'내역 보기' };
 const 지금제목 = { 첫연락:'배정 후 첫 연락', 첫TG:'첫 수업을 잡아 주세요', 재연락:'재연락할 날이 된 고객' };
 const 지금설명 = { 첫연락:'선택하면 TG·체험 배정 탭의 고객 옆 판이 바로 열려요', 재연락:'예약일이 된 재연락만 올라와요', 첫TG:'연락은 끝났고 첫 수업 예약이 필요해요', 상담:'오늘 예약된 상담 · 가장 먼저 확인할 항목', 배정없음:'담당이 없는 TG·체험 고객', 일차대기:'1차 안내가 안 나간 새 손님', 오늘없음:'수업은 했는데 기록이 없어요', 밀림:'첫 피드백이 아직 안 나간 회원', 요청:'회원이 피드백을 요청했어요', 실패:'회원이 리포트를 못 받았어요', 연월차:'승인을 기다리는 신청', 예상미입력:'이번 주 예상 매출을 입력해 주세요' };
+/* 홈 카드 숫자 = 자료가 바뀌면 저절로 맞춘다 (2026-12-29 21:02 대표 「이런 좀비 버튼들도 확인했는데 꼭 남아있더라」)
+   옆 판에서 처리하면 판만 다시 그리고 홈은 그대로였다 — 칸마다 다시 그리기를 부르지 않고, 여기 한 곳에서 「그린 숫자 ≠ 지금 숫자」면 홈을 다시 그린다. 새 칸도 저절로 들어온다
+   부르는 때 = 서버에 무엇을 보낸 뒤(아래 fetch) · 판을 닫을 때(popClose) */
+var 홈숫자그린 = null, 홈숫자표 = 0;
+const 홈숫자지문 = 다 => 다.map(x => x.c.k + ':' + x.v).join();
+function 홈숫자맞춤(){ if(!ME || S.view !== 'home' || 홈숫자그린 === null) return; if(글쓰는중()){ clearTimeout(홈숫자표); 홈숫자표 = setTimeout(홈숫자맞춤, 3000); return; }      /* 쓰는 중이면 다 쓴 뒤에 */
+  let 지금; 현황본인눈 = !대표인가();
+  try{ 지금 = 홈숫자지문(현황칸.filter(c => (!c.보임 || c.보임()) && (!현황허용[c.k] || 현황허용[c.k]())).map(c => ({ c, v: 현황셈하기(c.k) }))); } finally{ 현황본인눈 = false; }
+  if(지금 !== 홈숫자그린) render(); }
+function 홈숫자곧(ms){ setTimeout(홈숫자맞춤, ms); }      /* 서로 밀지 않는다 — 저장이 잇따르면 판 닫을 때 것이 계속 늦춰졌다 · 셈은 0.2ms */
 function 숫자줄(){
   setTimeout(오늘수업받기, 0);
   if(청소오래됨() && !청소.중) setTimeout(청소받기, 0);      /* 현황판 「청소 누락」 (2026-10-21) */
@@ -20463,6 +20476,7 @@ function 숫자줄(){
   현황본인눈 = !대표판;
   try{ 다 = 현황칸.filter(c => (!c.보임 || c.보임()) && (!현황허용[c.k] || 현황허용[c.k]())).map(c => ({ c, v: 현황셈하기(c.k) })); }
   finally{ 현황본인눈 = false; }
+  홈숫자그린 = 홈숫자지문(다);
   const 판색 = ['#d9d3c9'];      /* 한 톤 (2026-11-03 대표 「알록달록 · 무슨 기준인지」) */      /* 틀⑥ 숫자 칸 = 색 판 + 아이콘 + 이름 › (2026-11-03 대표 확정 · 상담은 그대로 빛남) */
   const 칸 = (x, i, xs) => { const 색 = 판색[Math.max(0, 현황칸.indexOf(x.c)) % 판색.length];
     return '<button class="num nc' + (x.v ? ' ' + x.c.색 : ' zero') + ((x.c.k === '상담' || x.c.k === '식단요청' || x.c.k === '수강' || x.c.k === '예상' || x.c.k === '예상미입력') && x.v ? ' hot' : '') + (x.v && (급한칸.includes(x.c.k) || (x.c.k === '예상' && 예상남은날() <= 3)) ? ' ur' : '') + '"'
@@ -24646,7 +24660,7 @@ function popClose(){ if(typeof 종목픽 !== 'undefined' && 종목픽){ 종목�
   if(typeof BL!=='undefined' && BL){ try{ 글자넣기(); }catch(e){} }
   if(typeof 고른줄!=='undefined'){ 고른줄 = []; const sb = $('#txselbar'); if(sb) sb.remove(); }
   if(typeof 블록메뉴닫기==='function') 블록메뉴닫기();
-  BL = null; $('#pop').classList.remove('on'); }
+  BL = null; $('#pop').classList.remove('on'); if(typeof 홈숫자곧 === 'function') 홈숫자곧(30); }
 
 /* 빈 기록 — 종목이 하나도 없는 운동 (2026-10-20 「빈 운동으로」 여러 번 눌러 생긴 빈 줄을 「수업 기록 완료」로 세었다) */
 const 빈운동 = w => !(D.wi || []).some(i => i.workout_id === w.id) && !((M && M.ok === w.member_id && M.wi) || []).some(i => i.workout_id === w.id);
@@ -29897,7 +29911,7 @@ function 모바일맞춤(){ const 켬 = 모바일(), 되 = document.getElementBy
 /* 상담 표 말풍선 · 작은 댓글 창 (2026-12-29 시안 상담표댓글 2판) */
 .cmq{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;min-width:32px;padding:0 7px;margin-left:8px;border-radius:9px;border:1px solid #d9ccbb;background:#fff;color:#837666;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
 .cmq svg{width:15px;height:15px;flex:none}.cmq:hover{border-color:#6f4a2f;color:#6f4a2f}.cmq.has,.cmq.has:hover{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
-.tx-td.tx-t1 .cmq b{overflow:visible}.tx-td.tx-t1:has(>.cmq)>b:first-child{min-width:3.2em}
+.tx-td:not(.tx-t1)>.cmq{order:-1;margin:0 4px 0 0}.tx-td:has(>.cmq){flex-wrap:nowrap}.tx-td:has(>.cmq)>.tx-clamp{min-width:0}.tx-td.tx-t1 .cmq b{overflow:visible}.tx-td.tx-t1:has(>.cmq)>b:first-child{min-width:3.2em}
 .lmc-a .cmq{height:auto;min-height:40px;margin-left:0;padding:0 14px;border-radius:10px}
 @media (any-pointer:coarse){.cmq{height:36px;min-width:40px}}
 #txpop.cmw{background:#fff;border:0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(60,40,20,.1),0 18px 44px -10px rgba(60,40,20,.45)}
@@ -29908,5 +29922,22 @@ function 모바일맞춤(){ const 켬 = 모바일(), 되 = document.getElementBy
 .cmw .ca{display:flex;flex-direction:column;max-height:150px;overflow-y:auto;border:1px solid #d9ccbb;border-radius:12px;padding:4px;flex:none}.cmw .ca[hidden]{display:none}.cmw .ca button{min-height:36px;padding:0 10px;border-radius:8px;text-align:left;color:#1f1813;font-size:14px;font-weight:700;background:#fff;flex:none}.cmw .ca button.on,.cmw .ca button:hover{background:#f7f2eb}
 .cmw .cf{display:flex;justify-content:flex-end;gap:8px;flex:none}.cmw .cf button{height:36px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:800;border:1px solid #d9ccbb;background:#fff;color:#5d5249}.cmw .cf .cs{background:#447382;border-color:#447382;color:#fff}.cmw .cf .cs:disabled{background:#f0ebe4;border-color:#d9ccbb;color:#837666}
 @media (any-pointer:coarse){.cmw textarea.cmt{font-size:16px}.cmw .cf button,.cmw .ca button{min-height:42px}}
+</style>
+<style id="salepick">
+/* 매출 그래프 — 누른 사람만 또렷 · 나머지 흐리게 (2026-12-29 21:00 대표 · 시안 매출고름) */
+/* 고른 것만 또렷 · 나머지는 흐리게 */
+.tp-c .tp-bar,.tp-c .tp-amt,.tp-c .tp-rk,.tp-names>div{transition:opacity .18s,max-width .18s,filter .18s}
+.tp-c.r1 .tp-rk{color:#fff}
+.tp:has(.tp-c.pick) .tp-c:not(.pick) .tp-bar{opacity:.28;filter:grayscale(.7);animation:none;box-shadow:none}
+.tp:has(.tp-c.pick) .tp-c:not(.pick) :is(.tp-amt,.tp-rk,.tp-me){opacity:.4}
+.tp:has(.tp-c.pick) .tp-names>div:not(.pick){opacity:.45}
+.tp-c.pick .tp-bar{max-width:88px;box-shadow:0 0 0 3px #6f4a2f !important;animation:none}
+.tp-c.pick .tp-amt{font-size:18px;font-weight:900;color:#1f1813}
+.tp-c.pick .tp-rk{background:#6f4a2f;color:#fff;box-shadow:none}
+.tp-names>div.pick{background:#6f4a2f;color:#fff;border-radius:10px;padding:4px 4px;margin:-4px 0}.tp-names>div.pick small{color:#fff}
+.tg-bar.pick .tg-seg:not(.on){opacity:.25;filter:grayscale(.7)}
+.tg-bar.pick .tg-seg.on{opacity:1;filter:none;transform:scaleY(1.3);box-shadow:0 0 0 2px #6f4a2f;border-radius:4px}
+.tg-bar.pick ~ .tg-who>span:not(.on){opacity:.45}
+.tg-bar.pick ~ .tg-who>span.on{background:#6f4a2f;color:#fff}.tg-bar.pick ~ .tg-who>span.on b{color:#fff}
 </style>
 </body></html>
