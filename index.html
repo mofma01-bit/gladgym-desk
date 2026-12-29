@@ -6946,6 +6946,16 @@ html.mob .pop:not(.tx-side) .popbox{width:calc(100vw - 24px);max-width:calc(100v
 /* 앱 창 = 꽉 찬 화면 */
 html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;border:0;border-radius:0}html.mob #apprec .ar-h small,html.mob #apprecp .ar-h small{display:none}html.mob #apprec .ar-h b,html.mob #apprecp .ar-h b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style><!--/mobcss-->
+<style id="padcss">/* 12/29 아이패드 세로(601~950 · 손가락 기기만) — 회원 이름 칸 폭 0 · 카드 4칸 글 잘림 · 달력 글 잘림 · 작업기록 내용 칸 0. PC · 가로 · 폰은 그대로. 시험 = 데스크아이패드넘침 */
+@media (min-width:601px) and (max-width:950px) and (any-pointer:coarse){
+html .nwh .hz-grid,html .nwh.nh-sz .hz-grid,html.k4 .hz-grid,html .ae-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+html .gz-tis{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+html .lx{grid-template-columns:minmax(0,1fr) !important}
+.mm-tb{min-width:930px}
+.sco .mm-tbw{overflow-x:auto}
+.gz-t:has(td.ct){min-width:900px}
+}
+</style>
 </head><body>
 
 <div class="tx-login" id="txlogin">
@@ -7094,7 +7104,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '774';
+const BUILD = '775';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
