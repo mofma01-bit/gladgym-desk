@@ -4865,6 +4865,24 @@ html.kx-bigon body{overflow:hidden}
 .sx-tbl.rp .sx-th,.sx-tbl.rp .sx-ln{grid-template-columns:110px 64px minmax(0,1fr) 170px 160px;min-height:56px;padding-top:6px;padding-bottom:6px}
 .sx-tbl.rp .sx-th{min-height:36px;padding-top:0;padding-bottom:0}
 /* 거르개 단추 (꺼진 것도 테 + 바탕 · 고른 것 브라운 채움) */
+/* 답장할 요청 카드 — 피드백 메뉴 · 현황판이 같이 씀 (2026-12-29) */
+.rqx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.rqx-tabs button{all:unset;box-sizing:border-box;cursor:pointer;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:1px solid #d9cdbd;background:#fff;color:#5d5249;border-radius:12px;font-weight:800;font-size:14px}
+.rqx-tabs button.on{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
+.rqx{background:#fff;border:1px solid #e2d8ca;border-radius:18px;padding:18px;margin:0 0 12px;max-width:820px}
+.rqx-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rqx-h b{font-size:18px;font-weight:900;color:#1f1813}.rqx-h span{color:#837666;font-size:13px}
+.rqx-h em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;background:#1f1813;color:#fff;border-radius:999px;padding:3px 10px}
+.rqx-e{font-size:15px;font-weight:800;color:#1f1813;margin:12px 0 6px}.rqx-e small{font-weight:600;color:#837666;font-size:13px;margin-left:6px}
+.rqx-s{background:#f7f2eb;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.55;color:#1f1813;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.rqx-s.no{color:#5d5249}
+.rqx-q{font-size:14px;font-weight:800;color:#1f1813;margin:14px 0 8px}
+.rqx-c{display:flex;gap:8px;flex-wrap:wrap}.rqx-c button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #c9bba8;background:#fff;color:#5d5249;border-radius:12px;padding:0 13px;font-weight:700;font-size:14px;min-height:42px;display:inline-flex;align-items:center}
+.rqx-c button.on{border-color:#6f4a2f;background:#6f4a2f;color:#fff}
+.rqx textarea{display:block;box-sizing:border-box;width:100%;min-height:92px;margin:12px 0 8px;border:1.5px solid #c9bba8;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.55;color:#1f1813;background:#fff;resize:vertical}
+.rqx textarea:focus{outline:none;border-color:#447382}
+.rqx-f{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.rqx-f button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:12px;padding:0 16px;height:46px;font-weight:800;font-size:14px;border:1.5px solid #c9bba8;background:#fff;color:#5d5249}
+.rqx-f button.go{margin-left:auto;background:#447382;border-color:#447382;color:#fff;min-width:150px}
+.rqx.dn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fbf8f3;padding:14px 18px}.rqx.dn b{font-size:15px;color:#1f1813}.rqx.dn span{color:#5d5249;font-size:14px}
+@media(max-width:760px){.rqx{padding:16px 14px}.rqx-f button{flex:1 1 auto}.rqx-f button.go{margin-left:0;flex:1 1 100%;order:-1}}
 .sx-fbf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}
 .sx-fbf>button{all:unset;box-sizing:border-box;cursor:pointer;height:34px;padding:0 12px;border-radius:10px;border:1px solid #e2d8ca;background:#fff;color:#5d5249;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .sx-fbf>button:hover{border-color:#6f4a2f}
@@ -7077,7 +7095,7 @@ html.mob #apprec .ar-box,html.mob #apprecp .ar-box{width:100vw;height:100dvh;bor
 
 <script>
 "use strict";
-const BUILD = '770';
+const BUILD = '772';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -13992,10 +14010,12 @@ async function 당직교체승인(x, 승인){ const 교 = (x.extra || {}).교체
     toast(승인 ? '당직을 교체했어요' : '반려했어요'); if(당) txView('leave', 당.id); render(); }
   catch(e){ toast('저장하지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
 /* 다음 달 당직표 팝업 — 2026-11-20 대표 「12월 당직표 나온 거 · 표 말고 표처럼 정리된 걸로 팝업 · 연월차 탭에서 확인 및 변경해 주세요 · 간결하게」 → 12:16 B안 작은 달력(선생님 색 · 「연월차로 이동 ›」)
-   20일부터 그 달 끝까지 다음 달 표 · 단순 알림 = 새로고침마다 · 「오늘 하루 안 보기」(11/20 12:33) · 그 달에 당직이 없으면 안 뜸 */
+   20일부터 평일 3일(12/29 · 앞서는 그 달 끝까지) 다음 달 표 · 단순 알림 = 새로고침마다 · 「오늘 하루 안 보기」(11/20 12:33) · 그 달에 당직이 없으면 안 뜸 */
+/* 뜨는 날 = 20일부터 평일 3일만 (주말 · 공휴일은 안 뜨고 셈에도 안 넣음) — 2026-12-29 대표 「주말 제외 평일 3일은 뜨게」 */
+function 당직표뜨는날(달){ const L = []; for(let d = 20; d <= 31 && L.length < 3; d++){ const k = 달 + '-' + String(d).padStart(2, '0'), t = new Date(k + 'T12:00:00'), g = t.getDay(); if(t.getDate() === d && g !== 0 && g !== 6 && !공휴일명(k)) L.push(k); } return L; }
 function 당직표알림(강제){
   if(진짜ME || !ME || !W.leave) return;
-  const t = new Date(TODAY + 'T12:00:00'); if(!강제 && t.getDate() < 20) return; if(t.getDate() >= 20) t.setMonth(t.getMonth() + 1, 1);
+  const t = new Date(TODAY + 'T12:00:00'); if(!강제 && !당직표뜨는날(TODAY.slice(0, 7)).includes(TODAY)) return; if(t.getDate() >= 20) t.setMonth(t.getMonth() + 1, 1);
   const 머리 = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0'), 월 = t.getMonth() + 1;
   const L = (W.leave || []).filter(r => r.kind === '당직' && r.status !== 'no' && String(r.day || '').slice(0, 7) === 머리).sort((a, b) => a.day < b.day ? -1 : 1); if(!L.length) return;
   if(!강제 && !알림볼것('당직표', 머리)) return;
@@ -20426,10 +20446,10 @@ const 현황길 = {
   부름: () => 가기('tasks'),          /* 부름은 여러 표에 흩어져 있다 — 사이드에서 골라 들어간다 */
   실패: () => 가기('reports'),
   연월차: () => { 표상태.leave.보기 = 'req'; 보기얹기('leave'); 가기('leave'); },
-  밀림: () => { S.cmOnly = 'cold';   S.cmSort = 'old';    가기('cmall'); },
-  공백: () => { S.cmOnly = 'cold';   S.cmSort = 'old';    가기('cmall'); },
+  밀림: () => { S.cmTab = 'all'; S.cmOnly = 'cold';   S.cmSort = 'old';    가기('cmall'); },
+  공백: () => { S.cmTab = 'all'; S.cmOnly = 'cold';   S.cmSort = 'old';    가기('cmall'); },
   업무: () => { 표상태.tasks.보기 = 'mine';  보기얹기('tasks'); 가기('tasks'); },
-  요청: () => { S.cmOnly = 'ask';    S.cmSort = 'ask';    가기('cmall'); },
+  요청: () => { S.cmTab = 'ask'; S.cmChat = null; 가기('cmall'); },
   운동: () => 가기('today'),
   상담: () => { 표상태.leads.보기 = 'nmon'; 보기얹기('leads'); 가기('leads'); },
   상담내일: () => { 표상태.leads.보기 = 날더함(TODAY, 1).slice(0, 7) === TODAY.slice(0, 7) ? 'nres' : 'nall'; 보기얹기('leads'); 가기('leads'); },      /* 월 예약자 · 달이 넘어가면 전체 */
@@ -20450,7 +20470,7 @@ function 현황판열기(k){
   const c = 현황칸.find(x => x.k === k);
   if(c && c.직접){ 현황판 = null; c.직접(); return; }   /* 이미 있는 판을 그대로 연다 (가입 승인) */
   if(!현황목록[k]) return;
-  현황판 = k; 현황판그리기(); window.__현황머리 = 판머리; }
+  if(k === '요청') 요청답비움(); 현황판 = k; 현황판그리기(); window.__현황머리 = 판머리; }
 function 현황판그리기(){
   if(!현황판) return;
   const k = 현황판, 칸 = 현황칸.find(x=>x.k===k) || { 이름:k };
@@ -20470,7 +20490,7 @@ function 현황판그리기(){
     + '<button class="btn ghost sm" data-mfull="' + esc(mid) + '" data-tab="comment">보기 ›</button></div>';
 
   let 속 = '';
-  if(!목.length) 속 = '<div class="empty">' + 빈말 + '</div>';
+  if(!목.length && k !== '요청') 속 = '<div class="empty">' + 빈말 + '</div>';
 
   else if(k === '부름') 속 = 목.map(function(c){
     const key = 표키of(c.tbl), T = key && 표정의[key];
@@ -20518,10 +20538,7 @@ function 현황판그리기(){
       '<span class="tag warn">' + x.gap + '일</span>',
       '<button class="btn gold sm" data-cmquick="' + esc(x.m.id) + '">＋ 남기기</button>')).join('');
 
-  else if(k === '요청') 속 = 목.map(a => 회원줄(a.member_id,
-      esc(memOf(a.member_id).name) + ' <span class="t2" style="display:inline">· ' + esc(vaName(a.variant_id)) + '</span>',
-      esc(a.note || '따로 입력한 말은 없습니다'), '',
-      '<button class="btn gold sm" data-cmquick="' + esc(a.member_id) + '">답 남기기</button>')).join('');
+  else if(k === '요청') 속 = 피드요청판(목);      /* 그 자리에서 답장 (2026-12-29) */
 
   else if(k === '운동') 속 = 목.map(w => 회원줄(w.member_id, esc(memOf(w.member_id).name),
       esc(w.title || '') + ' · ' + esc(w.kind || ''),
@@ -23599,6 +23616,8 @@ async function txAct(a, el){
   if(a==='dmsend'){ const m = (M.meals || []).find(x => x.id === k), el = document.getElementById('dmn_' + k), v = el ? el.value.trim() : ''; if(!m) return;
     if(!await 묻기((v ? '식단 피드백을 보낼까요?' : '피드백을 비울까요?') + String.fromCharCode(10) + '회원 앱 한 끼 창에 바로 보여요')) return;
     try{ await ssend('meals?id=eq.' + k, 'PATCH', { trainer_note: v }); m.trainer_note = v; S.dmOpen = null; toast('보냈어요'); render(); }catch(e){ toast('못 보냈어요 — ' + String(e.message || '').slice(0, 60)); } return; }
+  if(a==='rqw' || a==='rqx' || a==='rqs'){ await 요청손(a, k, v2); return; }      /* 답장할 요청 카드 (2026-12-29) */
+  if(a==='rqtab'){ S.cmTab = k; render(); return; }
   if(a==='ktclose'){ S.ktOpen = null; S.ktTxt = ''; S.ktRe = null; S.ktV = null; S.ktW = null; S.ktQ = ''; render(); return; }
   if(a==='ktre'){ const q = (D.asks || []).find(x => x.id === v2); if(!q) return; S.ktOpen = k; S.ktTxt = ''; S.ktV = q.variant_id; S.ktW = q.workout_id || null; S.ktRe = q.id; render(); setTimeout(() => { const t = document.getElementById('ktx'); if(t){ t.focus(); t.scrollIntoView({ block:'center' }); } }, 40); return; }      /* 요청 말풍선 「↩ 답장」 (2026-11-04) */
   if(a==='ktsend'){ const t = document.getElementById('ktx'); let tx = t ? t.value.trim() : '';
@@ -26056,7 +26075,7 @@ async function 상담바뀜받기(){
   if(시트 && 시트.key === 'leads' && $('#pop').classList.contains('on') && W.leads.some(r => r.id === 시트.id)) 속성줄다시('leads', 시트.id);
 }
 setInterval(상담바뀜받기, 5000);
-setInterval(async () => { if(!ME || document.visibilityState !== 'visible' || !(S.view === 'cmall' || (S.mid && S.tab === 'comment' && $('#pop').classList.contains('on')))) return;      /* 회원 요청이 톡에 바로 (2026-11-04 대표 「실시간」) */
+setInterval(async () => { if(!ME || document.visibilityState !== 'visible' || !(S.view === 'cmall' || S.view === 'home' || (S.mid && S.tab === 'comment' && $('#pop').classList.contains('on')))) return;      /* 회원 요청이 톡에 바로 (2026-11-04 대표 「실시간」) */
   try{ const r = await sget('asks?select=*&limit=300'); if(!Array.isArray(r)) return; const 옛 = (D.asks || []).map(a => a.id + (a.done_at ? 'd' : '')).sort().join(), 새 = r.map(a => a.id + (a.done_at ? 'd' : '')).sort().join(); if(옛 === 새) return;
     D.asks = r; const 쓰는중 = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName); if(!쓰는중){ render(); if($('#pop').classList.contains('on') && typeof 회원판그리기 === 'function' && 회원판) 회원판그리기(); } }catch(e){} }, 15000);
 
@@ -26846,17 +26865,68 @@ function 시안오늘운동(){
             + '<span class="sx-e">' + (!w.done && 기록지움권(w) ? '<span class="wdel" data-act="wdel" data-k="' + esc(w.id) + '" role="button" title="이 기록 삭제">삭제</span>' : '') + '</span></div>'; }), '') + '</div>';
   return 머 + 표 + (전체봄() ? '<details class="sx-more"' + (S.sxTwAll ? ' open' : '') + ' ontoggle="S.sxTwAll=this.open"><summary>선생님 전체 — 오늘 예약 · 개인운동 지정 (지금 화면)</summary>' + vToday() + '</details>' : ''); }
 
+/* ══ 답장할 요청 ══ 2026-12-28 대표 「피드백 요청들어온것만 바로 딱 떠서 답장을 남기면 좋겠는데」 → 12/29 「넣어」
+   카드 하나 = 회원 + 종목(같은 종목에 여러 번 요청했으면 말만 쌓임 — 답장 하나가 다 닫는다). 피드백 메뉴 · 현황판이 이 함수 하나를 쓴다.
+   수업이 안 붙은 요청은 선생님이 수업을 고른다(대신 고르지 않음 · 12/12) — 앞서는 「답하기」가 아예 없어 49일 묵었다. */
+const 요청답 = { 글:{}, 수업:{}, 끝:[], 중:'' };
+function 요청답비움(){ 요청답.끝 = []; }
+const 요청키 = a => a.member_id + '|' + (a.variant_id || '');
+function 요청묶음(목){ const m = new Map(); 목.slice().sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || ''))).forEach(a => { const k = 요청키(a); if(!m.has(k)) m.set(k, { k, mid:a.member_id, vid:a.variant_id, L:[] }); m.get(k).L.push(a); });
+  return [...m.values()]; }
+const 요청붙은수업 = o => (o.L.slice().reverse().find(a => a.workout_id) || {}).workout_id || null;
+const 요청보낼수업 = o => 요청붙은수업(o) || 요청답.수업[o.k] || null;
+function 요청수업들(o){ const 내 = (D.w || []).filter(w => w.member_id === o.mid && w.on_date <= TODAY).sort((a, b) => a.on_date < b.on_date ? 1 : -1), 한 = new Set((D.wi || []).filter(i => i.variant_id === o.vid).map(i => i.workout_id));
+  const 그종목 = 내.filter(w => 한.has(w.id)); return (그종목.length ? 그종목 : 내.filter(w => w.done)).slice(0, 4); }      /* 그 종목을 한 수업(하는 중인 수업도) 먼저 · 없으면 최근 끝난 수업 */
+const 요청날글 = w => 시안날(w.on_date) + ' ' + (w.kind || '수업') + (w.done ? '' : ' · 하는 중');
+function 요청카드(o){ const m = memOf(o.mid) || {}, 끝 = o.L[o.L.length - 1], d = Math.round((new Date(TODAY) - new Date(서울날(끝.created_at))) / 864e5), 때 = d <= 0 ? '오늘 ' + 톡때(끝.created_at) : d === 1 ? '어제' : d + '일 전';
+  const wid = 요청붙은수업(o), w = wid && (D.w || []).find(x => x.id === wid), 고 = wid ? [] : 요청수업들(o), 못 = !wid && !고.length, 속 = ' data-k="' + esc(o.k) + '"';
+  return '<article class="rqx"' + 속 + '><div class="rqx-h"><b>' + esc(m.name || '회원') + '</b><span>담당 ' + esc(m.trainer || '없음') + '</span><em>' + 때 + '</em></div>'
+    + '<div class="rqx-e">' + esc(o.vid ? vaName(o.vid) : '종목 없이 보낸 요청') + (w ? '<small>' + esc(요청날글(w)) + '</small>' : '') + '</div>'
+    + o.L.map(a => '<div class="rqx-s' + (a.note ? '' : ' no') + '">' + esc(a.note || '따로 적은 말은 없어요. 이 운동을 봐 달라고 했어요') + '</div>').join('')
+    + (고.length ? '<div class="rqx-q">어느 수업에 답장할까요?</div><div class="rqx-c">' + 고.map(x => '<button type="button" class="' + (요청답.수업[o.k] === x.id ? 'on' : '') + '" data-act="tx:rqw"' + 속 + ' data-v2="' + esc(x.id) + '">' + esc(요청날글(x)) + '</button>').join('') + '</div>' : '')
+    + (못 ? '<div class="rqx-q">끝난 수업 기록이 없어 답장을 붙일 곳이 없어요</div>'
+      : '<textarea class="rqx-t"' + 속 + ' placeholder="' + esc(m.name || '회원') + '님에게 답장을 써 주세요">' + esc(요청답.글[o.k] || '') + '</textarea>' + (o.vid ? 올리기단추(o.vid, o.mid) : ''))
+    + '<div class="rqx-f"><button type="button" data-act="tx:rqx"' + 속 + '>답장 없이 닫기</button>' + (못 ? '' : '<button type="button" class="go" data-act="tx:rqs"' + 속 + '>답장 보내기</button>') + '</div></article>'; }
+function 피드요청판(목){ const e = document.activeElement;      /* 다시 그려도 쓰던 칸 · 커서 그대로 */
+  if(e && e.classList && e.classList.contains('rqx-t')){ const k = e.dataset.k, s = e.selectionStart, z = e.selectionEnd, 판안 = !!e.closest('#popbox');
+    setTimeout(() => { const n = [...document.querySelectorAll((판안 ? '#popbox' : '#body') + ' .rqx-t')].find(x => x.dataset.k === k); if(n && document.activeElement !== n){ n.focus({ preventScroll:true }); try{ n.setSelectionRange(s, z); }catch(_){} } }, 0); }
+  return (목.length ? 요청묶음(목).map(요청카드).join('') : '<div class="sx-emp"><b>답장할 요청이 없어요</b><small>회원이 요청하면 여기에 바로 떠요</small></div>')
+    + 요청답.끝.map(x => '<div class="rqx dn"><b>' + esc(x.n) + '</b><span>' + esc(x.글) + '</span></div>').join(''); }
+document.addEventListener('input', e => { const x = e.target; if(x && x.classList && x.classList.contains('rqx-t')) 요청답.글[x.dataset.k] = x.value; });
+async function 요청손(a, k, v2){ const o = 요청묶음((D.asks || []).filter(x => !x.done_at)).find(x => x.k === k); if(!o){ toast('이미 처리된 요청이에요'); render(); return; }
+  const n = (memOf(o.mid) || {}).name || '회원', 줄 = String.fromCharCode(10), 붙 = 붙임키(o.mid, o.vid);
+  if(a === 'rqw'){ 요청답.수업[k] = v2; render(); return; }
+  if(요청답.중) return;
+  const 다씀 = 글 => { delete 요청답.글[k]; delete 요청답.수업[k]; delete 피드백붙임[붙]; 요청답.끝.unshift({ n, 글 }); if(S.view === 'cmall') S.cmTab = 'ask'; };
+  if(a === 'rqx'){ if(!await 묻기('답장 없이 닫을까요?' + 줄 + n + '님 요청이 목록에서 빠져요', '닫기로 처리')) return; 요청답.중 = k;
+    try{ const 이제 = new Date().toISOString(); await ssend('asks?id=in.(' + o.L.map(x => x.id).join(',') + ')', 'PATCH', { done_at:이제 }); o.L.forEach(x => x.done_at = 이제); 다씀('답장 없이 닫았어요');
+      기록남기기({ area:'피드백', action:'수정', tbl:'asks', row_id:o.L[0].id, customer:n, detail:'피드백 요청을 답장 없이 닫음 — ' + (o.vid ? vaName(o.vid) : '종목 없음') }); toast('닫았어요'); }
+    catch(e){ toast('닫지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
+    요청답.중 = ''; render(); return; }
+  const 파일 = 피드백붙임[붙] || [], wid = 요청보낼수업(o); let 글 = String(요청답.글[k] || '').trim();
+  if(!wid) return toast('어느 수업에 답장할지 먼저 골라 주세요');
+  if(!글 && !파일.length) return toast('답장을 써 주세요');
+  if(!글) 글 = 파일.some(x => x.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';
+  if(!await 묻기(n + '님에게 보낼까요?' + 줄 + '회원 앱에 바로 보여요', '답장 보내기')) return; if(요청답.중) return; 요청답.중 = k;
+  try{ await 피드백쓰기(o.mid, o.vid, wid, 글, (ME && ME.name) || '트레이너', 파일); 다씀('답장했어요'); toast(o.L.every(x => x.done_at) ? '답장을 보냈어요' : '답장은 보냈는데 요청이 안 닫혔어요 · 「답장 없이 닫기」를 눌러 주세요'); }
+  catch(e){ toast('보내지 못했어요 — ' + String(e.message || '').slice(0, 60)); }
+  요청답.중 = ''; render(); }
+
 /* ── 피드백 (vCmAll 을 다시 씀 · 계산은 지금 그대로) ── */
 function vCmAll(){
   const mine = m => S.who==='전체' || (memOf(m).trainer||'')===S.who;
   const asks = D.asks.filter(a=>!a.done_at && mine(a.member_id));
   const cs = D.c.filter(c=>mine(c.member_id)).sort((a,b)=> (a.created_at||'') < (b.created_at||'') ? 1 : -1);
   if(S.cmChat && memOf(S.cmChat)) return 시안피드백한장(S.cmChat, cs, asks);
+  /* 두 갈래 — 답장할 요청(있으면 먼저) · 회원 전체(지금까지 화면 그대로) */
+  const 갈 = S.cmTab || (asks.length ? 'ask' : 'all');
+  const 갈줄 = n => '<div class="rqx-tabs">' + [['ask', '답장할 요청 ' + asks.length], ['all', '회원 전체 ' + n]].map(x => '<button type="button" class="' + (갈 === x[0] ? 'on' : '') + '" data-act="tx:rqtab" data-k="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
   const 후보 = D.m.filter(x=>(x.role||'member')==='member' && mine(x.id) && (갈래of(x) !== '일반FC' || PT관리(x) || 피드백셈(x.id).n || asks.some(a => a.member_id === x.id)));
   const 내별 = new Set((D.favs || []).filter(f => f.trainer === ((ME && ME.name) || '')).map(f => f.member_id));
   const 월 = (d => { const t = new Date(d + 'T12:00:00'), g = (t.getDay() + 6) % 7; return 날더함(d, -g); })(TODAY);
   const 주수업 = (D.w || []).filter(w => w.kind === '수업' && w.on_date >= 월 && w.on_date <= TODAY);
   const rows = 후보.map(m => { const 셈 = 피드백셈(m.id); return { m, n: 셈.n, unread: cs.filter(c=>c.member_id===m.id && !c.read_at).length, ask: asks.filter(a=>a.member_id===m.id).length, last: 셈.last }; });
+  if(갈 === 'ask') return 갈줄(rows.length) + 피드요청판(asks);
   const 구분 = m => (m.reg_kind || '').trim() || '미정';
   const 구분수 = { 신규:0, 재등록:0, 미정:0 }; rows.forEach(o => { const k = 구분(o.m); if(구분수[k] != null) 구분수[k]++; else 구분수.미정++; });
   const 고른구분 = S.cmReg || '';
@@ -26909,7 +26979,7 @@ function vCmAll(){
   const 옆 = '<aside class="sx-tk"><div class="sx-tkh"><b>피드백톡</b><span class="sx-seg">' + [['안읽음', '안 읽음', 안.length], ['전체', '전체', 방들.length]].map(([k, l, n]) => '<button type="button" class="' + (F === k ? 'on' : '') + '" data-act="tx:ktf" data-k="' + k + '">' + l + ' <i>' + n + '</i></button>').join('') + '</span></div>'
     + (F === '안읽음' ? (안.length ? 목록짠(안) : '<div class="sx-emp"><b>답할 요청이 없어요</b><small>회원이 운동 중 「피드백 요청하기」를 누르면 여기에 떠요 · 「전체」에서 지난 대화를 봐요</small></div>')
       : (방들.length ? 목록짠(방들) : '<div class="sx-emp"><b>아직 나눈 피드백이 없어요</b><small>회원을 눌러 남겨 주세요</small></div>')) + '</aside>';
-  return 위 + '<div class="sx-fbw"><div style="min-width:0">' + 표 + '</div>' + 옆 + '</div>';
+  return 갈줄(rows.length) + 위 + '<div class="sx-fbw"><div style="min-width:0">' + 표 + '</div>' + 옆 + '</div>';
 }
 /* 회원 피드백 한 장 = 머리(‹ 피드백 · 갈래 · 이름 · 피드백 수 · 앱 열기) + 지금 피드백톡방(지난 수업 · 종목별 · 톡 · 답장 · 수정 · 삭제 · 첨부 그대로) */
 function 시안피드백한장(mid, cs, asks){ const m = memOf(mid) || {}, n = (D.c || []).filter(c => c.member_id === mid).length, 요 = (D.asks || []).filter(a => a.member_id === mid && !a.done_at).length;
@@ -26970,7 +27040,7 @@ document.addEventListener('click', async e => {
   e.stopPropagation(); e.preventDefault();
   const k = 단.dataset.sx, id = 단.dataset.id, v = 단.dataset.v;
   const 닫 = () => { const o = document.getElementById('sxov'); if(o) o.remove(); };
-  if(k === 'go'){ if(v === 'cmall'){ S.cmChat = null; S.cmEdit = null; } if(v === 'rtmake'){ S.rsId = null; S.rtOld = false; } 가기(v); if(v === 'reports') 발송기록읽기().then(() => render()).catch(() => {}); return; }
+  if(k === 'go'){ if(v === 'cmall'){ S.cmChat = null; S.cmEdit = null; S.cmTab = null; 요청답비움(); } if(v === 'rtmake'){ S.rsId = null; S.rtOld = false; } 가기(v); if(v === 'reports') 발송기록읽기().then(() => render()).catch(() => {}); return; }
   if(k === 'app'){ const r = document.getElementById('sxres'); if(r) r.classList.remove('on'); if(id) 앱기록창(id); return; }
   if(k === 'fb'){ S.cmChat = id; S.cmEdit = null; 가기('cmall'); return; }
   if(k === 'find'){ if(시안찾은.length === 1) return 앱기록창(시안찾은[0].id); const r = document.getElementById('sxres'); if(r && 시안찾은.length) r.classList.add('on'); return; }
@@ -29725,7 +29795,7 @@ document.addEventListener('click', ev => { const b = ev.target.closest && ev.tar
   ev.preventDefault(); ev.stopPropagation(); const a = b.dataset.mb, v = b.dataset.v;
   if(a === 'menu') return 모서랍열기(true); if(a === 'dim') return 모서랍열기(false); if(a === 'back') return 모뒤로단추();
   if(a === 'grp'){ 모.묶음 = 모.묶음 === v ? '' : v; 모서랍그(); const s = document.querySelector('#mdrawer .mb-drs'); if(s) s.scrollIntoView({ block:'nearest' }); return; }
-  if(a === 'tab' || a === 'go'){ 모서랍열기(false); if(v === 'assign'){ 배정.탭 = '할일'; 배정.펼 = ''; 배정.페 = 0; 배정.길 = []; } if(v === 'manual'){ 강의.표편집 = false; 강의.탭 = '홈'; } if(v === 'cmall'){ S.cmChat = null; } return 가기(v); }
+  if(a === 'tab' || a === 'go'){ 모서랍열기(false); if(v === 'assign'){ 배정.탭 = '할일'; 배정.펼 = ''; 배정.페 = 0; 배정.길 = []; } if(v === 'manual'){ 강의.표편집 = false; 강의.탭 = '홈'; } if(v === 'cmall'){ S.cmChat = null; S.cmTab = null; 요청답비움(); } return 가기(v); }
   if(a === 'page'){ S.mp = v; render(); scrollTo(0, 0); if(v === 'find') setTimeout(() => { const q = document.getElementById('sxq'); if(q) q.focus(); }, 30); return; }
   if(a === 'cls'){ 모.수펼 = !모.수펼; return render(); } if(a === 'fold'){ 모.레펼 = 모.레펼 === v ? '' : v; return render(); }
   if(a === 'app') return 앱오늘창(); if(a === 'me'){ 모서랍열기(false); return txMe(); } if(a === 'popup') return 팝보내기열기();
