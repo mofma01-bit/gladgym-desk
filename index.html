@@ -7112,7 +7112,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '778';
+const BUILD = '779';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -17039,7 +17039,7 @@ function 상담폰카드(줄){
       + '<span class="lmc-2">' + esc([유형, r.at ? '예약 ' + 날(r.at) : '', '생성 ' + 날(r.created_at)].filter(Boolean).join(' · ')) + '</span>'
       + (r.content ? '<span class="lmc-3">' + esc(블록글자(r.content).replace(/\s+/g, ' ').slice(0, 60)) + '</span>' : '') + '</button>'
       + '<div class="lmc-a">' + (r.phone ? '<a class="btn ghost sm" href="tel:' + esc(String(r.phone).replace(/[^0-9+]/g, '')) + '">전화</a>' : '')
-      + (!끝 && r.phone ? '<button class="btn gold sm" data-act="tx:lr1" data-id="' + esc(r.id) + '">1차 안내 보내기</button>' : '') + '</div></div>'; }).join('') + '</div>'; }
+      + (!끝 && r.phone ? '<button class="btn gold sm" data-act="tx:lr1" data-id="' + esc(r.id) + '">1차 안내 보내기</button>' : '') + 댓풍단추(r.id, true) + '</div></div>'; }).join('') + '</div>'; }
 function 카드보기(key, 줄){
   const 사람수 = (W.staff || []).filter(p => p.active !== false).length;
   return '<div class="mcgrid">' + 줄.map(r => { const 읽 = key === 'manual' ? (W.mread || []).filter(x => x.manual_id === r.id).length : -1, 행 = 표정의[key].행(r);
@@ -17768,6 +17768,7 @@ function txTable(key, rows){
           if(c.k === 제) return '<span class="tx-td tx-t1'+(고침?' ed':'')+'" data-c="'+esc(c.k)+'" data-rid="'+r.id+'"'
             + (고침 ? ' data-act="tx:tedit" data-k="'+key+'" data-v2="'+esc(c.k)+'" data-id="'+r.id+'"' : '')
             + '>' + 표칸값(key, c, r) + (key === 'tasks' && (r.extra || {}).src === '반복업무' ? '<span class="tx-auto" title="중앙이 정해진 날 저절로 만든 업무">자동</span>' : '')      /* 반복 업무 딱지 (2026-10-26 중앙 task_repeat) */
+            + (key === 'leads' ? 댓풍단추(r.id) : '')
             + '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button></span>';
           const 고침2 = (고침 || 모두쓰는칸(key, c)) && !잠 && !(key === 'leads' && c.k === 'extra.s1');      /* 1차 안내 = 단추 칸 · 수정 칸 아님 (11/09 대표) */
           return '<span class="tx-td'+(고침2?' ed':'')+'" data-c="'+esc(c.k)+'" data-rid="'+r.id+'"'
@@ -18071,7 +18072,7 @@ function 표칸다시(key, id, k){
   if(!c) return false;
   el.innerHTML = 표칸값(key, c, r)
     + (c.k === 표정의[key].제목열
-       ? '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button>' : '');
+       ? (key === 'leads' ? 댓풍단추(r.id) : '') + '<button class="go" data-act="tx:open" data-k="'+key+'" data-id="'+r.id+'" title="페이지 열기">보기 ›</button>' : '');
   return true;
 }
 
@@ -18624,6 +18625,44 @@ function 댓글칸(key, id){
     + '<div class="tx-cmtin"><textarea class="inp" id="txcmin" placeholder="댓글 남기기 — 부르면 그 사람 현황판에 떠요"></textarea>'
     + '<div class="tx-cmbtns"><button class="btn ghost sm" data-act="tx:atopen" title="@ 를 쳐도 열려요">@ 부르기</button><button class="btn sub sm" data-act="tx:pgcmsend">보내기</button></div></div>';
 }
+/* ══ 상담 표에서 바로 댓글 ══ 2026-12-29 대표 「FC 가 상담 DB 수정이 안 되니 엑셀처럼 댓글을 바깥에서도」 → 시안 2판(시트 댓글 꼴) 「@ 누르면 앞이든 뒤든 다 불러지게 · 올려」
+   페이지 댓글과 같은 tr_comments · 부르기도 같은 @이름(나부른댓글) — 여기는 쓰는 자리만 하나 더 */
+const 댓풍초안 = {};      /* 밖을 잘못 눌러 닫혀도 쓰던 글은 남는다 · 취소 · 남김 = 지움 */
+function 댓풍단추(id, 글){ const n = 댓글수('leads', id);
+  return '<button type="button" class="cmq' + (n ? ' has' : '') + '" data-act="tx:cmq" data-id="' + esc(id) + '" data-cmq="' + esc(id) + '"' + (글 ? ' data-cmt="1"' : '') + ' title="댓글' + (n ? ' ' + n + '개' : ' 쓰기') + '">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>' + (글 ? '댓글' : '') + (n ? '<b>' + n + '</b>' : '') + '</button>'; }
+const 댓풍찾기 = id => document.querySelector('#body [data-cmq="' + CSS.escape(String(id)) + '"]');
+function 댓풍새로(id){ document.querySelectorAll('#body [data-cmq="' + CSS.escape(String(id)) + '"]').forEach(b => { b.outerHTML = 댓풍단추(id, !!b.dataset.cmt); }); }
+function 댓풍열기(id){ const r = (W.leads || []).find(x => x.id === id); if(!r) return;
+  const cs = (W.cm || []).filter(c => c.tbl === 표정의.leads.table && c.row_id === id).sort((a, b) => (a.created_at || '') > (b.created_at || '') ? 1 : -1);
+  const html = (cs.length ? '<div class="cl">' + cs.map(c => '<div class="ci"><div class="m">' + 이름딱지(c.created_by) + ' · ' + 시각한글(c.created_at) + '</div><div class="b">' + 본문렌더(c.body) + '</div></div>').join('') + '</div>' : '')
+    + '<div class="ch">' + 이름딱지(ME && ME.id) + '<small>' + esc(r.name || '(이름 없음)') + ' 님 상담</small></div>'
+    + '<textarea class="cmt" id="cmqin" rows="1" placeholder="댓글 쓰기 · @로 부르기"></textarea><div class="ca" hidden></div>'
+    + '<div class="cf"><button type="button" class="cx" data-act="tx:cmqx">취소</button><button type="button" class="cs" data-act="tx:cmqs" disabled>댓글</button></div>';
+  let 옛 = null; const 자리 = { getBoundingClientRect: () => { const b = 댓풍찾기(id); if(b || !옛) 옛 = (b || document.body).getBoundingClientRect(); return 옛; } };      /* 표가 다시 그려져도 창이 튀지 않게 단추를 그때그때 찾는다 */
+  const d = innerWidth < 700 ? 가운데창(html, 420) : 쪽지열기(자리, html, 300); d.classList.add('cmw'); d.dataset.cmq = id; d.다보임 = true;
+  const t = d.querySelector('.cmt'); t.value = 댓풍초안[id] || ''; 댓풍글칸(t); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const l = d.querySelector('.cl'); if(l) l.scrollTop = l.scrollHeight; }
+/* 커서 바로 앞이 「@…」 면 이름 목록 — 글 맨 앞 · 가운데 · 맨 뒤 · 붙여 써도 */
+function 댓풍글칸(t){ const d = t.closest('.cmw'); if(!d) return; const 칸 = d.querySelector('.ca'), m = /@([^\s@]*)$/.exec(t.value.slice(0, t.selectionStart == null ? t.value.length : t.selectionStart));
+  댓풍초안[d.dataset.cmq] = t.value; t.style.height = '42px'; t.style.height = Math.min(120, Math.max(42, t.scrollHeight + 3)) + 'px'; d.querySelector('.cs').disabled = !t.value.trim();
+  const 줄 = m ? (W.staff || []).filter(x => x.active !== false && x.name && x.id !== (ME && ME.id) && x.name.includes(m[1])) : [];
+  칸.innerHTML = 줄.map((x, i) => '<button type="button"' + (i ? '' : ' class="on"') + ' data-act="tx:cmqp" data-v2="' + esc(x.name) + '">' + esc(x.name) + '</button>').join(''); 칸.hidden = !줄.length; 칸.scrollTop = 0; d.자리(); }
+function 댓풍부르기(이름){ const t = document.getElementById('cmqin'); if(!t) return; const i = t.selectionStart, 뒤 = t.value.slice(i).replace(/^ /, ''), 앞 = t.value.slice(0, i).replace(/@[^\s@]*$/, '@' + 이름 + ' ');
+  t.value = 앞 + 뒤; t.focus(); t.setSelectionRange(앞.length, 앞.length); 댓풍글칸(t); }
+async function 댓풍남기기(){ const d = $('#txpop'), t = document.getElementById('cmqin'), b = d && d.querySelector('.cs'); if(!t || !b || b.disabled) return;
+  const id = d.dataset.cmq, body = t.value.trim(); if(!body) return; b.disabled = true;      /* 두 번 눌러도 한 번 */
+  try{ const o = await usend('tr_comments', 'POST', { tbl:표정의.leads.table, row_id:id, body }, 'return=representation'), c = o && o[0]; if(c) W.cm.push(c);
+    delete 댓풍초안[id]; if(d.isConnected) 쪽지닫기(); 댓풍새로(id); const 불 = 불린사람({ body }); toast(불.length ? 불.join(' · ') + '님을 불렀어요' : '댓글을 남겼어요'); }
+  catch(e){ b.disabled = false; toast('댓글을 못 남겼어요 — ' + String(e.message || '').slice(0, 60)); } }
+document.addEventListener('input', e => { if(e.target && e.target.id === 'cmqin') 댓풍글칸(e.target); });
+document.addEventListener('click', e => { if(e.target && e.target.id === 'cmqin') 댓풍글칸(e.target); });      /* 커서를 옮겨도 그 자리 기준 */
+document.addEventListener('mousedown', e => { if(e.target.closest && e.target.closest('.cmw .ca')) e.preventDefault(); });      /* 이름을 눌러도 글칸의 커서 자리는 그대로 */
+document.addEventListener('keydown', e => { if(!e.target || e.target.id !== 'cmqin' || e.isComposing) return; const d = e.target.closest('.cmw'), 칸 = d.querySelector('.ca'), 목 = 칸.hidden ? [] : [...칸.children], i = 목.findIndex(b => b.classList.contains('on'));
+  if(목.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){ e.preventDefault(); e.stopPropagation(); const n = (i + (e.key === 'ArrowDown' ? 1 : -1) + 목.length) % 목.length; 목.forEach((b, j) => b.classList.toggle('on', j === n)); 목[n].scrollIntoView({ block:'nearest' }); return; }
+  if(목.length && (e.key === 'Enter' || e.key === 'Tab') && !e.ctrlKey){ e.preventDefault(); e.stopPropagation(); 댓풍부르기(목[Math.max(0, i)].dataset.v2); return; }
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(목.length) 칸.hidden = true; else 쪽지닫기(); return; }
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); e.stopPropagation(); 댓풍남기기(); } }, true);
 /* ── 노션식 속성 줄 ── 페이지에서 바로 고친다. 「속성 고치기」 폼으로 안 들어간다
    (2026-09-09 대표: 「여기저기 들어가서 수정하는게 헷갈려」) */
 const 타입아이콘 = { text:'≡', long:'≡', select:'⊙', multi:'⊞', number:'#',
@@ -19250,14 +19289,14 @@ async function txCmSend(){
   const { key, id } = 시트, T = 표정의[key];
   const body = ($('#txcmin').value||'').trim(); if(!body){ toast('내용을 입력해 주세요'); return; }
   try{ const o = await usend('tr_comments', 'POST', { tbl:T.table, row_id:id, body }, 'return=representation');
-    if(o && o[0]) W.cm.push(o[0]); txView(key, id); }
+    if(o && o[0]) W.cm.push(o[0]); if(key === 'leads') 댓풍새로(id); txView(key, id); }
   catch(e){ toast('댓글을 못 남겼어요 — '+e.message); }
 }
 async function txCmDel(cid){
   const { key, id } = 시트;
   const c0 = W.cm.find(c=>c.id===cid);
   try{ await 휴지통으로('tr_comments', c0, (c0&&c0.body)||'피드백');
-    W.cm = W.cm.filter(c=>c.id!==cid); txView(key, id); toast('휴지통으로 보냈어요'); }
+    W.cm = W.cm.filter(c=>c.id!==cid); if(key === 'leads') 댓풍새로(id); txView(key, id); toast('휴지통으로 보냈어요'); }
   catch(e){ toast(e.message); }
 }
 /* 본문 속 체크박스 누르면 그 줄만 바꿔 저장 */
@@ -23470,6 +23509,10 @@ async function txAct(a, el){
   if(a==='fdel'){ await txFileDel(시트.key, 시트.id, +el.dataset.i); return; }
   /* 페이지 댓글 — ⛔ 회원 화면에도 `cmsend`·`cmdel` 이 있다(회원 피드백).
      `tx:` 하나로 갈리면 엉뚱한 것이 지워진다. 그래서 이름을 갈랐다 (2026-09-29) */
+  if(a==='cmq'){ 댓풍열기(id); return; }      /* 상담 표 · 폰 카드의 말풍선 = 그 자리에서 댓글 (2026-12-29) */
+  if(a==='cmqx'){ const d = $('#txpop'); if(d && d.dataset.cmq) delete 댓풍초안[d.dataset.cmq]; 쪽지닫기(); return; }
+  if(a==='cmqp'){ 댓풍부르기(v2); return; }
+  if(a==='cmqs'){ await 댓풍남기기(); return; }
   if(a==='pgcmsend'){ await 본문먼저(); await txCmSend(); return; }
   if(a==='pgcmdel'){ await 본문먼저(); if(!await 묻기('이 댓글을 삭제할까요?' + String.fromCharCode(10) + '휴지통에서 되돌릴 수 있어요')) return; await txCmDel(id); return; }
   if(a==='pgcmedit'){ await 본문먼저(); 댓글수정 = id; txView(시트.key, 시트.id); setTimeout(() => { const t = document.getElementById('txcmed'); if(t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30); return; }
@@ -29850,4 +29893,20 @@ function 모바일맞춤(){ const 켬 = 모바일(), 되 = document.getElementBy
   if(ME) render(); 모칼넣기(); }
 모폭.addEventListener('change', 모바일맞춤); 모바일맞춤();
 </script><!--/mobjs-->
+<style id="cmqcss">
+/* 상담 표 말풍선 · 작은 댓글 창 (2026-12-29 시안 상담표댓글 2판) */
+.cmq{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;min-width:32px;padding:0 7px;margin-left:8px;border-radius:9px;border:1px solid #d9ccbb;background:#fff;color:#837666;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
+.cmq svg{width:15px;height:15px;flex:none}.cmq:hover{border-color:#6f4a2f;color:#6f4a2f}.cmq.has,.cmq.has:hover{background:#6f4a2f;border-color:#6f4a2f;color:#fff}
+.tx-td.tx-t1 .cmq b{overflow:visible}.tx-td.tx-t1:has(>.cmq)>b:first-child{min-width:3.2em}
+.lmc-a .cmq{height:auto;min-height:40px;margin-left:0;padding:0 14px;border-radius:10px}
+@media (any-pointer:coarse){.cmq{height:36px;min-width:40px}}
+#txpop.cmw{background:#fff;border:0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(60,40,20,.1),0 18px 44px -10px rgba(60,40,20,.45)}
+#txpop.cmw.tx-mid{top:34%;transform:translate(-50%,-34%);max-height:82vh}
+.cmw .ch{display:flex;align-items:center;gap:8px;flex:none}.cmw .ch small{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#837666}
+.cmw .cl{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:60px;max-height:200px;padding-bottom:10px;border-bottom:1px solid #ece4d9}.cmw .ci{flex:none}.cmw .ci .m{font-size:13px;color:#837666;margin-bottom:3px}.cmw .ci .b{color:#1f1813;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmw textarea.cmt{width:100%;min-height:42px;height:42px;border:1.5px solid #c9bba8;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;line-height:1.5;color:#1f1813;background:#fff;resize:none;flex:none}.cmw textarea.cmt:focus{outline:0;border-color:#6f4a2f}
+.cmw .ca{display:flex;flex-direction:column;max-height:150px;overflow-y:auto;border:1px solid #d9ccbb;border-radius:12px;padding:4px;flex:none}.cmw .ca[hidden]{display:none}.cmw .ca button{min-height:36px;padding:0 10px;border-radius:8px;text-align:left;color:#1f1813;font-size:14px;font-weight:700;background:#fff;flex:none}.cmw .ca button.on,.cmw .ca button:hover{background:#f7f2eb}
+.cmw .cf{display:flex;justify-content:flex-end;gap:8px;flex:none}.cmw .cf button{height:36px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:800;border:1px solid #d9ccbb;background:#fff;color:#5d5249}.cmw .cf .cs{background:#447382;border-color:#447382;color:#fff}.cmw .cf .cs:disabled{background:#f0ebe4;border-color:#d9ccbb;color:#837666}
+@media (any-pointer:coarse){.cmw textarea.cmt{font-size:16px}.cmw .cf button,.cmw .ca button{min-height:42px}}
+</style>
 </body></html>
