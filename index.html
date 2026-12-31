@@ -4384,9 +4384,9 @@ body .as-qc.as-cd.gl2.on::after,body .as-qc.as-cd.gl3.on::after{background:#efe8
 .wkc .go{margin-left:auto;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:700;color:#5d5249;cursor:pointer}.wkc .go i{font-style:normal;color:#6f4a2f;font-weight:900;margin-left:4px}
 .wkc .wr{display:flex;align-items:flex-start;gap:10px;margin:0 !important;padding:0 !important;min-height:0 !important;height:auto !important;border:0 !important;background:none !important}
 .wkc .wt{flex:none;width:42px;text-align:center;border-radius:7px;padding:3px 0;font-size:13px;font-weight:800;color:#fff;background:#6f4a2f}.wkc .wt.of{background:#447382}
-.wkc .wps{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:2px}
-.wkc .wp{font-size:14px;font-weight:800;color:#1f1813;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.wkc .wp small{font-size:13px;font-weight:600;color:#5d5249}
-.wkc .wp em{font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#1f1813;border-radius:6px;padding:0 6px}
+.wkc .wps{display:flex;flex-wrap:wrap;gap:6px 18px}
+.wkc .wp{font-size:15px;font-weight:800;color:#1f1813;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.wkc .wp small{font-size:13px;font-weight:600;color:#5d5249;margin-left:4px}
+.wkc .wd{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:8px;background:#efe6da;color:#6f4a2f;font-size:13px;font-weight:800;font-style:normal}.wkc .wd.nx{background:#1f1813;color:#fff}
 .wkc .e{font-size:13px;color:#837666;background:#f7f2eb;border-radius:12px;padding:9px 12px}
 /* 그 밖의 것 — 볼 게 있음 = 숫자 딱지 + 요약 브라운 (왼쪽 띠 뺌) · 선 아이콘 */
 body .nh-rail .rc.hot{border-color:#cdb9a5;box-shadow:0 4px 14px rgba(60,40,20,.07)}
@@ -5687,6 +5687,9 @@ textarea.kpp-in{min-height:110px;resize:vertical;line-height:1.55}
 .nmx-n b{font-size:20px;font-weight:900;color:#1f1813;line-height:1;font-variant-numeric:tabular-nums}.nmx-n b small{font-size:13px;font-weight:700;color:#837666;margin-left:2px}
 .nmx-n small.s{font-size:13px;font-weight:600;color:#837666}
 .nmx-dots{display:inline-flex;gap:3px}.nmx-dots i{width:8px;height:8px;border-radius:50%;background:#e6ddd1}.nmx-dots i.on{background:#6f4a2f}
+.nmx-w{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ece4d8;border-radius:14px;padding-right:12px;box-shadow:0 1px 2px rgba(60,40,20,.04)}
+.nmx-w .nmx-r{flex:1;min-width:0;border:0;box-shadow:none;background:none;grid-template-columns:auto minmax(0,1fr) auto}.nmx-w .nmx-r:hover{box-shadow:none}.nmx-w .nmx-go{display:none}.nmx-w>.btn{flex:none;min-height:40px}
+@media (max-width:560px){.nmx-w{flex-direction:column;align-items:stretch;gap:0;padding:0 12px 12px}.nmx-w .nmx-r{padding:12px 2px}.nmx-w>.btn{width:100%}}
 .nmx-go{font-size:18px;font-weight:800;color:#b5a99a}
 .nmx-hd{display:flex;align-items:center;gap:8px;margin:14px 2px 8px}.nmx-hd:first-child{margin-top:0}
 .nmx-hd span{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:#6f4a2f;color:#fff;font-size:13px;font-weight:800}
@@ -7112,7 +7115,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '780';
+const BUILD = '781';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -8515,7 +8518,7 @@ function 담당고르기(회원){
     document.body.appendChild(d); }); }
 async function 담당신청손잡이(일, k){      /* 이름 = 일 — txAct 의 a 와 겹치지 않게(중복점검) */
   if(일 === 'trtab'){ S.trTab = k; 명단판열기('tr'); return; }
-  const m = (D.m || []).find(x => x.id === k); if(!m) return; const 나0 = (ME && ME.name) || '', 때 = new Date().toISOString();
+  const m = (D.m || []).find(x => x.id === k); if(!m) return; const 나0 = (ME && ME.name) || '', 때 = new Date().toISOString(), 온판 = document.querySelector('#popbox .nmx-w') ? 'none' : 'tr';      /* 누른 판으로 돌아온다 (담당 없음 판 · 담당 확인 판) */
   const 쓰기 = async (조건, 값) => { const r = await ssend('members?id=eq.' + encodeURIComponent(m.id) + 조건, 'PATCH', 값, 'return=representation'); return Array.isArray(r) ? r.length : 0; };
   const 실패 = e => toast(/trainer_claim|trainer_src|trainer_ok|column/.test(String(e && e.message)) ? '아직 준비 중이에요 · 관리자에게 알려 주세요' : '저장하지 못했어요 · ' + ((e && e.message) || ''));
   try{
@@ -8539,7 +8542,7 @@ async function 담당신청손잡이(일, k){      /* 이름 = 일 — txAct 의
       else { if(!await 담당묻기('신청 거절', m.name, 트, '거절하면 신청이 없어져요', '거절')) return;
         await 쓰기('&trainer_claim=eq.' + encodeURIComponent(트), { trainer_claim: null, trainer_claim_at: null }); m.trainer_claim = null; m.trainer_claim_at = null; toast('거절했어요'); } }
   }catch(e){ console.error(e); 실패(e); }
-  명단판열기('tr'); render();
+  명단판열기(온판); render();
 }
 /* 회원 화면 칩 「담당 확인 n」 → 옆 판 (누구나) */
 async function 담당맞춤손잡이(a){
@@ -8977,7 +8980,7 @@ function 명단판열기(k){
   else if(k === 'tr'){ const 목 = 담당확인회원(); 머리 = '담당 확인 ' + 목.length + '명' + (담당관리자() ? ' · 승인 대기 ' + 목.filter(m => m.trainer_claim).length : ''); 속 = 담당맞춤창(); }
   else if(k === 'none'){ const 목 = 담당빈회원(), 상 = m => { const x = 잔여of(m) || {}; return x['상태'] === '—' ? '수업 전' : (x['상태'] || ''); };      /* 담당 거름과 상관없이 센터 전체 */
     머리 = '체험 · PT 담당 없음 ' + 목.length + '명';
-    속 = '<div class="note">담당 선생님이 없는 체험 · PT 회원이에요. 수업 예약이 잡히면 「담당 확인」을 눌러 주세요</div>'
+    속 = '<div class="note">담당 선생님이 없는 체험 · PT 회원이에요. ' + (담당관리자() ? '「담당 정하기」로 선생님을 골라 주세요' : '내 회원이면 「내가 담당입니다」를 눌러 주세요') + '</div>'
       + 묶('체험수업', 목.filter(m => 갈래of(m) === '체험수업'), m => esc(상(m) || '체험수업')) + 묶('PT 회원', 목.filter(m => 갈래of(m) === 'PT회원'), m => esc(상(m)) + ' · ' + 남(m)); }
   else if(k === 'all'){      /* 지난 회원 전체 — 누를 때만 서버에서 받는다(본인 것 · 2026-10-14 대표 「매번 전체를 띄울 필요는 없어 · 전체 분모는 알고 있어야」) */
     const 나 = (ME && ME.name) || ''; 판열기('내 담당 · 지난 회원 전체', '<div class="empty">전산에서 불러오는 중이에요…</div>');
@@ -26307,12 +26310,14 @@ function 시안FC(){ 매확.방금.clear(); 매확.chip = 'FC'; 매확.tab = 매
 function 이번주카드(){
   const 남 = 쉼날들(0, 6).filter(o => o.t >= TODAY), 내일 = 날더함(TODAY, 1), 다 = 다음주쉼().length;
   const 월 = 날더함(TODAY, -((new Date(TODAY + 'T12:00:00').getDay() + 6) % 7)), 일 = 날더함(월, 6), md = t => (+t.slice(5, 7)) + '/' + (+t.slice(8, 10));
-  const 사람 = (이름, 요일, 덧, 내) => '<span class="wp">' + esc(이름) + '<small>' + 요일 + (덧 ? ' ' + esc(덧) : '') + '</small>' + (내 ? '<em>내일</em>' : '') + '</span>';
-  const 한 = o => 사람(쉼짧은이름(o.r.staff_id), 요일of(o.t), ['OFF', '연차', '월차', '당직'].includes(o.r.kind) ? '' : o.r.kind, o.t === 내일);
+  /* 날 딱지 → 이름 한 쌍 · 같은 날은 묶음 (2026-12-31 14:50 대표 「요일 · 내일이 여러 개라 누가 언제인지 안 들어와」 A안) */
+  const 날글 = t => (t === TODAY ? '오늘 ' : t === 내일 ? '내일 ' : '') + 요일of(t), 쌍 = (t, 이름들) => '<span class="wp"><i class="wd' + (t <= 내일 ? ' nx' : '') + '">' + 날글(t) + '</i><span>' + 이름들.join(' · ') + '</span></span>';
+  const 이름 = o => esc(쉼짧은이름(o.r.staff_id)) + (['OFF', '연차', '월차', '당직'].includes(o.r.kind) ? '' : '<small>' + esc(o.r.kind || '') + '</small>');
+  const 묶어 = xs => [...new Set(xs.map(o => o.t))].map(t => 쌍(t, xs.filter(o => o.t === t).map(이름))).join('');
   const 줄 = (딱, 클, 속) => '<div class="wr"><span class="wt' + 클 + '">' + 딱 + '</span><div class="wps">' + 속 + '</div></div>';
   const 머리 = (덧, n) => '<div class="h"><b>이번 주</b><small>' + md(월) + ' ~ ' + md(일) + 덧 + '</small>' + (n ? '<button class="go" onclick="다음주쉼판()">다음 주 휴무 ' + n + '<i>›</i></button>' : '') + '</div>';
-  let 당 = 남.filter(o => o.r.kind === '당직').map(한).join(''), 쉼 = 남.filter(o => o.r.kind !== '당직').map(한).join(''), 덧 = '', n = 다;
-  if(!당 && !쉼 && /시안_/.test(decodeURIComponent(location.pathname))){ 당 = 사람('O준', '화', '', true) + 사람('O희', '토'); 쉼 = 사람('O수', '목') + 사람('O민', '금', '반차'); 덧 = ' · 예시'; n = 2; }      /* 가짜 자료엔 쉼이 없어 시안 사본에서만 예시 */
+  let 당 = 묶어(남.filter(o => o.r.kind === '당직')), 쉼 = 묶어(남.filter(o => o.r.kind !== '당직')), 덧 = '', n = 다;
+  if(!당 && !쉼 && /시안_/.test(decodeURIComponent(location.pathname))){ const 뒤 = k => 날더함(TODAY, k); 당 = 쌍(내일, ['O준']) + 쌍(뒤(3), ['O희']); 쉼 = 쌍(뒤(2), ['O수', 'O민<small>반차</small>']); 덧 = ' · 예시'; n = 2; }      /* 가짜 자료엔 쉼이 없어 시안 사본에서만 예시 */
   return '<div class="wkc">' + 머리(덧, n) + (당 ? 줄('당직', '', 당) : '') + (쉼 ? 줄('휴무', ' of', 쉼) : '') + (!당 && !쉼 ? '<div class="e">남은 당직 · 휴무 없음</div>' : '') + '</div>';
 }
 const 볼것만 = new Set(['운동']);      /* 급하지 않은 것 = 보기만 하는 칸 (수업 기록 완료) — 접어 둔다 */
@@ -28563,7 +28568,11 @@ function 시안명단꾸밈(){ const box = document.getElementById('popbox'); if
   box.querySelectorAll('.nmx-r').forEach(r => { const 앞 = r.previousElementSibling; if(앞 && 앞.classList.contains('nmx-ls')){ 앞.appendChild(r); } else { const w = document.createElement('div'); w.className = 'nmx-ls'; r.replaceWith(w); w.appendChild(r); } });
   box.querySelectorAll('.lbl').forEach(l => { const t = [...l.childNodes].filter(n => !(n.classList && (n.classList.contains('gi') || n.classList.contains('gi2')))).map(n => n.textContent).join('').trim(), mm = t.match(/^(.*?)\s*(\d+명)$/); if(!mm || !l.nextElementSibling) return; l.className = 'nmx-hd'; l.removeAttribute('style'); l.innerHTML = '<span>' + esc(mm[1]) + '</span><b>' + mm[2] + '</b>'; }); }
 { const 옛판 = 판열기; 판열기 = function(){ try{ const b = document.getElementById('popbox'); if(b) b.classList.remove('nmx-on'); }catch(e){} return 옛판.apply(this, arguments); }; }
-{ const 옛 = 명단판열기; 명단판열기 = function(){ const r = 옛.apply(this, arguments); try{ 시안명단꾸밈(); }catch(e){ console.warn('명단 꾸밈', e); } return r; }; }
+/* 「체험 · PT 담당 없음」 = 줄마다 담당 단추 — 관리자 「담당 정하기」 · 선생님 「내가 담당입니다」(신청 → 승인). 줄을 누르면 그대로 회원 화면 (2026-12-31 14:39 대표 「담당배정하는 버튼이 없는대?」) */
+function 담당단추줄(){ const box = document.getElementById('popbox'); if(!box) return; const 관 = 담당관리자();
+  box.querySelectorAll('.nmx-r[data-mfull]').forEach(x => { const w = document.createElement('div'); w.className = 'nmx-w'; x.replaceWith(w); w.appendChild(x);
+    w.insertAdjacentHTML('beforeend', '<button type="button" class="btn gold sm" data-act="tx:' + (관 ? 'trpick' : 'trclaim') + '" data-k="' + esc(x.dataset.mfull) + '">' + (관 ? '담당 정하기' : '내가 담당입니다') + '</button>'); }); }
+{ const 옛 = 명단판열기; 명단판열기 = function(k){ const r = 옛.apply(this, arguments); try{ 시안명단꾸밈(); if(k === 'none') 담당단추줄(); }catch(e){ console.warn('명단 꾸밈', e); } return r; }; }
 function 시안여는단추(m, cls, 글){ const g = 시안분류(m), id = esc(m.id);
   const 배 = ['TG', '체험'].includes(g) ? 시안배정찾기(String(m.name || '').trim(), m.phone4 || '') : null;
   if(배) return '<button type="button" class="' + cls + ' tgm" data-act="tx:asopen" data-k="' + esc(배.id) + '" title="TG · 체험 배정 판">' + (글 || g + ' 관리') + '</button>';
