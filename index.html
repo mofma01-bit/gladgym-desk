@@ -7115,7 +7115,7 @@ html .lx{grid-template-columns:minmax(0,1fr) !important}
 
 <script>
 "use strict";
-const BUILD = '781';
+const BUILD = '782';
 /* ══ 앱 안 브라우저 → 바깥 브라우저 · 아이폰 홈 화면 추가 큰 안내 ══ 2026-10-23 대표 「사파리로 열리게 · 데스크 · 회원앱 둘 다 · 글씨 크게 알아보기 쉽게」
    카톡 안 = 카톡 기능(openExternal)으로 사파리 · 크롬에서 다시 연다 · 라인 = openExternalBrowser · 그 밖 앱 안: 안드로이드 = 크롬으로 · 아이폰 = 크게 안내 */
 const 큰안내아이폰 = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -7896,6 +7896,7 @@ function 확인틀(말, 입력, 기본, 단추){
     setTimeout(() => { if(입칸){ 입칸.focus(); 입칸.select(); } else { const y = o.querySelector('[data-g="yes"]'); if(y) y.focus(); } }, 20);
   });
 }
+function 알림판(말){ const p = 확인틀(말, false, '', '확인'), n = document.querySelector('#gcfm [data-g="no"]'); if(n) n.remove(); return p; }      /* 읽고 닫기만 하는 안내 — 단추 하나 (2026-12-31) */
 function 묻기(말, 단추){
   if(판누름) 판누름.물음 = true;      /* 확인을 묻는 단추 = 뒤로가기로 다시 누르지 않는다 */
   if(바꾼창(window.confirm)) return Promise.resolve(!!window.confirm(말));
@@ -11256,7 +11257,7 @@ function 피드백톡(mid){ const cs = (D.c || []).filter(c => c.member_id === m
       return h + '<div class="fbt-m' + (회 ? ' me' : '') + '"><b>' + esc(vaName(c.variant_id) || '') + '</b>' + esc(c.body || '').replace(/\n/g, '<br>') + '<small>' + esc(c.trainer || '') + '</small></div>'; }).join('') : '<div class="empty why"><b>아직 나눈 피드백이 없습니다</b>아래에서 종목을 고르고 남겨 주세요</div>') + '</div>'
     + '<div class="empty why"><b>여기서는 피드백을 쓰지 않습니다</b>회원 → 수업 기록 → 종목에서 남깁니다</div>'; }      /* g157 12/12 「한 길로」 — 쓰기는 수업 기록 창에서만 */
 async function 피드백바로남김(mid, vid, 글, wid){ if(!vid || !글) return toast('종목과 내용을 입력해 주세요'); if(!wid) return toast('어느 수업 피드백인지 선택해 주세요');
-  const who = S.who === '전체' ? ((memOf(mid) || {}).trainer || 나이름() || '트레이너') : S.who;
+  const who = S.who === '전체' || S.who === '담당없음' ? ((memOf(mid) || {}).trainer || 나이름() || '트레이너') : S.who;
   try{ await 피드백쓰기(mid, vid, wid, 글, who, []); toast('남겼어요'); render(); }catch(e){ toast('남기지 못했어요 — ' + String(e.message || '').slice(0, 60)); } }
 function 피드백보관함(mid){
   const { 전, L, 영 } = 보관줄(mid), 모 = S.fbMode, 위 = 보관윗줄(mid, 전.filter(c => 영.has(String(c.id))).length);
@@ -22251,10 +22252,24 @@ function 획그리기(c, o, 비){ c.save(); c.lineCap = c.lineJoin = 'round'; c.
 function 올리기단추(vid, mid){ const 키 = 붙임키(mid, vid), 붙 = 피드백붙임[키] || [];      /* 12/11 봉투 — 붙인 것은 회원#종목 칸에만 */
   return '<div class="attbig"><button type="button" data-act="tx:fbatt" data-k="' + esc(vid) + '" data-id="' + esc(mid) + '" data-v2="pic">사진 올리기</button><button type="button" data-act="tx:fbatt" data-k="' + esc(vid) + '" data-id="' + esc(mid) + '" data-v2="vid">영상 올리기</button></div>'
     + (붙.length ? '<div class="cm-att">' + 붙.map((x, i) => '<span class="cm-chip' + (x.marks ? ' mk' : '') + '">' + (x.kind === 'video' ? '' : '<img src="' + (x.url || (x.url = URL.createObjectURL(x.file))) + '" alt=""> ') + esc(x.name.slice(0, 18)) + (x.kind === 'video' ? '' : '<button class="dz" data-act="tx:fbdz" data-k="' + esc(키) + '" data-v2="' + i + '">' + (x.marks ? '✏ 수정' : '✏ 꾸미기') + '</button>') + '<button data-act="tx:fbattx" data-k="' + esc(키) + '" data-v2="' + i + '" title="첨부 취소">✕</button></span>').join('') + '</div>' : ''); }      /* 사진 = 작은 그림 + 꾸미기(선택 · 2026-11-11) */
+/* 피드백 영상 한도 = 60초 · 200MB (2026-12-31 16:17 대표 「검토한 방안으로 데스크부터 고쳐」) — 원본 그대로 올린다(줄이기는 서버가 720 사본으로). 업무 · 상담 · 매뉴얼 첨부는 이 한도가 아니다 */
+const 피드백최대초 = 60, 피드백최대MB = 200;
+function 영상길이(file){ return new Promise(끝 => { const v = document.createElement('video'), u = URL.createObjectURL(file); let 됨 = false;      /* 못 읽는 영상(PC 에서 아이폰 HEVC 등)은 0 = 길이 모름 → 크기만 본다 */
+  const 닫 = n => { if(됨) return; 됨 = true; clearTimeout(t); v.removeAttribute('src'); URL.revokeObjectURL(u); 끝(n); }, t = setTimeout(() => 닫(0), 6000);
+  v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.onloadedmetadata = () => 닫(isFinite(v.duration) ? v.duration : 0); v.onerror = () => 닫(0); v.src = u; }); }
+async function 피드백담기(v, files, mid, 다시){ const 새 = [], 막 = [];      /* 고르는 길 둘(＋남기기 · 회원판)이 여기 하나로 */
+  for(const f of files.filter(f => /^(image|video)\//.test(f.type))){ const 영 = /^video\//.test(f.type);
+    if(영){ toast('영상 확인 중이에요'); const 초 = await 영상길이(f), MB = f.size / 1048576;
+      if(초 >= 피드백최대초 + 1){ 막.push('영상은 60초까지 올릴 수 있어요\n고른 영상 ' + (초 >= 60 ? Math.floor(초 / 60) + '분 ' : '') + Math.floor(초 % 60) + '초\n폰 사진 앱에서 60초 안으로 잘라 다시 골라 주세요'); continue; }
+      if(MB > 피드백최대MB){ 막.push('영상은 200MB까지 올릴 수 있어요\n고른 영상 ' + Math.ceil(MB) + 'MB\n짧게 자르거나 카메라 설정을 1080p로 바꿔 찍어 주세요'); continue; } }
+    새.push({ file:f, name:f.name || '파일', kind: 영 ? 'video' : 'photo', mid }); }
+  if(새.length){ 피드백붙임[v] = (피드백붙임[v] || []).concat(새).slice(0, 6); }
+  다시(); for(const 말 of [...new Set(막)]) await 알림판(말); }
+function 파일보내기(url, type, file, 진행){ return new Promise((끝, 실패) => { const x = new XMLHttpRequest(); x.open('PUT', url); x.setRequestHeader('Content-Type', type);      /* fetch 는 올라간 만큼을 못 알려 준다 */
+  x.upload.onprogress = e => { if(e.lengthComputable && e.total) 진행(Math.min(99, Math.floor(e.loaded / e.total * 100))); };
+  x.onload = () => x.status >= 200 && x.status < 300 ? 끝() : 실패(new Error('영상을 못 올렸어요 (' + x.status + ')')); x.onerror = () => 실패(new Error('인터넷이 끊겨 영상을 못 올렸어요 · 다시 눌러 주세요')); x.send(file); }); }
 function 파일고르기(v, kind, 찍기){ const 받는 = String(v).includes('#') ? String(v).split('#')[0] : ''; if(!받는){ toast('받는 회원이 정해지지 않아 붙일 수 없어요'); return; } const inp = document.createElement('input'); inp.type = 'file'; inp.accept = kind === 'vid' ? 'video/*' : 'image/*'; if(찍기) inp.setAttribute('capture', 'environment'); else inp.multiple = true; inp.style.display = 'none'; document.body.appendChild(inp);
-  inp.addEventListener('change', () => { const 새 = [...(inp.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo', mid: 받는 })); inp.remove();
-    const 큰 = 새.find(f => f.kind === 'video' && f.file.size > 300 * 1024 * 1024); if(큰) toast('영상이 너무 커요(300MB 넘음) — ' + 큰.name.slice(0, 20));
-    피드백붙임[v] = (피드백붙임[v] || []).concat(새.filter(f => f !== 큰)).slice(0, 6); 피드백창다시(); });
+  inp.addEventListener('change', () => { const fs = [...(inp.files || [])]; inp.remove(); 피드백담기(v, fs, 받는, 피드백창다시); });
   inp.click(); }
 function 피드백창다시(){ if(빠른피드백 && document.getElementById('qctx')){ const t = document.getElementById('qctx').value; 빠른피드백열기(빠른피드백.mid); const n = document.getElementById('qctx'); if(n) n.value = t; return; }
   const 글 = ['cmtx', 'ktx'].map(id => [id, (document.getElementById(id) || {}).value]); if(typeof 회원판 !== 'undefined' && 회원판 && document.querySelector('#popbox #cmtx')) 회원판그리기(); else render();
@@ -22321,14 +22336,19 @@ async function 피드백파일올리기(mid, cid, 파일){      /* 앱 sendcm �
   const 올린것 = [];
   for(let i = 0; i < 파일.length; i++){ const f = 파일[i]; toast('올리는 중 ' + (i + 1) + '/' + 파일.length);
     if(f.kind === 'video'){ const type = (f.file.type || 'video/mp4').split(';')[0], ext = /webm/.test(type) ? 'webm' : 'mp4';
-      const j = await S3부르기('upload', { 종류:'video', 파일명: cid + '_' + i + '.' + ext, content_type: type, mid });
-      const r = await fetch(j.url, { method:'PUT', headers:{ 'Content-Type': j.content_type || type }, body: f.file });
-      if(!r.ok) throw new Error('영상을 못 올렸어요 (' + r.status + ')'); 올린것.push({ kind:'video', path: j.key }); }
+      const j = await S3부르기('upload', { 종류:'video', 파일명: cid + '_' + i + '.' + ext, content_type: type, 크기: f.file.size, mid });      /* 크기 = 서버가 막을 때 쓴다 (서버 몫은 중앙) */
+      let 퍼 = 0; const 띄움 = () => toast('영상 올리는 중 ' + (파일.length > 1 ? (i + 1) + '/' + 파일.length + ' · ' : '') + 퍼 + '%'), 시계 = setInterval(띄움, 1000); 띄움();
+      try{ await 파일보내기(j.url, j.content_type || type, f.file, n => { 퍼 = n; }); }finally{ clearInterval(시계); }
+      올린것.push({ kind:'video', path: j.key }); }
     else { const blob = await 줄이기(f.file), path = 'cm/' + mid + '/' + cid + '_' + i + '.jpg';
       const r = await fetch(SB_URL + '/storage/v1/object/media/' + path, { method:'POST', headers:{ apikey:SB_KEY, Authorization:'Bearer ' + 열쇠(), 'Content-Type':'image/jpeg' }, body: blob });
       if(!r.ok) throw new Error('사진을 못 올렸어요 (' + r.status + ')'); 올린것.push({ kind:'photo', path }); } }
   return 올린것; }
-async function 피드백쓰기(mid, vid, wid, 글, who, 파일, 요청줄){      /* 요청줄 = 답장할 요청 — 수업이 없어도 받는 회원 = 요청한 회원 (12/29) */
+const 피드백가는중 = new Set();
+async function 피드백쓰기(mid, vid, wid, 글, who, 파일, 요청줄){ const 키 = mid + '#' + vid;      /* 올라가는 동안 또 누르면 두 번 안 간다 (2026-12-31) */
+  if(피드백가는중.has(키)) throw new Error('먼저 누른 것을 보내는 중이에요'); 피드백가는중.add(키);
+  try{ return await 피드백쓰기속(mid, vid, wid, 글, who, 파일, 요청줄); }finally{ 피드백가는중.delete(키); } }
+async function 피드백쓰기속(mid, vid, wid, 글, who, 파일, 요청줄){      /* 요청줄 = 답장할 요청 — 수업이 없어도 받는 회원 = 요청한 회원 (12/29) */
   받는회원확인(mid, wid, 파일, 요청줄);
   const cid = 'c' + Date.now();
   const 이제 = new Date().toISOString();
@@ -24302,6 +24322,7 @@ function render0(){
      메뉴를 켜고 끄는 일은 그 전에 해야 한다 — 늦게 두었다가 홈에서 휴지통이 안 보였다
      (2026-09-17 대표: 「휴지통 안나오는데?」) */
   메뉴가림();      /* 등급 권한 — 휴지통 포함 (2026-10-19) */
+  if(S.who === '담당없음' && S.view !== 'members' && S.view !== 'member') S.who = 회원범위() === 'a' || !ME ? '전체' : ME.name;      /* 「담당 없음」 은 회원 화면에서만 — 다른 화면까지 따라가 홍보 자료가 비어 보였다 (2026-12-31) */
   if(ME && !진짜ME && 회원범위() !== 'a' && S.who !== ME.name && S.who !== '담당없음') S.who = ME.name;      /* 본인 담당 범위면 늘 본인으로 */
   if(권한메뉴.has(S.view) && S.view !== 'home' && S.view !== 'trash' && (!할수(S.view) || (S.view === 'members' && 회원범위() === 'x'))) S.view = 'home';      /* 주소 · 뒤로로 들어와도 막는다 */
   if(S.view === 'sig' && !재무켬('sig')) S.view = 'home';
@@ -25685,7 +25706,7 @@ document.addEventListener('click', async function(ev){
     if(!vid || (!tx && !파일.length)){ toast('내용을 입력하거나 사진 · 영상을 붙여 주세요'); return; }
     if(파일.length && !건강동의함(S.mid)){ 동의관문('video'); return; }
     if(!tx) tx = 파일.some(f => f.kind === 'video') ? '영상 보고 자세 확인해 보세요' : '사진 보고 확인해 보세요';      /* 앱과 같은 글 */
-    const who = S.who==='전체' ? (memOf(S.mid).trainer||'트레이너') : S.who;
+    const who = S.who==='전체' || S.who==='담당없음' ? (memOf(S.mid).trainer||나이름()||'트레이너') : S.who;      /* 「담당없음」 이 쓴 사람 이름으로 남지 않게 (2026-12-31) */
     S.cm보냄중 = true; render();
     try{
       await 피드백쓰기(S.mid, vid, S.cmw, tx, who, 파일);
@@ -26072,9 +26093,7 @@ document.addEventListener('mousedown', function(ev){
 });
 document.addEventListener('change', function(ev){
   if(ev.target && ev.target.id === 'cmfile'){ const v0 = ev.target.dataset.v || S.cmopen, v = 붙임키(S.mid, v0); if(!v) return;
-    const 새 = [...(ev.target.files || [])].filter(f => /^(image|video)\//.test(f.type)).map(f => ({ file:f, name:f.name || '파일', kind: /^video\//.test(f.type) ? 'video' : 'photo', mid: S.mid }));
-    const 큰 = 새.find(f => f.kind === 'video' && f.file.size > 300 * 1024 * 1024); if(큰){ toast('영상이 너무 커요(300MB 넘음) — ' + 큰.name.slice(0, 20)); }
-    피드백붙임[v] = (피드백붙임[v] || []).concat(새.filter(f => f !== 큰)).slice(0, 6); ev.target.value = ''; render(); return; }
+    const fs = [...(ev.target.files || [])]; ev.target.value = ''; 피드백담기(v, fs, S.mid, render); return; }
   if(ev.target.closest && ev.target.closest('#txform') && ev.target.dataset.f && ev.target.tagName!=='TEXTAREA' && ev.target.type!=='text'){ 자동저장(true); return; }
   if(ev.target.id==='txbfile' && BL){ const at = ev.target.dataset.at || String(BL.bs.length-1);
     블록파일(at, ev.target.files); ev.target.value=''; return; }
